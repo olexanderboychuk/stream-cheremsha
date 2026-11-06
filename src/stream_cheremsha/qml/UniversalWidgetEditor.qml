@@ -13,13 +13,13 @@ Rectangle {
     property string typeId: ""
     property string saveState: "saved" // saved | dirty | invalid
     property var sections: []
-    readonly property color cardBase: "#10141a"
-    readonly property color cardEdge: "#242b36"
-    readonly property color cardEdgeStrong: "#2d3748"
-    readonly property color ink: "#e8eaed"
-    readonly property color accent: "#14b8a6"
-    readonly property color accentHover: "#0d9488"
-    readonly property color accentPress: "#0f766e"
+    readonly property color cardBase: "#19191b"
+    readonly property color cardEdge: "#2a2a2c"
+    readonly property color cardEdgeStrong: "#2a2a2c"
+    readonly property color ink: "#ededed"
+    readonly property color accent: "#d9822b"
+    readonly property color accentHover: "#b8681f"
+    readonly property color accentPress: "#b8681f"
     signal backRequested()
     signal saveRequested()
     signal resetRequested()
@@ -39,7 +39,7 @@ Rectangle {
         rightPadding: 14
         contentItem: Text {
             text: buttonRoot.text
-            color: buttonRoot.primary ? "#041615" : root.ink
+            color: buttonRoot.primary ? "#141415" : root.ink
             font.pixelSize: 12
             font.weight: buttonRoot.primary ? Font.DemiBold : Font.Normal
             horizontalAlignment: Text.AlignHCenter
@@ -55,12 +55,8 @@ Rectangle {
         }
     }
 
-    gradient: Gradient {
-        GradientStop { position: 0.0; color: "#0f172a" }
-        GradientStop { position: 0.55; color: "#0b1220" }
-        GradientStop { position: 1.0; color: "#070910" }
-    }
-    border.color: "#242b36"
+    color: "#141415"
+    border.color: "#2a2a2c"
     border.width: 1
     radius: 14
 
@@ -77,18 +73,18 @@ Rectangle {
             leftPadding: 32
             rightPadding: 32
             background: Rectangle {
-                color: "#10141a"
-                border.color: "#242b36"
+                color: "#19191b"
+                border.color: "#2a2a2c"
             }
             contentItem: RowLayout {
                 spacing: 16
 
                 EditorButton {
-                    text: "←  Віджети"
+                    text: api ? "←  " + api.loc("widgets.common.back") : "←  Back"
                     Layout.alignment: Qt.AlignVCenter
-                    Layout.preferredWidth: 112
-                    Layout.minimumWidth: 112
-                    Layout.maximumWidth: 112
+                    Layout.preferredWidth: 96
+                    Layout.minimumWidth: 96
+                    Layout.maximumWidth: 96
                     implicitHeight: 34
                     leftPadding: 12
                     rightPadding: 12
@@ -103,7 +99,7 @@ Rectangle {
                     Layout.preferredHeight: 26
                     Layout.minimumHeight: 26
                     Layout.maximumHeight: 26
-                    color: "#202936"
+                    color: "#2a2a2c"
                 }
 
                 ColumnLayout {
@@ -114,15 +110,15 @@ Rectangle {
                     Text {
                         Layout.fillWidth: true
                         text: root.instanceName
-                        color: "#f3f4f6"
+                        color: "#ededed"
                         font.pixelSize: 17
-                        font.weight: Font.DemiBold
+                        font.weight: Font.Medium
                         elide: Text.ElideRight
                     }
                     Text {
                         Layout.fillWidth: true
                         text: root.typeName + " · Instance"
-                        color: "#8b95a5"
+                        color: "#85858b"
                         font.pixelSize: 11
                         elide: Text.ElideRight
                     }
@@ -139,7 +135,7 @@ Rectangle {
                     Layout.minimumWidth: 140
                     Layout.maximumWidth: 190
                     text: root.saveState === "dirty" ? "●  Є незбережені зміни" : root.saveState === "invalid" ? "●  Перевірте поля" : "●  Усі зміни збережено"
-                    color: root.saveState === "dirty" ? "#fbbf24" : root.saveState === "invalid" ? "#fb7185" : "#34d399"
+                    color: root.saveState === "dirty" ? "#d9822b" : root.saveState === "invalid" ? "#a1a1a6" : "#4cc38a"
                     font.pixelSize: 11
                     horizontalAlignment: Text.AlignRight
                     elide: Text.ElideRight
@@ -176,8 +172,8 @@ Rectangle {
                             // can actually spread into 2 columns on wide screens.
                             width: settingsScroll.availableWidth
                             spacing: 0
-                            Text { text: "SETTINGS"; color: "#5eead4"; font.pixelSize: 11; font.weight: Font.DemiBold; font.letterSpacing: 1.4; Layout.bottomMargin: 6 }
-                            Text { text: "Only the capabilities provided by this widget type appear here."; color: "#8b95a5"; font.pixelSize: 11; Layout.bottomMargin: 20 }
+                            Text { text: "Settings"; color: "#ededed"; font.pixelSize: 14; font.weight: Font.Medium; Layout.bottomMargin: 6 }
+                            Text { text: "Only the capabilities provided by this widget type appear here."; color: "#85858b"; font.pixelSize: 11; Layout.bottomMargin: 20 }
                             GridLayout {
                                 id: sectionsGrid
                                 Layout.fillWidth: true
@@ -236,14 +232,14 @@ Rectangle {
                     Layout.minimumWidth: 300
                     Layout.maximumWidth: root.narrowMode ? contentGrid.width : 440
                     spacing: 12
-                    Text { text: "PREVIEW"; color: "#8b95a5"; font.pixelSize: 11; font.weight: Font.DemiBold; font.letterSpacing: 1.4 }
+                    Text { text: "Preview"; color: "#ededed"; font.pixelSize: 14; font.weight: Font.Medium }
                      Rectangle {
                          Layout.fillWidth: true
                          Layout.preferredHeight: 280
                          Layout.minimumHeight: 240
                          Layout.maximumHeight: 360
-                         color: "#0d121a"
-                         border.color: "#263241"
+                         color: "#19191b"
+                         border.color: "#2a2a2c"
                          border.width: 1
                          radius: 12
 
@@ -254,18 +250,18 @@ Rectangle {
 
                              Rectangle {
                                  Layout.alignment: Qt.AlignHCenter
-                                 implicitWidth: 58
-                                 implicitHeight: 58
-                                 radius: 18
-                                 color: "#14b8a61f"
-                                 border.color: "#14b8a655"
+                                 implicitWidth: 52
+                                 implicitHeight: 52
+                                 radius: 6
+                                 color: "#232325"
+                                 border.color: "#3a3a3d"
                                  border.width: 1
-                                 Text {
+                                 Image {
                                      anchors.centerIn: parent
-                                     text: "◫"
-                                     color: root.accent
-                                     font.pixelSize: 30
-                                     font.weight: Font.DemiBold
+                                     source: Qt.resolvedUrl("../assets/icons/web_layout.svg")
+                                     width: 22
+                                     height: 22
+                                     smooth: true
                                  }
                              }
 
@@ -274,14 +270,14 @@ Rectangle {
                                  text: "Прев'ю віджета"
                                  color: root.ink
                                  font.pixelSize: 16
-                                 font.weight: Font.DemiBold
+                                 font.weight: Font.Medium
                                  horizontalAlignment: Text.AlignHCenter
                              }
 
                              Text {
                                  Layout.fillWidth: true
                                  text: "Відкрити віджет у браузері"
-                                 color: "#8b95a5"
+                                 color: "#85858b"
                                  font.pixelSize: 11
                                  horizontalAlignment: Text.AlignHCenter
                                  wrapMode: Text.WordWrap
@@ -305,8 +301,8 @@ Rectangle {
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: 58
-            color: "#10141a"
-            border.color: "#242b36"
+            color: "#19191b"
+            border.color: "#2a2a2c"
             RowLayout {
                 anchors.fill: parent; anchors.leftMargin: 32; anchors.rightMargin: 32; spacing: 10
                 Item { Layout.fillWidth: true }

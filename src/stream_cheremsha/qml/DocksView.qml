@@ -24,23 +24,18 @@ Item {
         easing.type: Easing.OutCubic
     }
 
-    readonly property color base: "#0a0b0e"
-    readonly property color cardBase: "#121620"
-    readonly property color cardEdge: "#2a3142"
-    readonly property color ink: "#e8eaed"
-    readonly property color muted: "#8b95a5"
-    readonly property color fieldBg: "#0c0f16"
-    readonly property color primaryPurple: "#8b5cf6"
-    readonly property color secondaryCyan: "#06b6d4"
-    readonly property color accentAmber: "#f59e0b"
+    readonly property color base: "#141415"
+    readonly property color cardBase: "#19191b"
+    readonly property color cardEdge: "#2a2a2c"
+    readonly property color ink: "#ededed"
+    readonly property color muted: "#85858b"
+    readonly property color fieldBg: "#141415"
+    readonly property color primaryColor: "#d9822b"
+    readonly property color secondaryInk: "#a1a1a6"
 
     Rectangle {
         anchors.fill: parent
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: "#0f172a" }
-            GradientStop { position: 0.55; color: "#0b1220" }
-            GradientStop { position: 1.0; color: "#070910" }
-        }
+        color: "#141415"
     }
 
     component IconButton: Button {
@@ -60,7 +55,7 @@ Item {
         }
         background: Rectangle {
             radius: 6
-            color: iconBtn.hovered ? "#1c2434" : "transparent"
+            color: iconBtn.hovered ? "#19191b" : "transparent"
             border.width: 1
             border.color: root.cardEdge
         }
@@ -69,17 +64,14 @@ Item {
     component PillButton: Button {
         id: pillCtl
         property int pillFontSize: 13
-        property color colRest: "#1c2434"
-        property color colHover: "#263246"
-        property color colPress: "#303a50"
+        property color colRest: "#19191b"
+        property color colHover: "#232325"
+        property color colPress: "#3a3a3d"
         property color borRest: root.cardEdge
-        property color borHover: "#3b4458"
+        property color borHover: "#2a2a2c"
         hoverEnabled: true
         focusPolicy: Qt.NoFocus
         font.pixelSize: pillFontSize
-        transformOrigin: Item.Center
-        scale: pillCtl.hovered ? 1.02 : 1.0
-        Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
         contentItem: Text {
             text: pillCtl.text
             color: root.ink
@@ -105,7 +97,7 @@ Item {
         hoverEnabled: true
         focusPolicy: Qt.NoFocus
         font.pixelSize: fontSize
-        font.bold: true
+        font.weight: Font.Medium
         contentItem: Row {
             anchors.centerIn: parent
             spacing: 6
@@ -118,7 +110,7 @@ Item {
             }
             Text {
                 text: primaryBtn.text
-                color: "white"
+                color: "#1a1208"
                 font: primaryBtn.font
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
@@ -126,13 +118,10 @@ Item {
             }
         }
         background: Rectangle {
-            radius: 8
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: primaryBtn.pressed ? "#7c3aed" : (primaryBtn.hovered ? "#9d71f7" : root.primaryPurple) }
-                GradientStop { position: 1.0; color: primaryBtn.pressed ? "#6d28d9" : (primaryBtn.hovered ? "#8b5cf6" : "#7c3aed") }
-            }
+            radius: 6
+            color: primaryBtn.pressed ? "#b8681f" : (primaryBtn.hovered ? "#e0a45f" : root.primaryColor)
             border.width: 1
-            border.color: primaryBtn.pressed ? "#6d28d9" : (primaryBtn.hovered ? "#a78bfa" : "#8b54f5")
+            border.color: primaryBtn.pressed ? "#8f5216" : (primaryBtn.hovered ? "#e0a45f" : "#d9822b")
             Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
@@ -156,7 +145,7 @@ Item {
             }
             Text {
                 text: secondaryBtn.text
-                color: "#b8c1cf"
+                color: "#a1a1a6"
                 font: secondaryBtn.font
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
@@ -165,9 +154,9 @@ Item {
         }
         background: Rectangle {
             radius: 8
-            color: secondaryBtn.hovered ? "#141c2c" : "#0a0f19"
+            color: secondaryBtn.hovered ? "#232325" : "#141415"
             border.width: 1
-            border.color: secondaryBtn.hovered ? "#3d4a63" : "#232d42"
+            border.color: secondaryBtn.hovered ? "#3a3a3d" : "#232325"
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
             Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
@@ -179,10 +168,10 @@ Item {
         signal toggled()
         implicitWidth: pillRow.implicitWidth + 16
         implicitHeight: 26
-        radius: 13
-        color: statusPill.active ? "#0e2a21" : "#222b3a"
+        radius: 12
+        color: statusPill.active ? "#232325" : "#2a2a2c"
         border.width: 1
-        border.color: statusPill.active ? "#1d6a4c" : "#3a4356"
+        border.color: statusPill.active ? "#3a3a3d" : "#3a3a3d"
         Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
         Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
         Row {
@@ -193,14 +182,14 @@ Item {
                 width: 7
                 height: 7
                 radius: 3.5
-                color: statusPill.active ? "#10d9a5" : "#8b95a5"
+                color: statusPill.active ? "#85858b" : "#85858b"
                 anchors.verticalCenter: parent.verticalCenter
             }
             Text {
                 text: statusPill.active ? (dockApi.strings.enabled || "Увімкнено") : (dockApi.strings.disabled || "Вимкнено")
-                color: statusPill.active ? "#7ee2b8" : "#9aa4b2"
+                color: statusPill.active ? "#a1a1a6" : "#a1a1a6"
                 font.pixelSize: 12
-                font.weight: Font.DemiBold
+                font.weight: Font.Medium
                 anchors.verticalCenter: parent.verticalCenter
             }
         }
@@ -216,16 +205,16 @@ Item {
         property string step: "01"
         implicitWidth: 28
         implicitHeight: 28
-        radius: 14
-        color: "#1d1533"
+        radius: 6
+        color: "#232325"
         border.width: 1
-        border.color: "#6d5bd0"
+        border.color: "#3a3a3d"
         Text {
             anchors.centerIn: parent
             text: step
-            color: "#c4b5fd"
-            font.pixelSize: 11
-            font.bold: true
+            color: "#a1a1a6"
+            font.pixelSize: 12
+            font.family: ConnTheme.monoFont
         }
     }
 
@@ -236,7 +225,7 @@ Item {
             Layout.preferredWidth: 22
             Layout.preferredHeight: 1
             Layout.alignment: Qt.AlignVCenter
-            color: "#2b3650"
+            color: "#3a3a3d"
         }
         Image {
             source: Qt.resolvedUrl("../assets/icons/web_arrow_right.svg")
@@ -287,7 +276,7 @@ Item {
                     text: dockApi.strings.header_title || "Доки"
                     color: ink
                     font.pixelSize: 32
-                    font.bold: true
+                    font.weight: Font.Medium
                     Layout.fillWidth: true
                 }
 
@@ -295,7 +284,7 @@ Item {
                     text: dockApi.strings.header_subtitle || "Веб-доки для стримінгу"
                     color: ink
                     font.pixelSize: 18
-                    font.weight: Font.DemiBold
+                    font.weight: Font.Medium
                     Layout.fillWidth: true
                 }
 
@@ -323,14 +312,14 @@ Item {
                         text: dockApi.strings.available_title || "Доступні веб-доки"
                         color: ink
                         font.pixelSize: 20
-                        font.bold: true
+                        font.weight: Font.Medium
                         Layout.fillWidth: true
                         elide: Text.ElideRight
                     }
 
                     Rectangle {
                         radius: 9
-                        color: "#141c2c"
+                        color: "#232325"
                         border.width: 1
                         border.color: root.cardEdge
                         Layout.preferredWidth: countLabel.implicitWidth + 18
@@ -364,7 +353,7 @@ Item {
                     description: dockApi.strings.multichat_desc || "Чат з усіх підключених платформ в одному вікні. Підтримує Twitch, YouTube, TikTok, Kick та інші."
                     url: dockApi ? dockApi.multichatDockUrlValue : ""
                     iconSource: Qt.resolvedUrl("../assets/icons/web_multichat.svg")
-                    accentColor: primaryPurple
+                    accentColor: secondaryInk
                     statusText: dockApi.strings.web_dock_badge || "Веб-док"
                     copyButtonText: dockApi.strings.copy_url || "Копіювати URL"
                     openButtonText: dockApi.strings.open || "Відкрити"
@@ -376,9 +365,9 @@ Item {
                         Rectangle {
                             anchors.fill: parent
                             radius: 8
-                            color: "#0c111c"
+                            color: "#19191b"
                             border.width: 1
-                            border.color: "#2b3650"
+                            border.color: "#3a3a3d"
                             clip: true
 
                             ColumnLayout {
@@ -394,7 +383,7 @@ Item {
                                         Layout.preferredWidth: 12
                                         Layout.preferredHeight: 12
                                     }
-                                    Text { text: "<b><font color=\"#a970ff\">luna</font></b> <font color=\"#c3cddc\">Крутий стрім, друзі!</font> <font color=\"#5b6575\">12:04</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: "<b><font color=\"#a1a1a6\">luna</font></b> <font color=\"#a1a1a6\">Крутий стрім, друзі!</font> <font color=\"#4a4a4d\">12:04</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
                                 }
 
                                 RowLayout {
@@ -405,7 +394,7 @@ Item {
                                         Layout.preferredWidth: 12
                                         Layout.preferredHeight: 12
                                     }
-                                    Text { text: "<b><font color=\"#f87171\">darkness</font></b> <font color=\"#c3cddc\">Всім привіт!</font> <font color=\"#5b6575\">12:05</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: "<b><font color=\"#e08585\">darkness</font></b> <font color=\"#a1a1a6\">Всім привіт!</font> <font color=\"#4a4a4d\">12:05</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
                                 }
 
                                 RowLayout {
@@ -416,7 +405,7 @@ Item {
                                         Layout.preferredWidth: 12
                                         Layout.preferredHeight: 12
                                     }
-                                    Text { text: "<b><font color=\"#67e8f9\">sakura</font></b> <font color=\"#c3cddc\">great stream, love it!</font> <font color=\"#5b6575\">12:06</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: "<b><font color=\"#85858b\">sakura</font></b> <font color=\"#a1a1a6\">great stream, love it!</font> <font color=\"#4a4a4d\">12:06</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
                                 }
 
                                 RowLayout {
@@ -427,7 +416,7 @@ Item {
                                         Layout.preferredWidth: 12
                                         Layout.preferredHeight: 12
                                     }
-                                    Text { text: "<b><font color=\"#6ee7a0\">mira</font></b> <font color=\"#c3cddc\">Саунд топ!</font> <font color=\"#5b6575\">12:07</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: "<b><font color=\"#a1a1a6\">mira</font></b> <font color=\"#a1a1a6\">Саунд топ!</font> <font color=\"#4a4a4d\">12:07</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
                                 }
                             }
                         }
@@ -439,7 +428,7 @@ Item {
                     description: dockApi.strings.activity_desc || "Останні події: підписки, донати, подарунки, рейди та інша активність у реальному часі."
                     url: dockApi ? dockApi.activityDockUrlValue : ""
                     iconSource: Qt.resolvedUrl("../assets/icons/web_activity.svg")
-                    accentColor: accentAmber
+                    accentColor: secondaryInk
                     statusText: dockApi.strings.web_dock_badge || "Веб-док"
                     copyButtonText: dockApi.strings.copy_url || "Копіювати URL"
                     openButtonText: dockApi.strings.open || "Відкрити"
@@ -451,9 +440,9 @@ Item {
                         Rectangle {
                             anchors.fill: parent
                             radius: 8
-                            color: "#0c111c"
+                            color: "#19191b"
                             border.width: 1
-                            border.color: "#2b3650"
+                            border.color: "#3a3a3d"
                             clip: true
 
                             ColumnLayout {
@@ -469,8 +458,8 @@ Item {
                                         Layout.preferredWidth: 13
                                         Layout.preferredHeight: 13
                                     }
-                                    Text { text: dockApi.strings.preview_sub || "Підписка"; color: "#dbe2ec"; font.pixelSize: 10; font.weight: Font.DemiBold }
-                                    Text { text: "luna"; color: "#9aa7bc"; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: dockApi.strings.preview_sub || "Підписка"; color: "#ededed"; font.pixelSize: 10; font.weight: Font.Medium }
+                                    Text { text: "luna"; color: "#85858b"; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
                                     Text { text: "2 хв"; color: root.muted; font.pixelSize: 9 }
                                 }
 
@@ -482,8 +471,8 @@ Item {
                                         Layout.preferredWidth: 13
                                         Layout.preferredHeight: 13
                                     }
-                                    Text { text: dockApi.strings.preview_donation || "Донат $5"; color: "#dbe2ec"; font.pixelSize: 10; font.weight: Font.DemiBold }
-                                    Text { text: "darkness"; color: "#9aa7bc"; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: dockApi.strings.preview_donation || "Донат $5"; color: "#ededed"; font.pixelSize: 10; font.weight: Font.Medium }
+                                    Text { text: "darkness"; color: "#85858b"; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
                                     Text { text: "5 хв"; color: root.muted; font.pixelSize: 9 }
                                 }
 
@@ -495,8 +484,8 @@ Item {
                                         Layout.preferredWidth: 13
                                         Layout.preferredHeight: 13
                                     }
-                                    Text { text: dockApi.strings.preview_gift || "Подарунок"; color: "#dbe2ec"; font.pixelSize: 10; font.weight: Font.DemiBold }
-                                    Text { text: "sakura"; color: "#9aa7bc"; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: dockApi.strings.preview_gift || "Подарунок"; color: "#ededed"; font.pixelSize: 10; font.weight: Font.Medium }
+                                    Text { text: "sakura"; color: "#85858b"; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
                                     Text { text: "9 хв"; color: root.muted; font.pixelSize: 9 }
                                 }
 
@@ -508,8 +497,8 @@ Item {
                                         Layout.preferredWidth: 13
                                         Layout.preferredHeight: 13
                                     }
-                                    Text { text: dockApi.strings.preview_raid || "Рейд ×42"; color: "#dbe2ec"; font.pixelSize: 10; font.weight: Font.DemiBold }
-                                    Text { text: "void"; color: "#9aa7bc"; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: dockApi.strings.preview_raid || "Рейд ×42"; color: "#ededed"; font.pixelSize: 10; font.weight: Font.Medium }
+                                    Text { text: "void"; color: "#85858b"; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
                                     Text { text: "12 хв"; color: root.muted; font.pixelSize: 9 }
                                 }
                             }
@@ -522,7 +511,7 @@ Item {
                     description: dockApi.strings.online_desc || "Показує поточний онлайн, глядачів з усіх платформ та загальну статистику стріму."
                     url: dockApi ? dockApi.onlineDockUrlValue : ""
                     iconSource: Qt.resolvedUrl("../assets/icons/web_online.svg")
-                    accentColor: secondaryCyan
+                    accentColor: secondaryInk
                     statusText: dockApi.strings.web_dock_badge || "Веб-док"
                     copyButtonText: dockApi.strings.copy_url || "Копіювати URL"
                     openButtonText: dockApi.strings.open || "Відкрити"
@@ -534,9 +523,9 @@ Item {
                         Rectangle {
                             anchors.fill: parent
                             radius: 8
-                            color: "#0c111c"
+                            color: "#19191b"
                             border.width: 1
-                            border.color: "#2b3650"
+                            border.color: "#3a3a3d"
                             clip: true
 
                             RowLayout {
@@ -550,20 +539,20 @@ Item {
                                 ColumnLayout {
                                     Layout.fillWidth: true
                                     spacing: 3
-                                    Text { text: "01:24:17"; color: root.ink; font.pixelSize: 13; font.bold: true }
+                                    Text { text: "01:24:17"; color: root.ink; font.pixelSize: 13; font.weight: Font.Medium }
                                     Text { text: dockApi.strings.preview_online || "Онлайн"; color: root.muted; font.pixelSize: 9 }
                                     Rectangle {
                                         Layout.fillWidth: true
                                         Layout.preferredHeight: 3
                                         radius: 1.5
-                                        color: "#1c2536"
+                                        color: "#19191b"
                                         Rectangle {
                                             anchors.left: parent.left
                                             anchors.verticalCenter: parent.verticalCenter
                                             width: parent.width * 0.85
                                             height: 3
                                             radius: 1.5
-                                            color: "#22d3ee"
+                                            color: "#85858b"
                                         }
                                     }
                                 }
@@ -571,20 +560,20 @@ Item {
                                 ColumnLayout {
                                     Layout.fillWidth: true
                                     spacing: 3
-                                    Text { text: "1 247"; color: root.ink; font.pixelSize: 13; font.bold: true }
+                                    Text { text: "1 247"; color: root.ink; font.pixelSize: 13; font.weight: Font.Medium }
                                     Text { text: dockApi.strings.preview_viewers || "Глядачі"; color: root.muted; font.pixelSize: 9 }
                                     Rectangle {
                                         Layout.fillWidth: true
                                         Layout.preferredHeight: 3
                                         radius: 1.5
-                                        color: "#1c2536"
+                                        color: "#19191b"
                                         Rectangle {
                                             anchors.left: parent.left
                                             anchors.verticalCenter: parent.verticalCenter
                                             width: parent.width * 0.6
                                             height: 3
                                             radius: 1.5
-                                            color: "#8b5cf6"
+                                            color: "#85858b"
                                         }
                                     }
                                 }
@@ -592,20 +581,20 @@ Item {
                                 ColumnLayout {
                                     Layout.fillWidth: true
                                     spacing: 3
-                                    Text { text: "892"; color: root.ink; font.pixelSize: 13; font.bold: true }
+                                    Text { text: "892"; color: root.ink; font.pixelSize: 13; font.weight: Font.Medium }
                                     Text { text: dockApi.strings.preview_followers || "Підписники"; color: root.muted; font.pixelSize: 9 }
                                     Rectangle {
                                         Layout.fillWidth: true
                                         Layout.preferredHeight: 3
                                         radius: 1.5
-                                        color: "#1c2536"
+                                        color: "#19191b"
                                         Rectangle {
                                             anchors.left: parent.left
                                             anchors.verticalCenter: parent.verticalCenter
                                             width: parent.width * 0.4
                                             height: 3
                                             radius: 1.5
-                                            color: "#10b981"
+                                            color: "#4a4a4d"
                                         }
                                     }
                                 }
@@ -623,7 +612,7 @@ Item {
                 // Content-driven height: anchored children do not propagate
                 // implicit size, so derive it from the internal column.
                 implicitHeight: howBody.implicitHeight + 20
-                radius: 14
+                radius: 12
                 color: root.cardBase
                 border.width: 1
                 border.color: root.cardEdge
@@ -651,7 +640,7 @@ Item {
                             text: dockApi.strings.how_title || "Як це працює?"
                             color: ink
                             font.pixelSize: 17
-                            font.weight: Font.DemiBold
+                            font.weight: Font.Medium
                             Layout.fillWidth: true
                         }
                     }
@@ -676,7 +665,7 @@ Item {
                                 text: dockApi.strings.step1_title || "Скопіюйте URL"
                                 color: ink
                                 font.pixelSize: 13
-                                font.weight: Font.DemiBold
+                                font.weight: Font.Medium
                             }
 
                             Text {
@@ -701,7 +690,7 @@ Item {
                                 text: dockApi.strings.step2_title || "Додайте у стрімінговий софт"
                                 color: ink
                                 font.pixelSize: 13
-                                font.weight: Font.DemiBold
+                                font.weight: Font.Medium
                             }
 
                             Text {
@@ -726,7 +715,7 @@ Item {
                                 text: dockApi.strings.step3_title || "Готово!"
                                 color: ink
                                 font.pixelSize: 13
-                                font.weight: Font.DemiBold
+                                font.weight: Font.Medium
                             }
 
                             Text {

@@ -6,7 +6,7 @@ import components
 
 // CheremshaServiceCard — ONE data-driven service card for the Donations
 // page (and any future provider). Owns the shared Cheremsha card language
-// from CheremshaSourceCard: dark surface, accent wash, 44px icon tile,
+// from CheremshaSourceCard: dark surface, hairline border, 44px icon tile,
 // compact status badge, optional Live/TTS toggles, single action button,
 // hover treatment, subtle accent flow.
 //
@@ -19,18 +19,17 @@ Item {
     property string title: ""
     property string description: ""
     property string iconSource: ""
-    property color accentColor: "#8b5cf6"
+    property color accentColor: "#4a4a4d"
     property bool connected: false
     property string statusConnectedText: ""
     property string statusDisconnectedText: ""
     property string actionText: ""
     // Single primary action per card (e.g. "Налаштувати"). Always the
-    // Cheremsha purple primary button, compact and left-aligned.
+    // Amber primary button, compact and left-aligned.
     property bool actionPrimary: true
     property string actionIconSource: ""
     property real actionWidth: 132
     // Subtle living accent shimmer (same treatment as widget cards).
-    property bool accentFlow: true
     // Optional Live/TTS quick toggles (mirror of the detail-page toggles).
     property bool showToggles: false
     property bool liveOn: false
@@ -64,9 +63,9 @@ Item {
         id: cardBg
         anchors.fill: parent
         radius: 12
-        color: clickMa.pressed ? "#121826" : (hoverMa.containsMouse ? "#151d2d" : "#121620")
+        color: clickMa.pressed ? "#232325" : (hoverMa.containsMouse ? "#232325" : "#19191b")
         border.width: 1
-        border.color: hoverMa.containsMouse ? mix("#3d4a63", card.accentColor, 0.3) : mix("#2a3142", card.accentColor, 0.16)
+        border.color: hoverMa.containsMouse ? "#3a3a3d" : "#2a2a2c"
         Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
         Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
@@ -86,39 +85,6 @@ Item {
             acceptedButtons: Qt.NoButton
         }
 
-        // Subtle per-card accent identity: faint wash from the top,
-        // corners matched so it never reads as glow.
-        Rectangle {
-            anchors.fill: parent
-            radius: 12
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: card.accentColor }
-                GradientStop { position: 0.5; color: "transparent" }
-            }
-            opacity: 0
-            Behavior on opacity { NumberAnimation { duration: 190; easing.type: Easing.OutCubic } }
-        }
-
-        // Living accent shimmer: one opacity property on a static
-        // gradient — no timers, shaders, blur, or per-frame JS.
-        Rectangle {
-            visible: false // BISECT-A
-            anchors.fill: parent
-            radius: 12
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: "transparent" }
-                GradientStop { position: 0.55; color: card.accentColor }
-                GradientStop { position: 1.0; color: "transparent" }
-            }
-            opacity: 0.04
-            SequentialAnimation on opacity {
-                running: card.accentFlow && visible
-                loops: Animation.Infinite
-                NumberAnimation { from: 0.03; to: 0.06; duration: 2600; easing.type: Easing.InOutSine }
-                NumberAnimation { from: 0.06; to: 0.03; duration: 2600; easing.type: Easing.InOutSine }
-            }
-        }
-
         ColumnLayout {
             id: cardBody
             anchors.fill: parent
@@ -136,17 +102,10 @@ Item {
 
                     Rectangle {
                         anchors.fill: parent
-                        radius: 9
-                        color: card.accentColor
-                        opacity: 0.15
-                    }
-                    Rectangle {
-                        anchors.fill: parent
-                        radius: 9
-                        color: "transparent"
+                        radius: 6
+                        color: "#19191b"
                         border.width: 1
-                        border.color: card.accentColor
-                        opacity: 0.5
+                        border.color: "#2a2a2c"
                     }
                     Image {
                         anchors.centerIn: parent
@@ -163,9 +122,9 @@ Item {
 
                     Text {
                         text: card.title
-                        color: "#e8eaed"
+                        color: "#ededed"
                         font.pixelSize: 17
-                        font.weight: Font.DemiBold
+                        font.weight: Font.Medium
                         Layout.fillWidth: true
                         maximumLineCount: 1
                         elide: Text.ElideRight
@@ -181,7 +140,7 @@ Item {
 
             Text {
                 text: card.description
-                color: "#9aa7bc"
+                color: "#85858b"
                 font.pixelSize: 13
                 Layout.fillWidth: true
                 Layout.topMargin: 10
@@ -199,7 +158,7 @@ Item {
 
                 Text {
                     text: card.liveLabel
-                    color: "#9eb0c8"
+                    color: "#a1a1a6"
                     font.pixelSize: 11
                     font.weight: Font.Medium
                     Layout.alignment: Qt.AlignVCenter
@@ -211,7 +170,7 @@ Item {
                 }
                 Text {
                     text: card.ttsLabel
-                    color: "#9eb0c8"
+                    color: "#a1a1a6"
                     font.pixelSize: 11
                     font.weight: Font.Medium
                     Layout.leftMargin: 12
@@ -235,7 +194,7 @@ Item {
                 hoverEnabled: true
                 focusPolicy: Qt.NoFocus
                 font.pixelSize: 13
-                font.bold: true
+                font.weight: Font.Medium
                 contentItem: Row {
                     anchors.centerIn: parent
                     spacing: 6
@@ -248,7 +207,7 @@ Item {
                     }
                     Text {
                         text: actionBtn.text
-                        color: card.actionPrimary ? "white" : "#b8c1cf"
+                        color: card.actionPrimary ? "#1a1208" : "#a1a1a6"
                         font: actionBtn.font
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
@@ -256,12 +215,12 @@ Item {
                     }
                 }
                 background: Rectangle {
-                    radius: 8
-                    color: card.actionPrimary ? "transparent" : (actionBtn.hovered ? "#141c2c" : "#0a0f19")
+                    radius: 6
+                    color: card.actionPrimary ? "transparent" : (actionBtn.hovered ? "#232325" : "#141415")
                     border.width: 1
                     border.color: card.actionPrimary
-                        ? (actionBtn.pressed ? "#6d28d9" : (actionBtn.hovered ? "#a78bfa" : "#8b54f5"))
-                        : (actionBtn.hovered ? "#3d4a63" : "#232d42")
+                        ? (actionBtn.pressed ? "#8f5216" : (actionBtn.hovered ? "#e0a45f" : "#d9822b"))
+                        : (actionBtn.hovered ? "#3a3a3d" : "#232325")
                     Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
 
@@ -269,11 +228,9 @@ Item {
                         visible: card.actionPrimary
                         anchors.fill: parent
                         anchors.margins: 1
-                        radius: 7
-                        gradient: Gradient {
-                            GradientStop { position: 0.0; color: actionBtn.pressed ? "#7c3aed" : (actionBtn.hovered ? "#9d71f7" : "#8b5cf6") }
-                            GradientStop { position: 1.0; color: actionBtn.pressed ? "#6d28d9" : (actionBtn.hovered ? "#8b5cf6" : "#7c3aed") }
-                        }
+                        radius: 5
+                        color: actionBtn.pressed ? "#b8681f" : (actionBtn.hovered ? "#e0a45f" : "#d9822b")
+                        Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     }
                 }
                 text: card.actionText

@@ -29,7 +29,7 @@ ColumnLayout {
     component FieldLabel: Text {
         property string label: ""
         text: label
-        color: "#7f8aa3"
+        color: "#85858b"
         font.pixelSize: 12
         font.weight: Font.Medium
         Layout.fillWidth: true
@@ -38,20 +38,20 @@ ColumnLayout {
     FieldLabel { label: spApi.strings.name_label || "Назва звуку" }
     Rectangle {
         Layout.fillWidth: true; Layout.preferredHeight: 40
-        radius: 9; color: "#0c0f16"
+        radius: 9; color: "#141415"
         border.width: 1
-        border.color: nameField.activeFocus ? "#8b5cf6" : "#26314a"
+        border.color: nameField.activeFocus ? "#d9822b" : "#2a2a2c"
         Behavior on border.color { ColorAnimation { duration: 130 } }
         TextField {
             id: nameField
             anchors.fill: parent
             anchors.leftMargin: 12; anchors.rightMargin: 12
             placeholderText: "Airhorn"
-            placeholderTextColor: "#4b5568"
+            placeholderTextColor: "#3a3a3d"
             text: root.draftName
             onTextChanged: root.nameChanged2(text)
-            color: "#e8ecf5"
-            selectionColor: "#8b5cf6"
+            color: "#ededed"
+            selectionColor: "#d9822b"
             font.pixelSize: 13
             background: null
         }
@@ -68,13 +68,13 @@ ColumnLayout {
         font.pixelSize: 13
         contentItem: Text {
             leftPadding: 12; rightPadding: 30
-            text: catBox.displayText; color: "#e8ecf5"; font: catBox.font
+            text: catBox.displayText; color: "#ededed"; font: catBox.font
             verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight
         }
         background: Rectangle {
-            radius: 9; color: "#0c0f16"
+            radius: 9; color: "#141415"
             border.width: 1
-            border.color: catBox.hovered ? "#4b5876" : "#26314a"
+            border.color: catBox.hovered ? "#3a3a3d" : "#2a2a2c"
             Behavior on border.color { ColorAnimation { duration: 130 } }
         }
         indicator: Image {
@@ -84,7 +84,7 @@ ColumnLayout {
         }
         popup: Popup {
             y: catBox.height + 4; width: catBox.width
-            background: Rectangle { radius: 9; color: "#0e1420"; border.width: 1; border.color: "#26314a" }
+            background: Rectangle { radius: 9; color: "#141415"; border.width: 1; border.color: "#2a2a2c" }
             contentItem: ListView {
                 clip: true; implicitHeight: Math.min(220, contentHeight)
                 model: catBox.popup.visible ? catBox.delegateModel : null
@@ -94,14 +94,14 @@ ColumnLayout {
             width: ListView.view ? ListView.view.width : implicitWidth
             contentItem: Text {
                 text: modelData
-                color: parent.highlighted ? "#ffffff" : "#c9d1e0"
+                color: parent.highlighted ? "#ffffff" : "#a1a1a6"
                 font.pixelSize: 13
                 elide: Text.ElideRight
                 verticalAlignment: Text.AlignVCenter
             }
             background: Rectangle {
                 radius: 6
-                color: parent.highlighted ? "#8b5cf6" : (parent.hovered ? "#1c2434" : "transparent")
+                color: parent.highlighted ? "#d9822b" : (parent.hovered ? "#19191b" : "transparent")
             }
             highlighted: catBox.highlightedIndex === index
         }
@@ -118,13 +118,13 @@ ColumnLayout {
         font.pixelSize: 13
         contentItem: Text {
             leftPadding: 12; rightPadding: 30
-            text: modeBox.displayText; color: "#e8ecf5"; font: modeBox.font
+            text: modeBox.displayText; color: "#ededed"; font: modeBox.font
             verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight
         }
         background: Rectangle {
-            radius: 9; color: "#0c0f16"
+            radius: 9; color: "#141415"
             border.width: 1
-            border.color: modeBox.hovered ? "#4b5876" : "#26314a"
+            border.color: modeBox.hovered ? "#3a3a3d" : "#2a2a2c"
             Behavior on border.color { ColorAnimation { duration: 130 } }
         }
         indicator: Image {
@@ -134,7 +134,7 @@ ColumnLayout {
         }
         popup: Popup {
             y: modeBox.height + 4; width: modeBox.width
-            background: Rectangle { radius: 9; color: "#0e1420"; border.width: 1; border.color: "#26314a" }
+            background: Rectangle { radius: 9; color: "#141415"; border.width: 1; border.color: "#2a2a2c" }
             contentItem: ListView {
                 clip: true; implicitHeight: Math.min(220, contentHeight)
                 model: modeBox.popup.visible ? modeBox.delegateModel : null
@@ -144,14 +144,14 @@ ColumnLayout {
             width: ListView.view ? ListView.view.width : implicitWidth
             contentItem: Text {
                 text: modelData
-                color: parent.highlighted ? "#ffffff" : "#c9d1e0"
+                color: parent.highlighted ? "#ffffff" : "#a1a1a6"
                 font.pixelSize: 13
                 elide: Text.ElideRight
                 verticalAlignment: Text.AlignVCenter
             }
             background: Rectangle {
                 radius: 6
-                color: parent.highlighted ? "#8b5cf6" : (parent.hovered ? "#1c2434" : "transparent")
+                color: parent.highlighted ? "#d9822b" : (parent.hovered ? "#19191b" : "transparent")
             }
             highlighted: modeBox.highlightedIndex === index
         }
@@ -160,19 +160,19 @@ ColumnLayout {
     // volume grouped surface
     Rectangle {
         Layout.fillWidth: true; Layout.preferredHeight: 52
-        radius: 9; color: "#101827"
-        border.width: 1; border.color: "#1e2942"
+        radius: 9; color: "#19191b"
+        border.width: 1; border.color: "#19191b"
         RowLayout {
             anchors.fill: parent; anchors.margins: 12; spacing: 10
             Image { source: Qt.resolvedUrl("../../assets/icons/web_volume.svg"); width: 15; height: 15 }
-            Text { text: spApi.strings.volume_label || "Гучність"; color: "#9aa4b8"; font.pixelSize: 12 }
+            Text { text: spApi.strings.volume_label || "Гучність"; color: "#85858b"; font.pixelSize: 12 }
             CheremshaSlider {
                 id: volS
                 Layout.fillWidth: true
                 from: 0; to: 1; value: root.draftVolume
                 onValueChanged: root.volumeChanged2(value)
             }
-            Text { text: Math.round(volS.value * 100) + "%"; color: "#7f8aa3"; font.pixelSize: 12; Layout.preferredWidth: 40; horizontalAlignment: Text.AlignRight }
+            Text { text: Math.round(volS.value * 100) + "%"; color: "#85858b"; font.pixelSize: 12; Layout.preferredWidth: 40; horizontalAlignment: Text.AlignRight }
         }
     }
 
@@ -181,9 +181,9 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.preferredHeight: root.conflictText !== "" ? 76 : 52
         radius: 9
-        color: root.listening ? "#1a1530" : "#101827"
+        color: root.listening ? "#232325" : "#19191b"
         border.width: 1
-        border.color: root.listening ? "#8b5cf6" : "#1e2942"
+        border.color: root.listening ? "#d9822b" : "#19191b"
         Behavior on color { ColorAnimation { duration: 150 } }
         Behavior on border.color { ColorAnimation { duration: 150 } }
         // Whole-surface click starts listening when idle (big friendly target).
@@ -202,21 +202,18 @@ ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 10
                 Image { source: Qt.resolvedUrl("../../assets/icons/web_key.svg"); width: 15; height: 15 }
-                Text { text: spApi.strings.hotkey_label || "Хоткей"; color: "#9aa4b8"; font.pixelSize: 12 }
+                Text { text: spApi.strings.hotkey_label || "Хоткей"; color: "#85858b"; font.pixelSize: 12 }
                 // listening prompt (pulsing dot + instructions)
                 RowLayout {
                     visible: root.listening
                     spacing: 8
                     Rectangle {
                         width: 7; height: 7; radius: 3.5
-                        color: "#a78bfa"
-                        SequentialAnimation on opacity { loops: Animation.Infinite; running: root.listening
-                            NumberAnimation { to: 0.3; duration: 500 }
-                            NumberAnimation { to: 1.0; duration: 500 } }
+                        color: "#e0a45f"
                     }
                     Text {
                         text: spApi.strings.hotkey_listening || "Натисніть клавіші… (Esc — скасувати)"
-                        color: "#c4b5fd"
+                        color: "#e0a45f"
                         font.pixelSize: 12
                         font.weight: Font.Medium
                     }
@@ -227,16 +224,16 @@ ColumnLayout {
                     Layout.preferredWidth: assignLbl.implicitWidth + 28
                     Layout.preferredHeight: 30
                     radius: 8
-                    color: assignMa.containsMouse ? "#232e45" : "#1a2233"
+                    color: assignMa.containsMouse ? "#2a2a2c" : "#19191b"
                     border.width: 1
-                    border.color: assignMa.containsMouse ? "#8b5cf6" : "#3b4458"
+                    border.color: assignMa.containsMouse ? "#d9822b" : "#2a2a2c"
                     Behavior on color { ColorAnimation { duration: 120 } }
                     Behavior on border.color { ColorAnimation { duration: 120 } }
                     Text {
                         id: assignLbl
                         anchors.centerIn: parent
                         text: spApi.strings.hotkey_assign || "+ Призначити"
-                        color: "#c9d1e0"
+                        color: "#a1a1a6"
                         font.pixelSize: 12
                         font.weight: Font.Medium
                     }
@@ -260,9 +257,9 @@ ColumnLayout {
                     Layout.preferredWidth: 30
                     Layout.preferredHeight: 30
                     radius: 8
-                    color: clearMa.containsMouse ? "#3d1a24" : "transparent"
+                    color: clearMa.containsMouse ? "#2a2a2c" : "transparent"
                     border.width: 1
-                    border.color: clearMa.containsMouse ? "#f87171" : "#2a3142"
+                    border.color: clearMa.containsMouse ? "#e08585" : "#2a2a2c"
                     Behavior on color { ColorAnimation { duration: 120 } }
                     Image {
                         anchors.centerIn: parent
@@ -281,7 +278,7 @@ ColumnLayout {
                 Text {
                     visible: !root.listening && root.hotkeyDraft === ""
                     text: spApi.strings.optional || "необов'язково"
-                    color: "#5b6472"; font.pixelSize: 11
+                    color: "#85858b"; font.pixelSize: 11
                 }
             }
             Text {
@@ -289,7 +286,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 text: (spApi.strings.hotkey_in_use || "Вже використовується: {name}")
                        .replace("{name}", root.conflictText)
-                color: "#fbbf24"
+                color: "#d9822b"
                 font.pixelSize: 11
                 wrapMode: Text.Wrap
                 elide: Text.ElideRight
@@ -299,7 +296,7 @@ ColumnLayout {
 
     Text {
         visible: root.errorMsg !== ""
-        text: root.errorMsg; color: "#f87171"; font.pixelSize: 12
+        text: root.errorMsg; color: "#e08585"; font.pixelSize: 12
         Layout.fillWidth: true; wrapMode: Text.Wrap
     }
 }

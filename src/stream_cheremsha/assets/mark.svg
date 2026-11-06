@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Cheremsha mark: one ramson leaf, one play triangle cut as negative space.
+       Single solid color, no tile, no gradient, no glow. -->
+  <path fill="#d9822b" fill-rule="evenodd" d="M32 3 C 44 17 54 30 54 41 C 54 52 44 61 32 61 C 20 61 10 52 10 41 C 10 30 20 17 32 3 Z M26 24 L44 32.5 L26 41 Z"/>
+</svg>

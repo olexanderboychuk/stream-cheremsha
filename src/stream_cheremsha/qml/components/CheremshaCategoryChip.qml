@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 
-// Category chip: default / hover / pressed / active(glow) / focus / disabled.
+// Category chip: default / hover / pressed / active / focus / disabled.
 Button {
     id: root
     property bool active: false
@@ -9,31 +9,32 @@ Button {
     focusPolicy: Qt.TabFocus
     font.pixelSize: 12
     font.weight: Font.Medium
-    implicitHeight: 30
-    implicitWidth: Math.max(52, chipText.implicitWidth + 28)
+    implicitHeight: 32
+    implicitWidth: Math.max(52, chipText.implicitWidth + 24)
 
     contentItem: Text {
         id: chipText
         text: root.text
-        color: !root.enabled ? "#4b5568" : (root.active ? "#ffffff" : (root.hovered ? "#e8ecf5" : "#9aa4b8"))
+        color: !root.enabled ? "#3a3a3d" : (root.active ? "#ededed" : (root.hovered ? "#ededed" : "#85858b"))
         font: root.font
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
     }
     background: Rectangle {
-        radius: 15
-        color: !root.enabled ? "#0e1420"
-            : root.active ? "#8b5cf6"
-            : root.pressed ? "#232e45" : (root.hovered ? "#1a2233" : "#00101624")
+        radius: 6
+        // Active category reads as a surface step, not an accent fill.
+        color: !root.enabled ? "#141415"
+            : root.active ? "#2a2a2c"
+            : root.pressed ? "#2a2a2c" : (root.hovered ? "#19191b" : "#14141524")
         border.width: 1
-        border.color: !root.enabled ? "#232c3f"
-            : root.active ? "#a78bfa"
-            : root.visualFocus ? "#22d3ee"
-            : root.hovered ? "#4b5876" : "#2a3348"
+        border.color: !root.enabled ? "#2a2a2c"
+            : root.active ? "#4a4a4d"
+            : root.visualFocus ? "#85858b"
+            : root.hovered ? "#3a3a3d" : "#232325"
         Behavior on color { ColorAnimation { duration: 130 } }
         Behavior on border.color { ColorAnimation { duration: 130 } }
     }
-    scale: root.pressed ? 0.96 : 1.0
+    scale: root.pressed ? 0.98 : 1.0
     Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 }

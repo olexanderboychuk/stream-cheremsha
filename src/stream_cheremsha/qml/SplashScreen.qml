@@ -4,105 +4,124 @@ Rectangle {
     id: root
     width: 640
     height: 360
-    color: "#0a0b0e"
-    radius: 18
+    color: "#141415"
+    radius: 14
     clip: true
 
     // Startup phase text, set from Python via l10n (splash.* keys).
     property string statusText: "Завантаження…"
+    property string tagline: "Live stream control desk"
     // 0.0–1.0 warm-up progress; -1 hides the bar (indeterminate state).
     property real progress: -1
 
-    Rectangle {
-        anchors.fill: parent
-        anchors.margins: 1
-        radius: root.radius - 1
-        color: "#0a0b0e"
-        border.width: 1
-        border.color: "#2a3142"
-    }
-
+    // Scene band, right side: assets/splash_scene.png when present.
+    // Quiet studio at night, warm tungsten lamp; invisible until the file loads.
     Image {
-        id: splash
-        anchors.fill: parent
+        x: 400
+        y: 0
+        width: 240
+        height: 360
+        source: Qt.resolvedUrl("../assets/splash_scene.png")
         fillMode: Image.PreserveAspectCrop
         smooth: true
         mipmap: true
-        source: Qt.resolvedUrl("../assets/splash_screen.png")
+        visible: status === Image.Ready
     }
 
-    Rectangle {
-        anchors.fill: parent
-        color: "#0a0b0e"
-        opacity: 0.20
+    // Quiet wordmark, high-left: the mark carries the identity, type carries the rest.
+    Row {
+        x: 44
+        y: 44
+        spacing: 14
+
+        Image {
+            source: Qt.resolvedUrl("../assets/mark.svg")
+            width: 40
+            height: 40
+            smooth: true
+            mipmap: true
+        }
+        Text {
+            text: "Cheremsha"
+            color: "#ededed"
+            font.pixelSize: 24
+            font.weight: Font.Medium
+            anchors.verticalCenter: parent.verticalCenter
+        }
     }
 
+    Text {
+        x: 44
+        y: 96
+        width: 320
+        text: root.tagline
+        color: "#85858b"
+        font.pixelSize: 14
+        wrapMode: Text.WordWrap
+    }
+
+    // Hairline that reads the lower band off the wordmark.
     Rectangle {
-        id: loadingPill
-        anchors.left: parent.left
-        anchors.leftMargin: 18
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: 18
-        radius: 14
-        color: "#0b0f18"
-        opacity: 0.88
-        border.width: 1
-        border.color: "#2a3142"
+        x: 44
+        y: 168
+        width: parent.width - 88
+        height: 1
+        color: "#2a2a2c"
+    }
 
-        width: 300
-        height: 64
+    Column {
+        x: 44
+        y: 192
+        width: 340
+        spacing: 10
 
-        Column {
-            anchors.fill: parent
-            anchors.margins: 12
-            spacing: 8
+        Row {
+            spacing: 10
 
-            Row {
-                id: row
-                spacing: 10
-
-                Rectangle {
-                    width: 8
-                    height: 8
-                    radius: 4
-                    anchors.verticalCenter: parent.verticalCenter
-                    color: "#14b8a6"
-                    opacity: 0.95
-                }
-
-                Text {
-                    text: root.statusText
-                    color: "#f1f5f9"
-                    font.pixelSize: 13
-                    font.weight: Font.DemiBold
-                    verticalAlignment: Text.AlignVCenter
-                    elide: Text.ElideRight
-                    width: loadingPill.width - 52
-                    style: Text.Outline
-                    styleColor: "#000000"
-                }
-            }
-
-            // App-styled progress track (teal accent #14b8a6, as in WidgetsView).
             Rectangle {
-                id: track
-                width: parent.width
-                height: 6
-                radius: 3
-                color: "#1c2536"
-                visible: root.progress >= 0
-                clip: true
-
-                Rectangle {
-                    id: fill
-                    height: parent.height
-                    radius: parent.radius
-                    width: parent.width * Math.min(1, Math.max(0, root.progress))
-                    color: "#14b8a6"
-
-                    Behavior on width { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
-                }
+                width: 8
+                height: 8
+                radius: 4
+                anchors.verticalCenter: parent.verticalCenter
+                color: "#d9822b"
             }
+
+            Text {
+                text: root.statusText
+                color: "#ededed"
+                font.pixelSize: 13
+                font.weight: Font.Medium
+                anchors.verticalCenter: parent.verticalCenter
+                elide: Text.ElideRight
+                width: 322
+            }
+        }
+
+        Rectangle {
+            id: track
+            width: parent.width
+            height: 4
+            radius: 2
+            color: "#232325"
+            visible: root.progress >= 0
+
+            Rectangle {
+                id: fill
+                height: parent.height
+                radius: parent.radius
+                width: parent.width * Math.min(1, Math.max(0, root.progress))
+                color: "#d9822b"
+
+                Behavior on width { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
+            }
+        }
+
+        Text {
+            visible: root.progress >= 0
+            text: Math.round(root.progress * 100) + "%"
+            color: "#85858b"
+            font.pixelSize: 12
+            font.family: "JetBrains Mono, Cascadia Mono, Consolas, monospace"
         }
     }
 }

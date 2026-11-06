@@ -22,14 +22,14 @@ Item {
         easing.type: Easing.OutCubic
     }
 
-    readonly property color base: "#080d18"
-    readonly property color cardBase: "#101827"
-    readonly property color cardEdge: "#26314a"
-    readonly property color ink: "#e8ecf5"
-    readonly property color muted: "#7f8aa3"
-    readonly property color fieldBg: "#0c0f16"
-    readonly property color primaryPurple: "#9b5cff"
-    readonly property color secondaryCyan: "#20d7f5"
+    readonly property color base: "#19191b"
+    readonly property color cardBase: "#19191b"
+    readonly property color cardEdge: "#2a2a2c"
+    readonly property color ink: "#ededed"
+    readonly property color muted: "#85858b"
+    readonly property color fieldBg: "#141415"
+    readonly property color primaryColor: "#a1a1a6"
+    readonly property color secondaryInk: "#85858b"
 
     // ---- State (stable contract names) ----
     // Internal sentinel for the "All categories" chip — never displayed raw;
@@ -366,11 +366,7 @@ Item {
     // ---- Background ----
     Rectangle {
         anchors.fill: parent
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: "#0b1120" }
-            GradientStop { position: 0.55; color: "#080d18" }
-            GradientStop { position: 1.0; color: "#060910" }
-        }
+        color: "#141415"
     }
 
     DropArea {
@@ -416,12 +412,9 @@ Item {
                 Layout.preferredWidth: 40
                 Layout.preferredHeight: 40
                 radius: 10
-                gradient: Gradient {
-                    GradientStop { position: 0.0; color: "#8b5cf6" }
-                    GradientStop { position: 1.0; color: "#6d28d9" }
-                }
+                color: "#232325"
                 border.width: 1
-                border.color: "#a78bfa"
+                border.color: "#3a3a3d"
                 Image {
                     anchors.centerIn: parent
                     source: Qt.resolvedUrl("../assets/icons/web_music.svg")
@@ -431,7 +424,7 @@ Item {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
-                Text { text: spApi.strings.title || "Soundpad"; color: root.ink; font.pixelSize: 29; font.weight: Font.Bold }
+                Text { text: spApi.strings.title || "Soundpad"; color: root.ink; font.pixelSize: 29; font.weight: Font.Medium }
                 Text {
                     text: spApi.strings.subtitle || "Миттєві звуки, хоткеї та аудіо-реакції для стріму"
                     color: root.muted; font.pixelSize: 13
@@ -444,7 +437,7 @@ Item {
                 radius: 9
                 color: root.fieldBg
                 border.width: 1
-                border.color: headerSearchField.activeFocus ? root.primaryPurple : root.cardEdge
+                border.color: headerSearchField.activeFocus ? root.primaryColor : root.cardEdge
                 Behavior on border.color { ColorAnimation { duration: 130 } }
                 RowLayout {
                     anchors.fill: parent
@@ -456,9 +449,9 @@ Item {
                         id: headerSearchField
                         Layout.fillWidth: true
                         placeholderText: spApi.strings.search_ph || "Пошук звуків…"
-                        placeholderTextColor: "#4b5568"
+                        placeholderTextColor: "#3a3a3d"
                         color: root.ink
-                        selectionColor: "#7c4fee"
+                        selectionColor: "#a1a1a6"
                         font.pixelSize: 13
                         onTextChanged: { root.query = text; root.refresh(); }
                         background: null
@@ -477,13 +470,13 @@ Item {
                 contentItem: RowLayout {
                     spacing: 7
                     Image { source: Qt.resolvedUrl("../assets/icons/book.svg"); width: 15; height: 15 }
-                    Text { text: libraryBtn.text; color: "#c7d2e5"; font: libraryBtn.font }
+                    Text { text: libraryBtn.text; color: "#ededed"; font: libraryBtn.font }
                 }
                 background: Rectangle {
                     radius: 9
-                    color: libraryBtn.hovered ? "#141d30" : "transparent"
+                    color: libraryBtn.hovered ? "#232325" : "transparent"
                     border.width: 1
-                    border.color: libraryBtn.hovered ? "#7c3aed" : "#26314a"
+                    border.color: libraryBtn.hovered ? "#b8681f" : "#2a2a2c"
                     Behavior on border.color { ColorAnimation { duration: 130 } }
                 }
                 scale: libraryBtn.pressed ? 0.97 : 1.0
@@ -497,21 +490,19 @@ Item {
                 hoverEnabled: true
                 focusPolicy: Qt.TabFocus
                 font.pixelSize: 13
-                font.bold: true
+                font.weight: Font.Medium
                 implicitWidth: 150
                 implicitHeight: 38
                 contentItem: Text {
-                    text: addBtn.text; color: "white"; font: addBtn.font
+                    text: addBtn.text; color: "#1a1208"; font: addBtn.font
                     horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    radius: 9
-                    gradient: Gradient {
-                        GradientStop { position: 0.0; color: addBtn.pressed ? "#7c3aed" : (addBtn.hovered ? "#9d71f7" : root.primaryPurple) }
-                        GradientStop { position: 1.0; color: addBtn.pressed ? "#6d28d9" : (addBtn.hovered ? "#8b5cf6" : "#7c3aed") }
-                    }
+                    radius: 6
+                    color: addBtn.pressed ? "#b8681f" : (addBtn.hovered ? "#e0a45f" : "#d9822b")
                     border.width: 1
-                    border.color: addBtn.hovered ? "#a78bfa" : "#8b54f5"
+                    border.color: addBtn.pressed ? "#8f5216" : "#b8681f"
+                    Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 }
                 scale: addBtn.pressed ? 0.97 : 1.0
                 Behavior on scale { NumberAnimation { duration: 100 } }
@@ -549,7 +540,7 @@ Item {
             Text {
                 visible: soundModel.count > 0
                 text: (spApi.strings.count || "{n} звуків").replace("{n}", String(soundModel.count))
-                color: "#5b6472"
+                color: "#85858b"
                 font.pixelSize: 12
             }
             // ---- View mode toggle: grid | list (segmented, same chrome) ----
@@ -569,9 +560,9 @@ Item {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         radius: 6
-                        color: root.viewMode === "grid" ? "#2a1f4d" : "transparent"
+                        color: root.viewMode === "grid" ? "#2a2a2c" : "transparent"
                         border.width: 1
-                        border.color: root.viewMode === "grid" ? root.primaryPurple : "transparent"
+                        border.color: root.viewMode === "grid" ? root.primaryColor : "transparent"
                         Behavior on color { ColorAnimation { duration: 130 } }
                         Image {
                             anchors.centerIn: parent
@@ -595,9 +586,9 @@ Item {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         radius: 6
-                        color: root.viewMode === "list" ? "#2a1f4d" : "transparent"
+                        color: root.viewMode === "list" ? "#2a2a2c" : "transparent"
                         border.width: 1
-                        border.color: root.viewMode === "list" ? root.primaryPurple : "transparent"
+                        border.color: root.viewMode === "list" ? root.primaryColor : "transparent"
                         Behavior on color { ColorAnimation { duration: 130 } }
                         Column {
                             anchors.centerIn: parent
@@ -606,7 +597,7 @@ Item {
                                 model: 3
                                 delegate: Rectangle {
                                     width: 14; height: 2; radius: 1
-                                    color: root.viewMode === "list" ? "#e8ecf5" : "#7f8aa3"
+                                    color: root.viewMode === "list" ? "#ededed" : "#85858b"
                                     Behavior on color { ColorAnimation { duration: 130 } }
                                 }
                             }
@@ -854,12 +845,12 @@ Item {
                     implicitWidth: 120
                     implicitHeight: 38
                     contentItem: Text {
-                        text: parent.text; color: "#b8c1cf"; font: parent.font
+                        text: parent.text; color: "#a1a1a6"; font: parent.font
                         horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
-                        radius: 9; color: parent.hovered ? "#141c2c" : "#0a0f19"
-                        border.width: 1; border.color: parent.hovered ? "#4b5876" : "#232d42"
+                        radius: 9; color: parent.hovered ? "#232325" : "#141415"
+                        border.width: 1; border.color: parent.hovered ? "#3a3a3d" : "#232325"
                     }
                     onClicked: addModal.closeRequested()
                 }
@@ -868,16 +859,16 @@ Item {
                     hoverEnabled: true
                     focusPolicy: Qt.TabFocus
                     font.pixelSize: 13
-                    font.bold: true
+                    font.weight: Font.Medium
                     implicitWidth: 150
                     implicitHeight: 38
                     contentItem: Text {
-                        text: parent.text; color: "white"; font: parent.font
+                        text: parent.text; color: "#1a1208"; font: parent.font
                         horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
-                        radius: 9; color: parent.hovered ? "#a37bff" : root.primaryPurple
-                        border.width: 1; border.color: "#8b54f5"
+                        radius: 6; color: parent.hovered ? "#e0a45f" : root.primaryColor
+                        border.width: 1; border.color: "#d9822b"
                     }
                     onClicked: root._saveAddSound()
                 }
@@ -938,9 +929,9 @@ Item {
                 spacing: 10
                 Rectangle {
                     Layout.fillWidth: true; Layout.preferredHeight: 40
-                    radius: 9; color: "#0c0f16"
+                    radius: 9; color: "#141415"
                     border.width: 1
-                    border.color: editNameField.activeFocus ? "#8b5cf6" : "#26314a"
+                    border.color: editNameField.activeFocus ? "#d9822b" : "#2a2a2c"
                     TextField {
                         id: editNameField
                         anchors.fill: parent
@@ -963,25 +954,25 @@ Item {
                         width: ListView.view ? ListView.view.width : implicitWidth
                         contentItem: Text {
                             text: modelData
-                            color: parent.highlighted ? "#ffffff" : "#c9d1e0"
+                            color: parent.highlighted ? "#ffffff" : "#a1a1a6"
                             font.pixelSize: 13
                             elide: Text.ElideRight
                             verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
                             radius: 6
-                            color: parent.highlighted ? "#8b5cf6" : (parent.hovered ? "#1c2434" : "transparent")
+                            color: parent.highlighted ? "#d9822b" : (parent.hovered ? "#19191b" : "transparent")
                         }
                         highlighted: editCatBox.highlightedIndex === index
                     }
                     contentItem: Text {
                         leftPadding: 12; rightPadding: 30
-                        text: editCatBox.displayText; color: "#e8ecf5"; font: editCatBox.font
+                        text: editCatBox.displayText; color: "#ededed"; font: editCatBox.font
                         verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
-                        radius: 9; color: "#0c0f16"
-                        border.width: 1; border.color: editCatBox.hovered ? "#4b5876" : "#26314a"
+                        radius: 9; color: "#141415"
+                        border.width: 1; border.color: editCatBox.hovered ? "#3a3a3d" : "#2a2a2c"
                     }
                     indicator: Image {
                         x: editCatBox.width - width - 12; y: (editCatBox.height - height) / 2
@@ -991,23 +982,23 @@ Item {
                 }
                 Rectangle {
                     Layout.fillWidth: true; Layout.preferredHeight: 52
-                    radius: 9; color: "#101827"
-                    border.width: 1; border.color: "#1e2942"
+                    radius: 9; color: "#19191b"
+                    border.width: 1; border.color: "#19191b"
                     RowLayout {
                         anchors.fill: parent; anchors.margins: 12; spacing: 10
-                        Text { text: spApi.strings.volume_label || "Гучність"; color: "#9aa4b8"; font.pixelSize: 12 }
+                        Text { text: spApi.strings.volume_label || "Гучність"; color: "#85858b"; font.pixelSize: 12 }
                         CheremshaSlider {
                             id: editVolSlider
                             Layout.fillWidth: true
                             from: 0; to: 1; value: root.editVolume
                             onValueChanged: root.editVolume = value
                         }
-                        Text { text: Math.round(editVolSlider.value * 100) + "%"; color: "#7f8aa3"; font.pixelSize: 12 }
+                        Text { text: Math.round(editVolSlider.value * 100) + "%"; color: "#85858b"; font.pixelSize: 12 }
                     }
                 }
                 RowLayout {
                     spacing: 10
-                    Text { text: spApi.strings.cooldown_label || "Кулдаун, с"; color: "#9aa4b8"; font.pixelSize: 12 }
+                    Text { text: spApi.strings.cooldown_label || "Кулдаун, с"; color: "#85858b"; font.pixelSize: 12 }
                     SpinBox {
                         id: cdSpin
                         Layout.fillWidth: true
@@ -1023,8 +1014,8 @@ Item {
                             z: 2
                             text: cdSpin.displayText
                             font: cdSpin.font
-                            color: "#e8ecf5"
-                            selectionColor: "#8b5cf6"
+                            color: "#ededed"
+                            selectionColor: "#d9822b"
                             selectByMouse: true
                             horizontalAlignment: Qt.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -1034,9 +1025,9 @@ Item {
                         }
                         background: Rectangle {
                             radius: 9
-                            color: "#0c0f16"
+                            color: "#141415"
                             border.width: 1
-                            border.color: cdSpin.activeFocus ? "#8b5cf6" : "#26314a"
+                            border.color: cdSpin.activeFocus ? "#d9822b" : "#2a2a2c"
                             Behavior on border.color { ColorAnimation { duration: 130 } }
                         }
                         up.indicator: Rectangle {
@@ -1045,11 +1036,11 @@ Item {
                             width: 30
                             height: cdSpin.height - 8
                             radius: 6
-                            color: upHover.containsMouse ? "#232e45" : "transparent"
+                            color: upHover.containsMouse ? "#2a2a2c" : "transparent"
                             border.width: 1
-                            border.color: upHover.containsMouse ? "#4b5876" : "transparent"
+                            border.color: upHover.containsMouse ? "#3a3a3d" : "transparent"
                             Behavior on color { ColorAnimation { duration: 120 } }
-                            Text { anchors.centerIn: parent; text: "+"; color: "#c9d1e0"; font.pixelSize: 16 }
+                            Text { anchors.centerIn: parent; text: "+"; color: "#a1a1a6"; font.pixelSize: 16 }
                             MouseArea {
                                 id: upHover
                                 anchors.fill: parent
@@ -1064,11 +1055,11 @@ Item {
                             width: 30
                             height: cdSpin.height - 8
                             radius: 6
-                            color: downHover.containsMouse ? "#232e45" : "transparent"
+                            color: downHover.containsMouse ? "#2a2a2c" : "transparent"
                             border.width: 1
-                            border.color: downHover.containsMouse ? "#4b5876" : "transparent"
+                            border.color: downHover.containsMouse ? "#3a3a3d" : "transparent"
                             Behavior on color { ColorAnimation { duration: 120 } }
-                            Text { anchors.centerIn: parent; text: "−"; color: "#c9d1e0"; font.pixelSize: 16 }
+                            Text { anchors.centerIn: parent; text: "−"; color: "#a1a1a6"; font.pixelSize: 16 }
                             MouseArea {
                                 id: downHover
                                 anchors.fill: parent
@@ -1079,7 +1070,7 @@ Item {
                         }
                     }
                 }
-                Text { text: spApi.strings.mode_label || "Режим відтворення"; color: "#9aa4b8"; font.pixelSize: 12; Layout.fillWidth: true }
+                Text { text: spApi.strings.mode_label || "Режим відтворення"; color: "#85858b"; font.pixelSize: 12; Layout.fillWidth: true }
                 ComboBox {
                     id: editModeBox
                     Layout.fillWidth: true
@@ -1092,16 +1083,16 @@ Item {
                         leftPadding: 12
                         rightPadding: 30
                         text: editModeBox.displayText
-                        color: "#e8ecf5"
+                        color: "#ededed"
                         font: editModeBox.font
                         verticalAlignment: Text.AlignVCenter
                         elide: Text.ElideRight
                     }
                     background: Rectangle {
                         radius: 9
-                        color: "#0c0f16"
+                        color: "#141415"
                         border.width: 1
-                        border.color: editModeBox.hovered ? "#4b5876" : "#26314a"
+                        border.color: editModeBox.hovered ? "#3a3a3d" : "#2a2a2c"
                         Behavior on border.color { ColorAnimation { duration: 130 } }
                     }
                     indicator: Image {
@@ -1114,7 +1105,7 @@ Item {
                     popup: Popup {
                         y: editModeBox.height + 4
                         width: editModeBox.width
-                        background: Rectangle { radius: 9; color: "#0e1420"; border.width: 1; border.color: "#26314a" }
+                        background: Rectangle { radius: 9; color: "#141415"; border.width: 1; border.color: "#2a2a2c" }
                         contentItem: ListView {
                             clip: true
                             implicitHeight: Math.min(220, contentHeight)
@@ -1125,21 +1116,21 @@ Item {
                         width: ListView.view ? ListView.view.width : implicitWidth
                         contentItem: Text {
                             text: modelData
-                            color: parent.highlighted ? "#ffffff" : "#c9d1e0"
+                            color: parent.highlighted ? "#ffffff" : "#a1a1a6"
                             font.pixelSize: 13
                             elide: Text.ElideRight
                             verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
                             radius: 6
-                            color: parent.highlighted ? "#8b5cf6" : (parent.hovered ? "#1c2434" : "transparent")
+                            color: parent.highlighted ? "#d9822b" : (parent.hovered ? "#19191b" : "transparent")
                         }
                         highlighted: editModeBox.highlightedIndex === index
                     }
                 }
                 Text {
                     text: spApi.strings.edit_hint || "Кулдаун — пауза між запусками. Режим — що робити, якщо звук уже грає: restart / replace — почати спочатку, overlap — грати поверх, queue — стати в чергу, hold — повторювати, поки тримаєш хоткей."
-                    color: "#5b6472"
+                    color: "#85858b"
                     font.pixelSize: 11
                     wrapMode: Text.Wrap
                     Layout.fillWidth: true
@@ -1161,25 +1152,25 @@ Item {
                     hoverEnabled: true
                     implicitWidth: 120; implicitHeight: 38
                     contentItem: Text {
-                        text: parent.text; color: "#b8c1cf"; font.pixelSize: 13
+                        text: parent.text; color: "#a1a1a6"; font.pixelSize: 13
                         horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
-                        radius: 9; color: parent.hovered ? "#141c2c" : "#0a0f19"
-                        border.width: 1; border.color: "#232d42"
+                        radius: 9; color: parent.hovered ? "#232325" : "#141415"
+                        border.width: 1; border.color: "#232325"
                     }
                     onClicked: editModal.closeRequested()
                 }
                 Button {
                     text: spApi.strings.save || "Зберегти"
                     hoverEnabled: true
-                    font.bold: true
+                    font.weight: Font.Medium
                     implicitWidth: 130; implicitHeight: 38
                     contentItem: Text {
-                        text: parent.text; color: "white"; font.pixelSize: 13; font.bold: true
+                        text: parent.text; color: "#1a1208"; font.pixelSize: 13; font.weight: Font.Medium
                         horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                     }
-                    background: Rectangle { radius: 9; color: parent.hovered ? "#a37bff" : root.primaryPurple }
+                    background: Rectangle { radius: 6; color: parent.hovered ? "#e0a45f" : root.primaryColor }
                     onClicked: root._saveEditSound()
                 }
             }
@@ -1230,14 +1221,14 @@ Item {
                     text: (spApi.strings.hotkey_conflict || "{combo} вже призначено: {name}")
                            .replace("{combo}", root.capturedCombo)
                            .replace("{name}", root._soundNameById(root.conflictOwnerId))
-                    color: "#fbbf24"; font.pixelSize: 13
+                    color: "#d9822b"; font.pixelSize: 13
                     Layout.fillWidth: true; wrapMode: Text.Wrap
                 }
                 Text {
                     visible: root.capturedCombo !== "" && root.conflictOwnerId === ""
                     text: (spApi.strings.hotkey_assigned || "Призначено: {combo}")
                            .replace("{combo}", root.capturedCombo)
-                    color: "#22c55e"; font.pixelSize: 13
+                    color: "#4cc38a"; font.pixelSize: 13
                 }
                 RowLayout {
                     visible: root.conflictOwnerId !== ""
@@ -1247,10 +1238,10 @@ Item {
                         hoverEnabled: true
                         implicitWidth: 120; implicitHeight: 36
                         contentItem: Text {
-                            text: parent.text; color: "white"; font.pixelSize: 13; font.bold: true
+                            text: parent.text; color: "#1a1208"; font.pixelSize: 13; font.weight: Font.Medium
                             horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                         }
-                        background: Rectangle { radius: 8; color: parent.hovered ? "#a37bff" : root.primaryPurple }
+                        background: Rectangle { radius: 8; color: parent.hovered ? "#a1a1a6" : root.primaryColor }
                         onClicked: {
                             spApi.clearHotkey(root.conflictOwnerId);
                             var res = spApi.assignHotkey(root.hotkeyTargetId, root.capturedCombo);
@@ -1262,11 +1253,11 @@ Item {
                         hoverEnabled: true
                         implicitWidth: 120; implicitHeight: 36
                         contentItem: Text {
-                            text: parent.text; color: "#b8c1cf"; font.pixelSize: 13
+                            text: parent.text; color: "#a1a1a6"; font.pixelSize: 13
                             horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
-                            radius: 8; color: "#1c2434"; border.width: 1; border.color: root.cardEdge
+                            radius: 8; color: "#19191b"; border.width: 1; border.color: root.cardEdge
                         }
                         onClicked: hotkeyModal.closeRequested()
                     }
@@ -1279,11 +1270,11 @@ Item {
                         hoverEnabled: true
                         implicitWidth: 110; implicitHeight: 36
                         contentItem: Text {
-                            text: parent.text; color: "#b8c1cf"; font.pixelSize: 13
+                            text: parent.text; color: "#a1a1a6"; font.pixelSize: 13
                             horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
-                            radius: 8; color: "#1c2434"; border.width: 1; border.color: root.cardEdge
+                            radius: 8; color: "#19191b"; border.width: 1; border.color: root.cardEdge
                         }
                         onClicked: spApi.clearHotkey(root.hotkeyTargetId)
                     }

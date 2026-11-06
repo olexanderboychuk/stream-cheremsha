@@ -161,6 +161,7 @@ def main() -> None:
         _root = splash.rootObject()
         if _root is not None:
             _root.setProperty("statusText", l10n.tr(_locale, "splash.starting"))
+            _root.setProperty("tagline", l10n.tr(_locale, "ui.brand_tagline"))
             _root.setProperty("progress", 0.0)
     except Exception:
         logger.debug("Splash l10n init failed; using QML defaults", exc_info=True)

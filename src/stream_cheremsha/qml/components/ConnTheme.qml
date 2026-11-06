@@ -2,46 +2,73 @@ pragma Singleton
 import QtQuick
 
 QtObject {
-    readonly property color base: "#0b0e14"
-    readonly property color cardBase: "#12161e"
-    readonly property color cardEdge: "#262c3a"
-    readonly property color cardTop: "#3a455c"
-    readonly property color ink: "#e8eaed"
-    readonly property color muted: "#8b95a5"
-    readonly property color fieldBg: "#0c0f16"
-    readonly property color neonCyan: "#22d3ee"
-    readonly property color neonViolet: "#a78bfa"
-    readonly property color neonMagenta: "#e879f9"
-    readonly property color neonGreen: "#34d399"
-    readonly property color twBar: "#7c3aed"
-    readonly property color twHi: "#c4b5fd"
-    readonly property color ytBar: "#dc2626"
-    readonly property color ytHi: "#f87171"
-    readonly property color tkBar: "#06b6d4"
-    readonly property color tkHi: "#67e8f9"
-    readonly property color kkBar: "#22c55e"
-    readonly property color kkHi: "#86efac"
+    // Graphite ramp tinted a hair toward the studio world; one warm amber accent.
+    readonly property color base: "#141415"          // page background
+    readonly property color sidebar: "#0f0f10"
+    readonly property color cardBase: "#19191b"
+    readonly property color raised: "#232325"
+    readonly property color cardEdge: "#2a2a2c"       // hairline
+    readonly property color cardTop: "#3a3a3d"        // active hairline
+    readonly property color ink: "#ededed"            // primary text role
+    readonly property color ink2: "#a1a1a6"           // secondary text role
+    readonly property color muted: "#85858b"          // meta and captions
+    readonly property color fieldBg: "#1a1a1c"
+    readonly property color divider: "#2a2a2c"
+
+    // One accent: the warm on-air lamp. accentInk is the accent as text on dark.
+    readonly property color accent: "#d9822b"
+    readonly property color accentInk: "#e0a45f"
+    readonly property color accentDeep: "#b8681f"
+    readonly property color accentFg: "#1a1208"
+
+    // Semantic tones, toned down to sit inside the ramp.
+    readonly property color positive: "#4cc38a"
+    readonly property color negative: "#e5484d"
+
+    // Platform identity hues: data, not chrome. One leads, the rest stay quiet.
+    readonly property color twBar: "#a1a1a6"
+    readonly property color twHi: "#a1a1a6"
+    readonly property color ytBar: "#85858b"
+    readonly property color ytHi: "#a1a1a6"
+    readonly property color tkBar: "#85858b"
+    readonly property color tkHi: "#a1a1a6"
+    readonly property color kkBar: "#4cc38a"
+    readonly property color kkHi: "#a1a1a6"
+
+    // Radius by size; nested inner = outer - padding, never below 4.
     readonly property int cardRadius: 12
-    readonly property int fieldRadius: 8
-    // Reference dashboard spacing / typography system
-    readonly property int pageOuter: 20
-    readonly property int colGap: 20
-    readonly property int cardGap: 10
-    readonly property int cardPad: 16
-    readonly property int sectionSpacing: 16
+    readonly property int fieldRadius: 6
+    readonly property int chipRadius: 6
+    readonly property int keycapRadius: 5
+    readonly property int panelRadius: 16
+
+    // Spacing on the 4px scale.
+    readonly property int pageOuter: 24
+    readonly property int colGap: 24
+    readonly property int cardGap: 12
+    readonly property int cardPad: 20
+    readonly property int sectionSpacing: 24
     readonly property int metricGap: 8
-    readonly property int eventRowH: 44
-    readonly property int titlePx: 25
-    readonly property int cardTitlePx: 16
-    readonly property int bodyPx: 13
-    readonly property int secondaryPx: 11
+    readonly property int rowH: 36
+    readonly property int eventRowH: 36
+
+    // Type scale: hierarchy from size and color, weights 400-500.
+    readonly property int titlePx: 28
+    readonly property int cardTitlePx: 15
+    readonly property int bodyPx: 14
+    readonly property int secondaryPx: 12
     readonly property int metricPx: 22
-    readonly property int statusPx: 11
-    readonly property color liveBg: "#2a1216"
-    readonly property color liveEdge: "#7f1d1d"
-    readonly property color liveFg: "#fca5a5"
-    readonly property color onlineBg: "#0f2a1c"
-    readonly property color onlineEdge: "#1a3d2a"
-    readonly property color onlineFg: "#4ade80"
-    readonly property color divider: "#1e2636"
+    readonly property int statusPx: 12
+
+    // Live / online surfaces: flat raised surfaces with a hairline, no tinted fills.
+    readonly property color liveBg: raised
+    readonly property color liveEdge: cardTop
+    readonly property color liveFg: accentInk
+    readonly property color onlineBg: cardBase
+    readonly property color onlineEdge: cardEdge
+    readonly property color onlineFg: positive
+
+    // Font roles: the UI face, and the monospace face for counted figures.
+    readonly property string uiFont: "Geist, Inter, \"IBM Plex Sans\", \"Segoe UI\", \"DejaVu Sans\", sans-serif"
+    readonly property string monoFont: "JetBrains Mono, Cascadia Mono, Consolas, monospace"
 }

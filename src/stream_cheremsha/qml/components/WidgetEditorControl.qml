@@ -19,12 +19,12 @@ ColumnLayout {
 
     component PlatField: TextField {
         implicitHeight: 36
-        color: "#e8eaed"
+        color: "#ededed"
         font.pixelSize: 13
         padding: 9
         hoverEnabled: true
         selectByMouse: true
-        background: Rectangle { radius: 8; color: "#0f172a"; border.width: 1; border.color: parent.activeFocus ? "#14b8a6" : (parent.hovered ? "#2d3748" : "#242b36"); Behavior on border.color { ColorAnimation { duration: 160 } } }
+        background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: parent.activeFocus ? "#d9822b" : (parent.hovered ? "#2a2a2c" : "#2a2a2c"); Behavior on border.color { ColorAnimation { duration: 160 } } }
     }
     component IconBtn: Rectangle {
         property string glyph: ""
@@ -32,13 +32,13 @@ ColumnLayout {
         signal clicked()
         implicitWidth: 36
         implicitHeight: 36
-        radius: 8
+        radius: 6
         opacity: disabled ? 0.35 : 1.0
-        color: btnArea.pressed ? "#0f766e" : (btnArea.containsMouse && !disabled ? "#2d3748" : "#0f172a")
+        color: btnArea.pressed ? "#2a2a2c" : (btnArea.containsMouse && !disabled ? "#232325" : "#19191b")
         border.width: 1
-        border.color: btnArea.containsMouse && !disabled ? "#2d3748" : "#242b36"
+        border.color: btnArea.containsMouse && !disabled ? "#2a2a2c" : "#2a2a2c"
         Behavior on color { ColorAnimation { duration: 160 } }
-        Text { anchors.centerIn: parent; text: parent.glyph; color: "#e8eaed"; font.pixelSize: 14; verticalAlignment: Text.AlignVCenter; horizontalAlignment: Text.AlignHCenter }
+        Text { anchors.centerIn: parent; text: parent.glyph; color: "#ededed"; font.pixelSize: 14; verticalAlignment: Text.AlignVCenter; horizontalAlignment: Text.AlignHCenter }
         MouseArea { id: btnArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; enabled: !parent.disabled; onClicked: parent.clicked() }
     }
 
@@ -53,11 +53,11 @@ ColumnLayout {
             Layout.fillWidth: true
             Layout.minimumWidth: 0
             spacing: 4
-            Text { text: root.label; color: "#e8eaed"; font.pixelSize: 12; font.weight: Font.DemiBold }
+            Text { text: root.label; color: "#ededed"; font.pixelSize: 12; font.weight: Font.Medium }
             Text {
                 visible: root.description !== ""
                 text: root.description
-                color: "#8b95a5"
+                color: "#85858b"
                 font.pixelSize: 10
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
@@ -72,11 +72,11 @@ ColumnLayout {
             Layout.maximumWidth: 150
             implicitHeight: 36
             text: root.value
-            color: "#e8eaed"
+            color: "#ededed"
             padding: 9
             hoverEnabled: true
             placeholderText: root.type === "url" ? "https://" : "Введіть значення"
-            background: Rectangle { radius: 8; color: "#0f172a"; border.width: 1; border.color: textField.activeFocus ? "#14b8a6" : (textField.hovered ? "#2d3748" : "#242b36"); Behavior on border.color { ColorAnimation { duration: 160 } } }
+            background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: textField.activeFocus ? "#d9822b" : (textField.hovered ? "#2a2a2c" : "#2a2a2c"); Behavior on border.color { ColorAnimation { duration: 160 } } }
             onTextChanged: if (activeFocus) root.changed(root.field, text)
         }
         SpinBox {
@@ -94,20 +94,20 @@ ColumnLayout {
             editable: true
             implicitHeight: 36
             font.pixelSize: 13
-            contentItem: TextInput { text: spinBox.displayText; color: "#e8eaed"; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; readOnly: !spinBox.editable }
-            background: Rectangle { radius: 8; color: "#0f172a"; border.width: 1; border.color: spinBox.activeFocus ? "#14b8a6" : "#242b36" }
+            contentItem: TextInput { text: spinBox.displayText; color: "#ededed"; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; readOnly: !spinBox.editable }
+            background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: spinBox.activeFocus ? "#d9822b" : "#2a2a2c" }
             down.indicator: Item {
                 implicitWidth: 36; implicitHeight: 36
                 anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                Rectangle { anchors.fill: parent; color: spinDown.pressed ? "#0f766e" : (spinDown.containsMouse ? "#2d3748" : "#10141a"); border.color: "#242b36"; border.width: 1 }
-                Text { anchors.centerIn: parent; text: "−"; color: "#e8eaed"; font.pixelSize: 16 }
+                Rectangle { anchors.fill: parent; color: spinDown.pressed ? "#b8681f" : (spinDown.containsMouse ? "#2a2a2c" : "#19191b"); border.color: "#2a2a2c"; border.width: 1 }
+                Text { anchors.centerIn: parent; text: "−"; color: "#ededed"; font.pixelSize: 16 }
                 MouseArea { id: spinDown; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: spinBox.stepBy(-1) }
             }
             up.indicator: Item {
                 implicitWidth: 36; implicitHeight: 36
                 anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                Rectangle { anchors.fill: parent; color: spinUp.pressed ? "#0f766e" : (spinUp.containsMouse ? "#2d3748" : "#10141a"); border.color: "#242b36"; border.width: 1 }
-                Text { anchors.centerIn: parent; text: "+"; color: "#e8eaed"; font.pixelSize: 16 }
+                Rectangle { anchors.fill: parent; color: spinUp.pressed ? "#b8681f" : (spinUp.containsMouse ? "#2a2a2c" : "#19191b"); border.color: "#2a2a2c"; border.width: 1 }
+                Text { anchors.centerIn: parent; text: "+"; color: "#ededed"; font.pixelSize: 16 }
                 MouseArea { id: spinUp; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: spinBox.stepBy(1) }
             }
             onValueModified: root.changed(root.field, value)
@@ -135,15 +135,15 @@ ColumnLayout {
                 x: switchControl.leftPadding
                 y: switchControl.height / 2 - height / 2
                 width: 46; height: 24; radius: 12
-                color: switchControl.checked ? "#134e4a" : "#0a0d12"
+                color: switchControl.checked ? "#232325" : "#141415"
                 border.width: 1
-                border.color: switchControl.checked ? "#14b8a6" : "#2d3748"
+                border.color: switchControl.checked ? "#d9822b" : "#2a2a2c"
                 Behavior on color { ColorAnimation { duration: 160 } }
                 Rectangle {
                     x: switchControl.checked ? parent.width - width - 3 : 3
                     anchors.verticalCenter: parent.verticalCenter
                     width: 18; height: 18; radius: 9
-                    color: switchControl.checked ? "#5eead4" : "#8b95a5"
+                    color: switchControl.checked ? "#a1a1a6" : "#85858b"
                     Behavior on x { NumberAnimation { duration: 160 } }
                 }
             }
@@ -160,9 +160,9 @@ ColumnLayout {
             currentIndex: Math.max(0, root.options.indexOf(root.value))
             hoverEnabled: true
             implicitHeight: 36
-            contentItem: Text { text: comboBox.displayText; color: "#e8eaed"; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-            background: Rectangle { radius: 8; color: "#0f172a"; border.width: 1; border.color: comboBox.hovered ? "#2d3748" : "#242b36"; Behavior on border.color { ColorAnimation { duration: 160 } } }
-            indicator: Text { x: comboBox.width - width - 10; y: comboBox.height / 2 - height / 2; text: "⌄"; color: comboBox.popup.visible ? "#5eead4" : "#8b95a5"; font.pixelSize: 14 }
+            contentItem: Text { text: comboBox.displayText; color: "#ededed"; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+            background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: comboBox.hovered ? "#2a2a2c" : "#2a2a2c"; Behavior on border.color { ColorAnimation { duration: 160 } } }
+            indicator: Text { x: comboBox.width - width - 10; y: comboBox.height / 2 - height / 2; text: "⌄"; color: comboBox.popup.visible ? "#a1a1a6" : "#85858b"; font.pixelSize: 14 }
             delegate: ItemDelegate {
                 id: comboDelegate
                 required property int index
@@ -170,8 +170,8 @@ ColumnLayout {
                 implicitHeight: 35
                 highlighted: comboBox.currentIndex === index
                 hoverEnabled: true
-                contentItem: Text { text: comboBox.textAt(comboDelegate.index); color: "#e8eaed"; font.pixelSize: 12; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                background: Rectangle { radius: 6; color: comboDelegate.highlighted ? "#14b8a620" : (comboDelegate.hovered ? "#2d3748" : "transparent"); border.width: comboDelegate.highlighted ? 1 : 0; border.color: "#14b8a6"; Behavior on color { ColorAnimation { duration: 150 } } }
+                contentItem: Text { text: comboBox.textAt(comboDelegate.index); color: "#ededed"; font.pixelSize: 12; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                background: Rectangle { radius: 6; color: comboDelegate.highlighted ? "#2a2a2c60" : (comboDelegate.hovered ? "#2a2a2c" : "transparent"); border.width: comboDelegate.highlighted ? 1 : 0; border.color: "#4a4a4d"; Behavior on color { ColorAnimation { duration: 150 } } }
             }
             popup: Popup {
                 y: comboBox.height + 4
@@ -187,10 +187,10 @@ ColumnLayout {
                 }
                 background: Rectangle {
                     radius: 8
-                    color: "#10141a"
+                    color: "#19191b"
                     border.width: 1
-                    border.color: "#242b36"
-                    Rectangle { anchors.fill: parent; anchors.margins: 3; color: "transparent"; border.width: 1; border.color: "#090a0d"; opacity: 0.35; radius: 6; z: -1 }
+                    border.color: "#2a2a2c"
+                    Rectangle { anchors.fill: parent; anchors.margins: 3; color: "transparent"; border.width: 1; border.color: "#141415"; opacity: 0.35; radius: 6; z: -1 }
                 }
             }
             onActivated: root.changed(root.field, root.options[currentIndex])
@@ -218,8 +218,8 @@ ColumnLayout {
             Layout.preferredWidth: 120
             Layout.minimumWidth: 120
             leftPadding: 12; rightPadding: 12
-            contentItem: Text { text: utilityButton.text; color: "#e8eaed"; font.pixelSize: 12; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
-            background: Rectangle { radius: 8; color: utilityButton.pressed ? "#2d3748" : (utilityButton.hovered ? "#2d3748" : "#10141a"); border.width: 1; border.color: utilityButton.hovered ? "#2d3748" : "#242b36"; Behavior on color { ColorAnimation { duration: 160 } } }
+            contentItem: Text { text: utilityButton.text; color: "#ededed"; font.pixelSize: 12; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+            background: Rectangle { radius: 8; color: utilityButton.pressed ? "#2a2a2c" : (utilityButton.hovered ? "#2a2a2c" : "#19191b"); border.width: 1; border.color: utilityButton.hovered ? "#2a2a2c" : "#2a2a2c"; Behavior on color { ColorAnimation { duration: 160 } } }
             onClicked: {
                 if (root.type === "list") {
                     try { listEditor.text = JSON.stringify(root.value || [], null, 2) } catch (e) { listEditor.text = "[]" }
@@ -272,7 +272,7 @@ ColumnLayout {
         Text {
             visible: platEditor.entries.length === 0
             text: "No platforms yet — pick one below and press + Add platform."
-            color: "#8b95a5"
+            color: "#85858b"
             font.pixelSize: 11
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
@@ -285,9 +285,9 @@ ColumnLayout {
                 Layout.fillWidth: true
                 implicitHeight: platCol.implicitHeight + 20
                 radius: 12
-                color: "#10141a"
+                color: "#19191b"
                 border.width: 1
-                border.color: "#242b36"
+                border.color: "#2a2a2c"
                 ColumnLayout {
                     id: platCol
                     anchors.fill: parent
@@ -298,9 +298,9 @@ ColumnLayout {
                         spacing: 8
                         Text {
                             text: String(index + 1).padStart(2, "0")
-                            color: "#5eead4"
+                            color: "#a1a1a6"
                             font.pixelSize: 11
-                            font.weight: Font.DemiBold
+                            font.weight: Font.Medium
                             Layout.preferredWidth: 22
                         }
                         ComboBox {
@@ -312,17 +312,17 @@ ColumnLayout {
                             hoverEnabled: true
                             model: platEditor.platformOptions
                             currentIndex: Math.max(0, platEditor.platformOptions.indexOf(String(modelData.platform || "").toLowerCase()))
-                            contentItem: Text { text: platCombo.displayText; color: "#e8eaed"; font.pixelSize: 13; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                            background: Rectangle { radius: 8; color: "#0f172a"; border.width: 1; border.color: platCombo.hovered ? "#2d3748" : "#242b36"; Behavior on border.color { ColorAnimation { duration: 160 } } }
-                            indicator: Text { x: platCombo.width - width - 10; y: platCombo.height / 2 - height / 2; text: "⌄"; color: platCombo.popup.visible ? "#5eead4" : "#8b95a5"; font.pixelSize: 14 }
+                            contentItem: Text { text: platCombo.displayText; color: "#ededed"; font.pixelSize: 13; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                            background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: platCombo.hovered ? "#2a2a2c" : "#2a2a2c"; Behavior on border.color { ColorAnimation { duration: 160 } } }
+                            indicator: Text { x: platCombo.width - width - 10; y: platCombo.height / 2 - height / 2; text: "⌄"; color: platCombo.popup.visible ? "#a1a1a6" : "#85858b"; font.pixelSize: 14 }
                             delegate: ItemDelegate {
                                 required property int index
                                 width: platCombo.width - 8
                                 implicitHeight: 35
                                 highlighted: platCombo.currentIndex === index
                                 hoverEnabled: true
-                                contentItem: Text { text: platCombo.textAt(index); color: "#e8eaed"; font.pixelSize: 12; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                                background: Rectangle { radius: 6; color: highlighted ? "#14b8a620" : (hovered ? "#2d3748" : "transparent"); border.width: highlighted ? 1 : 0; border.color: "#14b8a6" }
+                                contentItem: Text { text: platCombo.textAt(index); color: "#ededed"; font.pixelSize: 12; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                                background: Rectangle { radius: 6; color: highlighted ? "#2a2a2c60" : (hovered ? "#2a2a2c" : "transparent"); border.width: highlighted ? 1 : 0; border.color: "#4a4a4d" }
                             }
                             popup: Popup {
                                 y: platCombo.height + 4
@@ -336,7 +336,7 @@ ColumnLayout {
                                     currentIndex: platCombo.highlightedIndex
                                     ScrollIndicator.vertical: ScrollIndicator { width: 5 }
                                 }
-                                background: Rectangle { radius: 8; color: "#10141a"; border.width: 1; border.color: "#242b36" }
+                                background: Rectangle { radius: 8; color: "#19191b"; border.width: 1; border.color: "#2a2a2c" }
                             }
                             onActivated: function(idx) {
                                 var list = platEditor.cloneList();
@@ -367,15 +367,15 @@ ColumnLayout {
                                 x: 0
                                 y: parent.height / 2 - height / 2
                                 width: 46; height: 24; radius: 12
-                                color: parent.checked ? "#134e4a" : "#0a0d12"
+                                color: parent.checked ? "#232325" : "#141415"
                                 border.width: 1
-                                border.color: parent.checked ? "#14b8a6" : "#2d3748"
+                                border.color: parent.checked ? "#d9822b" : "#2a2a2c"
                                 Behavior on color { ColorAnimation { duration: 160 } }
                                 Rectangle {
                                     x: parent.parent.checked ? parent.width - width - 3 : 3
                                     anchors.verticalCenter: parent.verticalCenter
                                     width: 18; height: 18; radius: 9
-                                    color: parent.parent.checked ? "#5eead4" : "#8b95a5"
+                                    color: parent.parent.checked ? "#a1a1a6" : "#85858b"
                                     Behavior on x { NumberAnimation { duration: 160 } }
                                 }
                             }
@@ -414,13 +414,13 @@ ColumnLayout {
             radius: 12
             color: "transparent"
             border.width: 1
-            border.color: "#2d3748"
+            border.color: "#2a2a2c"
             RowLayout {
                 id: addRow
                 anchors.fill: parent
                 anchors.margins: 10
                 spacing: 8
-                Text { text: "+"; color: "#5eead4"; font.pixelSize: 14; font.weight: Font.DemiBold }
+                Text { text: "+"; color: "#a1a1a6"; font.pixelSize: 14; font.weight: Font.Medium }
                 ComboBox {
                     id: platAddBox
                     Layout.preferredWidth: 140
@@ -429,9 +429,9 @@ ColumnLayout {
                     implicitHeight: 36
                     hoverEnabled: true
                     model: platEditor.platformOptions
-                    contentItem: Text { text: platAddBox.displayText; color: "#e8eaed"; font.pixelSize: 13; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                    background: Rectangle { radius: 8; color: "#0f172a"; border.width: 1; border.color: platAddBox.hovered ? "#2d3748" : "#242b36" }
-                    indicator: Text { x: platAddBox.width - width - 10; y: platAddBox.height / 2 - height / 2; text: "⌄"; color: "#8b95a5"; font.pixelSize: 14 }
+                    contentItem: Text { text: platAddBox.displayText; color: "#ededed"; font.pixelSize: 13; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                    background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: platAddBox.hovered ? "#2a2a2c" : "#2a2a2c" }
+                    indicator: Text { x: platAddBox.width - width - 10; y: platAddBox.height / 2 - height / 2; text: "⌄"; color: "#85858b"; font.pixelSize: 14 }
                     popup: Popup {
                         y: platAddBox.height + 4
                         width: platAddBox.width
@@ -442,7 +442,7 @@ ColumnLayout {
                             model: platAddBox.popup.visible ? platAddBox.delegateModel : null
                             ScrollIndicator.vertical: ScrollIndicator { width: 5 }
                         }
-                        background: Rectangle { radius: 8; color: "#10141a"; border.width: 1; border.color: "#242b36" }
+                        background: Rectangle { radius: 8; color: "#19191b"; border.width: 1; border.color: "#2a2a2c" }
                     }
                 }
                 Button {
@@ -450,8 +450,8 @@ ColumnLayout {
                     implicitHeight: 36
                     text: "Add platform"
                     hoverEnabled: true
-                    contentItem: Text { text: "Add platform"; color: "#041615"; font.pixelSize: 12; font.weight: Font.DemiBold; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
-                    background: Rectangle { radius: 8; color: parent.hovered ? "#0d9488" : "#14b8a6"; Behavior on color { ColorAnimation { duration: 160 } } }
+                    contentItem: Text { text: "Add platform"; color: "#141415"; font.pixelSize: 12; font.weight: Font.Medium; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+                    background: Rectangle { radius: 8; color: parent.hovered ? "#b8681f" : "#d9822b"; Behavior on color { ColorAnimation { duration: 160 } } }
                     onClicked: {
                         var list = platEditor.cloneList();
                         var v = platEditor.platformOptions[platAddBox.currentIndex] || "twitch";
@@ -508,15 +508,15 @@ ColumnLayout {
         function cloneList() { return JSON.parse(JSON.stringify(entries)); }
         Text {
             text: root.label
-            color: "#e8eaed"
+            color: "#ededed"
             font.pixelSize: 12
-            font.weight: Font.DemiBold
+            font.weight: Font.Medium
             Layout.fillWidth: true
         }
         Text {
             visible: seqEditor.entries.length === 0
             text: "Порожньо — додайте крок нижче."
-            color: "#8b95a5"
+            color: "#85858b"
             font.pixelSize: 11
             Layout.fillWidth: true
         }
@@ -528,9 +528,9 @@ ColumnLayout {
                 Layout.fillWidth: true
                 implicitHeight: seqRow.implicitHeight + 20
                 radius: 12
-                color: "#10141a"
+                color: "#19191b"
                 border.width: 1
-                border.color: "#242b36"
+                border.color: "#2a2a2c"
                 ColumnLayout {
                     id: seqRow
                     anchors.fill: parent
@@ -541,9 +541,9 @@ ColumnLayout {
                         spacing: 8
                         Text {
                             text: String(index + 1).padStart(2, "0")
-                            color: "#5eead4"
+                            color: "#a1a1a6"
                             font.pixelSize: 11
-                            font.weight: Font.DemiBold
+                            font.weight: Font.Medium
                             Layout.preferredWidth: 22
                         }
                         ComboBox {
@@ -561,8 +561,8 @@ ColumnLayout {
                                 ListElement { value: "contributors"; text: "Контриб'ютори" }
                             }
                             currentIndex: Math.max(0, seqEditor.sourceOptions.indexOf(String(modelData.source_id || "likers")))
-                            contentItem: Text { text: seqSourceBox.displayText; color: "#e8eaed"; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                            background: Rectangle { radius: 8; color: "#0f172a"; border.width: 1; border.color: seqSourceBox.hovered ? "#2d3748" : "#242b36" }
+                            contentItem: Text { text: seqSourceBox.displayText; color: "#ededed"; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                            background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: seqSourceBox.hovered ? "#2a2a2c" : "#2a2a2c" }
                             onActivated: function(idx) {
                                 var list = seqEditor.cloneList();
                                 list[index].source_id = seqEditor.sourceOptions[idx] || "likers";
@@ -582,8 +582,8 @@ ColumnLayout {
                                 ListElement { value: "energy_network"; text: "Енергомережа" }
                             }
                             currentIndex: Math.max(0, seqEditor.sceneOptions.indexOf(String(modelData.scene_id || "hall_of_fame")))
-                            contentItem: Text { text: seqSceneBox.displayText; color: "#e8eaed"; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                            background: Rectangle { radius: 8; color: "#0f172a"; border.width: 1; border.color: seqSceneBox.hovered ? "#2d3748" : "#242b36" }
+                            contentItem: Text { text: seqSceneBox.displayText; color: "#ededed"; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                            background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: seqSceneBox.hovered ? "#2a2a2c" : "#2a2a2c" }
                             onActivated: function(idx) {
                                 var list = seqEditor.cloneList();
                                 list[index].scene_id = seqEditor.sceneOptions[idx] || "hall_of_fame";
@@ -594,7 +594,7 @@ ColumnLayout {
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 8
-                        Text { text: "Тривалість (с)"; color: "#8b95a5"; font.pixelSize: 11; Layout.fillWidth: true }
+                        Text { text: "Тривалість (с)"; color: "#85858b"; font.pixelSize: 11; Layout.fillWidth: true }
                         SpinBox {
                             from: 1; to: 120; stepSize: 1
                             value: Math.max(1, Math.min(120, Number(modelData.duration_sec || 8)))
@@ -642,8 +642,8 @@ ColumnLayout {
                     ListElement { value: "commenters"; text: "Коментатори" }
                     ListElement { value: "contributors"; text: "Контриб'ютори" }
                 }
-                contentItem: Text { text: seqAddSource.displayText; color: "#e8eaed"; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                background: Rectangle { radius: 8; color: "#0f172a"; border.width: 1; border.color: seqAddSource.hovered ? "#2d3748" : "#242b36" }
+                contentItem: Text { text: seqAddSource.displayText; color: "#ededed"; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: seqAddSource.hovered ? "#2a2a2c" : "#2a2a2c" }
             }
             ComboBox {
                 id: seqAddScene
@@ -657,8 +657,8 @@ ColumnLayout {
                     ListElement { value: "arena"; text: "Арена" }
                     ListElement { value: "energy_network"; text: "Енергомережа" }
                 }
-                contentItem: Text { text: seqAddScene.displayText; color: "#e8eaed"; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                background: Rectangle { radius: 8; color: "#0f172a"; border.width: 1; border.color: seqAddScene.hovered ? "#2d3748" : "#242b36" }
+                contentItem: Text { text: seqAddScene.displayText; color: "#ededed"; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: seqAddScene.hovered ? "#2a2a2c" : "#2a2a2c" }
             }
             IconBtn { glyph: "+"; onClicked: {
                 var list = seqEditor.cloneList();
@@ -677,21 +677,21 @@ ColumnLayout {
         implicitHeight: 360
         modal: true
         padding: 16
-        background: Rectangle { radius: 8; color: "#10141a"; border.width: 1; border.color: "#242b36" }
+        background: Rectangle { radius: 8; color: "#19191b"; border.width: 1; border.color: "#2a2a2c" }
         contentItem: ColumnLayout {
             spacing: 10
-            Text { text: root.label; color: "#e8eaed"; font.pixelSize: 13; font.weight: Font.DemiBold }
-            Text { text: "Edit the existing list entries without changing their stored schema."; color: "#8b95a5"; font.pixelSize: 10; wrapMode: Text.WordWrap; Layout.fillWidth: true }
+            Text { text: root.label; color: "#ededed"; font.pixelSize: 13; font.weight: Font.Medium }
+            Text { text: "Edit the existing list entries without changing their stored schema."; color: "#85858b"; font.pixelSize: 10; wrapMode: Text.WordWrap; Layout.fillWidth: true }
             TextArea {
                 id: listEditor
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                color: "#e8eaed"
+                color: "#ededed"
                 font.family: "monospace"
                 font.pixelSize: 11
                 wrapMode: TextEdit.Wrap
                 selectByMouse: true
-                background: Rectangle { radius: 8; color: "#0a0d12"; border.width: 1; border.color: listEditor.activeFocus ? "#14b8a6" : "#242b36" }
+                background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: listEditor.activeFocus ? "#d9822b" : "#2a2a2c" }
             }
             RowLayout {
                 Layout.fillWidth: true

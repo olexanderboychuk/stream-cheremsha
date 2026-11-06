@@ -15,9 +15,9 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.preferredHeight: 38
         radius: 10
-        color: "#151b27"
+        color: "#19191b"
         border.width: 1
-        border.color: "#2a3142"
+        border.color: "#2a2a2c"
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
@@ -25,9 +25,8 @@ ColumnLayout {
             anchors.leftMargin: 14
             text: root.title
             color: ConnTheme.ink
-            font.pixelSize: 13
-            font.weight: Font.DemiBold
-            font.letterSpacing: 0.4
+            font.pixelSize: 14
+            font.weight: Font.Medium
         }
     }
 
@@ -35,9 +34,9 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
         radius: 12
-        color: "#0c0f16"
+        color: "#141415"
         border.width: 1
-        border.color: "#2a3142"
+        border.color: "#2a2a2c"
         clip: true
 
         Item {

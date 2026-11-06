@@ -24,18 +24,18 @@ Item {
         easing.type: Easing.OutCubic
     }
 
-    readonly property color base: "#0a0b0e"
-    readonly property color cardBase: "#121620"
-    readonly property color cardEdge: "#2a3142"
-    readonly property color ink: "#e8eaed"
-    readonly property color muted: "#8b95a5"
-    readonly property color fieldBg: "#0c0f16"
-    readonly property color primaryPurple: "#8b5cf6"
-    readonly property color divider: "#1e2636"
-    // List rows: larger / higher-contrast than global `muted` (#8b95a5)
-    readonly property color listBody: "#d1d9e6"
-    readonly property color listSecondary: "#b8c4d4"
-    readonly property color listHint: "#9eb0c8"
+    readonly property color base: "#141415"
+    readonly property color cardBase: "#19191b"
+    readonly property color cardEdge: "#2a2a2c"
+    readonly property color ink: "#ededed"
+    readonly property color muted: "#85858b"
+    readonly property color fieldBg: "#141415"
+    readonly property color primaryColor: "#d9822b"
+    readonly property color divider: "#2a2a2c"
+    // List rows: larger / higher-contrast than global `muted` (#85858b)
+    readonly property color listBody: "#ededed"
+    readonly property color listSecondary: "#ededed"
+    readonly property color listHint: "#a1a1a6"
 
     property string screen: "pick" // "pick" | "donatik" | "donatello"
     readonly property int stackIdx: {
@@ -71,11 +71,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: "#0f172a" }
-            GradientStop { position: 0.55; color: "#0b1220" }
-            GradientStop { position: 1.0; color: "#070910" }
-        }
+        color: "#141415"
     }
 
     // ---- Cheremsha button system (same language as DocksView) ----
@@ -86,7 +82,7 @@ Item {
         hoverEnabled: true
         focusPolicy: Qt.NoFocus
         font.pixelSize: fontSize
-        font.bold: true
+        font.weight: Font.Medium
         contentItem: Row {
             anchors.centerIn: parent
             spacing: 6
@@ -99,7 +95,7 @@ Item {
             }
             Text {
                 text: primaryBtn.text
-                color: "white"
+                color: "#1a1208"
                 font: primaryBtn.font
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
@@ -108,13 +104,10 @@ Item {
         }
         background: Rectangle {
             implicitHeight: 34
-            radius: 8
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: primaryBtn.pressed ? "#7c3aed" : (primaryBtn.hovered ? "#9d71f7" : root.primaryPurple) }
-                GradientStop { position: 1.0; color: primaryBtn.pressed ? "#6d28d9" : (primaryBtn.hovered ? "#8b5cf6" : "#7c3aed") }
-            }
+            radius: 6
+            color: primaryBtn.pressed ? "#b8681f" : (primaryBtn.hovered ? "#e0a45f" : root.primaryColor)
             border.width: 1
-            border.color: primaryBtn.pressed ? "#6d28d9" : (primaryBtn.hovered ? "#a78bfa" : "#8b54f5")
+            border.color: primaryBtn.pressed ? "#8f5216" : (primaryBtn.hovered ? "#e0a45f" : "#d9822b")
             Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
@@ -138,7 +131,7 @@ Item {
             }
             Text {
                 text: secondaryBtn.text
-                color: "#b8c1cf"
+                color: "#a1a1a6"
                 font: secondaryBtn.font
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
@@ -148,9 +141,9 @@ Item {
         background: Rectangle {
             implicitHeight: 34
             radius: 8
-            color: secondaryBtn.hovered ? "#141c2c" : "#0a0f19"
+            color: secondaryBtn.hovered ? "#232325" : "#141415"
             border.width: 1
-            border.color: secondaryBtn.hovered ? "#3d4a63" : "#232d42"
+            border.color: secondaryBtn.hovered ? "#3a3a3d" : "#232325"
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
             Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
@@ -164,7 +157,7 @@ Item {
         font.pixelSize: fontSize
         contentItem: Text {
             text: dangerBtn.text
-            color: dangerBtn.hovered ? "#fecaca" : "#fca5a5"
+            color: dangerBtn.hovered ? "#ededed" : "#e08585"
             font: dangerBtn.font
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -172,9 +165,9 @@ Item {
         background: Rectangle {
             implicitHeight: 32
             radius: 8
-            color: dangerBtn.pressed ? "#2a1216" : (dangerBtn.hovered ? "#241419" : "#1a1216")
+            color: dangerBtn.pressed ? "#23161a" : (dangerBtn.hovered ? "#232325" : "#19191b")
             border.width: 1
-            border.color: dangerBtn.hovered ? "#b91c1c" : "#7f1d1d"
+            border.color: dangerBtn.hovered ? "#4a4a4d" : "#4a2527"
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
             Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
@@ -191,9 +184,9 @@ Item {
         Layout.fillWidth: true
         implicitHeight: alertRow.implicitHeight + 20
         radius: 10
-        color: "#1a1216"
+        color: "#19191b"
         border.width: 1
-        border.color: "#7f1d1d"
+        border.color: "#4a2527"
         RowLayout {
             id: alertRow
             anchors.left: parent.left
@@ -210,7 +203,7 @@ Item {
             }
             Text {
                 text: alertRoot.alertText
-                color: "#fca5a5"
+                color: "#e08585"
                 font.pixelSize: 12
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
@@ -228,14 +221,14 @@ Item {
         property string sourceText: ""
         property string timeText: ""
         property string statusMain: ""
-        property color statusMainColor: "#e2e8f0"
+        property color statusMainColor: "#ededed"
         property string statusSub: ""
-        property color statusSubColor: "#c4b5fd"
+        property color statusSubColor: "#e0a45f"
 
         radius: 10
-        color: "#161b24"
+        color: "#19191b"
         border.width: 1
-        border.color: "#252d3d"
+        border.color: "#2a2a2c"
         height: rowBox.implicitHeight + 22
 
         RowLayout {
@@ -253,16 +246,16 @@ Item {
                 implicitWidth: amt.implicitWidth + 18
                 implicitHeight: 32
                 radius: 8
-                color: "#14532d"
+                color: "#2a2a2c"
                 border.width: 1
-                border.color: "#22c55e"
+                border.color: "#4cc38a"
                 Text {
                     id: amt
                     anchors.centerIn: parent
                     text: rowRoot.amountText
-                    color: "#bbf7d0"
+                    color: "#ededed"
                     font.pixelSize: 14
-                    font.weight: Font.Black
+                    font.weight: Font.Medium
                 }
             }
 
@@ -273,7 +266,7 @@ Item {
                     text: rowRoot.donorName
                     color: ink
                     font.pixelSize: 15
-                    font.weight: Font.DemiBold
+                    font.weight: Font.Medium
                     elide: Text.ElideRight
                     Layout.fillWidth: true
                 }
@@ -364,7 +357,7 @@ Item {
                     text: tokenRoot.cardTitle
                     color: ink
                     font.pixelSize: 16
-                    font.weight: Font.DemiBold
+                    font.weight: Font.Medium
                     Layout.fillWidth: true
                     Layout.alignment: Qt.AlignVCenter
                 }
@@ -394,7 +387,7 @@ Item {
                     radius: 8
                     color: fieldBg
                     border.width: 1
-                    border.color: tokenField.activeFocus ? "#8b5cf6" : cardEdge
+                    border.color: tokenField.activeFocus ? "#d9822b" : cardEdge
                     Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 }
             }
@@ -439,7 +432,7 @@ Item {
                 Rectangle {
                     anchors.fill: parent
                     radius: 9
-                    color: "#38bdf8"
+                    color: "#a1a1a6"
                     opacity: 0.12
                 }
                 Rectangle {
@@ -447,7 +440,7 @@ Item {
                     radius: 9
                     color: "transparent"
                     border.width: 1
-                    border.color: "#38bdf8"
+                    border.color: "#a1a1a6"
                     opacity: 0.45
                 }
                 Image {
@@ -465,13 +458,13 @@ Item {
                     text: infoTitle
                     color: ink
                     font.pixelSize: 14
-                    font.weight: Font.DemiBold
+                    font.weight: Font.Medium
                     Layout.fillWidth: true
                 }
                 Text {
                     text: infoHtml
                     textFormat: Text.RichText
-                    linkColor: "#93c5fd"
+                    linkColor: "#85858b"
                     color: muted
                     font.pixelSize: 12
                     wrapMode: Text.WordWrap
@@ -534,7 +527,7 @@ Item {
                         }
                         color: ink
                         font.pixelSize: 26
-                        font.weight: Font.Bold
+                        font.weight: Font.Medium
                         elide: Text.ElideRight
                     }
                     Text {
@@ -572,23 +565,27 @@ Item {
                         background: Rectangle {
                             implicitWidth: 10
                             radius: 5
-                            color: "#0f1219"
+                            color: "#141415"
                             border.width: 1
-                            border.color: "#1e2430"
+                            border.color: "#2a2a2c"
                         }
                         contentItem: Rectangle {
                             implicitWidth: 6
                             radius: 4
-                            color: parent.pressed ? "#0d9488" : (parent.hovered ? "#52607a" : "#3d4a60")
+                            color: parent.pressed ? "#b8681f" : (parent.hovered ? "#3a3a3d" : "#2a2a2c")
                         }
                     }
 
                     ColumnLayout {
                         width: Math.min(pickScroll.availableWidth, 1060)
+                        height: Math.max(pickScroll.availableHeight, implicitHeight)
                         spacing: 12
 
                         GridLayout {
                             Layout.fillWidth: true
+                            // Cards hug their content: stretched cards leave empty middles.
+                            Layout.fillHeight: false
+                            Layout.alignment: Qt.AlignTop
                             columns: pickScroll.availableWidth >= 680 ? 2 : 1
                             columnSpacing: 12
                             rowSpacing: 12
@@ -596,12 +593,12 @@ Item {
                             // Donatik card (data-driven, no per-service visuals)
                             CheremshaServiceCard {
                                 Layout.fillWidth: true
-                                Layout.fillHeight: true
+                                Layout.fillHeight: false
                                 Layout.minimumWidth: 300
                                 title: "Donatik"
                                 description: { donApi.uiTick; return donApi.loc("donations.card_donatik_hint") }
                                 iconSource: Qt.resolvedUrl("../assets/icons/web_donatik.svg")
-                                accentColor: "#f59e0b"
+                                accentColor: "#4a4a4d"
                                 connected: donApi.donatikConfigured
                                 statusConnectedText: { donApi.uiTick; return donApi.loc("donations.status_connected") }
                                 statusDisconnectedText: { donApi.uiTick; return donApi.loc("donations.status_disconnected") }
@@ -629,7 +626,7 @@ Item {
                                 title: "Donatello"
                                 description: { donApi.uiTick; return donApi.loc("donations.card_donatello_hint") }
                                 iconSource: Qt.resolvedUrl("../assets/icons/web_donatello.svg")
-                                accentColor: "#10b981"
+                                accentColor: "#4a4a4d"
                                 connected: donApi.donatelloConfigured
                                 statusConnectedText: { donApi.uiTick; return donApi.loc("donations.status_connected") }
                                 statusDisconnectedText: { donApi.uiTick; return donApi.loc("donations.status_disconnected") }
@@ -647,41 +644,6 @@ Item {
                             }
                         }
 
-                        // Subtle "more services" placeholder card (not floating text)
-                        Rectangle {
-                            Layout.fillWidth: true
-                            Layout.topMargin: 4
-                            implicitHeight: soonRow.implicitHeight + 24
-                            radius: 12
-                            color: cardBase
-                            border.width: 1
-                            border.color: cardEdge
-
-                            RowLayout {
-                                id: soonRow
-                                anchors.left: parent.left
-                                anchors.right: parent.right
-                                anchors.verticalCenter: parent.verticalCenter
-                                anchors.leftMargin: 14
-                                anchors.rightMargin: 14
-                                spacing: 10
-                                Image {
-                                    source: Qt.resolvedUrl("../assets/icons/web_plus.svg")
-                                    Layout.preferredWidth: 15
-                                    Layout.preferredHeight: 15
-                                    Layout.alignment: Qt.AlignVCenter
-                                    opacity: 0.7
-                                }
-                                Text {
-                                    text: { donApi.uiTick; return donApi.loc("donations.more_soon") }
-                                    color: muted
-                                    font.pixelSize: 12
-                                    Layout.fillWidth: true
-                                    Layout.alignment: Qt.AlignVCenter
-                                    elide: Text.ElideRight
-                                }
-                            }
-                        }
                     }
                 }
 
@@ -745,7 +707,7 @@ Item {
                                 }
                                 statusSubColor: {
                                     var st = (modelData.payment && modelData.payment.status) || ""
-                                    return st === "COMPLETED" ? "#4ade80" : "#c4b5fd"
+                                    return st === "COMPLETED" ? "#4cc38a" : "#e0a45f"
                                 }
                             }
                         }
@@ -870,7 +832,7 @@ Item {
                                         return donApi.loc("donations.donatello_published")
                                     return donApi.loc("donations.donatello_draft")
                                 }
-                                statusMainColor: modelData.isPublished ? "#4ade80" : "#8b95a5"
+                                statusMainColor: modelData.isPublished ? "#4cc38a" : "#85858b"
                                 statusSub: modelData.pubId || ""
                             }
                         }

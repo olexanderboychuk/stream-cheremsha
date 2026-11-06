@@ -24,10 +24,10 @@ Rectangle {
     implicitHeight: 36
 
     // ── Style ───────────────────────────────────────────────────────
-    color: "#0f172a"
+    color: "#141415"
     radius: 8
     border.width: 1
-    border.color: triggerArea.containsMouse ? "#2d3748" : "#242b36"
+    border.color: triggerArea.containsMouse ? "#2a2a2c" : "#2a2a2c"
     Behavior on border.color { ColorAnimation { duration: 160 } }
 
     // ── Internal state ──────────────────────────────────────────────
@@ -92,7 +92,7 @@ Rectangle {
 
         Text {
             text: root.fontFamily || "Choose font…"
-            color: root.fontFamily ? "#e8eaed" : "#8b95a5"
+            color: root.fontFamily ? "#ededed" : "#85858b"
             font.family: root.fontFamily || "system-ui"
             font.pixelSize: 13
             Layout.fillWidth: true
@@ -101,7 +101,7 @@ Rectangle {
         }
         Text {
             text: "▾"
-            color: "#8b95a5"
+            color: "#85858b"
             font.pixelSize: 12
             Layout.alignment: Qt.AlignVCenter
         }
@@ -143,7 +143,7 @@ Rectangle {
                     anchors.fill: parent
                     anchors.margins: -(3 + index * 3)
                     radius: 16 + (3 + index * 3)
-                    color: "#020409"
+                    color: "#141415"
                     opacity: 0.11 * (1 - index / 8)
                 }
             }
@@ -152,13 +152,9 @@ Rectangle {
             Rectangle {
                 anchors.fill: parent
                 radius: 16
-                gradient: Gradient {
-                    orientation: Gradient.Vertical
-                    GradientStop { position: 0.0; color: "#1a2231" }
-                    GradientStop { position: 1.0; color: "#0f141d" }
-                }
+                color: "#19191b"
                 border.width: 1
-                border.color: "#2b3548"
+                border.color: "#3a3a3d"
             }
         }
 
@@ -180,13 +176,13 @@ Rectangle {
                     spacing: 3
                     Text {
                         text: "Choose font"
-                        color: "#f2f4f8"
+                        color: "#ededed"
                         font.pixelSize: 17
-                        font.weight: Font.DemiBold
+                        font.weight: Font.Medium
                     }
                     Text {
                         text: "Pick a typeface for this widget"
-                        color: "#7d8798"
+                        color: "#85858b"
                         font.pixelSize: 12
                     }
                 }
@@ -203,8 +199,8 @@ Rectangle {
 
                     Text {
                         anchors.centerIn: parent
-                        text: "✕"
-                        color: closeArea.containsMouse ? "#e8eaed" : "#7d8798"
+                        text: "×"
+                        color: closeArea.containsMouse ? "#ededed" : "#85858b"
                         font.pixelSize: 11
                     }
                     MouseArea {
@@ -223,9 +219,9 @@ Rectangle {
                 Layout.fillWidth: true
                 implicitHeight: 40
                 radius: 12
-                color: "#0c1119"
+                color: "#19191b"
                 border.width: 1
-                border.color: searchField.activeFocus ? "#14b8a6" : "#273043"
+                border.color: searchField.activeFocus ? "#d9822b" : "#2a2a2c"
                 Behavior on border.color { ColorAnimation { duration: 160 } }
 
                 RowLayout {
@@ -248,7 +244,7 @@ Rectangle {
                         Layout.fillWidth: true
                         placeholderText: "Search fonts…"
                         text: root.searchText
-                        color: "#e8eaed"
+                        color: "#ededed"
                         font.pixelSize: 13
                         padding: 0
                         selectByMouse: true
@@ -262,8 +258,8 @@ Rectangle {
                     // Clear button
                     Text {
                         visible: searchField.text.length > 0
-                        text: "✕"
-                        color: "#7d8798"
+                        text: "×"
+                        color: "#85858b"
                         font.pixelSize: 10
                         Layout.alignment: Qt.AlignVCenter
                         MouseArea {
@@ -286,13 +282,9 @@ Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 88
                 radius: 12
-                gradient: Gradient {
-                    orientation: Gradient.Vertical
-                    GradientStop { position: 0.0; color: "#1c2536" }
-                    GradientStop { position: 1.0; color: "#131a28" }
-                }
+                color: "#19191b"
                 border.width: 1
-                border.color: "#273043"
+                border.color: "#2a2a2c"
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -305,7 +297,7 @@ Rectangle {
                         text: root.previewText
                         font.family: root.previewFont || "system-ui"
                         font.pixelSize: root.previewFontPx
-                        color: "#f2f4f8"
+                        color: "#ededed"
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                         elide: Text.ElideRight
@@ -313,7 +305,7 @@ Rectangle {
                     Text {
                         Layout.fillWidth: true
                         text: (root.previewFont || "—") + "  ·  " + root.previewFontPx + "px"
-                        color: "#7d8798"
+                        color: "#85858b"
                         font.pixelSize: 11
                         horizontalAlignment: Text.AlignHCenter
                     }
@@ -325,9 +317,9 @@ Rectangle {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 radius: 12
-                color: "#0b101a"
+                color: "#19191b"
                 border.width: 1
-                border.color: "#232c3e"
+                border.color: "#2a2a2c"
 
                 ListView {
                     id: fontList
@@ -352,10 +344,10 @@ Rectangle {
                         height: 38
                         radius: 9
 
-                        color: (root.fontFamily === String(modelData)) ? "#14b8a626"
+                        color: (root.fontFamily === String(modelData)) ? "#d9822b26"
                              : (rowHover.containsMouse ? "#ffffff0d" : "transparent")
                         border.width: (root.fontFamily === String(modelData)) ? 1 : 0
-                        border.color: "#14b8a670"
+                        border.color: "#d9822b70"
                         Behavior on color { ColorAnimation { duration: 120 } }
 
                         RowLayout {
@@ -368,7 +360,7 @@ Rectangle {
                                 text: String(modelData)
                                 font.family: String(modelData)
                                 font.pixelSize: root.rowFontPx
-                                color: (root.fontFamily === String(modelData)) ? "#ccfbf1" : "#dfe4ec"
+                                color: (root.fontFamily === String(modelData)) ? "#ededed" : "#ededed"
                                 Layout.fillWidth: true
                                 elide: Text.ElideRight
                                 verticalAlignment: Text.AlignVCenter
@@ -380,15 +372,15 @@ Rectangle {
                                 width: 18
                                 height: 18
                                 radius: 9
-                                color: "#14b8a6"
+                                color: "#4a4a4d"
                                 Layout.alignment: Qt.AlignVCenter
 
                                 Text {
                                     anchors.centerIn: parent
                                     text: "✓"
-                                    color: "#052e2b"
+                                    color: "#ededed"
                                     font.pixelSize: 11
-                                    font.weight: Font.Bold
+                                    font.weight: Font.Medium
                                 }
                             }
                         }
@@ -408,7 +400,7 @@ Rectangle {
                     anchors.centerIn: parent
                     visible: root.filteredFamilies.length === 0
                     text: "No fonts found"
-                    color: "#7d8798"
+                    color: "#85858b"
                     font.pixelSize: 12
                 }
             }
@@ -418,13 +410,13 @@ Rectangle {
                 Layout.fillWidth: true
                 Text {
                     text: root.filteredFamilies.length + " font" + (root.filteredFamilies.length !== 1 ? "s" : "")
-                    color: "#7d8798"
+                    color: "#85858b"
                     font.pixelSize: 12
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     text: "Esc — close"
-                    color: "#5b6472"
+                    color: "#85858b"
                     font.pixelSize: 11
                 }
             }

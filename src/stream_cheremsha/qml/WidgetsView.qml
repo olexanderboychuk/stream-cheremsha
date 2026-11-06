@@ -29,23 +29,23 @@ Item {
         easing.type: Easing.OutCubic
     }
 
-    readonly property color base: "#090a0d"
-    readonly property color cardBase: "#10141a"
-    readonly property color cardEdge: "#242b36"
-    readonly property color cardEdgeStrong: "#2d3748"
-    readonly property color ink: "#e8eaed"
-    readonly property color inkSecondary: "#b8c0cc"
-    readonly property color inkMuted: "#8b95a5"
-    readonly property color muted: "#8b95a5"
-    readonly property color fieldBg: "#0a0d12"
-    readonly property color accent: "#14b8a6"
-    readonly property color accentHover: "#0d9488"
-    readonly property color accentPress: "#0f766e"
-    readonly property color accentSoft: "#14b8a620"
-    readonly property color selection: "#14b8a640"
-    readonly property color overlayBg: "#07090c"
-    readonly property color canvasGrid: "#1a2332"
-    readonly property color canvasBorder: "#2d3748"
+    readonly property color base: "#141415"
+    readonly property color cardBase: "#19191b"
+    readonly property color cardEdge: "#2a2a2c"
+    readonly property color cardEdgeStrong: "#2a2a2c"
+    readonly property color ink: "#ededed"
+    readonly property color inkSecondary: "#ededed"
+    readonly property color inkMuted: "#85858b"
+    readonly property color muted: "#85858b"
+    readonly property color fieldBg: "#141415"
+    readonly property color accent: "#d9822b"
+    readonly property color accentHover: "#b8681f"
+    readonly property color accentPress: "#b8681f"
+    readonly property color accentSoft: "#d9822b20"
+    readonly property color selection: "#d9822b40"
+    readonly property color overlayBg: "#141415"
+    readonly property color canvasGrid: "#232325"
+    readonly property color canvasBorder: "#2a2a2c"
 
     readonly property int spacingXS: 4
     readonly property int spacingSM: 8
@@ -53,9 +53,9 @@ Item {
     readonly property int spacingLG: 16
     readonly property int spacingXL: 24
     readonly property int radiusSM: 6
-    readonly property int radiusMD: 8
+    readonly property int radiusMD: 6
     readonly property int radiusLG: 12
-    readonly property int radiusXL: 14
+    readonly property int radiusXL: 12
     property var layoutDoc: ({})
     property int selectedLayoutWidget: -1
     // Inspector spin refs (registered by the spins themselves: ids inside
@@ -246,7 +246,7 @@ Item {
         var src = root.widgetTypeList || [];
         for (var i = 0; i < src.length; ++i)
             if (src[i].type_id === typeId) return src[i];
-        return {type_id: typeId, name: typeId, description: "", icon: "📦", platforms: ["all"]};
+        return {type_id: typeId, name: typeId, description: "", icon: "", platforms: ["all"]};
     }
     function galleryCards() {
         // One card per widget INSTANCE only. A type with no instances renders
@@ -308,8 +308,8 @@ Item {
                     Layout.preferredHeight: 13
                     Layout.alignment: Qt.AlignVCenter
                 }
-                Text { text: modelData.label; color: "#dbe2ec"; font.pixelSize: 10; font.weight: Font.DemiBold; Layout.alignment: Qt.AlignVCenter }
-                Text { text: modelData.user; color: "#9aa7bc"; font.pixelSize: 10; Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter; elide: Text.ElideRight }
+                Text { text: modelData.label; color: "#ededed"; font.pixelSize: 10; font.weight: Font.Medium; Layout.alignment: Qt.AlignVCenter }
+                Text { text: modelData.user; color: "#85858b"; font.pixelSize: 10; Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter; elide: Text.ElideRight }
                 Text { text: modelData.time; color: root.muted; font.pixelSize: 9; Layout.alignment: Qt.AlignVCenter }
             }
         }
@@ -351,13 +351,13 @@ Item {
                 required property var modelData
                 Layout.fillWidth: true
                 spacing: 3
-                Text { text: modelData.value; color: "#e8eaed"; font.pixelSize: 13; font.bold: true }
+                Text { text: modelData.value; color: "#ededed"; font.pixelSize: 13; font.weight: Font.Medium }
                 Text { text: modelData.label; color: root.muted; font.pixelSize: 9 }
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 3
                     radius: 1.5
-                    color: "#1c2536"
+                    color: "#19191b"
                     Rectangle {
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
@@ -387,7 +387,7 @@ Item {
         }
         Text {
             text: caption
-            color: "#9aa7bc"
+            color: "#85858b"
             font.pixelSize: 10
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignHCenter
@@ -402,14 +402,14 @@ Item {
             Layout.rightMargin: 14
             Layout.preferredHeight: 4
             radius: 2
-            color: "#1c2536"
+            color: "#19191b"
             Rectangle {
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width * Math.max(0, Math.min(1, progress))
                 height: 4
                 radius: 2
-                color: "#34d399"
+                color: "#4cc38a"
             }
         }
         Item { Layout.fillWidth: true; Layout.fillHeight: true }
@@ -422,30 +422,29 @@ Item {
         RowLayout {
             Layout.fillWidth: true
             spacing: 6
-            Rectangle { width: 7; height: 7; radius: 3.5; color: "#ef4444"; Layout.alignment: Qt.AlignVCenter }
-            Text { text: "luna"; color: "#dbe2ec"; font.pixelSize: 10; font.weight: Font.DemiBold; Layout.alignment: Qt.AlignVCenter }
+            Rectangle { width: 7; height: 7; radius: 3.5; color: "#e5484d"; Layout.alignment: Qt.AlignVCenter }
+            Text { text: "luna"; color: "#ededed"; font.pixelSize: 10; font.weight: Font.Medium; Layout.alignment: Qt.AlignVCenter }
             Text { text: "82%"; color: root.muted; font.pixelSize: 9; Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter; horizontalAlignment: Text.AlignRight }
         }
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 4
             radius: 2
-            color: "#1c2536"
+            color: "#19191b"
             Rectangle {
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width * 0.82
                 height: 4
                 radius: 2
-                color: "#ef4444"
+                color: "#e5484d"
             }
         }
         Text {
             text: "VS"
-            color: "#5b6575"
-            font.pixelSize: 10
-            font.bold: true
-            font.letterSpacing: 2
+            color: "#85858b"
+            font.pixelSize: 12
+            font.weight: Font.Medium
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
         }
@@ -453,21 +452,21 @@ Item {
             Layout.fillWidth: true
             Layout.preferredHeight: 4
             radius: 2
-            color: "#1c2536"
+            color: "#19191b"
             Rectangle {
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width * 0.64
                 height: 4
                 radius: 2
-                color: "#60a5fa"
+                color: "#a1a1a6"
             }
         }
         RowLayout {
             Layout.fillWidth: true
             spacing: 6
-            Rectangle { width: 7; height: 7; radius: 3.5; color: "#60a5fa"; Layout.alignment: Qt.AlignVCenter }
-            Text { text: "void"; color: "#dbe2ec"; font.pixelSize: 10; font.weight: Font.DemiBold; Layout.alignment: Qt.AlignVCenter }
+            Rectangle { width: 7; height: 7; radius: 3.5; color: "#a1a1a6"; Layout.alignment: Qt.AlignVCenter }
+            Text { text: "void"; color: "#ededed"; font.pixelSize: 10; font.weight: Font.Medium; Layout.alignment: Qt.AlignVCenter }
             Text { text: "64%"; color: root.muted; font.pixelSize: 9; Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter; horizontalAlignment: Text.AlignRight }
         }
     }
@@ -861,11 +860,11 @@ Item {
 
         var _isBr = typeId === "battle_royale" || typeId === "battle";
         var _bl = function(key) { return typeId === "battle" ? bt(key) : bl(key); };
-        if (general.length) sections.push(s(_isBr ? _bl("section_general") : "General", _isBr ? _bl("desc_general") : "Core settings for this widget instance.", general, "◇"));
-        if (appearance.length) sections.push(s(_isBr ? _bl("section_appearance") : "Appearance", _isBr ? _bl("desc_appearance") : "Visual presentation and display options.", appearance, "✦"));
-        if (behavior.length) sections.push(s(_isBr ? _bl("section_behavior") : "Gameplay / Behavior", _isBr ? _bl("desc_behavior") : "Rules, sources, timing, and widget behavior.", behavior, "≡"));
-        if (animation.length) sections.push(s("Animation", "Motion and visual effect controls.", animation, "⌁"));
-        if (advanced.length) sections.push(s(_isBr ? _bl("section_advanced") : "Advanced", _isBr ? _bl("desc_advanced") : "Technical settings for this widget.", advanced, "⚙", false));
+        if (general.length) sections.push(s(_isBr ? _bl("section_general") : "General", _isBr ? _bl("desc_general") : "Core settings for this widget instance.", general, ""));
+        if (appearance.length) sections.push(s(_isBr ? _bl("section_appearance") : "Appearance", _isBr ? _bl("desc_appearance") : "Visual presentation and display options.", appearance, ""));
+        if (behavior.length) sections.push(s(_isBr ? _bl("section_behavior") : "Gameplay / Behavior", _isBr ? _bl("desc_behavior") : "Rules, sources, timing, and widget behavior.", behavior, ""));
+        if (animation.length) sections.push(s("Animation", "Motion and visual effect controls.", animation, ""));
+        if (advanced.length) sections.push(s(_isBr ? _bl("section_advanced") : "Advanced", _isBr ? _bl("desc_advanced") : "Technical settings for this widget.", advanced, "", false));
         return sections;
     }
 
@@ -1036,7 +1035,8 @@ Item {
     }
 
     function layoutPreviewAccent(index) {
-        var colors = ["#a78bfa", "#22d3ee", "#c084fc", "#2dd4bf", "#818cf8"];
+        // Neutral ramp: scene tiles read as depth, colour stays reserved for live state.
+        var colors = ["#85858b", "#5f5f63", "#4a4a4d", "#3a3a3d", "#4a4a4d"];
         return colors[index % colors.length];
     }
 
@@ -1449,7 +1449,7 @@ Item {
             radius: 7
             color: editorIconButton.active
                 ? root.accentSoft
-                : (editorIconButton.pressed ? "#263653" : (editorIconButton.hovered ? "#1c2b42" : "transparent"))
+                : (editorIconButton.pressed ? "#3a3a3d" : (editorIconButton.hovered ? "#2a2a2c" : "transparent"))
             border.width: editorIconButton.active || editorIconButton.hovered ? 1 : 0
             border.color: editorIconButton.active ? root.accent : root.cardEdgeStrong
         }
@@ -1484,20 +1484,18 @@ Item {
             }
             Text {
                 text: layoutPrimaryButton.text
-                color: "white"
+                color: "#1a1208"
                 font.pixelSize: layoutPrimaryButton.buttonFontSize
-                font.bold: true
+                font.weight: Font.Medium
                 anchors.verticalCenter: parent.verticalCenter
             }
         }
         background: Rectangle {
-            radius: 9
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: layoutPrimaryButton.pressed ? "#6d28d9" : (layoutPrimaryButton.hovered ? "#9d71f7" : "#8b5cf6") }
-                GradientStop { position: 1.0; color: layoutPrimaryButton.pressed ? "#5b21b6" : (layoutPrimaryButton.hovered ? "#8b5cf6" : "#7c3aed") }
-            }
+            radius: 6
+            color: layoutPrimaryButton.pressed ? "#b8681f" : (layoutPrimaryButton.hovered ? "#e0a45f" : "#d9822b")
             border.width: 1
-            border.color: layoutPrimaryButton.hovered ? "#ddd6fe" : "#8b5cf6"
+            border.color: layoutPrimaryButton.pressed ? "#8f5216" : "#b8681f"
+            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
 
@@ -1529,21 +1527,21 @@ Item {
             }
             Text {
                 text: layoutCardButton.text
-                color: layoutCardButton.primary ? "#f5f3ff" : root.ink
+                color: layoutCardButton.primary ? "#ededed" : root.ink
                 font.pixelSize: layoutCardButton.buttonFontSize
-                font.bold: layoutCardButton.primary
+                font.weight: layoutCardButton.primary ? Font.Medium : Font.Normal
                 anchors.verticalCenter: parent.verticalCenter
             }
         }
         background: Rectangle {
             radius: 8
             color: layoutCardButton.primary
-                ? (layoutCardButton.pressed ? "#5b21b6" : (layoutCardButton.hovered ? "#6d28d9" : "#351879"))
-                : (layoutCardButton.pressed ? "#263653" : (layoutCardButton.hovered ? "#1c2b42" : "#121d30"))
+                ? (layoutCardButton.pressed ? "#4a4a4d" : (layoutCardButton.hovered ? "#8f5216" : "#3a3a3d"))
+                : (layoutCardButton.pressed ? "#3a3a3d" : (layoutCardButton.hovered ? "#2a2a2c" : "#232325"))
             border.width: 1
             border.color: layoutCardButton.primary
-                ? (layoutCardButton.hovered ? "#c4b5fd" : "#7c3aed")
-                : (layoutCardButton.hovered ? "#52617a" : "#2a3850")
+                ? (layoutCardButton.hovered ? "#e0a45f" : "#b8681f")
+                : (layoutCardButton.hovered ? "#4a4a4d" : "#3a3a3d")
         }
         ToolTip.visible: layoutCardButton.hovered && layoutCardButton.toolTipText !== ""
         ToolTip.text: layoutCardButton.toolTipText
@@ -1557,12 +1555,9 @@ Item {
         hoverEnabled: true
         focusPolicy: Qt.NoFocus
         font.pixelSize: pillFontSize
-        transformOrigin: Item.Center
-        scale: pillCtl.hovered ? 1.015 : 1.0
-        Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
         contentItem: Text {
             text: pillCtl.text
-            color: pillCtl.primary ? "#041615" : root.ink
+            color: pillCtl.primary ? "#141415" : root.ink
             font.pixelSize: pillCtl.pillFontSize
             font.weight: pillCtl.primary ? Font.DemiBold : Font.Normal
             horizontalAlignment: Text.AlignHCenter
@@ -1774,7 +1769,7 @@ Item {
                     text: "−"
                     color: root.ink
                     font.pixelSize: 16
-                    font.weight: Font.DemiBold
+                    font.weight: Font.Medium
                 }
                 MouseArea {
                     id: downMa
@@ -1805,7 +1800,7 @@ Item {
                     text: "+"
                     color: root.ink
                     font.pixelSize: 16
-                    font.weight: Font.DemiBold
+                    font.weight: Font.Medium
                 }
                 MouseArea {
                     id: upMa
@@ -1834,9 +1829,9 @@ Item {
             width: 10
             height: 10
             radius: 2
-            color: handleMouseArea.pressed ? "#38bdf8" : (handleMouseArea.containsMouse ? "#ffffff" : "#d9fffb")
+            color: handleMouseArea.pressed ? "#a1a1a6" : (handleMouseArea.containsMouse ? "#ffffff" : "#ededed")
             border.width: 1.5
-            border.color: handleMouseArea.pressed ? "#0284c7" : "#0f766e"
+            border.color: "#4a4a4d"
         }
 
         MouseArea {
@@ -1889,14 +1884,14 @@ Item {
             x: chk.leftPadding
             y: parent.height / 2 - height / 2
             radius: 4
-            color: chk.down ? "#1a2232" : (chk.checked ? "#134e4a" : root.fieldBg)
+            color: chk.down ? "#232325" : (chk.checked ? "#232325" : root.fieldBg)
             border.width: 1
-            border.color: chk.checked ? "#14b8a6" : (chk.hovered ? "#3b4458" : root.cardEdge)
+            border.color: chk.checked ? "#d9822b" : (chk.hovered ? "#2a2a2c" : root.cardEdge)
             Text {
                 anchors.centerIn: parent
                 text: "✓"
                 font.pixelSize: 11
-                font.bold: true
+                font.weight: Font.Medium
                 color: root.ink
                 visible: chk.checked
             }
@@ -1922,11 +1917,11 @@ Item {
             width: sl.availableWidth
             height: implicitHeight
             radius: 2
-            color: "#252d3d"
+            color: "#2a2a2c"
             Rectangle {
                 width: sl.visualPosition * parent.width
                 height: parent.height
-                color: "#14b8a6"
+                color: "#85858b"
                 radius: 2
             }
         }
@@ -1936,9 +1931,9 @@ Item {
             implicitWidth: 14
             implicitHeight: 14
             radius: 7
-            color: sl.pressed ? root.ink : "#cbd5e1"
+            color: sl.pressed ? root.ink : "#ededed"
             border.width: 1
-            border.color: sl.hovered ? "#14b8a6" : "#3b4a63"
+            border.color: sl.hovered ? "#85858b" : "#4a4a4d"
         }
     }
 
@@ -2448,9 +2443,9 @@ Item {
         var patch = api.streamPetPresetDefaultsMap(pid);
         if (!patch || typeof patch !== "object") return;
         root.streamPetCfg = JSON.parse(JSON.stringify(patch));
-        root._spBodyColor = root.streamPetCfg.pet_body_color || "#fbbf24";
-        root._spEarColor = root.streamPetCfg.pet_ear_color || "#f59e0b";
-        root._spCollarColor = root.streamPetCfg.collar_color || "#ef4444";
+        root._spBodyColor = root.streamPetCfg.pet_body_color || "#d9822b";
+        root._spEarColor = root.streamPetCfg.pet_ear_color || "#d9822b";
+        root._spCollarColor = root.streamPetCfg.collar_color || "#e5484d";
         root._spBubbleBgColor = root.streamPetCfg.bubble_bg_color || "#ffffff";
         root._saveStreamPet();
     }
@@ -2582,7 +2577,7 @@ Item {
                 Layout.fillWidth: true
                 implicitHeight: root.titleBarH
                 visible: typeof winApi !== "undefined" && winApi !== null
-                radius: 14
+                radius: 12
                 color: cardBase
                 border.width: 1
                 border.color: cardEdge
@@ -2603,7 +2598,7 @@ Item {
                         text: root.layoutsOnly ? root.loc("ui.nav_layouts") : "Віджети"
                         color: ink
                         font.pixelSize: 14
-                        font.bold: true
+                        font.weight: Font.Medium
                         Layout.fillWidth: true
                         elide: Text.ElideRight
                         verticalAlignment: Text.AlignVCenter
@@ -2614,18 +2609,18 @@ Item {
                         id: b
                         signal clicked()
                         property string glyph: "?"
-                        property color bgRest: "#1c2434"
-                        property color bgHover: "#263246"
-                        property color bgPress: "#303a50"
+                        property color bgRest: "#19191b"
+                        property color bgHover: "#232325"
+                        property color bgPress: "#3a3a3d"
                         property color fg: root.ink
                         property color bor: root.cardEdge
-                        property color borHover: "#3b4458"
+                        property color borHover: "#2a2a2c"
                         property bool danger: false
                         implicitWidth: 34
                         implicitHeight: 28
                         radius: 8
                         border.width: 1
-                        color: ma.pressed ? (danger ? "#7f1d1d" : bgPress) : (ma.containsMouse ? (danger ? "#991b1b" : bgHover) : bgRest)
+                        color: ma.pressed ? (danger ? "#4a2527" : bgPress) : (ma.containsMouse ? (danger ? "#4a4a4d" : bgHover) : bgRest)
                         border.color: ma.containsMouse ? borHover : bor
                         Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                         Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
@@ -2635,7 +2630,7 @@ Item {
                             text: b.glyph
                             color: b.fg
                             font.pixelSize: 14
-                            font.weight: Font.DemiBold
+                            font.weight: Font.Medium
                         }
 
                         MouseArea {
@@ -2701,9 +2696,10 @@ Item {
             }
 
             Rectangle {
+                id: galleryCard
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                radius: 14
+                radius: 12
                 color: cardBase
                 border.width: 1
                 border.color: cardEdge
@@ -2726,7 +2722,7 @@ Item {
                                 text: root.loc("widgets.gallery.title")
                                 color: ink
                                 font.pixelSize: 26
-                                font.bold: true
+                                font.weight: Font.Medium
                             }
                             Text {
                                 Layout.fillWidth: true
@@ -2747,8 +2743,8 @@ Item {
                             leftPadding: 32
                             onTextChanged: root.gallerySearch = text
                             background: Rectangle {
-                                radius: 8; color: "#0b0f17"; border.width: 1
-                                border.color: gallerySearchField.activeFocus ? "#7c3aed" : (gallerySearchField.hovered ? "#4c1d95" : cardEdge)
+                                radius: 8; color: "#19191b"; border.width: 1
+                                border.color: gallerySearchField.activeFocus ? "#85858b" : (gallerySearchField.hovered ? "#3a3a3d" : cardEdge)
                                 Behavior on border.color { ColorAnimation { duration: 180; easing.type: Easing.OutCubic } }
                                 Text { x: 10; anchors.verticalCenter: parent.verticalCenter; text: "⌕"; color: muted; font.pixelSize: 15 }
                             }
@@ -2768,83 +2764,36 @@ Item {
                         }
                         Rectangle {
                             id: createWidgetButton
-                            implicitWidth: 180; implicitHeight: 38; radius: 10
+                            implicitWidth: 160; implicitHeight: 36; radius: 6
                             property bool hovered: createWidgetMa.containsMouse
-                            transformOrigin: Item.Center
-                            scale: createWidgetMa.pressed ? 0.98 : (hovered ? 1.018 : 1.0)
+                            color: createWidgetMa.pressed ? "#b8681f" : "#d9822b"
                             border.width: 1
-                            border.color: hovered ? "#c4b5fd" : "transparent"
-                            gradient: Gradient {
-                                orientation: Gradient.Horizontal
-                                GradientStop { position: 0.0; color: createWidgetMa.pressed ? "#9333ea" : (createWidgetButton.hovered ? "#b76cff" : "#a855f7") }
-                                GradientStop { position: 0.55; color: createWidgetMa.pressed ? "#4f46e5" : (createWidgetButton.hovered ? "#7375ff" : "#6366f1") }
-                                GradientStop { position: 1.0; color: createWidgetMa.pressed ? "#2563eb" : (createWidgetButton.hovered ? "#4f8dff" : "#3b82f6") }
-                            }
-                            Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
-                            Behavior on border.color { ColorAnimation { duration: 180; easing.type: Easing.OutCubic } }
+                            border.color: createWidgetMa.pressed ? "#8f5216" : "#b8681f"
+                            Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
+                            Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
                             RowLayout {
                                 anchors.centerIn: parent; spacing: 6
-                                Text { text: "+"; color: "white"; font.pixelSize: 18; font.bold: true }
-                                Text { text: root.loc("widgets.gallery.create"); color: "white"; font.pixelSize: 13; font.bold: true }
+                                Text { text: "+"; color: "#1a1208"; font.pixelSize: 15; font.weight: Font.Medium }
+                                Text { text: root.loc("widgets.gallery.create"); color: "#1a1208"; font.pixelSize: 13; font.weight: Font.Medium }
                             }
                             MouseArea { id: createWidgetMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.openCreateModal() }
                         }
                     }
 
-                    // ---- Stats row: three compact cards + simple promo ----
+                    // ---- Counts summary: one line, figures in mono ----
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 8
-                        // Total
-                        Rectangle {
-                            Layout.fillWidth: false; Layout.preferredWidth: 200; implicitHeight: 64; radius: 9
-                            color: "#0E1521"; border.width: 1; border.color: "#1f2940"
-                            RowLayout { anchors.fill: parent; anchors.margins: 12; spacing: 10
-                                Text { text: "◈"; color: "#8b7cf6"; font.pixelSize: 18 }
-                                ColumnLayout { spacing: 1
-                                    Text { text: String(root.galleryCount("all")); color: "#eef2f7"; font.pixelSize: 20; font.bold: true }
-                                    Text { text: root.loc("widgets.gallery.total"); color: "#8b95a5"; font.pixelSize: 11 }
-                                }
-                            }
+                        Text {
+                            text: root.loc("widgets.gallery.total") + " " + root.galleryCount("all")
+                                + "  ·  " + root.loc("widgets.gallery.active") + " " + root.galleryActiveCount()
+                                + "  ·  " + root.loc("widgets.gallery.disabled") + " " + root.galleryDisabledCount()
+                            color: root.ink
+                            font.family: ConnTheme.monoFont
+                            font.pixelSize: 13
+                            font.weight: Font.Normal
                         }
-                        // Active
-                        Rectangle {
-                            Layout.fillWidth: false; Layout.preferredWidth: 200; implicitHeight: 64; radius: 9
-                            color: "#0E1521"; border.width: 1; border.color: "#1f2940"
-                            RowLayout { anchors.fill: parent; anchors.margins: 12; spacing: 8
-                                Rectangle { implicitWidth: 8; implicitHeight: 8; radius: 4; color: "#22c55e" }
-                                ColumnLayout { spacing: 1
-                                    Text { text: String(root.galleryActiveCount()); color: "#eef2f7"; font.pixelSize: 20; font.bold: true }
-                                    Text { text: root.loc("widgets.gallery.active"); color: "#8b95a5"; font.pixelSize: 11 }
-                                }
-                            }
-                        }
-                        // Disabled
-                        Rectangle {
-                            Layout.fillWidth: false; Layout.preferredWidth: 200; implicitHeight: 64; radius: 9
-                            color: "#0E1521"; border.width: 1; border.color: "#1f2940"
-                            RowLayout { anchors.fill: parent; anchors.margins: 12; spacing: 8
-                                Rectangle { implicitWidth: 8; implicitHeight: 8; radius: 4; color: "#64748b" }
-                                ColumnLayout { spacing: 1
-                                    Text { text: String(root.galleryDisabledCount()); color: "#eef2f7"; font.pixelSize: 20; font.bold: true }
-                                    Text { text: root.loc("widgets.gallery.disabled"); color: "#8b95a5"; font.pixelSize: 11 }
-                                }
-                            }
-                        }
-                        // Promo: simple dark violet surface, crown + texts + arrow
-                        Rectangle {
-                            Layout.fillWidth: true; Layout.minimumWidth: 280; implicitHeight: 64; radius: 9
-                            color: "#141a33"; border.width: 1; border.color: "#2b3560"
-                            RowLayout { anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; anchors.topMargin: 8; anchors.bottomMargin: 8; spacing: 10
-                                Rectangle { implicitWidth: 3; implicitHeight: 32; radius: 2; color: "#7c5cf0" }
-                                Text { text: "♛"; color: "#8fa8ff"; font.pixelSize: 20 }
-                                ColumnLayout { spacing: 1; Layout.fillWidth: true
-                                    Text { text: root.loc("widgets.gallery.promo_title"); color: "#ffffff"; font.pixelSize: 13; font.bold: true; elide: Text.ElideRight }
-                                    Text { text: root.loc("widgets.gallery.promo_sub"); color: "#9aa7c2"; font.pixelSize: 11; elide: Text.ElideRight }
-                                }
-                                Text { text: "→"; color: "#8b95a5"; font.pixelSize: 14 }
-                            }
-                        }
+                        Item { Layout.fillWidth: true }
                     }
 
                     RowLayout {
@@ -2852,24 +2801,23 @@ Item {
                         spacing: 8
                         Repeater {
                             model: [
-                                {id: "all", label: root.loc("widgets.gallery.filter_all") + " (" + root.galleryCount("all") + ")"},
-                                {id: "tiktok", label: "♪ TikTok (" + root.galleryCount("tiktok") + ")"},
-                                {id: "twitch", label: "◈ Twitch (" + root.galleryCount("twitch") + ")"},
-                                {id: "youtube", label: "▷ YouTube (" + root.galleryCount("youtube") + ")"},
-                                {id: "kick", label: "⚡ Kick (" + root.galleryCount("kick") + ")"}
+                                {id: "all", label: root.loc("widgets.gallery.filter_all") + (root.galleryCount("all") > 0 ? " (" + root.galleryCount("all") + ")" : "")},
+                                {id: "tiktok", label: "TikTok" + (root.galleryCount("tiktok") > 0 ? " (" + root.galleryCount("tiktok") + ")" : "")},
+                                {id: "twitch", label: "Twitch" + (root.galleryCount("twitch") > 0 ? " (" + root.galleryCount("twitch") + ")" : "")},
+                                {id: "youtube", label: "YouTube" + (root.galleryCount("youtube") > 0 ? " (" + root.galleryCount("youtube") + ")" : "")},
+                                {id: "kick", label: "Kick" + (root.galleryCount("kick") > 0 ? " (" + root.galleryCount("kick") + ")" : "")}
                             ]
                             delegate: Rectangle {
                                 required property var modelData
-                                implicitHeight: 32; implicitWidth: catLbl.implicitWidth + 28; radius: 16
+                                implicitHeight: 30; implicitWidth: catLbl.implicitWidth + 24; radius: 6
                                 property bool hovered: catMa.containsMouse
-                                transformOrigin: Item.Center
-                                scale: catMa.pressed ? 0.97 : (hovered ? 1.025 : 1.0)
-                                color: catMa.pressed ? "#5b21b6" : (root.galleryCategory === modelData.id ? "#7c3aed" : (hovered ? "#1e1b4b" : "#0d1320"))
-                                border.width: 1; border.color: root.galleryCategory === modelData.id ? "#a78bfa" : (hovered ? "#6d5acb" : cardEdge)
-                                Behavior on scale { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
-                                Behavior on color { ColorAnimation { duration: 160; easing.type: Easing.OutCubic } }
-                                Behavior on border.color { ColorAnimation { duration: 160; easing.type: Easing.OutCubic } }
-                                Text { id: catLbl; anchors.centerIn: parent; text: parent.modelData.label; color: root.galleryCategory === parent.modelData.id ? "white" : inkSecondary; font.pixelSize: 12; font.bold: root.galleryCategory === parent.modelData.id }
+                                // Active filter is a surface step, not an accent fill.
+                                color: catMa.pressed ? "#2a2a2c" : (root.galleryCategory === modelData.id ? "#2a2a2c" : (hovered ? "#19191b" : "transparent"))
+                                border.width: 1
+                                border.color: root.galleryCategory === modelData.id ? "#4a4a4d" : (hovered ? "#3a3a3d" : cardEdge)
+                                Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
+                                Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
+                                Text { id: catLbl; anchors.centerIn: parent; text: parent.modelData.label; color: root.galleryCategory === parent.modelData.id ? "#ededed" : (hovered ? "#ededed" : inkSecondary); font.pixelSize: 12; font.weight: root.galleryCategory === parent.modelData.id ? Font.Medium : Font.Normal }
                                 MouseArea { id: catMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.galleryCategory = parent.modelData.id }
                             }
                         }
@@ -2895,7 +2843,7 @@ Item {
                             Layout.preferredWidth: 76
                             Layout.preferredHeight: 38
                             radius: 9
-                            color: "#0d1320"
+                            color: "#141415"
                             border.width: 1
                             border.color: cardEdge
                             RowLayout {
@@ -2906,9 +2854,9 @@ Item {
                                     Layout.fillWidth: true
                                     Layout.fillHeight: true
                                     radius: 6
-                                    color: root.galleryViewMode === "grid" ? "#1e1b4b" : "transparent"
+                                    color: root.galleryViewMode === "grid" ? "#232325" : "transparent"
                                     border.width: 1
-                                    border.color: root.galleryViewMode === "grid" ? "#7c3aed" : "transparent"
+                                    border.color: root.galleryViewMode === "grid" ? "#4a4a4d" : "transparent"
                                     Behavior on color { ColorAnimation { duration: 130 } }
                                     Image {
                                         anchors.centerIn: parent
@@ -2931,9 +2879,9 @@ Item {
                                     Layout.fillWidth: true
                                     Layout.fillHeight: true
                                     radius: 6
-                                    color: root.galleryViewMode === "list" ? "#1e1b4b" : "transparent"
+                                    color: root.galleryViewMode === "list" ? "#232325" : "transparent"
                                     border.width: 1
-                                    border.color: root.galleryViewMode === "list" ? "#7c3aed" : "transparent"
+                                    border.color: root.galleryViewMode === "list" ? "#4a4a4d" : "transparent"
                                     Behavior on color { ColorAnimation { duration: 130 } }
                                     Column {
                                         anchors.centerIn: parent
@@ -2942,7 +2890,7 @@ Item {
                                             model: 3
                                             delegate: Rectangle {
                                                 width: 14; height: 2; radius: 1
-                                                color: root.galleryViewMode === "list" ? "#e8eaed" : "#8b95a5"
+                                                color: root.galleryViewMode === "list" ? "#ededed" : "#85858b"
                                                 Behavior on color { ColorAnimation { duration: 130 } }
                                             }
                                         }
@@ -3015,10 +2963,10 @@ Item {
                                         title: ((instance && instance.name) || (wtype && (wtype.name || wtype.type_id))) || ""
                                         description: (wtype && wtype.description) || ""
                                         iconSource: Qt.resolvedUrl("../assets/" + ((wtype && wtype.icon_svg) || "icons/web_multichat.svg"))
-                                        accentColor: (wtype && wtype.accent) || "#8b5cf6"
+                                        accentColor: (wtype && wtype.accent) || "#4a4a4d"
                                         statusText: cardOn ? root.loc("widgets.gallery.enabled") : root.loc("widgets.gallery.disabled")
-                                        statusColor: cardOn ? "#22c55e" : muted
-                                        statusDotColor: cardOn ? "#22c55e" : "#6b7280"
+                                        statusColor: cardOn ? "#4cc38a" : muted
+                                        statusDotColor: cardOn ? "#4cc38a" : "#85858b"
                                         url: galleryCardUrl()
                                         previewBadgeText: (root.galleryPlatforms(wtype).join(" · ") || "all")
                                         previewBadgeColor: platBadgeColor()
@@ -3030,7 +2978,6 @@ Item {
                                         toggleTipText: root.loc("widgets.gallery.toggle")
                                         clickEnabled: true
                                         openIconOnly: true
-                                        accentFlow: true
                                         descriptionMinHeight: 34
                                         onCopyClicked: {
                                             var iid = gcard.ensureInstId();
@@ -3062,8 +3009,8 @@ Item {
                                         function platBadgeColor() {
                                             var plats = root.galleryPlatforms(wtype);
                                             var first = (plats && plats.length) ? plats[0] : "all";
-                                            var m = {tiktok: "#67e8f9", twitch: "#a970ff", youtube: "#f87171", kick: "#6ee7a0"};
-                                            return m[first] || "#8b95a5";
+                                            var m = {tiktok: "#85858b", twitch: "#a1a1a6", youtube: "#e08585", kick: "#a1a1a6"};
+                                            return m[first] || "#85858b";
                                         }
                                         function selectPreviewSpec() {
                                             var t = (wtype && wtype.type_id) || "";
@@ -3101,18 +3048,18 @@ Item {
                                                     {icon: "web_crown", label: "void", user: "9 днів", time: "#3"}]};
                                             case "chat":
                                                 return {kind: "chat", rows: [
-                                                    {platform: "twitch", html: "<b><font color=\"#a970ff\">luna</font></b> <font color=\"#c3cddc\">Крутий стрім!</font>"},
-                                                    {platform: "youtube", html: "<b><font color=\"#f87171\">darkness</font></b> <font color=\"#c3cddc\">Всім привіт!</font>"},
-                                                    {platform: "tiktok", html: "<b><font color=\"#67e8f9\">sakura</font></b> <font color=\"#c3cddc\">love it!</font>"}]};
+                                                    {platform: "twitch", html: "<b><font color=\"#a1a1a6\">luna</font></b> <font color=\"#a1a1a6\">Крутий стрім!</font>"},
+                                                    {platform: "youtube", html: "<b><font color=\"#e08585\">darkness</font></b> <font color=\"#a1a1a6\">Всім привіт!</font>"},
+                                                    {platform: "tiktok", html: "<b><font color=\"#85858b\">sakura</font></b> <font color=\"#a1a1a6\">love it!</font>"}]};
                                             case "online":
                                                 return {kind: "stats", cols: [
-                                                    {value: "01:24", label: "Онлайн", frac: 0.85, color: "#22d3ee"},
-                                                    {value: "1 247", label: "Глядачі", frac: 0.6, color: "#8b5cf6"},
-                                                    {value: "892", label: "Підписники", frac: 0.4, color: "#10b981"}]};
+                                                    {value: "01:24", label: "Онлайн", frac: 0.85, color: "#85858b"},
+                                                    {value: "1 247", label: "Глядачі", frac: 0.6, color: "#85858b"},
+                                                    {value: "892", label: "Підписники", frac: 0.4, color: "#4a4a4d"}]};
                                             case "stream_goal":
                                                 return {kind: "stats", cols: [
-                                                    {value: "6 800", label: "Зібрано", frac: 0.68, color: "#34d399"},
-                                                    {value: "10 000", label: "Ціль", frac: 1.0, color: "#3a4356"}]};
+                                                    {value: "6 800", label: "Зібрано", frac: 0.68, color: "#4cc38a"},
+                                                    {value: "10 000", label: "Ціль", frac: 1.0, color: "#3a3a3d"}]};
                                             case "battle_royale":
                                                 return {kind: "battle"};
                                             case "battle":
@@ -3235,8 +3182,8 @@ Item {
                                 visible: false
                                 width: 202
                                 height: menuCol.implicitHeight + 12
-                                radius: 10; color: "#0d1320"
-                                border.width: 1; border.color: "#2b3b55"
+                                radius: 10; color: "#141415"
+                                border.width: 1; border.color: "#3a3a3d"
                                 z: 50
                                 function open() {
                                     var p = gcard.menuButton.mapToItem(gcard, 0, 0);
@@ -3253,7 +3200,7 @@ Item {
                                                 spacing: 2
                                                 Rectangle {
                                                     Layout.fillWidth: true; implicitHeight: 34; radius: 8
-                                                    color: dupMa.pressed ? "#253d62" : (dupMa.containsMouse ? "#1d2f4d" : "transparent")
+                                                    color: dupMa.pressed ? "#3a3a3d" : (dupMa.containsMouse ? "#2a2a2c" : "transparent")
                                                     Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
                                                     RowLayout {
                                                         anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 10
@@ -3278,13 +3225,13 @@ Item {
                                                     // Fallback widgets have nothing stored to delete yet.
                                                     visible: gcard.instance && gcard.instance.id
                                                     Layout.fillWidth: true; implicitHeight: 34; radius: 8
-                                                    color: delMa.pressed ? "#541515" : (delMa.containsMouse ? "#3b1111" : "transparent")
+                                                    color: delMa.pressed ? "#2a2a2c" : (delMa.containsMouse ? "#232325" : "transparent")
                                                     Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
                                                     RowLayout {
                                                         anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 10
                                                         spacing: 8
                                                         Image { source: Qt.resolvedUrl("../assets/icons/web_trash.svg"); Layout.preferredWidth: 14; Layout.preferredHeight: 14; Layout.alignment: Qt.AlignVCenter }
-                                                        Text { text: gcard.delText; color: "#ef4444"; font.pixelSize: 12; Layout.fillWidth: true }
+                                                        Text { text: gcard.delText; color: "#e5484d"; font.pixelSize: 12; Layout.fillWidth: true }
                                                     }
                                                     MouseArea {
                                                         id: delMa
@@ -3313,12 +3260,12 @@ Item {
                              Layout.minimumWidth: 250
                              Layout.fillHeight: true
                              implicitHeight: 300
-                             radius: 14
+                             radius: 12
                              property bool hovered: createNewMa.containsMouse
                              transformOrigin: Item.Center
-                             color: hovered ? "#101827" : "transparent"
+                             color: hovered ? "#19191b" : "transparent"
                              border.width: 1
-                             border.color: hovered ? "#7c3aed" : "#334155"
+                             border.color: hovered ? "#4a4a4d" : "#2a2a2c"
                              Behavior on color { ColorAnimation { duration: 180; easing.type: Easing.OutCubic } }
                              Behavior on border.color { ColorAnimation { duration: 180; easing.type: Easing.OutCubic } }
                             ColumnLayout {
@@ -3331,7 +3278,7 @@ Item {
                                     Layout.preferredWidth: 26
                                     Layout.preferredHeight: 26
                                 }
-                                Text { Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter; text: root.loc("widgets.gallery.create_new"); color: ink; font.pixelSize: 12; font.bold: true; wrapMode: Text.Wrap; Layout.fillWidth: true }
+                                Text { Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter; text: root.loc("widgets.gallery.create_new"); color: ink; font.pixelSize: 12; font.weight: Font.Medium; wrapMode: Text.Wrap; Layout.fillWidth: true }
                                 Text { Layout.alignment: Qt.AlignHCenter; horizontalAlignment: Text.AlignHCenter; text: root.loc("widgets.gallery.create_new_sub"); color: muted; font.pixelSize: 10; wrapMode: Text.Wrap; Layout.fillWidth: true }
                             }
                              MouseArea { id: createNewMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.openCreateModal() }
@@ -3381,10 +3328,10 @@ Item {
                                     title: ((instance && instance.name) || (wtype && (wtype.name || wtype.type_id))) || ""
                                     description: (wtype && wtype.description) || ""
                                     iconSource: Qt.resolvedUrl("../assets/" + ((wtype && wtype.icon_svg) || "icons/web_multichat.svg"))
-                                    accentColor: (wtype && wtype.accent) || "#8b5cf6"
+                                    accentColor: (wtype && wtype.accent) || "#4a4a4d"
                                     statusText: cardOn ? root.loc("widgets.gallery.enabled") : root.loc("widgets.gallery.disabled")
-                                    statusColor: cardOn ? "#22c55e" : muted
-                                    statusDotColor: cardOn ? "#22c55e" : "#6b7280"
+                                    statusColor: cardOn ? "#4cc38a" : muted
+                                    statusDotColor: cardOn ? "#4cc38a" : "#85858b"
                                     platformBadgeText: (root.galleryPlatforms(wtype).join(" · ") || "all")
                                     platformBadgeColor: platBadgeColor()
                                     copyButtonText: _copied ? root.loc("widgets.gallery.copied") : root.loc("widgets.gallery.copy_url")
@@ -3419,8 +3366,8 @@ Item {
                                     function platBadgeColor() {
                                         var plats = root.galleryPlatforms(wtype);
                                         var first = (plats && plats.length) ? plats[0] : "all";
-                                        var m = {tiktok: "#67e8f9", twitch: "#a970ff", youtube: "#f87171", kick: "#6ee7a0"};
-                                        return m[first] || "#8b95a5";
+                                        var m = {tiktok: "#85858b", twitch: "#a1a1a6", youtube: "#e08585", kick: "#a1a1a6"};
+                                        return m[first] || "#85858b";
                                     }
                                     function instId() {
                                         if (instance && instance.id) return instance.id;
@@ -3466,8 +3413,8 @@ Item {
                                         visible: false
                                         width: 202
                                         height: rowMenuCol.implicitHeight + 12
-                                        radius: 10; color: "#0d1320"
-                                        border.width: 1; border.color: "#2b3b55"
+                                        radius: 10; color: "#141415"
+                                        border.width: 1; border.color: "#3a3a3d"
                                         z: 50
                                         function open() {
                                             var p = grow.menuButton.mapToItem(grow, 0, 0);
@@ -3484,7 +3431,7 @@ Item {
                                             spacing: 2
                                             Rectangle {
                                                 Layout.fillWidth: true; implicitHeight: 34; radius: 8
-                                                color: dupMa.pressed ? "#253d62" : (dupMa.containsMouse ? "#1d2f4d" : "transparent")
+                                                color: dupMa.pressed ? "#3a3a3d" : (dupMa.containsMouse ? "#2a2a2c" : "transparent")
                                                 Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
                                                 RowLayout {
                                                     anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 10
@@ -3509,13 +3456,13 @@ Item {
                                                 // Fallback widgets have nothing stored to delete yet.
                                                 visible: grow.instance && grow.instance.id
                                                 Layout.fillWidth: true; implicitHeight: 34; radius: 8
-                                                color: delMa.pressed ? "#541515" : (delMa.containsMouse ? "#3b1111" : "transparent")
+                                                color: delMa.pressed ? "#2a2a2c" : (delMa.containsMouse ? "#232325" : "transparent")
                                                 Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
                                                 RowLayout {
                                                     anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 10
                                                     spacing: 8
                                                     Image { source: Qt.resolvedUrl("../assets/icons/web_trash.svg"); Layout.preferredWidth: 14; Layout.preferredHeight: 14; Layout.alignment: Qt.AlignVCenter }
-                                                    Text { text: grow.delText; color: "#ef4444"; font.pixelSize: 12; Layout.fillWidth: true }
+                                                    Text { text: grow.delText; color: "#e5484d"; font.pixelSize: 12; Layout.fillWidth: true }
                                                 }
                                                 MouseArea {
                                                     id: delMa
@@ -3542,11 +3489,11 @@ Item {
                             Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 64
-                                radius: 14
+                                radius: 12
                                 property bool hovered: createNewRowMa.containsMouse
-                                color: hovered ? "#101827" : "transparent"
+                                color: hovered ? "#19191b" : "transparent"
                                 border.width: 1
-                                border.color: hovered ? "#7c3aed" : "#334155"
+                                border.color: hovered ? "#4a4a4d" : "#2a2a2c"
                                 Behavior on color { ColorAnimation { duration: 180; easing.type: Easing.OutCubic } }
                                 Behavior on border.color { ColorAnimation { duration: 180; easing.type: Easing.OutCubic } }
                                 RowLayout {
@@ -3564,7 +3511,7 @@ Item {
                                         Layout.fillWidth: true
                                         Layout.alignment: Qt.AlignVCenter
                                         spacing: 2
-                                        Text { text: root.loc("widgets.gallery.create_new"); color: ink; font.pixelSize: 13; font.bold: true; elide: Text.ElideRight; Layout.fillWidth: true }
+                                        Text { text: root.loc("widgets.gallery.create_new"); color: ink; font.pixelSize: 13; font.weight: Font.Medium; elide: Text.ElideRight; Layout.fillWidth: true }
                                         Text { text: root.loc("widgets.gallery.create_new_sub"); color: muted; font.pixelSize: 11; elide: Text.ElideRight; Layout.fillWidth: true }
                                     }
                                 }
@@ -3573,23 +3520,26 @@ Item {
                         }
                     }
 
+                    }
+
+                    // Empty hint floats over the middle of the gallery area.
                     Text {
-                        Layout.fillWidth: true
                         visible: root.galleryFilteredTypes().length === 0
+                        anchors.centerIn: parent
+                        width: parent.width - 40
                         text: (root.widgetInstanceList || []).length === 0
                             ? root.loc("widgets.gallery.no_widgets_yet")
                             : root.loc("widgets.gallery.empty")
-                        color: muted; font.pixelSize: 12
+                        color: muted
+                        font.pixelSize: 12
                         horizontalAlignment: Text.AlignHCenter
-                    }
-
                     }
             }
 
             Item {
                 id: layoutBrowserCard
                 Layout.fillWidth: true
-                Layout.alignment: Qt.AlignTop
+                Layout.fillHeight: true
                 implicitHeight: layoutBrowserColumn.implicitHeight
                 visible: root.layoutsOnly && root.layoutViewMode === "list"
 
@@ -3605,10 +3555,10 @@ Item {
                         Rectangle {
                             Layout.preferredWidth: 50
                             Layout.preferredHeight: 50
-                            radius: 13
-                            color: "#21104f"
+                            radius: 12
+                            color: "#2a2a2c"
                             border.width: 1
-                            border.color: "#5b35b6"
+                            border.color: "#85858b"
                             Image {
                                 anchors.centerIn: parent
                                 width: 28
@@ -3627,7 +3577,7 @@ Item {
                                 text: root.loc("ui.nav_layouts")
                                 color: ink
                                 font.pixelSize: 25
-                                font.bold: true
+                                font.weight: Font.Medium
                             }
                             Text {
                                 Layout.fillWidth: true
@@ -3660,7 +3610,7 @@ Item {
                             Layout.minimumWidth: 140
                             Layout.preferredHeight: 58
                             radius: 10
-                            color: "#101827"
+                            color: "#19191b"
                             border.width: 1
                             border.color: cardEdge
                             RowLayout {
@@ -3671,13 +3621,13 @@ Item {
                                     Layout.preferredWidth: 32
                                     Layout.preferredHeight: 32
                                     radius: 9
-                                    color: "#24104f"
+                                    color: "#2a2a2c"
                                     Image { anchors.centerIn: parent; width: 18; height: 18; source: Qt.resolvedUrl("../assets/icons/web_layout.svg") }
                                 }
                                 ColumnLayout {
                                     Layout.fillWidth: true
                                     spacing: 0
-                                    Text { text: root.layoutDocList.length; color: ink; font.pixelSize: 16; font.bold: true }
+                                    Text { text: root.layoutDocList.length; color: ink; font.pixelSize: 16; font.weight: Font.Medium }
                                     Text { text: root.loc("widgets.layouts.stat_layouts"); color: muted; font.pixelSize: 10 }
                                 }
                             }
@@ -3688,7 +3638,7 @@ Item {
                             Layout.minimumWidth: 140
                             Layout.preferredHeight: 58
                             radius: 10
-                            color: "#101827"
+                            color: "#19191b"
                             border.width: 1
                             border.color: cardEdge
                             RowLayout {
@@ -3699,13 +3649,13 @@ Item {
                                     Layout.preferredWidth: 32
                                     Layout.preferredHeight: 32
                                     radius: 9
-                                    color: "#0b3048"
+                                    color: "#2a2a2c"
                                     Image { anchors.centerIn: parent; width: 18; height: 18; source: Qt.resolvedUrl("../assets/icons/web_layers.svg") }
                                 }
                                 ColumnLayout {
                                     Layout.fillWidth: true
                                     spacing: 0
-                                    Text { text: root.layoutWidgetTotal(); color: ink; font.pixelSize: 16; font.bold: true }
+                                    Text { text: root.layoutWidgetTotal(); color: ink; font.pixelSize: 16; font.weight: Font.Medium }
                                     Text { text: root.loc("widgets.layouts.stat_widgets"); color: muted; font.pixelSize: 10 }
                                 }
                             }
@@ -3716,7 +3666,7 @@ Item {
                             Layout.minimumWidth: 140
                             Layout.preferredHeight: 58
                             radius: 10
-                            color: "#101827"
+                            color: "#19191b"
                             border.width: 1
                             border.color: cardEdge
                             RowLayout {
@@ -3727,13 +3677,13 @@ Item {
                                     Layout.preferredWidth: 32
                                     Layout.preferredHeight: 32
                                     radius: 9
-                                    color: "#10352f"
-                                    Rectangle { anchors.centerIn: parent; width: 12; height: 12; radius: 6; color: "#34d399" }
+                                    color: "#232325"
+                                    Rectangle { anchors.centerIn: parent; width: 12; height: 12; radius: 6; color: "#4cc38a" }
                                 }
                                 ColumnLayout {
                                     Layout.fillWidth: true
                                     spacing: 0
-                                    Text { text: root.layoutActiveTotal(); color: ink; font.pixelSize: 16; font.bold: true }
+                                    Text { text: root.layoutActiveTotal(); color: ink; font.pixelSize: 16; font.weight: Font.Medium }
                                     Text { text: root.loc("widgets.layouts.stat_active"); color: muted; font.pixelSize: 10 }
                                 }
                             }
@@ -3743,16 +3693,21 @@ Item {
                     Item {
                         id: layoutGridHost
                         Layout.fillWidth: true
+                        Layout.fillHeight: true
                         Layout.minimumWidth: 0
-                        Layout.preferredWidth: layoutBrowserColumn.width
-                        Layout.alignment: Qt.AlignTop
-                        implicitHeight: layoutBrowserGrid.implicitHeight
-                        Layout.preferredHeight: implicitHeight
                         visible: (root.layoutDocList || []).length > 0
 
                         Grid {
                             id: layoutBrowserGrid
                             width: layoutGridHost.width
+                            height: layoutGridHost.height
+                            property int rows: Math.ceil(((root.layoutDocList || []).length + 1) / columns)
+                            // Cards hug their content: a card stretched to the full page
+                            // height leaves an empty middle below the preview.
+                            property real cardHeight: Math.min(
+                                480,
+                                Math.max(386, Math.floor((layoutGridHost.height - (rows - 1) * rowSpacing) / rows))
+                            )
                             columns: {
                                 var availableWidth = Math.max(0, width);
                                 if (availableWidth >= 1500) return 4;
@@ -3776,15 +3731,15 @@ Item {
                                 property bool isCreateCard: !!(modelData && modelData.__create)
                                 property bool hovered: layoutCardHover.hovered
                                 width: layoutBrowserGrid.cardWidth
-                                height: 386
+                                height: layoutBrowserGrid.cardHeight
                                 radius: 12
                                 color: isCreateCard
-                                    ? (hovered ? "#111b2e" : "#0c1422")
-                                    : (hovered ? "#121c2e" : "#0f1726")
+                                    ? (hovered ? "#232325" : "#19191b")
+                                    : (hovered ? "#232325" : "#232325")
                                 border.width: 1
                                 border.color: isCreateCard
-                                    ? (hovered ? "#7451c7" : "#33445f")
-                                    : (hovered ? "#7451c7" : "#26344b")
+                                    ? (hovered ? "#85858b" : "#3a3a3d")
+                                    : (hovered ? "#85858b" : "#3a3a3d")
                                 Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                                 Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
 
@@ -3804,9 +3759,9 @@ Item {
                                             Layout.preferredWidth: 38
                                             Layout.preferredHeight: 38
                                             radius: 10
-                                            color: hovered ? "#3d1c93" : "#2b146d"
+                                            color: hovered ? "#4a4a4d" : "#3a3a3d"
                                             border.width: 1
-                                            border.color: hovered ? "#a78bfa" : "#6336c5"
+                                            border.color: hovered ? "#4a4a4d" : "#85858b"
                                             Image { anchors.centerIn: parent; width: 21; height: 21; source: Qt.resolvedUrl("../assets/icons/web_layout.svg") }
                                         }
 
@@ -3818,13 +3773,13 @@ Item {
                                                 text: layoutModel.name || root.loc("widgets.layouts.untitled")
                                                 color: ink
                                                 font.pixelSize: 15
-                                                font.bold: true
+                                                font.weight: Font.Medium
                                                 elide: Text.ElideRight
                                             }
                                             RowLayout {
                                                 visible: layoutModel.id === root.activeLayoutId
                                                 spacing: 5
-                                                Rectangle { width: 7; height: 7; radius: 4; color: "#34d399" }
+                                                Rectangle { width: 7; height: 7; radius: 4; color: "#4cc38a" }
                                                 Text { text: root.loc("widgets.layouts.active_status"); color: "#5eead4"; font.pixelSize: 10 }
                                             }
                                         }
@@ -3845,9 +3800,9 @@ Item {
                                             }
                                             background: Rectangle {
                                                 radius: 8
-                                                color: parent.hovered ? "#1e2b42" : "#121d30"
+                                                color: parent.hovered ? "#2a2a2c" : "#232325"
                                                 border.width: 1
-                                                border.color: parent.hovered ? "#52617a" : "#26344b"
+                                                border.color: parent.hovered ? "#4a4a4d" : "#3a3a3d"
                                             }
                                         }
 
@@ -3882,9 +3837,9 @@ Item {
                                         Rectangle {
                                             anchors.fill: parent
                                             radius: 12
-                                            color: "#080d18"
+                                            color: "#19191b"
                                             border.width: 1
-                                            border.color: hovered ? "#344c70" : "#1c2b41"
+                                            border.color: hovered ? "#4a4a4d" : "#2a2a2c"
                                         }
 
                                         Item {
@@ -3900,13 +3855,10 @@ Item {
                                             Rectangle {
                                                 anchors.fill: parent
                                                 radius: 8
-                                                color: "#0c1322"
+                                                color: "#19191b"
                                                 border.width: 1
-                                                border.color: hovered ? "#5b4a9a" : "#26344b"
-                                                gradient: Gradient {
-                                                    GradientStop { position: 0.0; color: "#111a2d" }
-                                                    GradientStop { position: 1.0; color: "#090f1c" }
-                                                }
+                                                border.color: hovered ? "#4a4a4d" : "#3a3a3d"
+
                                             }
 
                                             Repeater {
@@ -3919,20 +3871,40 @@ Item {
                                                     width: Math.max(16, Number(modelData.width || 320) * layoutPreviewCanvas.previewScale)
                                                     height: Math.max(12, Number(modelData.height || 180) * layoutPreviewCanvas.previewScale)
                                                     radius: 4
-                                                    color: "#111827cc"
+                                                    color: "#141415cc"
                                                     border.width: 1
                                                     border.color: root.layoutPreviewAccent(index)
                                                     z: modelData.z_index !== undefined ? Number(modelData.z_index) : index
                                                     clip: true
+                                                    // A tile caption is drawn only when it is
+                                                    // legible and not covered by a higher tile:
+                                                    // overlapping scenes get one readable label.
+                                                    function isTop() {
+                                                        var arr = layoutModel.widgets || []
+                                                        var myz = modelData.z_index !== undefined ? Number(modelData.z_index) : index
+                                                        var ax = Number(modelData.x || 0), ay = Number(modelData.y || 0)
+                                                        var aw = Number(modelData.width || 320), ah = Number(modelData.height || 180)
+                                                        for (var i = 0; i < arr.length; i++) {
+                                                            if (i === index) continue
+                                                            var w = arr[i]
+                                                            var zx = w.z_index !== undefined ? Number(w.z_index) : i
+                                                            if (zx <= myz) continue
+                                                            var bx = Number(w.x || 0), by = Number(w.y || 0)
+                                                            var bw = Number(w.width || 320), bh = Number(w.height || 180)
+                                                            if (bx < ax + aw && bx + bw > ax && by < ay + ah && by + bh > ay)
+                                                                return false
+                                                        }
+                                                        return true
+                                                    }
                                                     Text {
                                                         anchors.fill: parent
                                                         anchors.margins: 4
                                                         text: root.layoutPreviewLabel(modelData.type)
-                                                        color: "#dbeafe"
+                                                        color: "#ededed"
                                                         font.pixelSize: Math.max(7, Math.min(11, parent.height * 0.18))
                                                         elide: Text.ElideRight
                                                         verticalAlignment: Text.AlignVCenter
-                                                        visible: parent.width > 40 && parent.height > 18
+                                                        visible: parent.width > 60 && parent.height > 22 && parent.isTop()
                                                     }
                                                 }
                                             }
@@ -3946,9 +3918,9 @@ Item {
                                             Layout.fillWidth: true
                                             Layout.preferredHeight: 30
                                             radius: 7
-                                            color: "#111c2e"
+                                            color: "#232325"
                                             border.width: 1
-                                            border.color: "#1f3048"
+                                            border.color: "#2a2a2c"
                                             RowLayout {
                                                 anchors.fill: parent
                                                 anchors.leftMargin: 8
@@ -3962,9 +3934,9 @@ Item {
                                             Layout.fillWidth: true
                                             Layout.preferredHeight: 30
                                             radius: 7
-                                            color: "#111c2e"
+                                            color: "#232325"
                                             border.width: 1
-                                            border.color: "#1f3048"
+                                            border.color: "#2a2a2c"
                                             RowLayout {
                                                 anchors.fill: parent
                                                 anchors.leftMargin: 8
@@ -3980,9 +3952,9 @@ Item {
                                         Layout.fillWidth: true
                                         Layout.preferredHeight: 31
                                         radius: 7
-                                        color: "#0c1423"
+                                        color: "#19191b"
                                         border.width: 1
-                                        border.color: "#1e2d44"
+                                        border.color: "#2a2a2c"
                                         RowLayout {
                                             anchors.fill: parent
                                             anchors.leftMargin: 8
@@ -3991,7 +3963,9 @@ Item {
                                             Image { Layout.preferredWidth: 14; Layout.preferredHeight: 14; source: Qt.resolvedUrl("../assets/icons/web_globe.svg") }
                                             Text {
                                                 Layout.fillWidth: true
-                                                text: (api && api.overlayBaseUrl) ? api.layoutOverlayUrl(layoutModel.id) : ""
+                                                text: (api && api.overlayBaseUrl)
+                                                    ? api.layoutOverlayUrl(layoutModel.id)
+                                                    : root.loc("widgets.layouts.url_none")
                                                 color: muted
                                                 font.pixelSize: 10
                                                 elide: Text.ElideRight
@@ -4035,9 +4009,9 @@ Item {
                                         Layout.preferredWidth: 56
                                         Layout.preferredHeight: 56
                                         radius: 28
-                                        color: "#1a1733"
+                                        color: "#232325"
                                         border.width: 1
-                                        border.color: "#6d4ac1"
+                                        border.color: "#85858b"
                                         Image { anchors.centerIn: parent; width: 26; height: 26; source: Qt.resolvedUrl("../assets/icons/web_plus.svg") }
                                     }
                                     Text {
@@ -4045,7 +4019,7 @@ Item {
                                         text: root.loc("widgets.layouts.create_card_title")
                                         color: ink
                                         font.pixelSize: 15
-                                        font.bold: true
+                                        font.weight: Font.Medium
                                         horizontalAlignment: Text.AlignHCenter
                                     }
                                     Text {
@@ -4083,9 +4057,9 @@ Item {
                                 Layout.preferredWidth: 58
                                 Layout.preferredHeight: 58
                                 radius: 16
-                                color: "#21104f"
+                                color: "#2a2a2c"
                                 border.width: 1
-                                border.color: "#5b35b6"
+                                border.color: "#85858b"
                                 Image { anchors.centerIn: parent; width: 29; height: 29; source: Qt.resolvedUrl("../assets/icons/web_layout.svg") }
                             }
                             Text {
@@ -4093,7 +4067,7 @@ Item {
                                 text: root.loc("widgets.layouts.empty_title")
                                 color: ink
                                 font.pixelSize: 17
-                                font.bold: true
+                                font.weight: Font.Medium
                                 horizontalAlignment: Text.AlignHCenter
                             }
                             Text {
@@ -4135,7 +4109,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 60
                         radius: 10
-                        color: "#0d1320"
+                        color: "#141415"
                         border.width: 1
                         border.color: cardEdge
 
@@ -4158,9 +4132,9 @@ Item {
                                 Layout.preferredWidth: 36
                                 Layout.preferredHeight: 36
                                 radius: 9
-                                color: "#21104f"
+                                color: "#2a2a2c"
                                 border.width: 1
-                                border.color: "#5b35b6"
+                                border.color: "#85858b"
                                 Image {
                                     anchors.centerIn: parent
                                     width: 19
@@ -4182,7 +4156,7 @@ Item {
                                 }
                                 color: ink
                                 font.pixelSize: 14
-                                font.bold: true
+                                font.weight: Font.Medium
                                 leftPadding: 8
                                 rightPadding: 8
                                 background: Rectangle {
@@ -4214,7 +4188,7 @@ Item {
                                 }
                                 Text {
                                     text: root.layoutSaveSucceeded ? root.loc("widgets.layouts.editor.saved") : root.loc("widgets.layouts.editor.unsaved")
-                                    color: root.layoutSaveSucceeded ? muted : "#fca5a5"
+                                    color: root.layoutSaveSucceeded ? muted : "#e08585"
                                     font.pixelSize: 11
                                 }
                             }
@@ -4321,7 +4295,7 @@ Item {
                             Layout.preferredWidth: 250
                             Layout.fillHeight: true
                             radius: 10
-                            color: "#0d1320"
+                            color: "#141415"
                             border.width: 1
                             border.color: cardEdge
 
@@ -4332,7 +4306,7 @@ Item {
 
                                 RowLayout {
                                     Layout.fillWidth: true
-                                    Text { text: root.loc("widgets.layouts.editor.add_widget"); color: ink; font.pixelSize: 14; font.bold: true }
+                                    Text { text: root.loc("widgets.layouts.editor.add_widget"); color: ink; font.pixelSize: 14; font.weight: Font.Medium }
                                     Item { Layout.fillWidth: true }
                                     Text { text: root.filteredLayoutWidgetTypes().length; color: muted; font.pixelSize: 11 }
                                 }
@@ -4389,9 +4363,9 @@ Item {
                                                 Layout.fillWidth: true
                                                 implicitHeight: 42
                                                 radius: 7
-                                                color: libMouseArea.pressed ? "#162033" : (libMouseArea.containsMouse ? "#1e293b" : "#111726")
+                                                color: libMouseArea.pressed ? "#232325" : (libMouseArea.containsMouse ? "#232325" : "#232325")
                                                 border.width: 1
-                                                border.color: libMouseArea.containsMouse ? "#38bdf8" : "#1e293b"
+                                                border.color: libMouseArea.containsMouse ? "#a1a1a6" : "#232325"
 
                                                 RowLayout {
                                                     anchors.fill: parent
@@ -4404,7 +4378,7 @@ Item {
                                                         Layout.preferredWidth: 28
                                                         Layout.preferredHeight: 28
                                                         radius: 6
-                                                        color: "#182235"
+                                                        color: "#2a2a2c"
                                                         Image {
                                                             anchors.centerIn: parent
                                                             width: 16
@@ -4487,7 +4461,7 @@ Item {
                                 width: canvasControlsRow.implicitWidth + 12
                                 height: 38
                                 radius: 8
-                                color: "#101722"
+                                color: "#19191b"
                                 border.width: 1
                                 border.color: cardEdge
                                 z: 200
@@ -4603,9 +4577,9 @@ Item {
 
                                 width: documentWidth * editorScale
                                 height: documentHeight * editorScale
-                                color: "#06080d"
+                                color: "#141415"
                                 border.width: 1
-                                border.color: "#334155"
+                                border.color: "#2a2a2c"
                                 clip: false
                                 focus: true
 
@@ -4841,8 +4815,8 @@ Item {
                                         // Too dense: show major lines only.
                                         var showMinor = minorPx >= 6;
                                         var majorEvery = 5;
-                                        var minorColor = "rgba(94, 234, 212, 0.13)";
-                                        var majorColor = "rgba(94, 234, 212, 0.30)";
+                                        var minorColor = "rgba(58, 58, 61, 0.16)";
+                                        var majorColor = "rgba(85, 85, 91, 0.34)";
                                         var docW = layoutCanvas.documentWidth;
                                         var docH = layoutCanvas.documentHeight;
                                         var nX = Math.floor(docW / step);
@@ -4880,7 +4854,7 @@ Item {
                                         }
                                         ctx.stroke();
                                         // Document border emphasis inside grid layer.
-                                        ctx.strokeStyle = "#334155";
+                                        ctx.strokeStyle = "#2a2a2c";
                                         ctx.strokeRect(0.5, 0.5, width - 1, height - 1);
                                     }
                                     Connections {
@@ -4950,7 +4924,7 @@ Item {
                                         if (!guides.length) return;
 
                                         ctx.save();
-                                        ctx.strokeStyle = "#14b8a6";
+                                        ctx.strokeStyle = "#85858b";
                                         ctx.lineWidth = 1.5;
                                         ctx.setLineDash([4, 4]);
                                         var s = layoutCanvas.editorScale;
@@ -5113,9 +5087,9 @@ Item {
                                         Rectangle {
                                             anchors.fill: parent
                                             radius: 4
-                                            color: layoutWidget.isSelected ? "#1e3a5f" : (widgetBodyArea.containsMouse ? "#1b283d" : "#141c2c")
+                                            color: layoutWidget.isSelected ? "#3a3a3d" : (widgetBodyArea.containsMouse ? "#2a2a2c" : "#232325")
                                             border.width: layoutWidget.isSelected ? 2 : 1
-                                            border.color: layoutWidget.isSelected ? "#5eead4" : (widgetBodyArea.containsMouse ? "#4a5d7c" : "#2d3b52")
+                                            border.color: layoutWidget.isSelected ? "#a1a1a6" : (widgetBodyArea.containsMouse ? "#4a4a4d" : "#3a3a3d")
 
                                             // Content preview inside widget
                                             ColumnLayout {
@@ -5139,9 +5113,9 @@ Item {
                                                             var info = root.widgetTypeInfo(modelData.type);
                                                             return info.label || modelData.type || "Віджет";
                                                         }
-                                                        color: layoutWidget.isSelected ? "#5eead4" : root.ink
+                                                        color: layoutWidget.isSelected ? "#a1a1a6" : root.ink
                                                         font.pixelSize: Math.max(10, Math.min(13, layoutWidget.height * 0.2))
-                                                        font.bold: true
+                                                        font.weight: Font.Medium
                                                         elide: Text.ElideRight
                                                         Layout.fillWidth: true
                                                     }
@@ -5155,7 +5129,7 @@ Item {
 
                                                 Text {
                                                     text: Math.round(layoutWidget.localW) + " × " + Math.round(layoutWidget.localH)
-                                                    color: "#64748b"
+                                                    color: "#85858b"
                                                     font.pixelSize: Math.max(9, Math.min(11, layoutWidget.height * 0.15))
                                                     visible: layoutWidget.height > 35
                                                 }
@@ -5256,7 +5230,7 @@ Item {
                             Layout.preferredWidth: 230
                             Layout.fillHeight: true
                             radius: 10
-                            color: "#0d1320"
+                            color: "#141415"
                             border.width: 1
                             border.color: cardEdge
 
@@ -5267,7 +5241,7 @@ Item {
 
                                 RowLayout {
                                     Layout.fillWidth: true
-                                    Text { text: root.loc("widgets.layouts.editor.layers"); color: ink; font.pixelSize: 14; font.bold: true }
+                                    Text { text: root.loc("widgets.layouts.editor.layers"); color: ink; font.pixelSize: 14; font.weight: Font.Medium }
                                     Item { Layout.fillWidth: true }
                                     Text { text: (root.layoutDoc.widgets || []).length; color: muted; font.pixelSize: 11 }
                                 }
@@ -5297,9 +5271,9 @@ Item {
                                         width: activeLayoutWidgets.width
                                         height: 44
                                         radius: 7
-                                        color: realIndex === root.selectedLayoutWidget ? "#134e4a" : (itemHover.hovered ? "#1b2537" : "#141c2c")
+                                        color: realIndex === root.selectedLayoutWidget ? "#232325" : (itemHover.hovered ? "#2a2a2c" : "#232325")
                                         border.width: realIndex === root.selectedLayoutWidget ? 1 : 0
-                                        border.color: "#5eead4"
+                                        border.color: "#a1a1a6"
 
                                         HoverHandler { id: itemHover }
 
@@ -5394,7 +5368,7 @@ Item {
                     Rectangle {
                         Layout.fillWidth: true
                         radius: 10
-                        color: "#0d1320"
+                        color: "#141415"
                         border.width: 1
                         border.color: cardEdge
                         implicitHeight: layoutProperties.implicitHeight + 16
@@ -5408,7 +5382,7 @@ Item {
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 6
-                                Text { text: root.loc("widgets.layouts.editor.canvas"); color: ink; font.pixelSize: 12; font.bold: true }
+                                Text { text: root.loc("widgets.layouts.editor.canvas"); color: ink; font.pixelSize: 12; font.weight: Font.Medium }
                                 StyledComboBox {
                                     Layout.preferredWidth: 240
                                     model: [root.loc("widgets.layouts.editor.preset_landscape"), root.loc("widgets.layouts.editor.preset_tiktok"), root.loc("widgets.layouts.editor.preset_square"), root.loc("widgets.layouts.editor.preset_hd"), root.loc("widgets.layouts.editor.preset_custom")]
@@ -5471,9 +5445,9 @@ Item {
                                         var info = root.widgetTypeInfo(item.type);
                                         return info.label || item.type;
                                     }
-                                    color: root.selectedLayoutItem() ? "#5eead4" : muted
+                                    color: root.selectedLayoutItem() ? "#a1a1a6" : muted
                                     font.pixelSize: 12
-                                    font.bold: root.selectedLayoutItem() !== null
+                                    font.weight: root.selectedLayoutItem() !== null ? Font.Medium : Font.Normal
                                 }
 
                                 Item { Layout.fillWidth: true }
@@ -5588,7 +5562,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 40
                         radius: 9
-                        color: "#0d1320"
+                        color: "#141415"
                         border.width: 1
                         border.color: cardEdge
 
@@ -5602,7 +5576,7 @@ Item {
                                 Layout.preferredHeight: 15
                                 source: Qt.resolvedUrl("../assets/icons/web_layout.svg")
                             }
-                            Text { text: "Layout URL"; color: muted; font.pixelSize: 11; font.bold: true }
+                            Text { text: "Layout URL"; color: muted; font.pixelSize: 11; font.weight: Font.Medium }
                             TextField {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 28
@@ -5808,10 +5782,9 @@ Item {
                 spacing: 0
                 Text {
                     text: root.loc("widgets.instances.type_label")
-                    color: root.inkMuted
-                    font.pixelSize: 11
-                    font.weight: Font.DemiBold
-                    font.letterSpacing: 1.2
+                    color: "#a1a1a6"
+                    font.pixelSize: 12
+                    font.weight: Font.Medium
                     Layout.fillWidth: true
                 }
                 Item { Layout.preferredHeight: 8 }
@@ -5870,10 +5843,9 @@ Item {
                 Item { Layout.preferredHeight: 20 }
                 Text {
                     text: root.loc("widgets.instances.name_label")
-                    color: root.inkMuted
-                    font.pixelSize: 11
-                    font.weight: Font.DemiBold
-                    font.letterSpacing: 1.2
+                    color: "#a1a1a6"
+                    font.pixelSize: 12
+                    font.weight: Font.Medium
                     Layout.fillWidth: true
                 }
                 Item { Layout.preferredHeight: 8 }

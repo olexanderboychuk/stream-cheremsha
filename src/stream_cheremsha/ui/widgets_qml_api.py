@@ -2926,7 +2926,7 @@ class WidgetsQmlApi(QObject):
                 "description": widget_type_desc(tid),
                 "icon": m.get("icon", "📦"),
                 "icon_svg": m.get("icon_svg", "icons/web_multichat.svg"),
-                "accent": m.get("accent", "#8b5cf6"),
+                "accent": m.get("accent", "#d9822b"),
                 "platforms": list(m.get("platforms", ["all"])),
             }
             for tid, m in sorted(WIDGET_TYPES.items())

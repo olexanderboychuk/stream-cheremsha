@@ -11,8 +11,8 @@ Rectangle {
     width: 280
     implicitHeight: body.implicitHeight + 24
     height: implicitHeight
-    color: "#0a0b0e"
-    border.color: "#2a3142"
+    color: "#141415"
+    border.color: "#2a2a2c"
     border.width: 1
     radius: 10
 
@@ -21,9 +21,9 @@ Rectangle {
     property bool selected: false
     signal dateSelected(date newDate)
 
-    readonly property color primaryPurple: "#8b5cf6"
-    readonly property color ink: "#e8eaed"
-    readonly property color muted: "#8b95a5"
+    readonly property color primaryColor: "#d9822b"
+    readonly property color ink: "#ededed"
+    readonly property color muted: "#85858b"
 
     readonly property var monthNames: ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"]
 
@@ -96,7 +96,7 @@ Rectangle {
                 text: root.monthNames[viewDate.getMonth()] + " " + viewDate.getFullYear()
                 color: ink
                 font.pixelSize: 14
-                font.weight: Font.DemiBold
+                font.weight: Font.Medium
                 Layout.fillWidth: true
                 elide: Text.ElideRight
             }
@@ -104,15 +104,15 @@ Rectangle {
                 Layout.preferredWidth: 26
                 Layout.preferredHeight: 26
                 radius: 7
-                color: prevArea.containsMouse ? "#1a2233" : "transparent"
+                color: prevArea.containsMouse ? "#19191b" : "transparent"
                 border.width: 1
-                border.color: prevArea.containsMouse ? "#2a3142" : "transparent"
+                border.color: prevArea.containsMouse ? "#2a2a2c" : "transparent"
                 Text {
                     anchors.centerIn: parent
                     text: "<"
                     color: ink
                     font.pixelSize: 14
-                    font.weight: Font.Bold
+                    font.weight: Font.Medium
                 }
                 MouseArea {
                     id: prevArea
@@ -126,15 +126,15 @@ Rectangle {
                 Layout.preferredWidth: 26
                 Layout.preferredHeight: 26
                 radius: 7
-                color: nextArea.containsMouse ? "#1a2233" : "transparent"
+                color: nextArea.containsMouse ? "#19191b" : "transparent"
                 border.width: 1
-                border.color: nextArea.containsMouse ? "#2a3142" : "transparent"
+                border.color: nextArea.containsMouse ? "#2a2a2c" : "transparent"
                 Text {
                     anchors.centerIn: parent
                     text: ">"
                     color: ink
                     font.pixelSize: 14
-                    font.weight: Font.Bold
+                    font.weight: Font.Medium
                 }
                 MouseArea {
                     id: nextArea
@@ -174,13 +174,13 @@ Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 30
                     radius: 7
-                    color: modelData.isSelected ? "#8b5cf6" : (dayArea.containsMouse ? "#161d2c" : "transparent")
+                    color: modelData.isSelected ? "#d9822b" : (dayArea.containsMouse ? "#232325" : "transparent")
                     border.width: modelData.isToday && !modelData.isSelected ? 1 : 0
-                    border.color: "#3d4a63"
+                    border.color: "#3a3a3d"
                     Text {
                         anchors.centerIn: parent
                         text: modelData.day
-                        color: modelData.isSelected ? "white" : (modelData.inMonth ? "#e8eaed" : "#5b6a82")
+                        color: modelData.isSelected ? "white" : (modelData.inMonth ? "#ededed" : "#4a4a4d")
                         font.pixelSize: 13
                         font.weight: modelData.isSelected ? Font.DemiBold : Font.Normal
                     }

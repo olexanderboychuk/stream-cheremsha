@@ -51,11 +51,6 @@ Item {
     Rectangle {
         anchors.fill: parent
         color: ConnTheme.base
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: "#0d111a" }
-            GradientStop { position: 0.55; color: "#0b0e14" }
-            GradientStop { position: 1.0; color: "#080a0f" }
-        }
     }
 
     ColumnLayout {
@@ -63,15 +58,15 @@ Item {
         anchors.fill: parent
         anchors.leftMargin: ConnTheme.pageOuter
         anchors.rightMargin: ConnTheme.pageOuter
-        anchors.topMargin: 16
-        anchors.bottomMargin: 12
-        spacing: 12
+        anchors.topMargin: 24
+        anchors.bottomMargin: 16
+        spacing: ConnTheme.colGap
 
         // ---- Dual page headers (left over platform column, right over analytics) ----
         RowLayout {
             id: headerRow
             Layout.fillWidth: true
-            Layout.preferredHeight: 52
+            Layout.preferredHeight: 64
             spacing: 0
 
             // LEFT header — matches left pane width (gutter aligns with splitter)
@@ -80,7 +75,7 @@ Item {
                 Layout.preferredWidth: leftPane._animW
                 Layout.minimumWidth: 0
                 Layout.maximumWidth: leftPane._animW
-                Layout.preferredHeight: 52
+                Layout.preferredHeight: 64
                 visible: !root.platformCardsHidden
                 clip: true
 
@@ -88,7 +83,7 @@ Item {
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
-                    spacing: 2
+                    spacing: 4
                     Text {
                         text: {
                             if (!api) return "Підключення платформ"
@@ -98,8 +93,7 @@ Item {
                         }
                         color: ConnTheme.ink
                         font.pixelSize: ConnTheme.titlePx
-                        font.bold: true
-                        font.letterSpacing: 0.1
+                        font.weight: Font.Medium
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -120,14 +114,14 @@ Item {
             // Splitter gutter alignment
             Item {
                 Layout.preferredWidth: 20
-                Layout.preferredHeight: 52
+                Layout.preferredHeight: 64
                 visible: !root.platformCardsHidden
             }
 
             // RIGHT header
             RowLayout {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 52
+                Layout.preferredHeight: 64
                 spacing: 12
 
                 ColumnLayout {
@@ -144,8 +138,7 @@ Item {
                         }
                         color: ConnTheme.ink
                         font.pixelSize: ConnTheme.titlePx
-                        font.bold: true
-                        font.letterSpacing: 0.1
+                        font.weight: Font.Medium
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -162,53 +155,43 @@ Item {
                     }
                 }
 
-                // LIVE badge — compact rounded capsule, red accent
-                Rectangle {
+                // On-air signature: one amber dot that pulses only while a
+                // platform is live, plus the word. No pill, no glow.
+                RowLayout {
                     Layout.alignment: Qt.AlignVCenter
                     visible: analyticsSlot._anyPanelEnabled
-                    implicitWidth: liveRow.implicitWidth + 20
-                    implicitHeight: 30
-                    radius: 999
-                    color: ConnTheme.liveBg
-                    border.width: 1
-                    border.color: ConnTheme.liveEdge
-                    RowLayout {
-                        id: liveRow
-                        anchors.centerIn: parent
-                        spacing: 7
-                        Rectangle {
-                            width: 7
-                            height: 7
-                            radius: 4
-                            color: "#ef4444"
-                            Layout.alignment: Qt.AlignVCenter
-                            SequentialAnimation on opacity {
-                                loops: Animation.Infinite
-                                NumberAnimation { from: 1.0; to: 0.25; duration: 700 }
-                                NumberAnimation { from: 0.25; to: 1.0; duration: 700 }
-                            }
+                    spacing: 8
+                    Rectangle {
+                        width: 8
+                        height: 8
+                        radius: 4
+                        color: ConnTheme.accent
+                        Layout.alignment: Qt.AlignVCenter
+                    }
+                    Text {
+                        text: {
+                            if (!api) return "Live"
+                            api.refreshCounter
+                            var v = api.loc("connections.status_live")
+                            return v && v.length ? v : "Live"
                         }
-                        Text {
-                            text: "LIVE"
-                            color: ConnTheme.liveFg
-                            font.pixelSize: 12
-                            font.bold: true
-                            font.letterSpacing: 0.8
-                        }
+                        color: ConnTheme.accentInk
+                        font.pixelSize: ConnTheme.statusPx
+                        font.weight: Font.Medium
                     }
                 }
 
                 // Stream duration — visually secondary
                 ColumnLayout {
                     Layout.alignment: Qt.AlignVCenter
-                    spacing: 1
+                    spacing: 2
                     Text {
                         Layout.alignment: Qt.AlignRight
                         text: root._fmtClock(root._streamSecs)
                         color: ConnTheme.ink
-                        font.pixelSize: 19
-                        font.bold: true
-                        font.family: "Consolas, Cascadia Mono, monospace"
+                        font.pixelSize: ConnTheme.metricPx
+                        font.weight: Font.Medium
+                        font.family: ConnTheme.monoFont
                     }
                     Text {
                         Layout.alignment: Qt.AlignRight
@@ -218,7 +201,7 @@ Item {
                             return api.loc("connections.stream_time")
                         }
                         color: ConnTheme.muted
-                        font.pixelSize: 10
+                        font.pixelSize: ConnTheme.secondaryPx
                     }
                 }
             }
@@ -262,12 +245,12 @@ Item {
                             background: Rectangle {
                                 implicitWidth: 7
                                 radius: 3
-                                color: "#0f1219"
+                                color: "transparent"
                             }
                             contentItem: Rectangle {
                                 implicitWidth: 4
                                 radius: 2
-                                color: parent.pressed ? ConnTheme.neonCyan : (parent.hovered ? "#52607a" : "#3d4a60")
+                                color: parent.pressed ? ConnTheme.cardTop : (parent.hovered ? "#3a3a3d" : "#3a3a3d")
                             }
                         }
 
@@ -295,7 +278,7 @@ Item {
                         anchors.topMargin: 8
                         anchors.bottomMargin: 8
                         width: 1
-                        color: splitHover.containsMouse ? "#3a455c" : ConnTheme.divider
+                        color: splitHover.containsMouse ? "#3a3a3d" : ConnTheme.divider
                         Behavior on color { ColorAnimation { duration: 140 } }
                     }
 
@@ -309,7 +292,7 @@ Item {
                     SideCollapseHandle {
                         anchors.centerIn: parent
                         collapsed: root.platformCardsHidden
-                        accent: splitHover.containsMouse ? ConnTheme.neonViolet : "#52607a"
+                        accent: splitHover.containsMouse ? "#85858b" : "#3a3a3d"
                         onToggled: root.platformCardsHidden = !root.platformCardsHidden
                     }
                 }
@@ -349,21 +332,12 @@ Item {
                             spacing: 8
                             width: Math.min(320, parent.width - 40)
 
-                            Rectangle {
-                                width: 36
-                                height: 36
-                                radius: 18
+                            Image {
+                                source: Qt.resolvedUrl("../assets/icons/activity.svg")
+                                width: 24
+                                height: 24
                                 anchors.horizontalCenter: parent.horizontalCenter
-                                color: "#151b27"
-                                border.width: 1
-                                border.color: ConnTheme.cardEdge
-                                Text {
-                                    anchors.centerIn: parent
-                                    text: "◎"
-                                    color: ConnTheme.muted
-                                    font.pixelSize: 16
-                                    opacity: 0.7
-                                }
+                                opacity: 0.45
                             }
                             Text {
                                 width: parent.width
@@ -375,7 +349,7 @@ Item {
                                 }
                                 color: ConnTheme.ink
                                 font.pixelSize: 13
-                                font.weight: Font.DemiBold
+                                font.weight: Font.Medium
                                 opacity: 0.85
                             }
                             Text {

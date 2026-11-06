@@ -10,7 +10,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: "#080a0f"
+        color: "#141415"
     }
 
     BpSection {

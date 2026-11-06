@@ -12,19 +12,17 @@ Item {
     implicitWidth: 26
     implicitHeight: 26
 
-    readonly property color _bgRest: "#151b27"
-    readonly property color _bgHover: "#1a2232"
-    readonly property color _bgPress: "#212b40"
+    readonly property color _bgRest: "#19191b"
+    readonly property color _bgHover: "#232325"
+    readonly property color _bgPress: "#2a2a2c"
 
     Rectangle {
         id: pill
         anchors.fill: parent
-        radius: 999
+        radius: 6
         border.width: 1
-        border.color: tap.containsMouse ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(1, 1, 1, 0.08)
+        border.color: tap.containsMouse ? "#3a3a3d" : "#2a2a2c"
         color: tap.pressed ? h._bgPress : (tap.containsMouse ? h._bgHover : h._bgRest)
-        scale: tap.pressed ? 0.96 : (tap.containsMouse ? 1.05 : 1.0)
-        Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
         Behavior on color { ColorAnimation { duration: 140 } }
         Behavior on border.color { ColorAnimation { duration: 140 } }
     }
@@ -37,7 +35,6 @@ Item {
         rotation: h.collapsed ? 0 : 180
         transformOrigin: Item.Center
         Behavior on rotation { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
-        scale: tap.pressed ? 0.9 : 1.0
         Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
 
         Rectangle {

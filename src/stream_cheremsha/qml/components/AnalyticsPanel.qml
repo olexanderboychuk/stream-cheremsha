@@ -163,7 +163,7 @@ Item {
     }
 
     function _avatarColor(name) {
-        var palette = ["#1e293b", "#27272a", "#172554", "#3b0764", "#082f49", "#052e16", "#451a03", "#1c1917"]
+        var palette = ["#232325", "#2a2a2c", "#2a2a2c", "#2a2a2c", "#2a2a2c", "#232325", "#232325", "#232325"]
         var h = 0
         var s = String(name || "?")
         for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 997
@@ -171,14 +171,14 @@ Item {
     }
 
     function _kindColor(kind) {
-        if (kind === "gift" || kind === "kick_gift" || kind === "cheer") return "#ec4899"
-        if (kind === "follow") return "#22c55e"
-        if (kind === "sub" || kind === "subscription" || kind === "gift") return "#a78bfa"
-        if (kind === "raid") return "#f59e0b"
-        if (kind === "join") return "#22d3ee"
-        if (kind === "superchat" || kind === "supersticker") return "#facc15"
-        if (kind === "member" || kind === "membership") return "#4ade80"
-        return "#64748b"
+        if (kind === "gift" || kind === "kick_gift" || kind === "cheer") return "#85858b"
+        if (kind === "follow") return "#4cc38a"
+        if (kind === "sub" || kind === "subscription" || kind === "gift") return "#e0a45f"
+        if (kind === "raid") return "#d9822b"
+        if (kind === "join") return "#85858b"
+        if (kind === "superchat" || kind === "supersticker") return "#d9822b"
+        if (kind === "member" || kind === "membership") return "#4cc38a"
+        return "#85858b"
     }
 
     component MetricTile: Rectangle {
@@ -186,8 +186,8 @@ Item {
         property string cap: ""
         property string valText: "0"
         property string iconSrc: ""
-        implicitHeight: 64
-        radius: 10
+        implicitHeight: 56
+        radius: 6
         color: ConnTheme.fieldBg
         border.width: 1
         border.color: ConnTheme.cardEdge
@@ -195,38 +195,35 @@ Item {
             anchors.fill: parent
             anchors.leftMargin: 12
             anchors.rightMargin: 12
-            anchors.topMargin: 10
-            anchors.bottomMargin: 10
-            spacing: 10
+            spacing: 8
             Image {
                 source: mt.iconSrc
-                sourceSize: Qt.size(48, 48)
-                Layout.preferredWidth: 22
-                Layout.preferredHeight: 22
+                sourceSize: Qt.size(36, 36)
+                Layout.preferredWidth: 16
+                Layout.preferredHeight: 16
                 Layout.alignment: Qt.AlignVCenter
                 fillMode: Image.PreserveAspectFit
                 smooth: true
                 asynchronous: true
+                opacity: 0.6
             }
             ColumnLayout {
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignVCenter
-                spacing: 2
+                spacing: 1
                 Text {
                     Layout.fillWidth: true
                     text: mt.cap
                     color: ConnTheme.muted
                     font.pixelSize: 11
-                    font.weight: Font.Medium
                     elide: Text.ElideRight
                 }
                 Text {
                     Layout.fillWidth: true
                     text: mt.valText
                     color: ConnTheme.ink
-                    font.pixelSize: ConnTheme.metricPx
-                    font.bold: true
-                    font.letterSpacing: -0.3
+                    font.pixelSize: 18
+                    font.family: ConnTheme.monoFont
                     elide: Text.ElideRight
                 }
             }
@@ -237,10 +234,10 @@ Item {
         property bool online: false
         implicitWidth: pillTxt.implicitWidth + 16
         implicitHeight: 22
-        radius: 999
-        color: online ? "#0f2a1c" : "#161b24"
+        radius: 6
+        color: online ? "#19191b" : "#19191b"
         border.width: 1
-        border.color: online ? "#1a3d2a" : "#252b38"
+        border.color: online ? "#2a2a2c" : "#2a2a2c"
         Row {
             anchors.centerIn: parent
             spacing: 5
@@ -248,7 +245,7 @@ Item {
                 width: 6
                 height: 6
                 radius: 3
-                color: online ? "#22c55e" : "#64748b"
+                color: online ? "#4cc38a" : "#85858b"
                 anchors.verticalCenter: parent.verticalCenter
             }
             Text {
@@ -260,9 +257,9 @@ Item {
                         ? api.loc("connections.analytics_online_pill")
                         : api.loc("connections.status_disabled")
                 }
-                color: online ? "#86efac" : "#94a3b8"
+                color: online ? "#4cc38a" : "#85858b"
                 font.pixelSize: 10
-                font.weight: Font.DemiBold
+                font.weight: Font.Medium
                 anchors.verticalCenter: parent.verticalCenter
             }
         }
@@ -310,7 +307,7 @@ Item {
             text: parent.titleText
             color: ConnTheme.ink
             font.pixelSize: 13
-            font.weight: Font.DemiBold
+            font.weight: Font.Medium
             elide: Text.ElideRight
         }
         Rectangle {
@@ -318,9 +315,9 @@ Item {
             implicitWidth: filterTxt.implicitWidth + 26
             implicitHeight: 26
             radius: 7
-            color: filterTap.containsMouse ? "#1c263c" : "#141a24"
+            color: filterTap.containsMouse ? "#232325" : "#19191b"
             border.width: 1
-            border.color: filterTap.containsMouse ? "#3a455c" : ConnTheme.cardEdge
+            border.color: filterTap.containsMouse ? "#3a3a3d" : ConnTheme.cardEdge
             Behavior on color { ColorAnimation { duration: 120 } }
             Behavior on border.color { ColorAnimation { duration: 120 } }
             RowLayout {
@@ -411,13 +408,13 @@ Item {
                     visible: !photoCell.photoOk
                     color: analyticsSlot._avatarColor(rowRoot.userName)
                     border.width: 1
-                    border.color: "#2b3446"
+                    border.color: "#2a2a2c"
                     Text {
                         anchors.centerIn: parent
                         text: (rowRoot.userName || "?").charAt(0).toUpperCase()
-                        color: "#e8eaed"
+                        color: "#ededed"
                         font.pixelSize: 13
-                        font.bold: true
+                        font.weight: Font.Medium
                     }
                 }
                 // Circular photo crop via Canvas2D (QtQuick core only —
@@ -521,7 +518,7 @@ Item {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             height: 1
-            color: "#1a2230"
+            color: "#232325"
             opacity: 0.7
         }
     }
@@ -535,7 +532,7 @@ Item {
                 height: 28
                 radius: 14
                 anchors.horizontalCenter: parent.horizontalCenter
-                color: "#141a24"
+                color: "#19191b"
                 border.width: 1
                 border.color: ConnTheme.cardEdge
                 Text {
@@ -555,7 +552,7 @@ Item {
                 }
                 color: ConnTheme.muted
                 font.pixelSize: 12
-                font.weight: Font.DemiBold
+                font.weight: Font.Medium
                 opacity: 0.85
             }
             Text {
@@ -671,7 +668,7 @@ Item {
                                 text: { if (!api) return ""; api.refreshCounter; return api.loc("connections.tiktok_analytics_title") }
                                 color: ConnTheme.ink
                                 font.pixelSize: 15
-                                font.weight: Font.DemiBold
+                                font.weight: Font.Medium
                                 Layout.fillWidth: true
                                 elide: Text.ElideRight
                             }
@@ -738,7 +735,7 @@ Item {
                             radius: 10
                             color: "transparent"
                             border.width: 1
-                            border.color: "#1a2230"
+                            border.color: "#232325"
                             clip: true
 
                             EventsEmpty {
@@ -792,12 +789,12 @@ Item {
                                         if (kind === "gift") {
                                             var nm = analyticsSlot._esc(model.detailText || "")
                                             var c = model.giftCount || 1
-                                            return "<b><font color=\"#e8eaed\">" + u + "</font></b>"
-                                                + "<font color=\"#8b95a5\"> × " + c + " </font>"
-                                                + "<font color=\"#f472b6\">" + nm + "</font>"
+                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
+                                                + "<font color=\"#85858b\"> × " + c + " </font>"
+                                                + "<font color=\"#85858b\">" + nm + "</font>"
                                         }
-                                        return "<b><font color=\"#e8eaed\">" + u + "</font></b>"
-                                            + "<font color=\"#8b95a5\"> " + analyticsSlot._esc(verb) + "</font>"
+                                        return "<b><font color=\"#ededed\">" + u + "</font></b>"
+                                            + "<font color=\"#85858b\"> " + analyticsSlot._esc(verb) + "</font>"
                                     }
                                 }
                             }
@@ -808,9 +805,9 @@ Item {
                             Layout.preferredHeight: 36
                             text: analyticsSlot._loc("connections.open_full_log") + "  →"
                             pillFontSize: 12
-                            colRest: "#151b27"
-                            colHover: "#1c263c"
-                            colPress: "#232e44"
+                            colRest: "#19191b"
+                            colHover: "#232325"
+                            colPress: "#2a2a2c"
                         }
                     }
                 }
@@ -850,7 +847,7 @@ Item {
                                 text: { if (!api) return ""; api.refreshCounter; return api.loc("connections.twitch_analytics_title") }
                                 color: ConnTheme.ink
                                 font.pixelSize: 15
-                                font.weight: Font.DemiBold
+                                font.weight: Font.Medium
                                 Layout.fillWidth: true
                                 elide: Text.ElideRight
                             }
@@ -929,7 +926,7 @@ Item {
                             radius: 10
                             color: "transparent"
                             border.width: 1
-                            border.color: "#1a2230"
+                            border.color: "#232325"
                             clip: true
 
                             EventsEmpty {
@@ -982,18 +979,18 @@ Item {
                                         var c = model.countValue || 0
                                         var d = analyticsSlot._esc(model.detailText || "")
                                         if (kind === "cheer")
-                                            return "<b><font color=\"#e8eaed\">" + u + "</font></b>"
-                                                + "<font color=\"#8b95a5\"> " + verb + " </font>"
-                                                + "<font color=\"#c084fc\">" + c + " Bits</font>"
+                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
+                                                + "<font color=\"#85858b\"> " + verb + " </font>"
+                                                + "<font color=\"#85858b\">" + c + " Bits</font>"
                                         if (kind === "raid")
-                                            return "<b><font color=\"#e8eaed\">" + u + "</font></b>"
-                                                + "<font color=\"#8b95a5\"> " + verb + " </font>"
-                                                + "<font color=\"#c084fc\">(viewers: " + c + ")</font>"
+                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
+                                                + "<font color=\"#85858b\"> " + verb + " </font>"
+                                                + "<font color=\"#85858b\">(viewers: " + c + ")</font>"
                                         if (kind === "sub")
-                                            return "<b><font color=\"#e8eaed\">" + u + "</font></b>"
-                                                + "<font color=\"#8b95a5\"> " + verb + (d.length ? " (" + d + ")" : "") + "</font>"
-                                        return "<b><font color=\"#e8eaed\">" + u + "</font></b>"
-                                            + "<font color=\"#8b95a5\"> " + verb + "</font>"
+                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
+                                                + "<font color=\"#85858b\"> " + verb + (d.length ? " (" + d + ")" : "") + "</font>"
+                                        return "<b><font color=\"#ededed\">" + u + "</font></b>"
+                                            + "<font color=\"#85858b\"> " + verb + "</font>"
                                     }
                                 }
                             }
@@ -1004,9 +1001,9 @@ Item {
                             Layout.preferredHeight: 36
                             text: analyticsSlot._loc("connections.open_full_log") + "  →"
                             pillFontSize: 12
-                            colRest: "#151b27"
-                            colHover: "#1c263c"
-                            colPress: "#232e44"
+                            colRest: "#19191b"
+                            colHover: "#232325"
+                            colPress: "#2a2a2c"
                         }
                     }
                 }
@@ -1046,7 +1043,7 @@ Item {
                                 text: { if (!api) return ""; api.refreshCounter; return api.loc("connections.youtube_analytics_title") }
                                 color: ConnTheme.ink
                                 font.pixelSize: 15
-                                font.weight: Font.DemiBold
+                                font.weight: Font.Medium
                                 Layout.fillWidth: true
                                 elide: Text.ElideRight
                             }
@@ -1125,7 +1122,7 @@ Item {
                             radius: 10
                             color: "transparent"
                             border.width: 1
-                            border.color: "#1a2230"
+                            border.color: "#232325"
                             clip: true
 
                             EventsEmpty {
@@ -1177,14 +1174,14 @@ Item {
                                         var verb = analyticsSlot._esc(analyticsSlot._ytEvVerb(kind))
                                         var d = analyticsSlot._esc(model.detailText || "")
                                         if (kind === "chat")
-                                            return "<b><font color=\"#e8eaed\">" + u + "</font></b>"
-                                                + "<font color=\"#8b95a5\">: " + d + "</font>"
+                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
+                                                + "<font color=\"#85858b\">: " + d + "</font>"
                                         if (d.length)
-                                            return "<b><font color=\"#e8eaed\">" + u + "</font></b>"
-                                                + "<font color=\"#8b95a5\"> " + verb + " </font>"
-                                                + "<font color=\"#f87171\">" + d + "</font>"
-                                        return "<b><font color=\"#e8eaed\">" + u + "</font></b>"
-                                            + "<font color=\"#8b95a5\"> " + verb + "</font>"
+                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
+                                                + "<font color=\"#85858b\"> " + verb + " </font>"
+                                                + "<font color=\"#e08585\">" + d + "</font>"
+                                        return "<b><font color=\"#ededed\">" + u + "</font></b>"
+                                            + "<font color=\"#85858b\"> " + verb + "</font>"
                                     }
                                 }
                             }
@@ -1195,9 +1192,9 @@ Item {
                             Layout.preferredHeight: 36
                             text: analyticsSlot._loc("connections.open_full_log") + "  →"
                             pillFontSize: 12
-                            colRest: "#151b27"
-                            colHover: "#1c263c"
-                            colPress: "#232e44"
+                            colRest: "#19191b"
+                            colHover: "#232325"
+                            colPress: "#2a2a2c"
                         }
                     }
                 }
@@ -1237,7 +1234,7 @@ Item {
                                 text: { if (!api) return ""; api.refreshCounter; return api.loc("connections.kick_analytics_title") }
                                 color: ConnTheme.ink
                                 font.pixelSize: 15
-                                font.weight: Font.DemiBold
+                                font.weight: Font.Medium
                                 Layout.fillWidth: true
                                 elide: Text.ElideRight
                             }
@@ -1323,7 +1320,7 @@ Item {
                             radius: 10
                             color: "transparent"
                             border.width: 1
-                            border.color: "#1a2230"
+                            border.color: "#232325"
                             clip: true
 
                             EventsEmpty {
@@ -1376,15 +1373,15 @@ Item {
                                         var c = model.countValue || 0
                                         var d = analyticsSlot._esc(model.detailText || "")
                                         if (kind === "kick_gift")
-                                            return "<b><font color=\"#e8eaed\">" + u + "</font></b>"
-                                                + "<font color=\"#8b95a5\"> " + verb + " </font>"
-                                                + "<font color=\"#4ade80\">× " + c + "</font>"
+                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
+                                                + "<font color=\"#85858b\"> " + verb + " </font>"
+                                                + "<font color=\"#4cc38a\">× " + c + "</font>"
                                         if (d.length)
-                                            return "<b><font color=\"#e8eaed\">" + u + "</font></b>"
-                                                + "<font color=\"#8b95a5\"> " + verb + " </font>"
-                                                + "<font color=\"#4ade80\">" + d + "</font>"
-                                        return "<b><font color=\"#e8eaed\">" + u + "</font></b>"
-                                            + "<font color=\"#8b95a5\"> " + verb + "</font>"
+                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
+                                                + "<font color=\"#85858b\"> " + verb + " </font>"
+                                                + "<font color=\"#4cc38a\">" + d + "</font>"
+                                        return "<b><font color=\"#ededed\">" + u + "</font></b>"
+                                            + "<font color=\"#85858b\"> " + verb + "</font>"
                                     }
                                 }
                             }
@@ -1395,9 +1392,9 @@ Item {
                             Layout.preferredHeight: 36
                             text: analyticsSlot._loc("connections.open_full_log") + "  →"
                             pillFontSize: 12
-                            colRest: "#151b27"
-                            colHover: "#1c263c"
-                            colPress: "#232e44"
+                            colRest: "#19191b"
+                            colHover: "#232325"
+                            colPress: "#2a2a2c"
                         }
                     }
                 }

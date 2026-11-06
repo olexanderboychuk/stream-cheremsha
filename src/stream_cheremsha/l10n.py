@@ -17,9 +17,21 @@ _TABLE: dict[str, dict[AppLocale, str]] = {
     "tab.connections": {"uk": "Зв'язки", "en": "Connections"},
     "tab.settings": {"uk": "Налаштування", "en": "Settings"},
     "tab.chat": {"uk": "Чат", "en": "Chat"},
+    "chat.subtitle": {
+        "uk": "Повідомлення з усіх підключених платформ",
+        "en": "Messages from every connected platform",
+    },
+    "chat.empty_hint": {
+        "uk": "Повідомлень ще немає — підключіть платформу",
+        "en": "No messages yet — connect a platform",
+    },
     "chat.font": {"uk": "Шрифт", "en": "Font"},
     "chat.font_size": {"uk": "Розмір", "en": "Size"},
     "chat.clear": {"uk": "Очистити чат", "en": "Clear chat"},
+    # Big Picture packs the chat panel into a narrow column: short labels.
+    "chat.clear_bp": {"uk": "Очистити", "en": "Clear"},
+    "chat.test_message_bp": {"uk": "Тест", "en": "Test"},
+    "chat.open_popout_bp": {"uk": "Вікно", "en": "Pop out"},
     "chat.clear_hint": {
         "uk": "Видалити всі повідомлення з вікна чату",
         "en": "Remove all messages from the chat pane",
@@ -318,9 +330,9 @@ _TABLE: dict[str, dict[AppLocale, str]] = {
         "en": "Add your first sound or drag an audio file here",
     },
     "soundpad.empty_drag": {"uk": "Перетягніть файл сюди", "en": "Drop the file here"},
-    "soundpad.np_playing": {"uk": "Зараз грає", "en": "NOW PLAYING"},
-    "soundpad.np_idle": {"uk": "Очікування", "en": "SOUNDPAD IDLE"},
-    "soundpad.card_playing": {"uk": "ГРАЄ", "en": "PLAYING"},
+    "soundpad.np_playing": {"uk": "Зараз грає", "en": "Now playing"},
+    "soundpad.np_idle": {"uk": "Очікування", "en": "Soundpad idle"},
+    "soundpad.card_playing": {"uk": "Грає", "en": "Playing"},
     "soundpad.file_missing": {"uk": "Файл не знайдено", "en": "File not found"},
     "soundpad.menu_play": {"uk": "Відтворити", "en": "Play"},
     "soundpad.menu_stop": {"uk": "Стоп", "en": "Stop"},
@@ -377,10 +389,10 @@ _TABLE: dict[str, dict[AppLocale, str]] = {
     "connections.status_disabled": {"uk": "Вимкнено", "en": "Disabled"},
     "connections.status_attention": {"uk": "Потребує уваги", "en": "Needs attention"},
     "connections.status_error": {"uk": "Помилка", "en": "Error"},
-    "connections.status_live": {"uk": "LIVE", "en": "LIVE"},
+    "connections.status_live": {"uk": "Ефір", "en": "Live"},
     "connections.system_ok": {
-        "uk": "Система працює стабільно",
-        "en": "System running stably",
+        "uk": "Сервіси працюють",
+        "en": "Services running",
     },
     "connections.events_empty": {"uk": "Немає нових подій", "en": "No new events"},
     "connections.events_waiting": {
@@ -750,6 +762,11 @@ _TABLE: dict[str, dict[AppLocale, str]] = {
     "settings.music_check_mpv": {"uk": "Перевірити mpv", "en": "Check mpv"},
     # Music page
     "music.title": {"uk": "Музика", "en": "Music"},
+    "music.subtitle": {"uk": "Черга треків із чату та Telegram", "en": "Track queue from chat and Telegram"},
+    "music.now_playing": {"uk": "Зараз грає", "en": "Now playing"},
+    "music.now_empty": {"uk": "Нічого не грає", "en": "Nothing is playing"},
+    "music.queue_title": {"uk": "Черга", "en": "Queue"},
+    "music.queue_empty": {"uk": "Черга порожня", "en": "The queue is empty"},
     "music.play_pause": {"uk": "Пауза/Відтворити", "en": "Play/Pause"},
     "music.next": {"uk": "Далі", "en": "Next"},
     "music.volume": {"uk": "Гучність", "en": "Volume"},
@@ -1003,7 +1020,8 @@ _TABLE: dict[str, dict[AppLocale, str]] = {
     "actions.gift_name_ph": {"uk": "наприклад: Rose", "en": "e.g. Rose"},
     "actions.gift_pick": {"uk": "Подарунок", "en": "Gift"},
     "actions.min_count": {"uk": "Мін. кількість", "en": "Min count"},
-    "actions.min_price": {"uk": "Мін. ціна (🪙)", "en": "Min price (🪙)"},
+    "actions.min_price": {"uk": "Мін. ціна (монети)", "en": "Min price (coins)"},
+    "actions.coins_unit": {"uk": "монет", "en": "coins"},
     "actions.exclude_gifts": {
         "uk": "Виключити подарунки (не спрацьовувати)",
         "en": "Exclude gifts (do not fire)",
@@ -1203,7 +1221,7 @@ _TABLE: dict[str, dict[AppLocale, str]] = {
         "en": "Back to connections (home)",
     },
     "ui.brand_name": {"uk": "CHEREMSHA", "en": "CHEREMSHA"},
-    "ui.brand_tagline": {"uk": "STREAM BEAUTIFULLY", "en": "STREAM BEAUTIFULLY"},
+    "ui.brand_tagline": {"uk": "Керування живими стрімами", "en": "Live stream control desk"},
     "ui.nav_home": {"uk": "Головна", "en": "Home"},
     "ui.nav_home_hint": {
         "uk": "Повернутися на екран підключення Twitch / YouTube",
@@ -1364,10 +1382,10 @@ _TABLE: dict[str, dict[AppLocale, str]] = {
     "settings.lang.uk": {"uk": "Українська", "en": "Ukrainian"},
     "settings.lang.en": {"uk": "English", "en": "English"},
     "settings.intro": {
-        "uk": "Якщо увімкнено галочку і ви вже залогінені на вкладці «Зв'язки», "
-        "платформа стартує автоматично при наступному запуску додатку.",
-        "en": "If the box is checked and you are already signed in on the Connections tab, "
-        "that platform starts automatically on the next app launch.",
+        "uk": "Увімкніть платформу, щоб вона стартувала при запуску додатку. "
+        "Спочатку потрібно залогінитися на вкладці «Зв'язки».",
+        "en": "Turn on a platform to start it at app launch. "
+        "You need to be signed in on the Connections tab first.",
     },
     "settings.general_group": {"uk": "Загальне", "en": "General"},
     "settings.autostart_twitch": {
@@ -1470,8 +1488,12 @@ _TABLE: dict[str, dict[AppLocale, str]] = {
     },
     # Audio / TTS
     "audio.flush_queues": {
-        "uk": "Зупинити озвучення (очистити черги)",
-        "en": "Stop speech (clear queues)",
+        "uk": "Зупинити озвучення",
+        "en": "Stop speech",
+    },
+    "audio.flush_queues_done": {
+        "uk": "Озвучення зупинено, черги очищено",
+        "en": "Speech stopped, queues cleared",
     },
     "audio.flush_queues_hint": {
         "uk": "Скинути відкладені фрази TTS та зупинити поточне відтворення, якщо зависло/накопичилось.",
@@ -1763,9 +1785,9 @@ _TABLE: dict[str, dict[AppLocale, str]] = {
     "footer.tts": {"uk": "TTS", "en": "TTS"},
     "footer.connected": {"uk": "Підключено", "en": "Connected"},
     "footer.disabled": {"uk": "Вимкнено", "en": "Disabled"},
-    "footer.all_services_ok": {
-        "uk": "Усі сервіси працюють нормально",
-        "en": "All services running normally",
+    "footer.platforms_connected": {
+        "uk": "{n} з 4 платформ підключено",
+        "en": "{n} of 4 platforms connected",
     },
     # Main-window status messages (exact match routing uses all locales)
     "status.logout_twitch": {"uk": "Вийшли з Twitch.", "en": "Signed out of Twitch."},
@@ -3145,12 +3167,13 @@ _TABLE: dict[str, dict[AppLocale, str]] = {
     "widgets.layouts.new_name": {"uk": "Сцена {n}", "en": "Scene {n}"},
     "widgets.layouts.copy_suffix": {"uk": " Копія", "en": " Copy"},
     "widgets.layouts.widgets": {"uk": "віджетів", "en": "widgets"},
+    "widgets.layouts.url_none": {"uk": "Посилання з'явиться після запуску сервера оверлеїв", "en": "Link appears once the overlay server runs"},
     "widgets.layouts.description": {
         "uk": "Збирайте кілька віджетів в одну сцену та використовуйте одне посилання у стрімінговому софті.",
         "en": "Combine several widgets into one scene and use a single link in your streaming software.",
     },
     "widgets.layouts.create": {"uk": "Створити layout", "en": "Create layout"},
-    "widgets.layouts.stat_layouts": {"uk": "Layout-ів", "en": "Layouts"},
+    "widgets.layouts.stat_layouts": {"uk": "Всього сцен", "en": "Total layouts"},
     "widgets.layouts.stat_widgets": {"uk": "Віджетів загалом", "en": "Widgets total"},
     "widgets.layouts.stat_active": {"uk": "Активний", "en": "Active"},
     "widgets.layouts.active_status": {"uk": "Активний", "en": "Active"},
@@ -3314,14 +3337,6 @@ _TABLE: dict[str, dict[AppLocale, str]] = {
     "widgets.gallery.active": {"uk": "Активних", "en": "Active"},
     "widgets.gallery.disabled": {"uk": "Вимкнено", "en": "Disabled"},
     "widgets.gallery.attention": {"uk": "Потребує уваги", "en": "Needs attention"},
-    "widgets.gallery.promo_title": {
-        "uk": "Створюйте унікальний стрім",
-        "en": "Create a unique stream",
-    },
-    "widgets.gallery.promo_sub": {
-        "uk": "Віджети, що залучають вашу аудиторію",
-        "en": "Widgets that engage your audience",
-    },
     "widgets.gallery.filter_all": {"uk": "Усі", "en": "All"},
     "widgets.gallery.sort_label": {"uk": "Сортування:", "en": "Sort by:"},
     "widgets.gallery.sort_name": {"uk": "За назвою", "en": "By name"},
@@ -3339,8 +3354,8 @@ _TABLE: dict[str, dict[AppLocale, str]] = {
     "widgets.gallery.needs_setup": {"uk": "Потребує налаштування", "en": "Needs setup"},
     "widgets.gallery.create_new": {"uk": "Створити новий віджет", "en": "Create new widget"},
     "widgets.gallery.create_new_sub": {
-        "uk": "Розширюйте можливості вашого стріму",
-        "en": "Extend your stream capabilities",
+        "uk": "Налаштуйте назву, стиль і посилання",
+        "en": "Set name, style and link",
     },
     "widgets.gallery.empty": {"uk": "Нічого не знайдено", "en": "Nothing found"},
     "widgets.gallery.no_widgets_yet": {

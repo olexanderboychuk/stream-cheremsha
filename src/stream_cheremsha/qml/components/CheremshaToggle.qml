@@ -17,7 +17,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         Text {
             text: root.label
-            color: root.enabled ? "#9aa4b8" : "#4b5568"
+            color: root.enabled ? "#85858b" : "#3a3a3d"
             font.pixelSize: 12
             anchors.verticalCenter: parent.verticalCenter
         }
@@ -25,20 +25,20 @@ Item {
             id: track
             width: 36
             height: 20
-            radius: 10
+            radius: 6
             anchors.verticalCenter: parent.verticalCenter
-            color: !root.enabled ? "#141a26"
-                : root.checked ? (togMa.containsMouse ? "#7c3aed" : "#8b5cf6") : (togMa.containsMouse ? "#2a3a56" : "#232d42")
+            color: !root.enabled ? "#232325"
+                : root.checked ? (togMa.containsMouse ? "#b8681f" : "#d9822b") : (togMa.containsMouse ? "#3a3a3d" : "#232325")
             border.width: 1
-            border.color: root.checked ? "#a78bfa" : "#3a4560"
+            border.color: root.checked ? "#e0a45f" : "#3a3a3d"
             Behavior on color { ColorAnimation { duration: 130 } }
             Rectangle {
                 y: 2
                 x: root.checked ? 18 : 2
                 width: 16
                 height: 16
-                radius: 8
-                color: root.enabled ? "white" : "#5b6472"
+                radius: 3
+                color: root.enabled ? "white" : "#85858b"
                 scale: togMa.pressed ? 0.88 : 1.0
                 Behavior on x { NumberAnimation { duration: 130; easing.type: Easing.OutCubic } }
                 Behavior on scale { NumberAnimation { duration: 100 } }
@@ -54,9 +54,9 @@ Item {
         }
         Text {
             text: root.checked ? "ON" : "OFF"
-            color: root.checked ? "#a78bfa" : "#5b6472"
+            color: root.checked ? "#e0a45f" : "#85858b"
             font.pixelSize: 10
-            font.weight: Font.DemiBold
+            font.weight: Font.Medium
             anchors.verticalCenter: parent.verticalCenter
         }
     }

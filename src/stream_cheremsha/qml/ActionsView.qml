@@ -28,18 +28,17 @@ Item {
     property string platform: ""
     property string accountKey: ""
 
-    readonly property color base: "#0a0b0e"
-    readonly property color cardBase: "#121620"
-    readonly property color cardEdge: "#2a3142"
-    readonly property color ink: "#e8eaed"
-    readonly property color muted: "#8b95a5"
-    readonly property color fieldBg: "#0c0f16"
+    readonly property color base: "#141415"
+    readonly property color cardBase: "#19191b"
+    readonly property color cardEdge: "#2a2a2c"
+    readonly property color ink: "#ededed"
+    readonly property color muted: "#85858b"
+    readonly property color fieldBg: "#141415"
     // Cheremsha automation-center accents (shared with Widgets/Docks/Donations/TTS).
-    readonly property color accentPurple: "#8b5cf6"
-    readonly property color accentPurpleSoft: "#a78bfa"
-    readonly property color accentTeal: "#14b8a6"
-    readonly property color okGreen: "#34d399"
-    readonly property color dangerRed: "#ef4444"
+    readonly property color accent: "#d9822b"
+    readonly property color accentInk: "#e0a45f"
+    readonly property color okGreen: "#4cc38a"
+    readonly property color dangerRed: "#e5484d"
 
     // Rule library filter state (search only filters the visible list, never the model).
     property string ruleSearchText: ""
@@ -61,11 +60,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: "#0f172a" }
-            GradientStop { position: 0.55; color: "#0b1220" }
-            GradientStop { position: 1.0; color: "#070910" }
-        }
+        color: "#141415"
     }
 
     property var rulesModel: []
@@ -570,7 +565,7 @@ Item {
                     : (api ? api.loc("actions.placeholders_reference_title") : "All available variables")
                 color: root.ink
                 font.pixelSize: 15
-                font.bold: true
+                font.weight: Font.Medium
                 wrapMode: Text.WordWrap
             }
             ScrollView {
@@ -591,9 +586,9 @@ Item {
                             Text {
                                 width: parent.width
                                 text: modelData.title || ""
-                                color: root.accentPurpleSoft
+                                color: root.accentInk
                                 font.pixelSize: 13
-                                font.bold: true
+                                font.weight: Font.Medium
                                 wrapMode: Text.WordWrap
                             }
                             Text {
@@ -1630,11 +1625,11 @@ Item {
     component ConnPillButton: Button {
         id: pillCtl
         property int pillFontSize: 13
-        property color colRest: "#1c2434"
-        property color colHover: "#263246"
-        property color colPress: "#303a50"
+        property color colRest: "#19191b"
+        property color colHover: "#232325"
+        property color colPress: "#3a3a3d"
         property color borRest: root.cardEdge
-        property color borHover: "#3b4458"
+        property color borHover: "#2a2a2c"
         hoverEnabled: true
         font.pixelSize: pillFontSize
         contentItem: Text {
@@ -1677,20 +1672,17 @@ Item {
             }
             Text {
                 text: primaryButton.text
-                color: "white"
+                color: "#1a1208"
                 font.pixelSize: primaryButton.buttonFontSize
-                font.bold: true
+                font.weight: Font.Medium
                 anchors.verticalCenter: parent.verticalCenter
             }
         }
         background: Rectangle {
-            radius: 8
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: primaryButton.pressed ? "#6d28d9" : (primaryButton.hovered ? "#9d71f7" : "#8b5cf6") }
-                GradientStop { position: 1.0; color: primaryButton.pressed ? "#5b21b6" : (primaryButton.hovered ? "#8b5cf6" : "#7c3aed") }
-            }
+            radius: 6
+            color: primaryButton.pressed ? "#b8681f" : (primaryButton.hovered ? "#e0a45f" : "#d9822b")
             border.width: 1
-            border.color: primaryButton.hovered ? "#c4b5fd" : "#8b54f5"
+            border.color: primaryButton.hovered ? "#e0a45f" : "#d9822b"
         }
     }
 
@@ -1724,11 +1716,11 @@ Item {
         }
         background: Rectangle {
             radius: 8
-            color: secondaryButton.pressed ? "#303a50" : (secondaryButton.hovered ? "#263246" : "#161f31")
+            color: secondaryButton.pressed ? "#3a3a3d" : (secondaryButton.hovered ? "#232325" : "#232325")
             border.width: 1
             border.color: secondaryButton.danger
-                ? (secondaryButton.hovered ? "#f87171" : "#7f3342")
-                : (secondaryButton.hovered ? "#52617a" : "#2a3850")
+                ? (secondaryButton.hovered ? "#e08585" : "#4a4a4d")
+                : (secondaryButton.hovered ? "#4a4a4d" : "#3a3a3d")
         }
     }
 
@@ -1750,7 +1742,7 @@ Item {
             text: parent.title
             color: root.ink
             font.pixelSize: 11
-            font.bold: true
+            font.weight: Font.Medium
         }
         Text {
             visible: parent.countText !== ""
@@ -1771,17 +1763,18 @@ Item {
         focusPolicy: Qt.NoFocus
         contentItem: Text {
             text: filterChip.text
-            color: filterChip.active ? "white" : root.muted
+            color: filterChip.active ? "#ededed" : root.muted
             font.pixelSize: filterChip.chipFontSize
-            font.bold: filterChip.active
+            font.weight: filterChip.active ? Font.Medium : Font.Normal
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
         }
         background: Rectangle {
             radius: 7
-            color: filterChip.active ? "#6d28d9" : (filterChip.hovered ? "#1c2940" : "transparent")
+            // Active filter reads as a surface step, not an accent fill.
+            color: filterChip.active ? "#2a2a2c" : (filterChip.hovered ? "#2a2a2c" : "transparent")
             border.width: 1
-            border.color: filterChip.active ? "#8b5cf6" : (filterChip.hovered ? "#52617a" : "#2a3850")
+            border.color: filterChip.active ? "#4a4a4d" : (filterChip.hovered ? "#4a4a4d" : "#3a3a3d")
         }
     }
 
@@ -1805,11 +1798,11 @@ Item {
         }
         background: Rectangle {
             radius: 7
-            color: iconButton.pressed ? "#303a50" : (iconButton.hovered ? "#263246" : "#151e30")
+            color: iconButton.pressed ? "#3a3a3d" : (iconButton.hovered ? "#232325" : "#232325")
             border.width: 1
             border.color: iconButton.danger
-                ? (iconButton.hovered ? "#f87171" : "#7f3342")
-                : (iconButton.hovered ? "#52617a" : "#2a3850")
+                ? (iconButton.hovered ? "#e08585" : "#4a4a4d")
+                : (iconButton.hovered ? "#4a4a4d" : "#3a3a3d")
         }
     }
 
@@ -1827,9 +1820,9 @@ Item {
             width: prefSw.implicitWidth
             height: prefSw.implicitHeight
             radius: 11
-            color: prefSw.checked ? "#134e4a" : "#252d3d"
+            color: prefSw.checked ? "#232325" : "#2a2a2c"
             border.width: 1
-            border.color: prefSw.checked ? "#14b8a6" : "#3b4a63"
+            border.color: prefSw.checked ? "#d9822b" : "#3a3a3d"
             opacity: prefSw.enabled ? 1.0 : 0.55
             Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
             Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
@@ -1840,9 +1833,9 @@ Item {
                 radius: 8
                 y: 2
                 x: prefSw.checked ? (parent.width - width - 3) : 3
-                color: prefSw.checked ? "#e8eaed" : "#52607a"
+                color: prefSw.checked ? "#ededed" : "#3a3a3d"
                 border.width: 1
-                border.color: prefSw.checked ? "#cbd5e1" : "#3d4a60"
+                border.color: prefSw.checked ? "#ededed" : "#2a2a2c"
                 Behavior on x { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
                 Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
                 Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
@@ -1913,9 +1906,9 @@ Item {
         property var ruleObj: rid ? root._ruleById(rid) : null
         property int idxInRules: rid ? root._rulesIndexById(rid) : -1
 
-        color: idxInRules >= 0 && idxInRules === root.selectedIdx ? "#1d2340" : "#111827"
+        color: idxInRules >= 0 && idxInRules === root.selectedIdx ? "#232325" : "#141415"
         border.width: idxInRules >= 0 && idxInRules === root.selectedIdx ? 1 : 1
-        border.color: idxInRules >= 0 && idxInRules === root.selectedIdx ? root.accentPurple : cardEdge
+        border.color: idxInRules >= 0 && idxInRules === root.selectedIdx ? root.accent : cardEdge
 
         MouseArea {
             anchors.fill: parent
@@ -2030,7 +2023,7 @@ Item {
                             Layout.fillWidth: true
                             color: ink
                             font.pixelSize: 13
-                            font.bold: idxInRules >= 0 && idxInRules === root.selectedIdx
+                            font.weight: idxInRules >= 0 && idxInRules === root.selectedIdx ? Font.Medium : Font.Normal
                             wrapMode: Text.NoWrap
                             elide: Text.ElideRight
                             text: root._ruleListTitle(ruleObj || {})
@@ -2076,9 +2069,9 @@ Item {
                     Layout.preferredWidth: 30
                     Layout.preferredHeight: 26
                     radius: 8
-                    color: ruleMoreMouse.containsMouse ? "#263246" : "#1c2434"
+                    color: ruleMoreMouse.containsMouse ? "#232325" : "#19191b"
                     border.width: 1
-                    border.color: ruleMoreMouse.containsMouse ? "#3b4458" : cardEdge
+                    border.color: ruleMoreMouse.containsMouse ? "#2a2a2c" : cardEdge
                     enabled: idxInRules >= 0 && !root.dndActive && !root.dndDropPending
                     opacity: enabled ? 1.0 : 0.5
 
@@ -2184,10 +2177,10 @@ Item {
                 anchors.fill: parent
                 radius: folderHeader.radius
                 color: root.dndActive && root.dndTargetMode === "folder"
-                    && root.dndTargetFolderId === folderRoot.fid ? "#2c6bff33" : "transparent"
+                    && root.dndTargetFolderId === folderRoot.fid ? "#85858b33" : "transparent"
                 border.width: root.dndActive && root.dndTargetMode === "folder"
                     && root.dndTargetFolderId === folderRoot.fid ? 1 : 0
-                border.color: root.accentPurpleSoft
+                border.color: root.accentInk
                 Behavior on color {
                     ColorAnimation { duration: root.dndAnimationDuration; easing.type: Easing.OutCubic }
                 }
@@ -2272,7 +2265,7 @@ Item {
                     Layout.preferredHeight: 22
                     Layout.alignment: Qt.AlignVCenter
                     radius: 5
-                    color: folderChevMouse.containsMouse ? "#1c2940" : "transparent"
+                    color: folderChevMouse.containsMouse ? "#2a2a2c" : "transparent"
 
                     Image {
                         anchors.centerIn: parent
@@ -2313,7 +2306,7 @@ Item {
                     Layout.minimumWidth: 0
                     color: ink
                     font.pixelSize: 13
-                    font.bold: true
+                    font.weight: Font.Medium
                     elide: Text.ElideRight
                     text: node ? (node.name || "") : ""
 
@@ -2339,7 +2332,7 @@ Item {
                         radius: 8
                         color: fieldBg
                         border.width: 1
-                        border.color: root.accentPurple
+                        border.color: root.accent
                     }
                     onVisibleChanged: {
                         if (visible) {
@@ -2369,9 +2362,9 @@ Item {
                     Layout.preferredWidth: 28
                     Layout.preferredHeight: 28
                     radius: 6
-                    color: folderMoreMouse.containsMouse ? "#1c2940" : "transparent"
+                    color: folderMoreMouse.containsMouse ? "#2a2a2c" : "transparent"
                     border.width: folderMoreMouse.containsMouse ? 1 : 0
-                    border.color: "#3b4458"
+                    border.color: "#2a2a2c"
 
                     Image {
                         anchors.centerIn: parent
@@ -2426,7 +2419,7 @@ Item {
                 y: 0
                 width: 1
                 height: folderInnerCol.implicitHeight
-                color: "#263650"
+                color: "#3a3a3d"
             }
 
             Rectangle {
@@ -2669,7 +2662,7 @@ Item {
             radius: 8
             color: root.fieldBg
             border.width: 1
-            border.color: comboBox.hovered ? "#3b4458" : root.cardEdge
+            border.color: comboBox.hovered ? "#2a2a2c" : root.cardEdge
         }
         onActivated: function (index) {
             comboBox.picked(index);
@@ -2692,7 +2685,7 @@ Item {
             }
             background: Rectangle {
                 radius: 8
-                color: "#111827"
+                color: "#141415"
                 border.width: 1
                 border.color: root.cardEdge
             }
@@ -2709,9 +2702,9 @@ Item {
             x: chk.leftPadding
             y: parent.height / 2 - height / 2
             radius: 4
-            color: chk.down ? "#1a2232" : (chk.checked ? "#134e4a" : root.fieldBg)
+            color: chk.down ? "#232325" : (chk.checked ? "#232325" : root.fieldBg)
             border.width: 1
-            border.color: chk.checked ? "#14b8a6" : (chk.hovered ? "#3b4458" : root.cardEdge)
+            border.color: chk.checked ? "#d9822b" : (chk.hovered ? "#2a2a2c" : root.cardEdge)
             Image {
                 anchors.centerIn: parent
                 width: 12
@@ -2734,7 +2727,7 @@ Item {
 
     component ConnSlider: Slider {
         id: sl
-        property color trackColor: "#14b8a6"
+        property color trackColor: "#d9822b"
         implicitHeight: 28
         background: Rectangle {
             x: sl.leftPadding
@@ -2744,7 +2737,7 @@ Item {
             width: sl.availableWidth
             height: implicitHeight
             radius: 2
-            color: "#252d3d"
+            color: "#2a2a2c"
             Rectangle {
                 width: sl.visualPosition * parent.width
                 height: parent.height
@@ -2758,9 +2751,9 @@ Item {
             implicitWidth: 14
             implicitHeight: 14
             radius: 7
-            color: sl.pressed ? root.ink : "#cbd5e1"
+            color: sl.pressed ? root.ink : "#ededed"
             border.width: 1
-            border.color: sl.hovered ? sl.trackColor : "#3b4a63"
+            border.color: sl.hovered ? sl.trackColor : "#3a3a3d"
         }
     }
 
@@ -4259,7 +4252,7 @@ Item {
             Layout.maximumWidth: 380
             Layout.fillHeight: true
             radius: 0
-            color: "#0b1220"
+            color: "#19191b"
             border.width: 0
 
             Rectangle {
@@ -4267,7 +4260,7 @@ Item {
                 anchors.bottom: parent.bottom
                 anchors.right: parent.right
                 width: 1
-                color: "#263650"
+                color: "#3a3a3d"
             }
 
             ColumnLayout {
@@ -4300,7 +4293,7 @@ Item {
                             text: api ? api.loc("actions.title") : "Actions"
                             color: ink
                             font.pixelSize: 16
-                            font.bold: true
+                            font.weight: Font.Medium
                             wrapMode: Text.Wrap
                         }
                         Text {
@@ -4395,17 +4388,20 @@ Item {
                     Layout.fillWidth: true
                     spacing: 5
                     CheremshaFilterChip {
-                        text: (api ? api.loc("actions.filter_all") : "Усі") + " (" + (root.rulesModel || []).length + ")"
+                        text: (api ? api.loc("actions.filter_all") : "Усі")
+                            + ((root.rulesModel || []).length > 0 ? " (" + (root.rulesModel || []).length + ")" : "")
                         active: root.libraryFilter === "all"
                         onClicked: root.libraryFilter = "all"
                     }
                     CheremshaFilterChip {
-                        text: (api ? api.loc("actions.filter_folders") : "Папки") + " (" + root._folderCount() + ")"
+                        text: (api ? api.loc("actions.filter_folders") : "Папки")
+                            + (root._folderCount() > 0 ? " (" + root._folderCount() + ")" : "")
                         active: root.libraryFilter === "folders"
                         onClicked: root.libraryFilter = "folders"
                     }
                     CheremshaFilterChip {
-                        text: (api ? api.loc("actions.filter_unfiled") : "Без папки") + " (" + root._unfiledRuleCount() + ")"
+                        text: (api ? api.loc("actions.filter_unfiled") : "Без папки")
+                            + (root._unfiledRuleCount() > 0 ? " (" + root._unfiledRuleCount() + ")" : "")
                         active: root.libraryFilter === "unfiled"
                         onClicked: root.libraryFilter = "unfiled"
                     }
@@ -4513,7 +4509,9 @@ Item {
 
                     ColumnLayout {
                     // The ScrollView owns the available width; all builder cards fill this content column.
+                    // Height tracks the viewport so a sparse page fills it instead of floating at the top.
                     width: Math.max(1, rightScroll.availableWidth)
+                    height: Math.max(rightScroll.height, implicitHeight)
                     spacing: 10
 
                 // Onboarding empty state: shown when no rules exist at all.
@@ -4521,9 +4519,10 @@ Item {
                 Rectangle {
                     visible: root.selectedIdx < 0 && rulesModel.length === 0
                     Layout.fillWidth: true
-                    Layout.preferredHeight: emptyStateCol.implicitHeight + 36
+                    Layout.fillHeight: true
+                    Layout.minimumHeight: emptyStateCol.implicitHeight + 36
                     radius: 12
-                    color: "#111827"
+                    color: "#141415"
                     border.width: 1
                     border.color: cardEdge
 
@@ -4532,6 +4531,14 @@ Item {
                         anchors.fill: parent
                         anchors.margins: 18
                         spacing: 8
+
+                        // Spacer pair splits the spare height evenly, so the
+                        // action block sits in the middle of the filled pane.
+                        Item {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            Layout.minimumHeight: 0
+                        }
 
                         Image {
                             Layout.preferredWidth: 28
@@ -4546,7 +4553,7 @@ Item {
                             text: api ? api.loc("actions.empty_title") : "Actions automate your stream"
                             color: ink
                             font.pixelSize: 15
-                            font.bold: true
+                            font.weight: Font.Medium
                             wrapMode: Text.WordWrap
                         }
                         Text {
@@ -4587,6 +4594,12 @@ Item {
                                 onClicked: root._insertFolderAtRoot("")
                             }
                         }
+
+                        Item {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            Layout.minimumHeight: 0
+                        }
                     }
                 }
 
@@ -4607,7 +4620,7 @@ Item {
                         Layout.fillWidth: true
                         implicitHeight: identityInner.implicitHeight + 20
                         radius: 12
-                        color: "#111827"
+                        color: "#141415"
                         border.width: 1
                         border.color: cardEdge
 
@@ -4622,9 +4635,9 @@ Item {
                                 Layout.preferredHeight: 38
                                 Layout.alignment: Qt.AlignTop
                                 radius: 10
-                                color: "#1d2340"
+                                color: "#232325"
                                 border.width: 1
-                                border.color: root.accentPurple
+                                border.color: root.accent
 
                                 Image {
                                     anchors.centerIn: parent
@@ -4648,7 +4661,7 @@ Item {
                                         Layout.fillWidth: true
                                         color: ink
                                         font.pixelSize: 16
-                                        font.bold: true
+                                        font.weight: Font.Medium
                                         placeholderTextColor: muted
                                         placeholderText: api ? api.loc("actions.rule_name_ph") : "Rule name"
                                         text: root.selectedRule !== null ? (root.selectedRule.name || "") : ""
@@ -4755,9 +4768,9 @@ Item {
                         Layout.fillWidth: true
                         implicitHeight: whenInner.implicitHeight + 20
                         radius: 12
-                        color: "#121a2e"
+                        color: "#232325"
                         border.width: 1
-                        border.color: root.accentPurple
+                        border.color: root.accent
 
                         ColumnLayout {
                             id: whenInner
@@ -4784,7 +4797,7 @@ Item {
                                         text: api ? api.loc("actions.when_title") : "WHEN"
                                         color: ink
                                         font.pixelSize: 14
-                                        font.bold: true
+                                        font.weight: Font.Medium
                                     }
                                     Text {
                                         text: api ? api.loc("actions.when_subtitle") : "Choose the event that triggers the rule"
@@ -4852,7 +4865,7 @@ Item {
                                     model: (root.selectedRule && root.selectedRule.events) ? root.selectedRule.events.length : 0
                                     delegate: ConnPillButton {
                                         text: "" + (index + 1)
-                                        font.bold: index === root.selectedTriggerIdx
+                                        font.weight: index === root.selectedTriggerIdx ? Font.Medium : Font.Normal
                                         leftPadding: 12
                                         rightPadding: 12
                                         topPadding: 6
@@ -5076,7 +5089,9 @@ Item {
                                         elide: Text.ElideRight
                                     }
                                     Text {
-                                        text: modelData && modelData.price ? (modelData.price + " 🪙") : ""
+                                        text: modelData && modelData.price
+                                       ? modelData.price + " " + (api ? api.loc("actions.coins_unit") : "coins")
+                                       : ""
                                         color: root.muted
                                         font.pixelSize: 12
                                     }
@@ -5141,7 +5156,7 @@ Item {
                         visible: root.editingTrigger && root.editingTrigger.type === "tiktok_any_gift_received"
                         Layout.fillWidth: true
                         spacing: 6
-                        Text { text: api ? api.loc("actions.min_price") : "Min price (🪙)"; color: muted; font.pixelSize: 12 }
+                        Text { text: api ? api.loc("actions.min_price") : "Min price (coins)"; color: muted; font.pixelSize: 12 }
                         ConnIntStepper {
                             Layout.fillWidth: true
                             fromVal: 1
@@ -5240,14 +5255,16 @@ Item {
                                             elide: Text.ElideRight
                                         }
                                         Text {
-                                            text: modelData && modelData.price ? (modelData.price + " 🪙") : ""
+                                            text: modelData && modelData.price
+                                       ? modelData.price + " " + (api ? api.loc("actions.coins_unit") : "coins")
+                                       : ""
                                             color: root.muted
                                             font.pixelSize: 12
                                         }
                                     }
                                     background: Rectangle {
                                         radius: 6
-                                        color: highlighted ? "#1a2232" : "#111827"
+                                        color: highlighted ? "#232325" : "#141415"
                                     }
                                 }
                             }
@@ -5311,7 +5328,7 @@ Item {
                                     : []
                                 delegate: Rectangle {
                                     radius: 10
-                                    color: "#182033"
+                                    color: "#232325"
                                     border.width: 1
                                     border.color: cardEdge
                                     height: 26
@@ -5857,9 +5874,9 @@ Item {
                         Layout.fillWidth: true
                         implicitHeight: thenInner.implicitHeight + 20
                         radius: 12
-                        color: "#121a2e"
+                        color: "#232325"
                         border.width: 1
-                        border.color: root.accentTeal
+                        border.color: root.accent
 
                         ColumnLayout {
                             id: thenInner
@@ -5886,7 +5903,7 @@ Item {
                                         text: api ? api.loc("actions.then_title") : "THEN"
                                         color: ink
                                         font.pixelSize: 14
-                                        font.bold: true
+                                        font.weight: Font.Medium
                                     }
                                     Text {
                                         text: api ? api.loc("actions.then_subtitle") : "These actions run when the event happens"
@@ -5927,7 +5944,7 @@ Item {
                         Layout.fillWidth: true
                         implicitHeight: emptyActionsCol.implicitHeight + 28
                         radius: 10
-                        color: "#0f172a"
+                        color: "#141415"
                         border.width: 1
                         border.color: cardEdge
 
@@ -5997,9 +6014,9 @@ Item {
                             width: actionsList.width
                             Layout.minimumWidth: 0
                             radius: 10
-                            color: "#111827"
+                            color: "#141415"
                             border.width: 1
-                            border.color: (index === page.selectedActionIdx) ? "#3b4458" : cardEdge
+                            border.color: (index === page.selectedActionIdx) ? "#2a2a2c" : cardEdge
 
                             readonly property int aIdx: index
                             readonly property string aType: ((modelData && modelData.type) || "play_sound")
@@ -6031,10 +6048,10 @@ Item {
                                         Layout.preferredHeight: 34
                                         Layout.alignment: Qt.AlignTop
                                         radius: 9
-                                        color: "#17243a"
+                                        color: "#2a2a2c"
                                         border.width: 1
                                         border.color: aType === "play_sound" || aType === "play_random_myinstants_ua"
-                                            ? "#0e9f9a" : "#334363"
+                                            ? "#4a4a4d" : "#3a3a3d"
                                         Image {
                                             anchors.centerIn: parent
                                             width: 18
@@ -6054,7 +6071,7 @@ Item {
                                             text: page._actionHumanName(aType)
                                             color: ink
                                             font.pixelSize: 13
-                                            font.bold: true
+                                            font.weight: Font.Medium
                                             elide: Text.ElideRight
                                         }
                                         Text {
@@ -6216,7 +6233,7 @@ Item {
                                             Layout.preferredHeight: 24
                                             Layout.alignment: Qt.AlignVCenter
                                             radius: 6
-                                            color: "#182033"
+                                            color: "#232325"
                                             border.width: 1
                                             border.color: cardEdge
                                             Text {
@@ -6325,7 +6342,7 @@ Item {
                                             Layout.preferredHeight: 24
                                             Layout.alignment: Qt.AlignVCenter
                                             radius: 6
-                                            color: "#182033"
+                                            color: "#232325"
                                             border.width: 1
                                             border.color: cardEdge
                                             Text {
@@ -6879,7 +6896,7 @@ Item {
                                         text: api ? api.loc("actions.keystrokes_advanced") : "Advanced"
                                         color: ink
                                         font.pixelSize: 13
-                                        font.bold: true
+                                        font.weight: Font.Medium
                                     }
                                     ConnCheckBox {
                                         id: ksInterception
@@ -6965,7 +6982,7 @@ Item {
                                         text: api ? api.loc("actions.keystrokes_admin_hint") : "Admin hint"
                                         wrapMode: Text.WordWrap
                                         font.pixelSize: 11
-                                        color: "#c95c5c"
+                                        color: "#85858b"
                                     }
                                 }
 
@@ -7370,7 +7387,7 @@ Item {
                         Layout.fillWidth: true
                         implicitHeight: advancedRuleRow.implicitHeight + 16
                         radius: 9
-                        color: "#101a2b"
+                        color: "#232325"
                         border.width: 1
                         border.color: cardEdge
 
@@ -7392,7 +7409,7 @@ Item {
                                     text: api ? api.loc("actions.advanced_params") : "Advanced parameters"
                                     color: ink
                                     font.pixelSize: 12
-                                    font.bold: true
+                                    font.weight: Font.Medium
                                 }
                                 Text {
                                     text: "Ліміти, фільтри, затримки та інші налаштування"
@@ -7429,7 +7446,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 48
                     radius: 10
-                    color: "#0f172a"
+                    color: "#141415"
                     border.width: 1
                     border.color: cardEdge
 
@@ -7440,7 +7457,7 @@ Item {
                         spacing: 8
                         Text {
                             visible: root.hasUnsavedChanges
-                            color: root.accentPurpleSoft
+                            color: root.accentInk
                             font.pixelSize: 11
                             text: api ? api.loc("actions.unsaved_dot") : "Незбережені зміни"
                         }
@@ -7469,7 +7486,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         visible: root.showActionPicker
-        color: "#060810aa"
+        color: "#141415aa"
         z: 50
 
         MouseArea {
@@ -7486,9 +7503,9 @@ Item {
             width: Math.min(parent.width - 80, 420)
             height: Math.min(parent.height - 80, pickerCol.implicitHeight + 28)
             radius: 12
-            color: "#121620"
+            color: "#19191b"
             border.width: 1
-            border.color: root.accentPurple
+            border.color: root.accent
 
             ColumnLayout {
                 id: pickerCol
@@ -7501,7 +7518,7 @@ Item {
                     text: api ? api.loc("actions.picker_title") : "Add action"
                     color: ink
                     font.pixelSize: 14
-                    font.bold: true
+                    font.weight: Font.Medium
                 }
 
                 Rectangle {
@@ -7555,9 +7572,9 @@ Item {
                             width: pickerList.width
                             height: 44
                             radius: 8
-                            color: pickerMouse.containsMouse ? "#1d2340" : "transparent"
+                            color: pickerMouse.containsMouse ? "#232325" : "transparent"
                             border.width: 1
-                            border.color: pickerMouse.containsMouse ? root.accentPurple : "transparent"
+                            border.color: pickerMouse.containsMouse ? root.accent : "transparent"
 
                             RowLayout {
                                 anchors.fill: parent
@@ -7626,7 +7643,7 @@ Item {
             width: root.dndIndicatorWidth
             height: 2
             radius: 1
-            color: root.accentPurpleSoft
+            color: root.accentInk
             z: 1
             antialiasing: true
             Behavior on y {
@@ -7667,9 +7684,9 @@ Item {
             Rectangle {
                 anchors.fill: parent
                 radius: 8
-                color: "#151e30"
+                color: "#232325"
                 border.width: 1
-                border.color: root.accentPurpleSoft
+                border.color: root.accentInk
                 antialiasing: true
 
                 RowLayout {
@@ -7689,7 +7706,7 @@ Item {
                         Layout.fillWidth: true
                         color: root.ink
                         font.pixelSize: 13
-                        font.bold: true
+                        font.weight: Font.Medium
                         elide: Text.ElideRight
                         text: root.dndKind === "folder"
                             ? (root.dndSourceTarget && root.dndSourceTarget.node
@@ -7709,7 +7726,7 @@ Item {
                         Layout.preferredWidth: 30
                         Layout.preferredHeight: 26
                         radius: 8
-                        color: "#1c2434"
+                        color: "#19191b"
                         border.width: 1
                         border.color: root.cardEdge
                         Text {
@@ -7735,9 +7752,9 @@ Item {
         width: Math.min(parent.width - 36, savedToastText.implicitWidth + 24)
         height: savedToastText.implicitHeight + 16
         radius: 10
-        color: "#0f172a"
+        color: "#141415"
         border.width: 1
-        border.color: "#334155"
+        border.color: "#2a2a2c"
         visible: root._savedToastVisible
         opacity: root._savedToastVisible ? 1 : 0
 
@@ -7763,9 +7780,9 @@ Item {
         width: Math.min(parent.width - 36, previewToastText.implicitWidth + 24)
         height: previewToastText.implicitHeight + 16
         radius: 10
-        color: "#0f172a"
+        color: "#141415"
         border.width: 1
-        border.color: "#334155"
+        border.color: "#2a2a2c"
         visible: root._previewToastVisible
         opacity: root._previewToastVisible ? 1 : 0
 

@@ -66,27 +66,27 @@ def _build_popout_stylesheet(bg_opacity: float) -> str:
     return (
         f"QDialog#chatPopout {{ background-color: transparent; border: none; }}"
         f"QFrame#chatPopoutTitleBar {{ background-color: rgba(10, 12, 18, {a_bar}); "
-        f"border-bottom: 1px solid #1e2430; min-height: 32px; }}"
+        f"border-bottom: 1px solid #2a2a2c; min-height: 32px; }}"
         f"QWidget#chatPopoutBar {{ background-color: rgba(10, 11, 14, {a_bar}); "
-        f"border: none; border-bottom: 1px solid #1e2430; }}"
+        f"border: none; border-bottom: 1px solid #2a2a2c; }}"
         f"QWidget#chatToolbar {{ background-color: rgba(10, 11, 14, {a_bar}); border: none; "
-        f"border-bottom: 1px solid #1e2430; padding: 6px 10px; }}"
-        f"QLabel {{ color: #b8c0ce; }}"
-        f"QTextEdit#chatMessageView {{ background-color: rgba(7, 9, 16, {a}); color: #e2e8f0; "
+        f"border-bottom: 1px solid #2a2a2c; padding: 6px 10px; }}"
+        f"QLabel {{ color: #a1a1a6; }}"
+        f"QTextEdit#chatMessageView {{ background-color: rgba(7, 9, 16, {a}); color: #ededed; "
         f"border: none; border-radius: 0; padding: 6px 8px; "
-        f"selection-background-color: #1e3a5f; selection-color: #f8fafc; }}"
+        f"selection-background-color: #2a2a2c; selection-color: #ededed; }}"
         f"QLineEdit, QComboBox, QFontComboBox, QSpinBox {{ background: rgb(16, 20, 28); "
-        f"color: #e6e6e6; border: 1px solid #2a3142; border-radius: 8px; padding: 4px; }}"
-        f"QPushButton {{ background-color: #1a2130; color: #e6e6e6; "
-        f"border: 1px solid #2f3a4d; border-radius: 8px; padding: 6px 12px; }}"
+        f"color: #ededed; border: 1px solid #2a2a2c; border-radius: 8px; padding: 4px; }}"
+        f"QPushButton {{ background-color: #232325; color: #ededed; "
+        f"border: 1px solid #2a2a2c; border-radius: 8px; padding: 6px 12px; }}"
         f"QPushButton#chatPopoutCloseBtn, QPushButton#chatPopoutPanelBtn {{ "
         f"background: transparent; "
-        f"border: 1px solid #3d4a5c; max-width: 40px; min-width: 36px; padding: 2px; }}"
+        f"border: 1px solid #3a3a3d; max-width: 40px; min-width: 36px; padding: 2px; }}"
         f"QPushButton#chatPopoutCloseBtn:hover, QPushButton#chatPopoutPanelBtn:hover {{ "
-        f"background: #1e2535; border-color: #5c6a7d; }}"
-        f"QPushButton:hover {{ background-color: #202a3a; border-color: #3b4458; }}"
-        f"QSlider::groove:horizontal {{ height: 6px; background: #1e2430; border-radius: 3px; }}"
-        f"QSlider::handle:horizontal {{ width: 16px; margin: -5px 0; background: #3d4a60; "
+        f"background: #2a2a2c; border-color: #85858b; }}"
+        f"QPushButton:hover {{ background-color: #232325; border-color: #2a2a2c; }}"
+        f"QSlider::groove:horizontal {{ height: 6px; background: #2a2a2c; border-radius: 3px; }}"
+        f"QSlider::handle:horizontal {{ width: 16px; margin: -5px 0; background: #2a2a2c; "
         f"border-radius: 7px; }}"
     )
 
@@ -264,7 +264,7 @@ class _PopoutTitleBar(QFrame):
         h.setContentsMargins(12, 6, 10, 6)
         self._title = QLabel()
         self._title.setObjectName("chatPopoutTitleLabel")
-        self._title.setStyleSheet("color: #e8eaed; font-size: 13px; font-weight: 600;")
+        self._title.setStyleSheet("color: #ededed; font-size: 13px; font-weight: 500;")
         h.addWidget(self._title, stretch=1)
         self._btn_controls = QPushButton("☰")
         self._btn_controls.setObjectName("chatPopoutPanelBtn")
@@ -431,7 +431,7 @@ class ChatPopoutWindow(QDialog):
         self._view.setUndoRedoEnabled(False)
         self._view.setLineWrapMode(QTextEdit.LineWrapMode.WidgetWidth)
         self._view.document().setDefaultStyleSheet(
-            "body { margin: 0; } a { color: #38bdf8; }",
+            "body { margin: 0; } a { color: #a1a1a6; }",
         )
         self._view.setAutoFillBackground(False)
 

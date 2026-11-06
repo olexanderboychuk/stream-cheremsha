@@ -14,23 +14,22 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: 999
+        radius: 6
         border.width: 1
-        border.color: tap.containsMouse ? Qt.rgba(accent.r, accent.g, accent.b, 0.45) : Qt.rgba(1, 1, 1, 0.08)
-        color: tap.pressed ? "#182033" : (tap.containsMouse ? "#1c263c" : "#151b27")
-        scale: tap.pressed ? 0.98 : (tap.containsMouse ? 1.03 : 1.0)
-        Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+        border.color: tap.containsMouse ? "#3a3a3d" : "#2a2a2c"
+        color: tap.pressed ? "#232325" : (tap.containsMouse ? "#232325" : "#19191b")
         Behavior on color { ColorAnimation { duration: 140 } }
         Behavior on border.color { ColorAnimation { duration: 140 } }
     }
 
-    Text {
+    Image {
         anchors.centerIn: parent
-        text: sh.collapsed ? "❯" : "❮"
-        color: ConnTheme.ink
-        font.pixelSize: 14
-        scale: tap.pressed ? 0.92 : 1.0
-        Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
+        source: Qt.resolvedUrl("../../assets/icons/chevron-right.svg")
+        mirror: !sh.collapsed
+        width: 14
+        height: 14
+        opacity: tap.containsMouse ? 1.0 : 0.65
+        Behavior on opacity { NumberAnimation { duration: 140 } }
     }
 
     MouseArea {

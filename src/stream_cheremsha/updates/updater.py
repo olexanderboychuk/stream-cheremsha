@@ -98,32 +98,31 @@ _TEXT = {
 _STYLESHEET = """
 QDialog#updaterWindow { background: transparent; }
 QFrame#updateCard {
-    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                                      stop:0 #0f172a, stop:0.55 #0b1220, stop:1 #070910);
-    border: 1px solid #2a3142;
-    border-radius: 18px;
+    background-color: #19191b;
+    border: 1px solid #2a2a2c;
+    border-radius: 12px;
 }
-QLabel { color: #d7deea; background: transparent; }
-QLabel#heading { color: #e8eaed; font-size: 22px; font-weight: 600; }
-QLabel#version { color: #8b95a5; font-size: 12px; }
-QLabel#status { color: #d7deea; font-size: 14px; font-weight: 600; }
-QLabel#details { color: #8b95a5; font-size: 12px; }
-QLabel#error { color: #fca5a5; font-size: 12px; }
+QLabel { color: #a1a1a6; background: transparent; }
+QLabel#heading { color: #ededed; font-size: 22px; font-weight: 500; }
+QLabel#version { color: #85858b; font-size: 12px; }
+QLabel#status { color: #a1a1a6; font-size: 14px; font-weight: 500; }
+QLabel#details { color: #85858b; font-size: 12px; }
+QLabel#error { color: #e08585; font-size: 12px; }
 QProgressBar {
-    min-height: 12px; max-height: 12px; border: 1px solid #2a3142;
-    border-radius: 6px; background: #10141c; text-align: center; color: transparent;
+    min-height: 12px; max-height: 12px; border: 1px solid #2a2a2c;
+    border-radius: 6px; background: #19191b; text-align: center; color: transparent;
 }
-QProgressBar::chunk { border-radius: 5px; background: #14b8a6; }
+QProgressBar::chunk { border-radius: 5px; background: #d9822b; }
 QPushButton {
     min-height: 36px; padding: 7px 18px; border-radius: 8px;
-    color: #e6e6e6; background: #1a2130; border: 1px solid #2f3a4d;
+    color: #ededed; background: #232325; border: 1px solid #2a2a2c;
 }
-QPushButton:hover { background: #202a3a; border-color: #3b4458; }
-QPushButton:pressed { background: #2a3446; }
+QPushButton:hover { background: #232325; border-color: #2a2a2c; }
+QPushButton:pressed { background: #2a2a2c; }
 QPushButton#primaryButton {
-    color: #ecfdf5; background: #0f766e; border: 1px solid #2dd4bf;
+    color: #ecfdf5; background: #b8681f; border: 1px solid #a1a1a6;
 }
-QPushButton#primaryButton:hover { background: #14b8a6; border-color: #5eead4; }
+QPushButton#primaryButton:hover { background: #d9822b; border-color: #a1a1a6; }
 """
 
 

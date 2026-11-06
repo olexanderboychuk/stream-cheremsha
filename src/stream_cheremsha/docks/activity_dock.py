@@ -55,14 +55,14 @@ def render_activity_dock_html(locale: str | None = None) -> str:
     <style>
       :root {{
         color-scheme: dark;
-        --bg: #0a0b0e;
-        --panel: #0c0f16;
-        --border: #1e2430;
-        --ink: #e8eaed;
-        --muted: #8b95a5;
-        --chip-border: #2a3142;
-        --btn: #1c2434;
-        --btn-hover: #263246;
+        --bg: #141415;
+        --panel: #141415;
+        --border: #2a2a2c;
+        --ink: #ededed;
+        --muted: #85858b;
+        --chip-border: #2a2a2c;
+        --btn: #19191b;
+        --btn-hover: #232325;
       }}
       html, body {{
         margin: 0;
@@ -88,8 +88,7 @@ def render_activity_dock_html(locale: str | None = None) -> str:
       }}
       .title {{
         font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.2px;
+        font-weight: 500;
         color: var(--ink);
         opacity: 0.9;
       }}
@@ -152,7 +151,7 @@ def render_activity_dock_html(locale: str | None = None) -> str:
         color: var(--muted);
       }}
       .user {{
-        font-weight: 700;
+        font-weight: 500;
         font-size: 12px;
         color: var(--ink);
       }}
@@ -197,7 +196,7 @@ def render_activity_dock_html(locale: str | None = None) -> str:
         display: none;
       }}
       .joinUser {{
-        font-weight: 700;
+        font-weight: 500;
         font-size: 13px;
         color: var(--ink);
         overflow: hidden;

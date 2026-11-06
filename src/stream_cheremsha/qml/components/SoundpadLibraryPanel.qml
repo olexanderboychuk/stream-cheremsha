@@ -9,12 +9,12 @@ Item {
     id: panel
     implicitHeight: 430
 
-    // Palette — established Cheremsha values only (navy surfaces, purple accent).
-    readonly property color rowBg: "#111a2a"
-    readonly property color rowHoverBg: "#151f32"
-    readonly property color rowBorder: "#26314a"
-    readonly property color accentSoft: "#5a4fcf"   // hover border (rows, pagination)
-    readonly property color accentStrong: "#8b5cf6" // playing / active state
+    // Palette — the app graphite ramp with the amber accent.
+    readonly property color rowBg: "#232325"
+    readonly property color rowHoverBg: "#232325"
+    readonly property color rowBorder: "#2a2a2c"
+    readonly property color accentSoft: "#85858b"   // hover border (rows, pagination)
+    readonly property color accentStrong: "#d9822b" // playing / active state
 
     readonly property var rows: _rows()
     function _rows() {
@@ -64,7 +64,7 @@ Item {
                     text: panel.loading ? (spApi.libraryStrings.loading || "Завантаження звуків…")
                                         : (panel.failed ? (spApi.libraryStrings.error_title || "Не вдалося завантажити звуки")
                                                         : (spApi.libraryStrings.empty_title || "На цій сторінці немає звуків"))
-                    color: "#e8ecf5"
+                    color: "#ededed"
                     font.pixelSize: 14
                     wrapMode: Text.Wrap
                 }
@@ -101,15 +101,15 @@ Item {
                     scale: retryBtn.pressed ? 0.97 : 1.0
                     Behavior on scale { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
                     contentItem: Text {
-                        text: retryBtn.text; color: "white"; font: retryBtn.font
+                        text: retryBtn.text; color: "#1a1208"; font: retryBtn.font
                         horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
-                        radius: 9
-                        gradient: Gradient {
-                            GradientStop { position: 0.0; color: retryBtn.pressed ? "#7c3aed" : (retryBtn.hovered ? "#9d71f7" : "#9b5cff") }
-                            GradientStop { position: 1.0; color: retryBtn.pressed ? "#6d28d9" : (retryBtn.hovered ? "#8b5cf6" : "#7c3aed") }
-                        }
+                        radius: 6
+                        color: retryBtn.pressed ? "#b8681f" : (retryBtn.hovered ? "#d9822b" : "#85858b")
+                        border.width: 1
+                        border.color: retryBtn.pressed ? "#8f5216" : "#b8681f"
+                        Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     }
                     onClicked: spApi.loadLibraryPage(panel.page)
                 }
@@ -134,12 +134,12 @@ Item {
                 background: Rectangle {
                     implicitWidth: 7
                     radius: 3
-                    color: "#0f1219"
+                    color: "#141415"
                 }
                 contentItem: Rectangle {
                     implicitWidth: 4
                     radius: 2
-                    color: parent.pressed ? panel.accentStrong : (parent.hovered ? "#52607a" : "#3d4a60")
+                    color: parent.pressed ? panel.accentStrong : (parent.hovered ? "#3a3a3d" : "#2a2a2c")
                 }
             }
 
@@ -178,9 +178,9 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         text: modelData.title || modelData.path
-                        color: "#e7ebf5"
+                        color: "#ededed"
                         font.pixelSize: 15
-                        font.weight: Font.DemiBold
+                        font.weight: Font.Medium
                         elide: Text.ElideRight
                         verticalAlignment: Text.AlignVCenter
                     }
@@ -200,7 +200,7 @@ Item {
                         }
                     }
 
-                    // Add to soundpad — primary CTA, app-wide gradient style.
+                    // Add to soundpad — primary CTA.
                     Button {
                         id: addBtn
                         Layout.preferredWidth: 104
@@ -221,39 +221,27 @@ Item {
                             Text {
                                 text: addBtn.justAdded ? (spApi.libraryStrings.added || "Додано")
                                                        : (spApi.libraryStrings.add || "Додати")
-                                color: addBtn.justAdded ? "#34d399" : "#f4f2ff"
+                                color: addBtn.justAdded ? "#4cc38a" : "#ededed"
                                 font.pixelSize: 13
-                                font.weight: Font.DemiBold
-                                font.letterSpacing: 0.2
+                                font.weight: Font.Medium
                             }
                         }
                         background: Rectangle {
                             radius: 9
-                            color: addBtn.justAdded ? "#1d3a2a" : "transparent"
+                            color: addBtn.justAdded ? "#2a2a2c" : "transparent"
                             border.width: addBtn.justAdded || addBtn.hovered ? 1 : 0
-                            border.color: addBtn.justAdded ? "#34d399" : "#b3a6ff"
+                            border.color: addBtn.justAdded ? "#4cc38a" : "#ededed"
                             Behavior on color { ColorAnimation { duration: 150 } }
-
-                            // Subtle hover glow — soft alpha ring, no blur/shaders.
-                            Rectangle {
-                                anchors.centerIn: parent
-                                width: parent.width + 8
-                                height: parent.height + 8
-                                radius: parent.radius + 4
-                                color: "#8b5cf6"
-                                opacity: addBtn.hovered && !addBtn.justAdded ? 0.16 : 0.0
-                                Behavior on opacity { NumberAnimation { duration: 150 } }
-                            }
 
                             Rectangle {
                                 anchors.fill: parent
                                 radius: parent.radius
                                 visible: !addBtn.justAdded
-                                gradient: Gradient {
-                                    orientation: Gradient.Vertical
-                                    GradientStop { position: 0.0; color: addBtn.pressed ? "#6a58dd" : (addBtn.hovered ? "#8f7dff" : "#7d6bf4") }
-                                    GradientStop { position: 1.0; color: addBtn.pressed ? "#5b49c9" : (addBtn.hovered ? "#7463e8" : "#6452da") }
-                                }
+                                color: addBtn.pressed ? "#2a2a2c"
+                                    : addBtn.hovered ? "#232325" : "#19191b"
+                                border.width: 1
+                                border.color: addBtn.hovered ? "#3a3a3d" : "#2a2a2c"
+                                Behavior on color { ColorAnimation { duration: 150 } }
                             }
                         }
                         onClicked: {
@@ -286,12 +274,12 @@ Item {
                 scale: prevBtn.pressed && prevBtn.enabled ? 0.97 : 1.0
                 Behavior on scale { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
                 contentItem: Text {
-                    text: prevBtn.text; color: "#c7d2e5"; font: prevBtn.font
+                    text: prevBtn.text; color: "#ededed"; font: prevBtn.font
                     horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    radius: 9; color: (prevBtn.hovered && prevBtn.enabled) ? "#161d33" : "#0f1728"
-                    border.width: 1; border.color: (prevBtn.hovered && prevBtn.enabled) ? panel.accentSoft : "#26314a"
+                    radius: 9; color: (prevBtn.hovered && prevBtn.enabled) ? "#232325" : "#232325"
+                    border.width: 1; border.color: (prevBtn.hovered && prevBtn.enabled) ? panel.accentSoft : "#2a2a2c"
                 }
                 onClicked: spApi.loadLibraryPage(panel.page - 1)
             }
@@ -300,7 +288,7 @@ Item {
 
             Text {
                 text: (spApi.libraryStrings.page || "Сторінка {n}").replace("{n}", String(panel.page))
-                color: "#7f8aa3"
+                color: "#85858b"
                 font.pixelSize: 12
             }
 
@@ -318,12 +306,12 @@ Item {
                 scale: nextBtn.pressed && nextBtn.enabled ? 0.97 : 1.0
                 Behavior on scale { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
                 contentItem: Text {
-                    text: nextBtn.text; color: "#c7d2e5"; font: nextBtn.font
+                    text: nextBtn.text; color: "#ededed"; font: nextBtn.font
                     horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    radius: 9; color: nextBtn.hovered ? "#161d33" : "#0f1728"
-                    border.width: 1; border.color: nextBtn.hovered ? panel.accentSoft : "#26314a"
+                    radius: 9; color: nextBtn.hovered ? "#232325" : "#232325"
+                    border.width: 1; border.color: nextBtn.hovered ? panel.accentSoft : "#2a2a2c"
                 }
                 onClicked: spApi.loadLibraryPage(panel.page + 1)
             }

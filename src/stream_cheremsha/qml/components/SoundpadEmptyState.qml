@@ -10,9 +10,9 @@ Rectangle {
     implicitWidth: 500
     implicitHeight: 260
     radius: 14
-    color: dragHover ? "#161d33" : "#111728"
+    color: dragHover ? "#232325" : "#232325"
     border.width: 1
-    border.color: dragHover ? "#8b5cf6" : "#26314a"
+    border.color: dragHover ? "#d9822b" : "#2a2a2c"
     Behavior on color { ColorAnimation { duration: 150 } }
     Behavior on border.color { ColorAnimation { duration: 150 } }
 
@@ -27,7 +27,7 @@ Rectangle {
             Rectangle {
                 anchors.fill: parent
                 radius: 14
-                color: "#8b5cf6"
+                color: "#4a4a4d"
                 opacity: 0.14
             }
             Image {
@@ -35,22 +35,20 @@ Rectangle {
                 anchors.centerIn: parent
                 source: Qt.resolvedUrl("../../assets/icons/web_music.svg")
                 width: 28; height: 28
-                scale: root.dragHover ? 1.06 : 1.0
-                Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
             }
         }
         Text {
             Layout.alignment: Qt.AlignHCenter
             text: spApi.strings.empty_title || "Soundpad порожній"
-            color: "#e8ecf5"
+            color: "#ededed"
             font.pixelSize: 19
-            font.weight: Font.DemiBold
+            font.weight: Font.Medium
         }
         Text {
             Layout.alignment: Qt.AlignHCenter
             text: root.dragHover ? (spApi.strings.empty_drag || "Перетягніть файл сюди")
                                 : (spApi.strings.empty_hint || "Додайте перший звук або перетягніть аудіофайл сюди")
-            color: root.dragHover ? "#c4b5fd" : "#7f8aa3"
+            color: root.dragHover ? "#e0a45f" : "#85858b"
             font.pixelSize: 13
             font.weight: root.dragHover ? Font.DemiBold : Font.Normal
             horizontalAlignment: Text.AlignHCenter
@@ -62,24 +60,22 @@ Rectangle {
             hoverEnabled: true
             focusPolicy: Qt.TabFocus
             font.pixelSize: 13
-            font.bold: true
+            font.weight: Font.Medium
             implicitWidth: 170
             implicitHeight: 38
             contentItem: Text {
                 text: parent.text
-                color: "white"
+                color: "#1a1208"
                 font: parent.font
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
             }
             background: Rectangle {
-                radius: 9
-                gradient: Gradient {
-                    GradientStop { position: 0.0; color: parent.hovered ? "#9d71f7" : "#8b5cf6" }
-                    GradientStop { position: 1.0; color: parent.hovered ? "#8b5cf6" : "#7c3aed" }
-                }
+                radius: 6
+                color: parent.pressed ? "#b8681f" : (parent.hovered ? "#e0a45f" : "#d9822b")
                 border.width: 1
-                border.color: parent.hovered ? "#a78bfa" : "#8b54f5"
+                border.color: parent.pressed ? "#8f5216" : "#b8681f"
+                Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
             }
             onClicked: root.addRequested()
         }

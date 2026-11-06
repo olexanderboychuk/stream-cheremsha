@@ -45,6 +45,11 @@ Owns the desktop GUI lifecycle, main application window (`MainWindow`), sidebar 
 - Navigation highlight must update before invoking tab build (`Navigation-First`).
 - Swapping placeholder with real widget must use remove-first/insert pattern.
 - No blocking operations or heavy keyring reads during `_build_ui()`.
+- Chrome is drawn from one token set; the house rules (no gradients, no pills on
+  controls, weights 400–500, `letterSpacing: 0`, no infinite animations) are invariants.
 
 ## Architectural Decisions
 - See [.agent/decisions/ui_lazy_loading.md](file:///home/oleksandrboichuk/Dev/Self/stream-cheremsha/.agent/decisions/ui_lazy_loading.md)
+- See [.agent/decisions/ui_visual_tokens.md](file:///home/oleksandrboichuk/Dev/Self/stream-cheremsha/.agent/decisions/ui_visual_tokens.md)
+  (graphite ramp + single amber accent, `ConnTheme.uiFont`/`monoFont`, chrome rules,
+  overlays deliberately excluded)

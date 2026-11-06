@@ -78,13 +78,13 @@ Item {
         scale: 0.97
         transformOrigin: Item.Center
         radius: 13
-        color: "#0e1420"
+        color: "#141415"
         border.width: 1
-        border.color: "#26314a"
+        border.color: "#2a2a2c"
         Behavior on opacity { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
         Behavior on scale { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
 
-        // Top accent hairline — barely-there purple→cyan signature line.
+        // Top hairline: surface step that reads the dialog off the page.
         Rectangle {
             anchors.top: parent.top
             anchors.left: parent.left
@@ -94,11 +94,7 @@ Item {
             anchors.rightMargin: 13
             height: 1
             radius: 0
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
-                GradientStop { position: 0.0; color: "#667c3aed" }
-                GradientStop { position: 1.0; color: "#6622d3ee" }
-            }
+            color: "#3a3a3d"
         }
 
         MouseArea {
@@ -131,16 +127,16 @@ Item {
                     spacing: 4
                     Text {
                         text: modal.title
-                        color: "#e8eaed"
+                        color: "#ededed"
                         font.pixelSize: 18
-                        font.weight: Font.DemiBold
+                        font.weight: Font.Medium
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
                     Text {
                         visible: modal.subtitle !== ""
                         text: modal.subtitle
-                        color: "#8b95a5"
+                        color: "#85858b"
                         font.pixelSize: 12
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
@@ -151,9 +147,9 @@ Item {
                     Layout.preferredHeight: 36
                     Layout.alignment: Qt.AlignTop
                     radius: 8
-                    color: closeMa.containsMouse ? "#1c2340" : "#141c2c"
+                    color: closeMa.containsMouse ? "#2a2a2c" : "#232325"
                     border.width: 1
-                    border.color: closeMa.containsMouse ? "#8b5cf6" : "#26314a"
+                    border.color: closeMa.containsMouse ? "#d9822b" : "#2a2a2c"
                     Behavior on color { ColorAnimation { duration: 120 } }
                     Behavior on border.color { ColorAnimation { duration: 120 } }
                     scale: closeMa.pressed ? 0.96 : 1.0
@@ -189,7 +185,7 @@ Item {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 1
-                color: "#1e2942"
+                color: "#19191b"
             }
 
             Loader {

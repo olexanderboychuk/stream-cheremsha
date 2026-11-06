@@ -137,9 +137,9 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: hintCol.implicitHeight + 12
         radius: 8
-        color: "#1c1910"
+        color: "#19191b"
         border.width: 1
-        border.color: "#3d3518"
+        border.color: "#2a2a2c"
 
         ColumnLayout {
             id: hintCol
@@ -152,7 +152,7 @@ ColumnLayout {
             Text {
                 Layout.fillWidth: true
                 text: message
-                color: "#fde047"
+                color: "#a1a1a6"
                 font.pixelSize: 11
                 wrapMode: Text.Wrap
             }
@@ -175,22 +175,22 @@ ColumnLayout {
             radius: 4
             anchors.verticalCenter: parent.verticalCenter
             color: {
-                if (kind === "live" || kind === "connected") return "#22c55e"
-                if (kind === "attention") return "#eab308"
-                if (kind === "error") return "#ef4444"
-                return "#64748b"
+                if (kind === "live" || kind === "connected") return "#4cc38a"
+                if (kind === "attention") return "#85858b"
+                if (kind === "error") return "#e5484d"
+                return "#85858b"
             }
         }
         Text {
             text: label
             anchors.verticalCenter: parent.verticalCenter
             font.pixelSize: ConnTheme.statusPx
-            font.weight: Font.DemiBold
+            font.weight: Font.Medium
             color: {
-                if (kind === "live" || kind === "connected") return "#4ade80"
-                if (kind === "attention") return "#fde047"
-                if (kind === "error") return "#fca5a5"
-                return "#94a3b8"
+                if (kind === "live" || kind === "connected") return "#4cc38a"
+                if (kind === "attention") return "#a1a1a6"
+                if (kind === "error") return "#e08585"
+                return "#85858b"
             }
         }
     }
@@ -228,10 +228,14 @@ ColumnLayout {
             Behavior on border.color { ColorAnimation { duration: 140 } }
 
             Rectangle {
+                // Left accent stripe. Top/bottom inset past the corner radius
+                // so the straight 3px edge never paints outside the rounded corner.
                 anchors.left: parent.left
                 anchors.top: parent.top
                 anchors.bottom: parent.bottom
-                anchors.margins: 1
+                anchors.leftMargin: 1
+                anchors.topMargin: ConnTheme.cardRadius + 2
+                anchors.bottomMargin: ConnTheme.cardRadius + 2
                 width: 3
                 radius: 1
                 color: shell.accent
@@ -271,7 +275,7 @@ ColumnLayout {
         collapsed: root.twCollapsed
         forceCollapseHeight: !root.compact
         accent: ConnTheme.twBar
-        hoverEdge: "#3b2a5c"
+        hoverEdge: "#3a3a3d"
         headerHeight: twHeader.implicitHeight
         collapsedExtra: twSummary.visible ? (twSummary.implicitHeight + 6) : 0
         onCollapseToggled: root.twCollapsed = !root.twCollapsed
@@ -307,7 +311,7 @@ ColumnLayout {
                     text: root._loc("ui.twitch_head")
                     color: ConnTheme.ink
                     font.pixelSize: root.twCollapsed ? 15 : ConnTheme.cardTitlePx
-                    font.bold: true
+                    font.weight: Font.Medium
                     elide: Text.ElideRight
                     Layout.minimumWidth: 0
                     Layout.alignment: Qt.AlignVCenter
@@ -407,9 +411,9 @@ ColumnLayout {
                         text: root._loc("tw.logout")
                         onClicked: api.twitchLogout()
                         pillFontSize: 12
-                        colRest: "#1a2230"
-                        colHover: "#232a38"
-                        colPress: "#2c3444"
+                        colRest: "#232325"
+                        colHover: "#2a2a2c"
+                        colPress: "#2a2a2c"
                         Layout.alignment: Qt.AlignTop
                     }
                 }
@@ -532,7 +536,7 @@ ColumnLayout {
         collapsed: root.ytCollapsed
         forceCollapseHeight: !root.compact
         accent: ConnTheme.ytBar
-        hoverEdge: "#4a1d1d"
+        hoverEdge: "#2a2a2c"
         headerHeight: ytHeader.implicitHeight
         collapsedExtra: ytSummary.visible ? (ytSummary.implicitHeight + 6) : 0
         onCollapseToggled: root.ytCollapsed = !root.ytCollapsed
@@ -568,7 +572,7 @@ ColumnLayout {
                     text: root._loc("ui.youtube_head")
                     color: ConnTheme.ink
                     font.pixelSize: 15
-                    font.bold: true
+                    font.weight: Font.Medium
                     elide: Text.ElideRight
                     Layout.minimumWidth: 0
                     Layout.alignment: Qt.AlignVCenter
@@ -658,9 +662,9 @@ ColumnLayout {
                     text: root._loc("yt.forget_json")
                     onClicked: api.youtubeForgetClient()
                     pillFontSize: 12
-                    colRest: "#1a2230"
-                    colHover: "#232a38"
-                    colPress: "#2c3444"
+                    colRest: "#232325"
+                    colHover: "#2a2a2c"
+                    colPress: "#2a2a2c"
                 }
 
                 RowLayout {
@@ -678,9 +682,9 @@ ColumnLayout {
                         text: root._loc("yt.logout")
                         onClicked: api.youtubeLogout()
                         pillFontSize: 12
-                        colRest: "#1a2230"
-                        colHover: "#232a38"
-                        colPress: "#2c3444"
+                        colRest: "#232325"
+                        colHover: "#2a2a2c"
+                        colPress: "#2a2a2c"
                     }
                 }
                 Text {
@@ -808,7 +812,7 @@ ColumnLayout {
         collapsed: root.tkCollapsed
         forceCollapseHeight: !root.compact
         accent: ConnTheme.tkBar
-        hoverEdge: "#0e3a44"
+        hoverEdge: "#2a2a2c"
         headerHeight: tkHeader.implicitHeight
         collapsedExtra: tkSummary.visible ? (tkSummary.implicitHeight + 6) : 0
         onCollapseToggled: root.tkCollapsed = !root.tkCollapsed
@@ -844,7 +848,7 @@ ColumnLayout {
                     text: root._loc("ui.tiktok_head")
                     color: ConnTheme.ink
                     font.pixelSize: 15
-                    font.bold: true
+                    font.weight: Font.Medium
                     elide: Text.ElideRight
                     Layout.minimumWidth: 0
                     Layout.alignment: Qt.AlignVCenter
@@ -1007,7 +1011,7 @@ ColumnLayout {
         collapsed: root.kkCollapsed
         forceCollapseHeight: !root.compact
         accent: ConnTheme.kkBar
-        hoverEdge: "#1c3a20"
+        hoverEdge: "#2a2a2c"
         headerHeight: kkHeader.implicitHeight
         collapsedExtra: kkSummary.visible ? (kkSummary.implicitHeight + 6) : 0
         onCollapseToggled: root.kkCollapsed = !root.kkCollapsed
@@ -1043,7 +1047,7 @@ ColumnLayout {
                     text: root._loc("ui.kick_head")
                     color: ConnTheme.ink
                     font.pixelSize: 15
-                    font.bold: true
+                    font.weight: Font.Medium
                     elide: Text.ElideRight
                     Layout.minimumWidth: 0
                     Layout.alignment: Qt.AlignVCenter
@@ -1175,9 +1179,9 @@ ColumnLayout {
                         text: root._loc("kick.logout")
                         onClicked: api.kickLogout()
                         pillFontSize: 12
-                        colRest: "#1a2230"
-                        colHover: "#232a38"
-                        colPress: "#2c3444"
+                        colRest: "#232325"
+                        colHover: "#2a2a2c"
+                        colPress: "#2a2a2c"
                         Layout.alignment: Qt.AlignTop
                     }
                 }

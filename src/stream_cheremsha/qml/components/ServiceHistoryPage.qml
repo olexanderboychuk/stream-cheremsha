@@ -62,13 +62,13 @@ Item {
     signal liveToggled(bool on)
     signal ttsToggled(bool on)
 
-    readonly property color cardBase: "#121620"
-    readonly property color cardEdge: "#2a3142"
-    readonly property color ink: "#e8eaed"
-    readonly property color muted: "#8b95a5"
-    readonly property color fieldBg: "#0c0f16"
-    readonly property color divider: "#1e2636"
-    readonly property color primaryPurple: "#8b5cf6"
+    readonly property color cardBase: "#19191b"
+    readonly property color cardEdge: "#2a2a2c"
+    readonly property color ink: "#ededed"
+    readonly property color muted: "#85858b"
+    readonly property color fieldBg: "#141415"
+    readonly property color divider: "#2a2a2c"
+    readonly property color primaryColor: "#d9822b"
 
     readonly property url calendarIcon: Qt.resolvedUrl("../../assets/icons/web_calendar.svg")
     readonly property url refreshIcon: Qt.resolvedUrl("../../assets/icons/web_refresh.svg")
@@ -92,7 +92,7 @@ Item {
         hoverEnabled: true
         focusPolicy: Qt.NoFocus
         font.pixelSize: 13
-        font.bold: true
+        font.weight: Font.Medium
         contentItem: Row {
             anchors.centerIn: parent
             spacing: 6
@@ -105,7 +105,7 @@ Item {
             }
             Text {
                 text: _primaryBtn.text
-                color: "white"
+                color: "#1a1208"
                 font: _primaryBtn.font
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
@@ -115,13 +115,11 @@ Item {
         background: Rectangle {
             implicitHeight: 34
             implicitWidth: 120
-            radius: 8
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: _primaryBtn.pressed ? "#7c3aed" : (_primaryBtn.hovered ? "#9d71f7" : "#8b5cf6") }
-                GradientStop { position: 1.0; color: _primaryBtn.pressed ? "#6d28d9" : (_primaryBtn.hovered ? "#8b5cf6" : "#7c3aed") }
-            }
+            radius: 6
+            color: _primaryBtn.pressed ? "#b8681f" : (_primaryBtn.hovered ? "#e0a45f" : "#d9822b")
             border.width: 1
-            border.color: _primaryBtn.pressed ? "#6d28d9" : (_primaryBtn.hovered ? "#a78bfa" : "#8b54f5")
+            border.color: _primaryBtn.pressed ? "#8f5216" : "#b8681f"
+            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
 
@@ -132,7 +130,7 @@ Item {
         font.pixelSize: 13
         contentItem: Text {
             text: _secondaryBtn.text
-            color: "#b8c1cf"
+            color: "#a1a1a6"
             font: _secondaryBtn.font
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -141,9 +139,9 @@ Item {
             implicitHeight: 34
             implicitWidth: 110
             radius: 8
-            color: _secondaryBtn.hovered ? "#141c2c" : "#0a0f19"
+            color: _secondaryBtn.hovered ? "#232325" : "#141415"
             border.width: 1
-            border.color: _secondaryBtn.hovered ? "#3d4a63" : "#232d42"
+            border.color: _secondaryBtn.hovered ? "#3a3a3d" : "#232325"
         }
     }
 
@@ -153,9 +151,9 @@ Item {
         Layout.fillWidth: true
         implicitHeight: _alertRow.implicitHeight + 20
         radius: 10
-        color: "#1a1216"
+        color: "#19191b"
         border.width: 1
-        border.color: "#7f1d1d"
+        border.color: "#4a2527"
         RowLayout {
             id: _alertRow
             anchors.left: parent.left
@@ -172,7 +170,7 @@ Item {
             }
             Text {
                 text: _alertRoot.alertText
-                color: "#fca5a5"
+                color: "#e08585"
                 font.pixelSize: 12
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
@@ -185,9 +183,9 @@ Item {
     // provider renders something meaningful even without a custom delegate.
     component HistoryFallbackRow: Rectangle {
         radius: 10
-        color: "#161b24"
+        color: "#19191b"
         border.width: 1
-        border.color: "#252d3d"
+        border.color: "#2a2a2c"
         height: _fbBox.implicitHeight + 22
         RowLayout {
             id: _fbBox
@@ -205,9 +203,9 @@ Item {
                         var r = modelData || {}
                         return r.name || r.clientName || r.donor || r.username || "—"
                     }
-                    color: "#e8eaed"
+                    color: "#ededed"
                     font.pixelSize: 15
-                    font.weight: Font.DemiBold
+                    font.weight: Font.Medium
                     elide: Text.ElideRight
                     Layout.fillWidth: true
                 }
@@ -217,7 +215,7 @@ Item {
                         var r = modelData || {}
                         return r.message || ""
                     }
-                    color: "#d1d9e6"
+                    color: "#ededed"
                     font.pixelSize: 13
                     wrapMode: Text.WordWrap
                     maximumLineCount: 3
@@ -233,7 +231,7 @@ Item {
                     var cur = pay.currency || r.currency || ""
                     return (amt + " " + cur).trim()
                 }
-                color: "#b8c4d4"
+                color: "#ededed"
                 font.pixelSize: 12
             }
         }
@@ -283,7 +281,7 @@ Item {
                         text: root.periodLabel
                         color: ink
                         font.pixelSize: 15
-                        font.weight: Font.DemiBold
+                        font.weight: Font.Medium
                         Layout.fillWidth: true
                         Layout.alignment: Qt.AlignVCenter
                     }
@@ -362,7 +360,7 @@ Item {
                             Layout.preferredWidth: 8
                             Layout.preferredHeight: 8
                             radius: 4
-                            color: root.livePoll ? "#4ade80" : "#475569"
+                            color: root.livePoll ? "#4cc38a" : "#4a4a4d"
                             Layout.alignment: Qt.AlignVCenter
                         }
                         Text {
@@ -443,7 +441,7 @@ Item {
                         text: root.historyTitle
                         color: ink
                         font.pixelSize: 15
-                        font.weight: Font.DemiBold
+                        font.weight: Font.Medium
                         Layout.fillWidth: true
                         Layout.alignment: Qt.AlignVCenter
                         elide: Text.ElideRight
@@ -490,7 +488,7 @@ Item {
                             text: root.emptyTitle
                             color: ink
                             font.pixelSize: 15
-                            font.weight: Font.DemiBold
+                            font.weight: Font.Medium
                             Layout.fillWidth: true
                             horizontalAlignment: Text.AlignHCenter
                         }

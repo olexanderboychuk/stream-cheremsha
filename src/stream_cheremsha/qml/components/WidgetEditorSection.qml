@@ -14,9 +14,9 @@ Rectangle {
 
     Layout.fillWidth: true
     implicitHeight: sectionColumn.implicitHeight + 36
-    color: "#10141a"
+    color: "#19191b"
     border.width: 1
-    border.color: root.headerHovered ? "#2d3748" : "#242b36"
+    border.color: root.headerHovered ? "#2a2a2c" : "#2a2a2c"
     Behavior on border.color { ColorAnimation { duration: 160 } }
     radius: 9
 
@@ -34,20 +34,18 @@ Rectangle {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
-                Text { text: root.icon; visible: text !== ""; color: "#5eead4"; font.pixelSize: 13 }
                 Text {
                     Layout.fillWidth: true
-                    text: root.title.toUpperCase()
-                    color: root.headerHovered ? "#f3f4f6" : "#e8eaed"
-                    font.pixelSize: 12
-                    font.weight: Font.DemiBold
-                    font.letterSpacing: 1.1
+                    text: root.title
+                    color: "#ededed"
+                    font.pixelSize: 14
+                    font.weight: Font.Medium
                 }
                 Text {
                     visible: root.validationState !== "normal"
                     text: root.validationState === "invalid" ? "!" : "·"
-                    color: root.validationState === "invalid" ? "#fb7185" : "#fbbf24"
-                    font.bold: true
+                    color: root.validationState === "invalid" ? "#e08585" : "#d9822b"
+                    font.weight: Font.Medium
                 }
 
             }
@@ -55,7 +53,7 @@ Rectangle {
                 visible: root.description !== ""
                 Layout.fillWidth: true
                 text: root.description
-                color: "#8b95a5"
+                color: "#85858b"
                 font.pixelSize: 11
                 wrapMode: Text.WordWrap
             }

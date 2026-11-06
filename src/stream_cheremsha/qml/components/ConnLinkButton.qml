@@ -11,7 +11,7 @@ Button {
     padding: 0
     contentItem: Text {
         text: linkCtl.text
-        color: linkCtl.pressed ? "#cdd5e1" : (linkCtl.hovered ? "#f2f4f7" : ConnTheme.muted)
+        color: linkCtl.pressed ? "#ededed" : (linkCtl.hovered ? "#ededed" : ConnTheme.muted)
         font.underline: true
         font.pixelSize: 12
         horizontalAlignment: Text.AlignHCenter

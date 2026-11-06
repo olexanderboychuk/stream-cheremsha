@@ -11,8 +11,8 @@ Rectangle {
     implicitHeight: 38
     width: 200
     height: 38
-    color: "#0c0f16"
-    border.color: fieldArea.containsMouse || calendarPopup.visible ? "#8b5cf6" : "#2a3142"
+    color: "#141415"
+    border.color: fieldArea.containsMouse || calendarPopup.visible ? "#d9822b" : "#2a2a2c"
     border.width: 1
     radius: 8
 
@@ -21,9 +21,9 @@ Rectangle {
     signal datePicked(string isoDate)
 
     property bool __syncing: false
-    readonly property color ink: "#e8eaed"
-    readonly property color muted: "#8b95a5"
-    readonly property color cardEdge: "#2a3142"
+    readonly property color ink: "#ededed"
+    readonly property color muted: "#85858b"
+    readonly property color cardEdge: "#2a2a2c"
     readonly property url iconSource: Qt.resolvedUrl("../../assets/icons/web_calendar.svg")
 
     function _pad2(n) { return (n < 10 ? "0" : "") + n }

@@ -33,26 +33,15 @@ Rectangle {
     implicitWidth: 600
     implicitHeight: 72
     radius: 11
-    color: root.playing ? "#1a1530" : (hoverMa.containsMouse ? "#151b2a" : "#111728")
+    color: root.playing ? "#232325" : (hoverMa.containsMouse ? "#232325" : "#232325")
     border.width: 1
-    border.color: root.activeFocus ? "#22d3ee"
-        : root.playing ? "#8b5cf6"
-        : root.broken ? "#7f1d1d"
-        : hoverMa.containsMouse ? "#4b5876" : "#26314a"
+    border.color: root.activeFocus ? "#85858b"
+        : root.playing ? "#d9822b"
+        : root.broken ? "#4a2527"
+        : hoverMa.containsMouse ? "#3a3a3d" : "#2a2a2c"
     Behavior on color { ColorAnimation { duration: 150 } }
     Behavior on border.color { ColorAnimation { duration: 150 } }
 
-    // accent glow: playing = visible, hover = faint
-    Rectangle {
-        anchors.fill: parent
-        anchors.margins: -1
-        radius: parent.radius + 1
-        z: -1
-        color: "transparent"
-        border.width: 1
-        border.color: root.playing ? "#558b5cf6" : (hoverMa.containsMouse ? "#2e8b5cf6" : "#00000000")
-        Behavior on border.color { ColorAnimation { duration: 160 } }
-    }
     // left accent hairline when playing
     Rectangle {
         visible: root.playing
@@ -64,11 +53,7 @@ Rectangle {
         anchors.bottomMargin: 11
         width: 2
         radius: 1
-        gradient: Gradient {
-            orientation: Gradient.Vertical
-            GradientStop { position: 0.0; color: "#8b5cf6" }
-            GradientStop { position: 1.0; color: "#22d3ee" }
-        }
+        color: root.playing ? "#d9822b" : "#3a3a3d"
     }
 
     Accessible.role: Accessible.Button
@@ -93,15 +78,17 @@ Rectangle {
         return "0:0" + r;
     }
     function catColor(c) {
+        // Category tags are data labels on a card, not chrome accent: the family is a
+        // surface step with one hairline and ink.
         switch (c) {
-        case "Меми": return ["#2b1f4d", "#a78bfa"];
-        case "Реакції": return ["#0f2b33", "#22d3ee"];
-        case "Голоси": return ["#1f2b4d", "#7aa2ff"];
-        case "Музика": return ["#2d1f4d", "#c084fc"];
-        case "Ігри": return ["#3d2317", "#fb923c"];
-        case "Alerts": return ["#3d1a24", "#f87171"];
-        case "Атмосфера": return ["#17324a", "#38bdf8"];
-        default: return ["#232d42", "#9aa4b8"];
+        case "Меми": return ["#232325", "#a1a1a6"];
+        case "Реакції": return ["#232325", "#85858b"];
+        case "Голоси": return ["#232325", "#a1a1a6"];
+        case "Музика": return ["#232325", "#85858b"];
+        case "Ігри": return ["#232325", "#a1a1a6"];
+        case "Alerts": return ["#232325", "#85858b"];
+        case "Атмосфера": return ["#232325", "#a1a1a6"];
+        default: return ["#232325", "#85858b"];
         }
     }
 
@@ -150,10 +137,10 @@ Rectangle {
             Layout.alignment: Qt.AlignVCenter
             spacing: 4
             Text {
-                text: root.soundName.toUpperCase()
-                color: "#e8ecf5"
+                text: root.soundName
+                color: "#ededed"
                 font.pixelSize: 14
-                font.weight: Font.DemiBold
+                font.weight: Font.Medium
                 elide: Text.ElideRight
                 Layout.fillWidth: true
             }
@@ -180,18 +167,15 @@ Rectangle {
                     visible: root.playing
                     Rectangle {
                         width: 6; height: 6; radius: 3
-                        color: "#22d3ee"
+                        color: "#85858b"
                         Layout.alignment: Qt.AlignVCenter
-                        SequentialAnimation on opacity { running: root.playing; loops: Animation.Infinite
-                            NumberAnimation { to: 0.35; duration: 550 }
-                            NumberAnimation { to: 1.0; duration: 550 } }
                     }
-                    Text { text: spApi.strings.card_playing || "PLAYING"; color: "#22d3ee"; font.pixelSize: 9; font.weight: Font.DemiBold }
+                    Text { text: spApi.strings.card_playing || "PLAYING"; color: "#85858b"; font.pixelSize: 9; font.weight: Font.Medium }
                 }
                 Text {
                     visible: root.cooldownLeft > 0.05 && !root.playing
                     text: Number(root.cooldownLeft).toFixed(1) + "s"
-                    color: "#fbbf24"
+                    color: "#d9822b"
                     font.pixelSize: 10
                 }
             }
@@ -216,8 +200,8 @@ Rectangle {
                     anchors.bottom: parent.bottom
                     radius: 1.5
                     color: root.playing
-                        ? (filled ? "#a78bfa" : "#888b5cf6")
-                        : (filled ? "#22d3ee" : "#33405a")
+                        ? (filled ? "#e0a45f" : "#85858bf6")
+                        : (filled ? "#85858b" : "#3a3a3d")
                     Behavior on color { ColorAnimation { duration: 150 } }
                 }
             }
@@ -228,13 +212,13 @@ Rectangle {
                 anchors.top: parent.top
                 anchors.bottom: parent.bottom
                 radius: 1
-                color: "#e8ecf5"
+                color: "#ededed"
             }
             Text {
                 visible: root.broken
                 anchors.verticalCenter: parent.verticalCenter
                 text: spApi.strings.file_missing || "Файл не знайдено"
-                color: "#f87171"
+                color: "#e08585"
                 font.pixelSize: 11
             }
         }
@@ -247,7 +231,7 @@ Rectangle {
         }
         Text {
             text: root.fmtDur(root.durationSec)
-            color: "#7f8aa3"
+            color: "#85858b"
             font.pixelSize: 11
             Layout.alignment: Qt.AlignVCenter
             Layout.preferredWidth: 36
@@ -259,9 +243,9 @@ Rectangle {
             Layout.preferredHeight: 28
             Layout.alignment: Qt.AlignVCenter
             radius: 7
-            color: root.menuOpen || menuMa.containsMouse ? "#1c2434" : "transparent"
+            color: root.menuOpen || menuMa.containsMouse ? "#19191b" : "transparent"
             border.width: 1
-            border.color: root.menuOpen ? "#3b4458" : "transparent"
+            border.color: root.menuOpen ? "#2a2a2c" : "transparent"
             opacity: hoverMa.containsMouse || root.menuOpen ? 1.0 : 0.55
             Behavior on opacity { NumberAnimation { duration: 140 } }
             Image {
@@ -286,10 +270,10 @@ Rectangle {
     }
     SequentialAnimation {
         id: hotFlash
-        PropertyAnimation { target: root; property: "border.color"; to: "#c4b5fd"; duration: 90 }
+        PropertyAnimation { target: root; property: "border.color"; to: "#e0a45f"; duration: 90 }
         PauseAnimation { duration: 220 }
         PropertyAnimation { target: root; property: "border.color";
-            to: root.playing ? "#8b5cf6" : "#26314a"; duration: 260 }
+            to: root.playing ? "#d9822b" : "#2a2a2c"; duration: 260 }
     }
 
     // Row dropdown — rendered in-scene, full Cheremsha theme, no native look.
@@ -303,10 +287,10 @@ Rectangle {
         implicitHeight: 32
         radius: 7
         color: !mrow.rowEnabled ? "transparent"
-            : rowMa.pressed ? "#2a1f4d"
-            : (rowMa.containsMouse ? "#1c2434" : "transparent")
+            : rowMa.pressed ? "#2a2a2c"
+            : (rowMa.containsMouse ? "#19191b" : "transparent")
         border.width: 1
-        border.color: rowMa.containsMouse && mrow.rowEnabled ? "#3b4458" : "transparent"
+        border.color: rowMa.containsMouse && mrow.rowEnabled ? "#2a2a2c" : "transparent"
         Behavior on color { ColorAnimation { duration: 110 } }
         Text {
             id: lbl
@@ -316,9 +300,9 @@ Rectangle {
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
             font.pixelSize: 13
-            color: !mrow.rowEnabled ? "#4b5568"
-                : mrow.danger ? (rowMa.containsMouse ? "#fca5a5" : "#f87171")
-                : (rowMa.containsMouse ? "#ffffff" : "#c9d1e0")
+            color: !mrow.rowEnabled ? "#3a3a3d"
+                : mrow.danger ? (rowMa.containsMouse ? "#e08585" : "#e08585")
+                : (rowMa.containsMouse ? "#ffffff" : "#a1a1a6")
         }
         MouseArea {
             id: rowMa
@@ -339,9 +323,9 @@ Rectangle {
         width: 210
         height: menuCol.implicitHeight + 12
         radius: 11
-        color: "#0e1420"
+        color: "#141415"
         border.width: 1
-        border.color: "#2a3348"
+        border.color: "#232325"
         z: 50
 
         Column {
@@ -375,7 +359,7 @@ Rectangle {
                     anchors.centerIn: parent
                     width: parent.width - 16
                     height: 1
-                    color: "#1e2942"
+                    color: "#19191b"
                 }
             }
             MenuRow { label: spApi.strings.menu_remove || "Видалити"; danger: true; onClicked: root.removeRequested() }

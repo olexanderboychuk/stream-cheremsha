@@ -5,15 +5,15 @@ import QtQuick.Dialogs
 import QtQuick.Layouts
 
 // Shared color chooser for all widget settings, styled after the app theme
-// (WidgetsView tokens: cardBase #10141a, cardEdge #242b36, fieldBg #0a0d12,
-// ink #e8eaed, muted #8b95a5, accent #14b8a6, hover #0d9488).
+// (WidgetsView tokens: cardBase #19191b, cardEdge #2a2a2c, fieldBg #141415,
+// ink #ededed, muted #85858b, accent #d9822b, hover #b8681f).
 // value: css color string (#rrggbb, #rrggbbaa, rgba(...)). Emits accepted(colorValue).
 // The picker owns its display state (displayValue) so feedback is instant even
 // when the parent binds `value:` to a JS-object subproperty (no change notify).
 RowLayout {
     id: root
-    property string value: "#14b8a6"
-    property var presets: ["#14b8a6", "#22d3ee", "#a78bfa", "#e879f9", "#34d399", "#ffd700", "#ff3355", "#ff6600", "#f4f4f5", "#8b95a5", "#10141a", "#000000"]
+    property string value: "#d9822b"
+    property var presets: ["#d9822b", "#85858b", "#e0a45f", "#85858b", "#4cc38a", "#85858b", "#a1a1a6", "#85858b", "#ededed", "#85858b", "#19191b", "#000000"]
     signal accepted(string colorValue)
     spacing: 8
 
@@ -77,9 +77,9 @@ RowLayout {
         Layout.preferredWidth: 36; Layout.minimumWidth: 36; Layout.maximumWidth: 36
         Layout.preferredHeight: 36
         radius: 8
-        color: "#0a0d12"
+        color: "#141415"
         border.width: 1
-        border.color: swatchArea.containsMouse ? "#5eead4" : "#242b36"
+        border.color: swatchArea.containsMouse ? "#a1a1a6" : "#2a2a2c"
         Behavior on border.color { ColorAnimation { duration: 160 } }
 
         Grid {
@@ -93,7 +93,7 @@ RowLayout {
                     required property int index
                     width: (swatch.width - 8) / 4
                     height: (swatch.height - 8) / 4
-                    color: (Math.floor(index / 4) + index) % 2 ? "#1a2230" : "#0d1117"
+                    color: (Math.floor(index / 4) + index) % 2 ? "#232325" : "#19191b"
                 }
             }
         }
@@ -108,7 +108,7 @@ RowLayout {
         Text {
             anchors.centerIn: parent
             text: "▾"
-            color: "#e8eaed"
+            color: "#ededed"
             opacity: 0.85
             font.pixelSize: 11
             style: Text.Outline
@@ -134,16 +134,16 @@ RowLayout {
         Layout.maximumWidth: 112
         implicitHeight: 36
         text: root.displayValue
-        color: "#e8eaed"
+        color: "#ededed"
         font.pixelSize: 12
         font.family: "monospace"
         selectByMouse: true
         hoverEnabled: true
         background: Rectangle {
             radius: 8
-            color: "#0f172a"
+            color: "#141415"
             border.width: 1
-            border.color: hexField.activeFocus ? "#14b8a6" : (hexField.hovered ? "#2d3748" : "#242b36")
+            border.color: hexField.activeFocus ? "#d9822b" : (hexField.hovered ? "#2a2a2c" : "#2a2a2c")
             Behavior on border.color { ColorAnimation { duration: 160 } }
         }
         onEditingFinished: root.commit(text)
@@ -167,9 +167,9 @@ RowLayout {
                 required property int index
                 property bool isActive: root.displayValue.toLowerCase() === String(modelData).toLowerCase()
                 width: 22; height: 22; radius: 11
-                color: "#0a0d12"
+                color: "#141415"
                 border.width: isActive ? 2 : 1
-                border.color: isActive ? "#5eead4" : (dotArea.containsMouse ? "#2d3748" : "#242b36")
+                border.color: isActive ? "#a1a1a6" : (dotArea.containsMouse ? "#2a2a2c" : "#2a2a2c")
                 Behavior on border.color { ColorAnimation { duration: 150 } }
                 Rectangle {
                     anchors.centerIn: parent

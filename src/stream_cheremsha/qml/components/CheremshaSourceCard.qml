@@ -3,7 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // CheremshaSourceCard — ONE reusable source card for the Docks and Widgets
-// pages. Owns the shared Cheremsha card language: dark surface, accent wash,
+// pages. Owns the shared Cheremsha card language: dark surface, hairline border,
 // 44px icon tile, title/status header, description, preview container,
 // display-only URL field, copy/open/menu actions, hover treatment.
 //
@@ -17,10 +17,10 @@ Item {
     property string title: ""
     property string description: ""
     property string iconSource: ""
-    property color accentColor: "#8b5cf6"
+    property color accentColor: "#4a4a4d"
     property string statusText: ""
-    property color statusColor: "#8b95a5"
-    property color statusDotColor: "#10b981"
+    property color statusColor: "#85858b"
+    property color statusDotColor: "#4a4a4d"
     property string url: ""
     property int previewHeight: 96
     // Optional single-root content instantiated inside the preview container.
@@ -29,7 +29,7 @@ Item {
     // Optional corner badge overlaid top-right of the preview
     // (e.g. widget platforms). Empty hides it.
     property string previewBadgeText: ""
-    property color previewBadgeColor: "#c4b5fd"
+    property color previewBadgeColor: "#85858b"
 
     // ---- chrome options ----
     property bool showOpenButton: true
@@ -43,9 +43,6 @@ Item {
     // Floor for the description block: keeps previews/URLs/actions aligned
     // across cards whose texts wrap differently. 0 disables (Docks).
     property real descriptionMinHeight: 0
-    // Subtle living accent shimmer. Off by default (Docks stay static);
-    // widgets enable it. One opacity property, no timers or shaders.
-    property bool accentFlow: false
     property string copyButtonText: "Копіювати URL"
     property string openButtonText: "Відкрити"
     property string copyIconSource: Qt.resolvedUrl("../../assets/icons/web_copy.svg")
@@ -79,10 +76,10 @@ Item {
     Rectangle {
         id: cardBg
         anchors.fill: parent
-        radius: 14
-        color: clickMa.pressed ? "#121826" : (hoverMa.containsMouse ? "#151d2d" : "#121620")
+        radius: 12
+        color: clickMa.pressed ? "#232325" : (hoverMa.containsMouse ? "#232325" : "#19191b")
         border.width: 1
-        border.color: hoverMa.containsMouse ? mix("#3d4a63", card.accentColor, 0.3) : mix("#2a3142", card.accentColor, 0.16)
+        border.color: hoverMa.containsMouse ? "#3a3a3d" : "#2a2a2c"
         Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
         Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
@@ -101,39 +98,6 @@ Item {
             anchors.fill: parent
             hoverEnabled: true
             acceptedButtons: Qt.NoButton
-        }
-
-        // Subtle per-card accent identity: faint wash from the top,
-        // corners matched so it never reads as glow.
-        Rectangle {
-            anchors.fill: parent
-            radius: 14
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: card.accentColor }
-                GradientStop { position: 0.5; color: "transparent" }
-            }
-            opacity: hoverMa.containsMouse ? 0.1 : 0.07
-            Behavior on opacity { NumberAnimation { duration: 190; easing.type: Easing.OutCubic } }
-        }
-
-        // Living accent shimmer (widgets only): one opacity property on a
-        // static gradient — no timers, shaders, blur, or per-frame JS.
-        Rectangle {
-            visible: card.accentFlow
-            anchors.fill: parent
-            radius: 14
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: "transparent" }
-                GradientStop { position: 0.55; color: card.accentColor }
-                GradientStop { position: 1.0; color: "transparent" }
-            }
-            opacity: 0.05
-            SequentialAnimation on opacity {
-                running: card.accentFlow && visible
-                loops: Animation.Infinite
-                NumberAnimation { from: 0.04; to: 0.09; duration: 2600; easing.type: Easing.InOutSine }
-                NumberAnimation { from: 0.09; to: 0.04; duration: 2600; easing.type: Easing.InOutSine }
-            }
         }
 
         ColumnLayout {
@@ -180,9 +144,9 @@ Item {
 
                     Text {
                         text: card.title
-                        color: "#e8eaed"
+                        color: "#ededed"
                         font.pixelSize: 17
-                        font.weight: Font.DemiBold
+                        font.weight: Font.Medium
                         Layout.fillWidth: true
                         maximumLineCount: 1
                         elide: Text.ElideRight
@@ -216,9 +180,9 @@ Item {
                     Layout.preferredHeight: 22
                     Layout.alignment: Qt.AlignVCenter
                     radius: 11
-                    color: card.toggleOn ? (toggleMa.containsMouse ? "#22c55e" : "#16a34a") : (toggleMa.containsMouse ? "#4b5563" : "#374151")
+                    color: card.toggleOn ? (toggleMa.containsMouse ? "#4cc38a" : "#4a4a4d") : (toggleMa.containsMouse ? "#4a4a4d" : "#3a3a3d")
                     border.width: 1
-                    border.color: card.toggleOn ? "#22c55e" : (toggleMa.containsMouse ? "#64748b" : "#4b5563")
+                    border.color: card.toggleOn ? "#4cc38a" : (toggleMa.containsMouse ? "#85858b" : "#4a4a4d")
                     Behavior on color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                     Behavior on border.color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                     ToolTip.visible: toggleMa.containsMouse
@@ -227,7 +191,7 @@ Item {
                         width: 16
                         height: 16
                         radius: 8
-                        color: "white"
+                        color: "#1a1208"
                         anchors.verticalCenter: parent.verticalCenter
                         x: card.toggleOn ? parent.width - width - 3 : 3
                         Behavior on x { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
@@ -244,7 +208,7 @@ Item {
 
             Text {
                 text: card.description
-                color: "#9aa7bc"
+                color: "#85858b"
                 font.pixelSize: 13
                 Layout.fillWidth: true
                 Layout.minimumHeight: card.descriptionMinHeight
@@ -275,16 +239,16 @@ Item {
                     implicitHeight: 20
                     implicitWidth: badgeLabel.implicitWidth + 14
                     radius: 10
-                    color: "#1e1b4b"
+                    color: "#232325"
                     border.width: 1
-                    border.color: "#4c1d95"
+                    border.color: "#6b4a22"
                     Text {
                         id: badgeLabel
                         anchors.centerIn: parent
                         text: card.previewBadgeText
                         color: card.previewBadgeColor
                         font.pixelSize: 10
-                        font.bold: true
+                        font.weight: Font.Medium
                     }
                 }
             }
@@ -293,13 +257,13 @@ Item {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 32
                 radius: 8
-                color: "#0c0f16"
+                color: "#141415"
                 border.width: 1
-                border.color: "#2a3142"
+                border.color: "#2a2a2c"
 
                 Text {
                     text: card.url
-                    color: "#9aa7bc"
+                    color: "#85858b"
                     font.pixelSize: 11
                     font.family: "monospace"
                     horizontalAlignment: Text.AlignLeft
@@ -324,7 +288,7 @@ Item {
                     hoverEnabled: true
                     focusPolicy: Qt.NoFocus
                     font.pixelSize: 13
-                    font.bold: true
+                    font.weight: Font.Medium
                     contentItem: Row {
                         anchors.centerIn: parent
                         spacing: 6
@@ -337,7 +301,7 @@ Item {
                         }
                         Text {
                             text: copyBtn.text
-                            color: "white"
+                            color: "#ededed"
                             font: copyBtn.font
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -345,14 +309,11 @@ Item {
                         }
                     }
                     background: Rectangle {
-                        radius: 8
-                        gradient: Gradient {
-                            GradientStop { position: 0.0; color: copyBtn.pressed ? "#7c3aed" : (copyBtn.hovered ? "#9d71f7" : "#8b5cf6") }
-                            GradientStop { position: 1.0; color: copyBtn.pressed ? "#6d28d9" : (copyBtn.hovered ? "#8b5cf6" : "#7c3aed") }
-                        }
+                        radius: 6
+                        color: copyBtn.pressed ? "#19191b" : (copyBtn.hovered ? "#2a2a2c" : "#232325")
                         border.width: 1
-                        border.color: copyBtn.pressed ? "#6d28d9" : (copyBtn.hovered ? "#a78bfa" : "#8b54f5")
-                        Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
+                        border.color: copyBtn.hovered ? "#4a4a4d" : "#3a3a3d"
+                        Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     }
                     text: card.copyButtonText
                     onClicked: card.copyClicked()
@@ -386,7 +347,7 @@ Item {
                         }
                         Text {
                             text: openBtn.text
-                            color: "#b8c1cf"
+                            color: "#a1a1a6"
                             font: openBtn.font
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -403,9 +364,9 @@ Item {
                     }
                     background: Rectangle {
                         radius: 8
-                        color: openBtn.hovered ? "#141c2c" : "#0a0f19"
+                        color: openBtn.hovered ? "#232325" : "#141415"
                         border.width: 1
-                        border.color: openBtn.hovered ? "#3d4a63" : "#232d42"
+                        border.color: openBtn.hovered ? "#3a3a3d" : "#232325"
                         Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                         Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     }
@@ -420,9 +381,9 @@ Item {
                     Layout.preferredHeight: 32
                     Layout.alignment: Qt.AlignVCenter
                     radius: 8
-                    color: kebabMa.pressed ? "#253d62" : (kebabMa.containsMouse ? "#24416b" : "#16233a")
+                    color: kebabMa.pressed ? "#3a3a3d" : (kebabMa.containsMouse ? "#3a3a3d" : "#2a2a2c")
                     border.width: 1
-                    border.color: kebabMa.containsMouse ? "#42638f" : "#2b3b55"
+                    border.color: kebabMa.containsMouse ? "#4a4a4d" : "#3a3a3d"
                     Behavior on color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                     Behavior on border.color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                     Column {
@@ -430,7 +391,7 @@ Item {
                         spacing: 2
                         Repeater {
                             model: 3
-                            Rectangle { width: 4; height: 4; radius: 2; color: "#e8eaed" }
+                            Rectangle { width: 4; height: 4; radius: 2; color: "#ededed" }
                         }
                     }
                     MouseArea {

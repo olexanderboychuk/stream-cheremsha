@@ -3,7 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 // CheremshaWidgetRow — LIST-density sibling of CheremshaSourceCard for the
-// Widgets gallery. Same card language (dark surface, accent wash, icon tile,
+// Widgets gallery. Same card language (dark surface, hairline border, icon tile,
 // title/status header, toggle, copy/open/menu actions, hover treatment) in a
 // compact 72px row. No preview block and no URL field: list mode is density,
 // the grid card remains the full-fidelity surface.
@@ -18,12 +18,12 @@ Item {
     property string title: ""
     property string description: ""
     property string iconSource: ""
-    property color accentColor: "#8b5cf6"
+    property color accentColor: "#4a4a4d"
     property string statusText: ""
-    property color statusColor: "#8b95a5"
-    property color statusDotColor: "#10b981"
+    property color statusColor: "#85858b"
+    property color statusDotColor: "#4a4a4d"
     property string platformBadgeText: ""
-    property color platformBadgeColor: "#c4b5fd"
+    property color platformBadgeColor: "#e0a45f"
 
     // ---- chrome options ----
     property bool showToggle: false
@@ -60,10 +60,10 @@ Item {
     Rectangle {
         id: rowBg
         anchors.fill: parent
-        radius: 14
-        color: clickMa.pressed ? "#121826" : (hoverMa.containsMouse ? "#151d2d" : "#121620")
+        radius: 12
+        color: clickMa.pressed ? "#232325" : (hoverMa.containsMouse ? "#232325" : "#19191b")
         border.width: 1
-        border.color: hoverMa.containsMouse ? mix("#3d4a63", row.accentColor, 0.3) : mix("#2a3142", row.accentColor, 0.16)
+        border.color: hoverMa.containsMouse ? "#3a3a3d" : "#2a2a2c"
         Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
         Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
@@ -84,19 +84,6 @@ Item {
             acceptedButtons: Qt.NoButton
         }
 
-        // Subtle per-row accent identity: faint wash from the top,
-        // corners matched so it never reads as glow.
-        Rectangle {
-            anchors.fill: parent
-            radius: 14
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: row.accentColor }
-                GradientStop { position: 0.5; color: "transparent" }
-            }
-            opacity: hoverMa.containsMouse ? 0.1 : 0.07
-            Behavior on opacity { NumberAnimation { duration: 190; easing.type: Easing.OutCubic } }
-        }
-
         RowLayout {
             anchors.fill: parent
             anchors.leftMargin: 12
@@ -112,17 +99,10 @@ Item {
 
                 Rectangle {
                     anchors.fill: parent
-                    radius: 9
-                    color: row.accentColor
-                    opacity: 0.15
-                }
-                Rectangle {
-                    anchors.fill: parent
-                    radius: 9
-                    color: "transparent"
+                    radius: 6
+                    color: "#19191b"
                     border.width: 1
-                    border.color: row.accentColor
-                    opacity: 0.5
+                    border.color: "#2a2a2c"
                 }
                 Image {
                     anchors.centerIn: parent
@@ -139,9 +119,9 @@ Item {
 
                 Text {
                     text: row.title
-                    color: "#e8eaed"
+                    color: "#ededed"
                     font.pixelSize: 15
-                    font.weight: Font.DemiBold
+                    font.weight: Font.Medium
                     Layout.fillWidth: true
                     maximumLineCount: 1
                     elide: Text.ElideRight
@@ -169,7 +149,7 @@ Item {
                     Text {
                         visible: row.description !== ""
                         text: "· " + row.description
-                        color: "#9aa7bc"
+                        color: "#85858b"
                         font.pixelSize: 11
                         Layout.fillWidth: true
                         Layout.alignment: Qt.AlignVCenter
@@ -186,16 +166,16 @@ Item {
                 implicitHeight: 20
                 implicitWidth: badgeLabel.implicitWidth + 14
                 radius: 10
-                color: "#1e1b4b"
+                color: "#232325"
                 border.width: 1
-                border.color: "#4c1d95"
+                border.color: "#6b4a22"
                 Text {
                     id: badgeLabel
                     anchors.centerIn: parent
                     text: row.platformBadgeText
                     color: row.platformBadgeColor
                     font.pixelSize: 10
-                    font.bold: true
+                    font.weight: Font.Medium
                 }
             }
 
@@ -206,9 +186,9 @@ Item {
                 Layout.preferredHeight: 22
                 Layout.alignment: Qt.AlignVCenter
                 radius: 11
-                color: row.toggleOn ? (toggleMa.containsMouse ? "#22c55e" : "#16a34a") : (toggleMa.containsMouse ? "#4b5563" : "#374151")
+                color: row.toggleOn ? (toggleMa.containsMouse ? "#4cc38a" : "#4a4a4d") : (toggleMa.containsMouse ? "#4a4a4d" : "#3a3a3d")
                 border.width: 1
-                border.color: row.toggleOn ? "#22c55e" : (toggleMa.containsMouse ? "#64748b" : "#4b5563")
+                border.color: row.toggleOn ? "#4cc38a" : (toggleMa.containsMouse ? "#85858b" : "#4a4a4d")
                 Behavior on color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                 Behavior on border.color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                 ToolTip.visible: toggleMa.containsMouse
@@ -216,8 +196,8 @@ Item {
                 Rectangle {
                     width: 16
                     height: 16
-                    radius: 8
-                    color: "white"
+                    radius: 3
+                    color: "#ededed"
                     anchors.verticalCenter: parent.verticalCenter
                     x: row.toggleOn ? parent.width - width - 3 : 3
                     Behavior on x { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
@@ -231,7 +211,7 @@ Item {
                 }
             }
 
-            // Copy URL — icon-only in list density, same purple gradient.
+            // Copy URL — icon-only in list density, same amber fill.
             Button {
                 id: copyBtn
                 Layout.preferredWidth: 32
@@ -248,14 +228,11 @@ Item {
                     anchors.centerIn: parent
                 }
                 background: Rectangle {
-                    radius: 8
-                    gradient: Gradient {
-                        GradientStop { position: 0.0; color: copyBtn.pressed ? "#7c3aed" : (copyBtn.hovered ? "#9d71f7" : "#8b5cf6") }
-                        GradientStop { position: 1.0; color: copyBtn.pressed ? "#6d28d9" : (copyBtn.hovered ? "#8b5cf6" : "#7c3aed") }
-                    }
+                    radius: 6
+                    color: copyBtn.pressed ? "#b8681f" : (copyBtn.hovered ? "#e0a45f" : "#d9822b")
                     border.width: 1
-                    border.color: copyBtn.pressed ? "#6d28d9" : (copyBtn.hovered ? "#a78bfa" : "#8b54f5")
-                    Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
+                    border.color: copyBtn.pressed ? "#8f5216" : "#b8681f"
+                    Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 }
                 onClicked: row.copyClicked()
             }
@@ -278,9 +255,9 @@ Item {
                 }
                 background: Rectangle {
                     radius: 8
-                    color: openBtn.hovered ? "#141c2c" : "#0a0f19"
+                    color: openBtn.hovered ? "#232325" : "#141415"
                     border.width: 1
-                    border.color: openBtn.hovered ? "#3d4a63" : "#232d42"
+                    border.color: openBtn.hovered ? "#3a3a3d" : "#232325"
                     Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 }
@@ -293,9 +270,9 @@ Item {
                 Layout.preferredHeight: 32
                 Layout.alignment: Qt.AlignVCenter
                 radius: 8
-                color: kebabMa.pressed ? "#253d62" : (kebabMa.containsMouse ? "#24416b" : "#16233a")
+                color: kebabMa.pressed ? "#3a3a3d" : (kebabMa.containsMouse ? "#3a3a3d" : "#2a2a2c")
                 border.width: 1
-                border.color: kebabMa.containsMouse ? "#42638f" : "#2b3b55"
+                border.color: kebabMa.containsMouse ? "#4a4a4d" : "#3a3a3d"
                 Behavior on color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                 Behavior on border.color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                 Column {
@@ -303,7 +280,7 @@ Item {
                     spacing: 2
                     Repeater {
                         model: 3
-                        Rectangle { width: 4; height: 4; radius: 2; color: "#e8eaed" }
+                        Rectangle { width: 4; height: 4; radius: 2; color: "#ededed" }
                     }
                 }
                 MouseArea {
