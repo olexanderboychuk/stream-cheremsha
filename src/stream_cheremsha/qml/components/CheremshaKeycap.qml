@@ -1,5 +1,7 @@
 import QtQuick
 
+import components
+
 // Keycap for hotkeys: DEFAULT / HOVER / PRESSED / FOCUS / DISABLED + hotkey flash.
 // Flash via flash() — called when a global hotkey fires.
 Rectangle {
@@ -12,13 +14,13 @@ Rectangle {
     implicitWidth: Math.max(40, label.implicitWidth + 18)
     implicitHeight: 28
     radius: 5
-    color: !root.enabled ? "#19191b"
-        : flashActive ? "#3a3a3d"
-        : keyMa.containsMouse ? "#2a2a2c" : (empty ? "#232325" : "#19191b")
+    color: !root.enabled ? ConnTheme.cardBase
+        : flashActive ? ConnTheme.cardTop
+        : keyMa.containsMouse ? ConnTheme.cardEdge : (empty ? ConnTheme.raised : ConnTheme.cardBase)
     border.width: 1
-    border.color: !root.enabled ? "#2a2a2c"
-        : flashActive ? "#e0a45f"
-        : keyMa.containsMouse ? "#4a4a4d" : "#2a2a2c"
+    border.color: !root.enabled ? ConnTheme.cardEdge
+        : flashActive ? ConnTheme.accent
+        : keyMa.containsMouse ? ConnTheme.checkEdge : ConnTheme.cardEdge
     Behavior on color { ColorAnimation { duration: 130 } }
     Behavior on border.color { ColorAnimation { duration: 130 } }
 
@@ -30,21 +32,21 @@ Rectangle {
         anchors.margins: 1
         height: 1
         radius: 4
-        color: "#85858bff"
+        color: "#85858b55"
     }
 
     Text {
         id: label
         anchors.centerIn: parent
-        text: root.empty ? "—" : root.keyText
-        color: !root.enabled ? "#3a3a3d" : (root.empty ? "#4a4a4d" : "#ededed")
-        font.pixelSize: 12
+        text: root.empty ? "Set hotkey" : root.keyText
+        color: !root.enabled ? ConnTheme.cardTop : (root.empty ? ConnTheme.muted : ConnTheme.ink)
+        font.pixelSize: root.empty ? 10 : 12
         font.weight: Font.Medium
-        font.family: "JetBrains Mono, Cascadia Mono, Consolas, monospace"
+        font.family: root.empty ? ConnTheme.uiFont : ConnTheme.monoFont
         Behavior on color { ColorAnimation { duration: 130 } }
     }
 
-    scale: keyMa.pressed ? 0.93 : 1.0
+    scale: keyMa.pressed ? 0.98 : 1.0
     Behavior on scale { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
 
     function flash() {

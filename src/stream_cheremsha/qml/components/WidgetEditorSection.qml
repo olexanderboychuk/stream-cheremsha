@@ -1,6 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 
+import components
+
 Rectangle {
     id: root
     property string title: ""
@@ -14,11 +16,11 @@ Rectangle {
 
     Layout.fillWidth: true
     implicitHeight: sectionColumn.implicitHeight + 36
-    color: "#19191b"
+    color: ConnTheme.cardBase
     border.width: 1
-    border.color: root.headerHovered ? "#2a2a2c" : "#2a2a2c"
+    border.color: root.headerHovered ? ConnTheme.cardTop : ConnTheme.cardEdge
     Behavior on border.color { ColorAnimation { duration: 160 } }
-    radius: 9
+    radius: ConnTheme.cardRadius
 
     ColumnLayout {
         id: sectionColumn
@@ -37,14 +39,14 @@ Rectangle {
                 Text {
                     Layout.fillWidth: true
                     text: root.title
-                    color: "#ededed"
-                    font.pixelSize: 14
+                    color: ConnTheme.ink
+                    font.pixelSize: ConnTheme.cardTitlePx - 1
                     font.weight: Font.Medium
                 }
                 Text {
                     visible: root.validationState !== "normal"
                     text: root.validationState === "invalid" ? "!" : "·"
-                    color: root.validationState === "invalid" ? "#e08585" : "#d9822b"
+                    color: root.validationState === "invalid" ? ConnTheme.negative : ConnTheme.ink2
                     font.weight: Font.Medium
                 }
 
@@ -53,7 +55,7 @@ Rectangle {
                 visible: root.description !== ""
                 Layout.fillWidth: true
                 text: root.description
-                color: "#85858b"
+                color: ConnTheme.muted
                 font.pixelSize: 11
                 wrapMode: Text.WordWrap
             }

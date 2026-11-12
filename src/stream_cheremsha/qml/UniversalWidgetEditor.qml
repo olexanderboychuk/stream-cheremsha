@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "components"
+import components
 
 Rectangle {
     id: root
@@ -13,13 +14,13 @@ Rectangle {
     property string typeId: ""
     property string saveState: "saved" // saved | dirty | invalid
     property var sections: []
-    readonly property color cardBase: "#19191b"
-    readonly property color cardEdge: "#2a2a2c"
-    readonly property color cardEdgeStrong: "#2a2a2c"
-    readonly property color ink: "#ededed"
-    readonly property color accent: "#d9822b"
-    readonly property color accentHover: "#b8681f"
-    readonly property color accentPress: "#b8681f"
+    readonly property color cardBase: ConnTheme.cardBase
+    readonly property color cardEdge: ConnTheme.cardEdge
+    readonly property color cardEdgeStrong: ConnTheme.cardTop
+    readonly property color ink: ConnTheme.ink
+    readonly property color accent: ConnTheme.accent
+    readonly property color accentHover: ConnTheme.accentBtnHover
+    readonly property color accentPress: ConnTheme.accentBtnPress
     signal backRequested()
     signal saveRequested()
     signal resetRequested()
@@ -39,26 +40,30 @@ Rectangle {
         rightPadding: 14
         contentItem: Text {
             text: buttonRoot.text
-            color: buttonRoot.primary ? "#141415" : root.ink
+            color: buttonRoot.primary ? ConnTheme.accentFg : ConnTheme.ink
             font.pixelSize: 12
             font.weight: buttonRoot.primary ? Font.DemiBold : Font.Normal
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
         }
         background: Rectangle {
-            radius: 8
-            color: !buttonRoot.enabled ? root.cardBase : (buttonRoot.pressed ? (buttonRoot.primary ? root.accentPress : root.cardEdgeStrong) : (buttonRoot.hovered ? (buttonRoot.primary ? root.accentHover : root.cardEdgeStrong) : (buttonRoot.primary ? root.accent : root.cardBase)))
+            radius: ConnTheme.buttonRadius
+            color: !buttonRoot.enabled ? ConnTheme.raised
+                : buttonRoot.pressed ? (buttonRoot.primary ? root.accentPress : ConnTheme.btnPress)
+                : (buttonRoot.hovered ? (buttonRoot.primary ? root.accentHover : ConnTheme.btnHover)
+                    : (buttonRoot.primary ? ConnTheme.accent : ConnTheme.btnRest))
             border.width: 1
-            border.color: buttonRoot.primary && buttonRoot.enabled ? root.accentPress : (buttonRoot.hovered ? root.cardEdgeStrong : root.cardEdge)
+            border.color: buttonRoot.primary && buttonRoot.enabled ? ConnTheme.accentHair
+                : (buttonRoot.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
             Behavior on color { ColorAnimation { duration: 160 } }
             Behavior on border.color { ColorAnimation { duration: 160 } }
         }
     }
 
-    color: "#141415"
-    border.color: "#2a2a2c"
+    color: ConnTheme.base
+    border.color: ConnTheme.cardEdge
     border.width: 1
-    radius: 14
+    radius: ConnTheme.panelRadius
 
     ColumnLayout {
         anchors.fill: parent
@@ -73,14 +78,14 @@ Rectangle {
             leftPadding: 32
             rightPadding: 32
             background: Rectangle {
-                color: "#19191b"
-                border.color: "#2a2a2c"
+                color: ConnTheme.cardBase
+                border.color: ConnTheme.cardEdge
             }
             contentItem: RowLayout {
                 spacing: 16
 
                 EditorButton {
-                    text: api ? "←  " + api.loc("widgets.common.back") : "←  Back"
+                    text: api ? api.loc("widgets.common.back") : "Back"
                     Layout.alignment: Qt.AlignVCenter
                     Layout.preferredWidth: 96
                     Layout.minimumWidth: 96
@@ -99,7 +104,7 @@ Rectangle {
                     Layout.preferredHeight: 26
                     Layout.minimumHeight: 26
                     Layout.maximumHeight: 26
-                    color: "#2a2a2c"
+                    color: ConnTheme.divider
                 }
 
                 ColumnLayout {
@@ -110,7 +115,7 @@ Rectangle {
                     Text {
                         Layout.fillWidth: true
                         text: root.instanceName
-                        color: "#ededed"
+                        color: ConnTheme.ink
                         font.pixelSize: 17
                         font.weight: Font.Medium
                         elide: Text.ElideRight
@@ -118,7 +123,7 @@ Rectangle {
                     Text {
                         Layout.fillWidth: true
                         text: root.typeName + " · Instance"
-                        color: "#85858b"
+                        color: ConnTheme.muted
                         font.pixelSize: 11
                         elide: Text.ElideRight
                     }
@@ -134,8 +139,9 @@ Rectangle {
                     Layout.preferredWidth: 160
                     Layout.minimumWidth: 140
                     Layout.maximumWidth: 190
-                    text: root.saveState === "dirty" ? "●  Є незбережені зміни" : root.saveState === "invalid" ? "●  Перевірте поля" : "●  Усі зміни збережено"
-                    color: root.saveState === "dirty" ? "#d9822b" : root.saveState === "invalid" ? "#a1a1a6" : "#4cc38a"
+                    text: root.saveState === "dirty" ? "Є незбережені зміни" : root.saveState === "invalid" ? "Перевірте поля" : "Усі зміни збережено"
+                    color: root.saveState === "dirty" ? ConnTheme.accent
+                        : root.saveState === "invalid" ? ConnTheme.negative : ConnTheme.positive
                     font.pixelSize: 11
                     horizontalAlignment: Text.AlignRight
                     elide: Text.ElideRight
@@ -172,8 +178,8 @@ Rectangle {
                             // can actually spread into 2 columns on wide screens.
                             width: settingsScroll.availableWidth
                             spacing: 0
-                            Text { text: "Settings"; color: "#ededed"; font.pixelSize: 14; font.weight: Font.Medium; Layout.bottomMargin: 6 }
-                            Text { text: "Only the capabilities provided by this widget type appear here."; color: "#85858b"; font.pixelSize: 11; Layout.bottomMargin: 20 }
+                            Text { text: "Settings"; color: ConnTheme.ink; font.pixelSize: 14; font.weight: Font.Medium; Layout.bottomMargin: 6 }
+                            Text { text: "Only the capabilities provided by this widget type appear here."; color: ConnTheme.muted; font.pixelSize: 11; Layout.bottomMargin: 20 }
                             GridLayout {
                                 id: sectionsGrid
                                 Layout.fillWidth: true
@@ -232,14 +238,14 @@ Rectangle {
                     Layout.minimumWidth: 300
                     Layout.maximumWidth: root.narrowMode ? contentGrid.width : 440
                     spacing: 12
-                    Text { text: "Preview"; color: "#ededed"; font.pixelSize: 14; font.weight: Font.Medium }
+                    Text { text: "Preview"; color: ConnTheme.ink; font.pixelSize: 14; font.weight: Font.Medium }
                      Rectangle {
                          Layout.fillWidth: true
                          Layout.preferredHeight: 280
                          Layout.minimumHeight: 240
                          Layout.maximumHeight: 360
-                         color: "#19191b"
-                         border.color: "#2a2a2c"
+                         color: ConnTheme.cardBase
+                         border.color: ConnTheme.cardEdge
                          border.width: 1
                          radius: 12
 
@@ -253,8 +259,8 @@ Rectangle {
                                  implicitWidth: 52
                                  implicitHeight: 52
                                  radius: 6
-                                 color: "#232325"
-                                 border.color: "#3a3a3d"
+                                 color: ConnTheme.raised
+                                 border.color: ConnTheme.cardTop
                                  border.width: 1
                                  Image {
                                      anchors.centerIn: parent
@@ -277,7 +283,7 @@ Rectangle {
                              Text {
                                  Layout.fillWidth: true
                                  text: "Відкрити віджет у браузері"
-                                 color: "#85858b"
+                                 color: ConnTheme.muted
                                  font.pixelSize: 11
                                  horizontalAlignment: Text.AlignHCenter
                                  wrapMode: Text.WordWrap
@@ -301,8 +307,8 @@ Rectangle {
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: 58
-            color: "#19191b"
-            border.color: "#2a2a2c"
+            color: ConnTheme.cardBase
+            border.color: ConnTheme.cardEdge
             RowLayout {
                 anchors.fill: parent; anchors.leftMargin: 32; anchors.rightMargin: 32; spacing: 10
                 Item { Layout.fillWidth: true }

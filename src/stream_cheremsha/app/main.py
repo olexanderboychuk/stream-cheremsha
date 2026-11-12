@@ -104,6 +104,30 @@ def _configure_logging() -> None:
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
+def build_splash() -> QQuickView:
+    """The splash window, in an engine that can resolve `import components`.
+
+    SplashScreen.qml is chrome and reads ConnTheme, so the package `qml/`
+    directory must be registered as an import path — the same guarantee
+    `ui/main_window.py::_setup_qml_import_path` gives every view widget.
+    The splash is created before MainWindow, in its own engine, so it has to
+    carry that registration itself.
+    """
+    pkg_root = stream_cheremsha_root()
+    view = QQuickView()
+    # Size the native window to the QML root item (avoid huge black window).
+    view.setResizeMode(QQuickView.ResizeMode.SizeViewToRootObject)
+    view.setFlags(
+        Qt.WindowType.SplashScreen
+        | Qt.WindowType.FramelessWindowHint
+        | Qt.WindowType.WindowStaysOnTopHint,
+    )
+    view.setColor(Qt.GlobalColor.transparent)
+    view.engine().addImportPath(str(pkg_root / "qml"))
+    view.setSource(QUrl.fromLocalFile(str(pkg_root / "qml" / "SplashScreen.qml")))
+    return view
+
+
 def main() -> None:
     _configure_logging()
     # Standalone builds may not have access to system CA cert store.
@@ -130,19 +154,9 @@ def main() -> None:
         app.setWindowIcon(QIcon(str(icon_path)))
 
     # Show splash immediately (before MainWindow heavy init).
-    splash = QQuickView()
-    # Size the native window to the QML root item (avoid huge black window).
-    splash.setResizeMode(QQuickView.ResizeMode.SizeViewToRootObject)
-    splash.setFlags(
-        Qt.WindowType.SplashScreen
-        | Qt.WindowType.FramelessWindowHint
-        | Qt.WindowType.WindowStaysOnTopHint,
-    )
+    splash = build_splash()
     if icon_path.is_file():
         splash.setIcon(QIcon(str(icon_path)))
-    splash.setColor(Qt.GlobalColor.transparent)
-    splash_qml = pkg_root / "qml" / "SplashScreen.qml"
-    splash.setSource(QUrl.fromLocalFile(str(splash_qml)))
     # Ensure QML has loaded before accessing rootObject.
     app.processEvents()
     # Localize the initial loader text (QSettings persists ui/locale; default uk).

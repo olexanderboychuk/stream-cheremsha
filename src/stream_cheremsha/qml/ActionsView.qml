@@ -4,6 +4,8 @@ import QtQuick.Layouts
 import QtQuick.Window
 import QtQml
 
+import components
+
 Item {
     id: root
     // Embedded in main window stack (QQuickWidget); implicit size hints layout.
@@ -28,17 +30,17 @@ Item {
     property string platform: ""
     property string accountKey: ""
 
-    readonly property color base: "#141415"
-    readonly property color cardBase: "#19191b"
-    readonly property color cardEdge: "#2a2a2c"
-    readonly property color ink: "#ededed"
-    readonly property color muted: "#85858b"
-    readonly property color fieldBg: "#141415"
+    readonly property color base: ConnTheme.base
+    readonly property color cardBase: ConnTheme.cardBase
+    readonly property color cardEdge: ConnTheme.cardEdge
+    readonly property color ink: ConnTheme.ink
+    readonly property color muted: ConnTheme.muted
+    readonly property color fieldBg: ConnTheme.base
     // Cheremsha automation-center accents (shared with Widgets/Docks/Donations/TTS).
-    readonly property color accent: "#d9822b"
-    readonly property color accentInk: "#e0a45f"
-    readonly property color okGreen: "#4cc38a"
-    readonly property color dangerRed: "#e5484d"
+    readonly property color accent: ConnTheme.accent
+    readonly property color accentInk: ConnTheme.accentInk
+    readonly property color okGreen: ConnTheme.positive
+    readonly property color dangerRed: ConnTheme.negative
 
     // Rule library filter state (search only filters the visible list, never the model).
     property string ruleSearchText: ""
@@ -60,7 +62,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: "#141415"
+        color: ConnTheme.base
     }
 
     property var rulesModel: []
@@ -586,7 +588,7 @@ Item {
                             Text {
                                 width: parent.width
                                 text: modelData.title || ""
-                                color: root.accentInk
+                                color: ConnTheme.ink2
                                 font.pixelSize: 13
                                 font.weight: Font.Medium
                                 wrapMode: Text.WordWrap
@@ -1622,33 +1624,6 @@ Item {
         return 0;
     }
 
-    component ConnPillButton: Button {
-        id: pillCtl
-        property int pillFontSize: 13
-        property color colRest: "#19191b"
-        property color colHover: "#232325"
-        property color colPress: "#3a3a3d"
-        property color borRest: root.cardEdge
-        property color borHover: "#2a2a2c"
-        hoverEnabled: true
-        font.pixelSize: pillFontSize
-        contentItem: Text {
-            text: pillCtl.text
-            color: root.ink
-            font.pixelSize: pillCtl.pillFontSize
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-        }
-        background: Rectangle {
-            radius: 8
-            color: pillCtl.pressed ? pillCtl.colPress : (pillCtl.hovered ? pillCtl.colHover : pillCtl.colRest)
-            border.width: 1
-            border.color: pillCtl.hovered ? pillCtl.borHover : pillCtl.borRest
-            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-            Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-        }
-    }
-
     // Shared Cheremsha button language: filled primary, quiet secondary, compact icon.
     component CheremshaPrimaryButton: Button {
         id: primaryButton
@@ -1679,10 +1654,12 @@ Item {
             }
         }
         background: Rectangle {
-            radius: 6
-            color: primaryButton.pressed ? "#b8681f" : (primaryButton.hovered ? "#e0a45f" : "#d9822b")
+            radius: ConnTheme.buttonRadius
+            color: primaryButton.pressed ? ConnTheme.accentBtnPress
+                : (primaryButton.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
             border.width: 1
-            border.color: primaryButton.hovered ? "#e0a45f" : "#d9822b"
+            border.color: ConnTheme.accentHair
+            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
 
@@ -1716,11 +1693,11 @@ Item {
         }
         background: Rectangle {
             radius: 8
-            color: secondaryButton.pressed ? "#3a3a3d" : (secondaryButton.hovered ? "#232325" : "#232325")
+            color: secondaryButton.pressed ? ConnTheme.cardBase : (secondaryButton.hovered ? ConnTheme.cardEdge : ConnTheme.raised)
             border.width: 1
             border.color: secondaryButton.danger
-                ? (secondaryButton.hovered ? "#e08585" : "#4a4a4d")
-                : (secondaryButton.hovered ? "#4a4a4d" : "#3a3a3d")
+                ? (secondaryButton.hovered ? ConnTheme.negative : ConnTheme.checkEdge)
+                : (secondaryButton.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge)
         }
     }
 
@@ -1756,25 +1733,25 @@ Item {
         id: filterChip
         property bool active: false
         property int chipFontSize: 11
-        implicitHeight: 26
+        implicitHeight: ConnTheme.compactH
         leftPadding: 10
         rightPadding: 10
         hoverEnabled: true
         focusPolicy: Qt.NoFocus
         contentItem: Text {
             text: filterChip.text
-            color: filterChip.active ? "#ededed" : root.muted
+            color: filterChip.active ? ConnTheme.ink : root.muted
             font.pixelSize: filterChip.chipFontSize
             font.weight: filterChip.active ? Font.Medium : Font.Normal
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
         }
         background: Rectangle {
-            radius: 7
+            radius: ConnTheme.chipRadius
             // Active filter reads as a surface step, not an accent fill.
-            color: filterChip.active ? "#2a2a2c" : (filterChip.hovered ? "#2a2a2c" : "transparent")
+            color: filterChip.active ? ConnTheme.cardEdge : (filterChip.hovered ? ConnTheme.cardEdge : "transparent")
             border.width: 1
-            border.color: filterChip.active ? "#4a4a4d" : (filterChip.hovered ? "#4a4a4d" : "#3a3a3d")
+            border.color: filterChip.active ? ConnTheme.checkEdge : (filterChip.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge)
         }
     }
 
@@ -1797,52 +1774,20 @@ Item {
             opacity: iconButton.enabled ? 1.0 : 0.45
         }
         background: Rectangle {
-            radius: 7
-            color: iconButton.pressed ? "#3a3a3d" : (iconButton.hovered ? "#232325" : "#232325")
+            radius: ConnTheme.buttonRadius
+            color: iconButton.pressed ? ConnTheme.cardBase : (iconButton.hovered ? ConnTheme.cardEdge : ConnTheme.raised)
             border.width: 1
             border.color: iconButton.danger
-                ? (iconButton.hovered ? "#e08585" : "#4a4a4d")
-                : (iconButton.hovered ? "#4a4a4d" : "#3a3a3d")
+                ? (iconButton.hovered ? ConnTheme.negative : ConnTheme.checkEdge)
+                : (iconButton.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge)
+            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
+            Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
 
-    // Same preference toggle as ConnectionsView.qml `ConnPrefSwitch`.
-    component ConnPrefSwitch: Switch {
+    // The preference toggle is the shared CheremshaSwitch (40x22, radius 6).
+    component ConnPrefSwitch: CheremshaSwitch {
         id: prefSw
-        padding: 0
-        implicitWidth: 36
-        implicitHeight: 22
-        focusPolicy: Qt.NoFocus
-        hoverEnabled: true
-        transformOrigin: Item.Right
-
-        indicator: Rectangle {
-            width: prefSw.implicitWidth
-            height: prefSw.implicitHeight
-            radius: 11
-            color: prefSw.checked ? "#232325" : "#2a2a2c"
-            border.width: 1
-            border.color: prefSw.checked ? "#d9822b" : "#3a3a3d"
-            opacity: prefSw.enabled ? 1.0 : 0.55
-            Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
-            Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
-
-            Rectangle {
-                width: 16
-                height: 16
-                radius: 8
-                y: 2
-                x: prefSw.checked ? (parent.width - width - 3) : 3
-                color: prefSw.checked ? "#ededed" : "#3a3a3d"
-                border.width: 1
-                border.color: prefSw.checked ? "#ededed" : "#2a2a2c"
-                Behavior on x { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
-                Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
-                Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
-            }
-        }
-
-        contentItem: Item {}
     }
 
     // Keeps the established spacing between rows. DnD feedback is rendered by
@@ -1906,7 +1851,7 @@ Item {
         property var ruleObj: rid ? root._ruleById(rid) : null
         property int idxInRules: rid ? root._rulesIndexById(rid) : -1
 
-        color: idxInRules >= 0 && idxInRules === root.selectedIdx ? "#232325" : "#141415"
+        color: idxInRules >= 0 && idxInRules === root.selectedIdx ? ConnTheme.raised : ConnTheme.base
         border.width: idxInRules >= 0 && idxInRules === root.selectedIdx ? 1 : 1
         border.color: idxInRules >= 0 && idxInRules === root.selectedIdx ? root.accent : cardEdge
 
@@ -2069,9 +2014,9 @@ Item {
                     Layout.preferredWidth: 30
                     Layout.preferredHeight: 26
                     radius: 8
-                    color: ruleMoreMouse.containsMouse ? "#232325" : "#19191b"
+                    color: ruleMoreMouse.containsMouse ? ConnTheme.raised : ConnTheme.cardBase
                     border.width: 1
-                    border.color: ruleMoreMouse.containsMouse ? "#2a2a2c" : cardEdge
+                    border.color: ruleMoreMouse.containsMouse ? ConnTheme.cardEdge : cardEdge
                     enabled: idxInRules >= 0 && !root.dndActive && !root.dndDropPending
                     opacity: enabled ? 1.0 : 0.5
 
@@ -2265,7 +2210,7 @@ Item {
                     Layout.preferredHeight: 22
                     Layout.alignment: Qt.AlignVCenter
                     radius: 5
-                    color: folderChevMouse.containsMouse ? "#2a2a2c" : "transparent"
+                    color: folderChevMouse.containsMouse ? ConnTheme.cardEdge : "transparent"
 
                     Image {
                         anchors.centerIn: parent
@@ -2329,10 +2274,10 @@ Item {
                     maximumLength: 120
                     text: node ? (node.name || "") : ""
                     background: Rectangle {
-                        radius: 8
-                        color: fieldBg
+                        radius: ConnTheme.fieldRadius
+                        color: ConnTheme.fieldBg
                         border.width: 1
-                        border.color: root.accent
+                        border.color: ConnTheme.focusRing
                     }
                     onVisibleChanged: {
                         if (visible) {
@@ -2362,9 +2307,9 @@ Item {
                     Layout.preferredWidth: 28
                     Layout.preferredHeight: 28
                     radius: 6
-                    color: folderMoreMouse.containsMouse ? "#2a2a2c" : "transparent"
+                    color: folderMoreMouse.containsMouse ? ConnTheme.cardEdge : "transparent"
                     border.width: folderMoreMouse.containsMouse ? 1 : 0
-                    border.color: "#2a2a2c"
+                    border.color: ConnTheme.cardEdge
 
                     Image {
                         anchors.centerIn: parent
@@ -2419,7 +2364,7 @@ Item {
                 y: 0
                 width: 1
                 height: folderInnerCol.implicitHeight
-                color: "#3a3a3d"
+                color: ConnTheme.cardTop
             }
 
             Rectangle {
@@ -2587,7 +2532,7 @@ Item {
         }
 
         ConnPillButton {
-            text: "−"
+            iconName: "minus.svg"
             leftPadding: 12
             rightPadding: 12
             topPadding: 6
@@ -2662,7 +2607,7 @@ Item {
             radius: 8
             color: root.fieldBg
             border.width: 1
-            border.color: comboBox.hovered ? "#2a2a2c" : root.cardEdge
+            border.color: comboBox.hovered ? ConnTheme.cardEdge : root.cardEdge
         }
         onActivated: function (index) {
             comboBox.picked(index);
@@ -2685,7 +2630,7 @@ Item {
             }
             background: Rectangle {
                 radius: 8
-                color: "#141415"
+                color: ConnTheme.base
                 border.width: 1
                 border.color: root.cardEdge
             }
@@ -2702,9 +2647,9 @@ Item {
             x: chk.leftPadding
             y: parent.height / 2 - height / 2
             radius: 4
-            color: chk.down ? "#232325" : (chk.checked ? "#232325" : root.fieldBg)
+            color: chk.down ? ConnTheme.raised : (chk.checked ? ConnTheme.raised : root.fieldBg)
             border.width: 1
-            border.color: chk.checked ? "#d9822b" : (chk.hovered ? "#2a2a2c" : root.cardEdge)
+            border.color: chk.checked ? ConnTheme.checkEdge : (chk.hovered ? ConnTheme.cardTop : root.cardEdge)
             Image {
                 anchors.centerIn: parent
                 width: 12
@@ -2727,7 +2672,7 @@ Item {
 
     component ConnSlider: Slider {
         id: sl
-        property color trackColor: "#d9822b"
+        property color trackColor: ConnTheme.muted
         implicitHeight: 28
         background: Rectangle {
             x: sl.leftPadding
@@ -2737,7 +2682,7 @@ Item {
             width: sl.availableWidth
             height: implicitHeight
             radius: 2
-            color: "#2a2a2c"
+            color: ConnTheme.cardEdge
             Rectangle {
                 width: sl.visualPosition * parent.width
                 height: parent.height
@@ -2751,9 +2696,9 @@ Item {
             implicitWidth: 14
             implicitHeight: 14
             radius: 7
-            color: sl.pressed ? root.ink : "#ededed"
+            color: sl.pressed ? root.ink : ConnTheme.ink
             border.width: 1
-            border.color: sl.hovered ? sl.trackColor : "#3a3a3d"
+            border.color: sl.hovered ? sl.trackColor : ConnTheme.cardTop
         }
     }
 
@@ -4252,7 +4197,7 @@ Item {
             Layout.maximumWidth: 380
             Layout.fillHeight: true
             radius: 0
-            color: "#19191b"
+            color: ConnTheme.cardBase
             border.width: 0
 
             Rectangle {
@@ -4260,7 +4205,7 @@ Item {
                 anchors.bottom: parent.bottom
                 anchors.right: parent.right
                 width: 1
-                color: "#3a3a3d"
+                color: ConnTheme.cardTop
             }
 
             ColumnLayout {
@@ -4386,7 +4331,7 @@ Item {
 
                 RowLayout {
                     Layout.fillWidth: true
-                    spacing: 5
+                    spacing: ConnTheme.cardGap
                     CheremshaFilterChip {
                         text: (api ? api.loc("actions.filter_all") : "Усі")
                             + ((root.rulesModel || []).length > 0 ? " (" + (root.rulesModel || []).length + ")" : "")
@@ -4522,7 +4467,7 @@ Item {
                     Layout.fillHeight: true
                     Layout.minimumHeight: emptyStateCol.implicitHeight + 36
                     radius: 12
-                    color: "#141415"
+                    color: ConnTheme.base
                     border.width: 1
                     border.color: cardEdge
 
@@ -4620,7 +4565,7 @@ Item {
                         Layout.fillWidth: true
                         implicitHeight: identityInner.implicitHeight + 20
                         radius: 12
-                        color: "#141415"
+                        color: ConnTheme.base
                         border.width: 1
                         border.color: cardEdge
 
@@ -4634,10 +4579,10 @@ Item {
                                 Layout.preferredWidth: 38
                                 Layout.preferredHeight: 38
                                 Layout.alignment: Qt.AlignTop
-                                radius: 10
-                                color: "#232325"
+                                radius: ConnTheme.keycapRadius
+                                color: ConnTheme.raised
                                 border.width: 1
-                                border.color: root.accent
+                                border.color: root.cardEdge
 
                                 Image {
                                     anchors.centerIn: parent
@@ -4767,10 +4712,10 @@ Item {
                     Rectangle {
                         Layout.fillWidth: true
                         implicitHeight: whenInner.implicitHeight + 20
-                        radius: 12
-                        color: "#232325"
+                        radius: ConnTheme.cardRadius
+                        color: ConnTheme.raised
                         border.width: 1
-                        border.color: root.accent
+                        border.color: root.cardEdge
 
                         ColumnLayout {
                             id: whenInner
@@ -4905,7 +4850,7 @@ Item {
                             }
                         }
                         ConnPillButton {
-                            text: "−"
+                            iconName: "minus.svg"
                             Layout.alignment: Qt.AlignVCenter
                             leftPadding: 12
                             rightPadding: 12
@@ -5264,7 +5209,7 @@ Item {
                                     }
                                     background: Rectangle {
                                         radius: 6
-                                        color: highlighted ? "#232325" : "#141415"
+                                        color: highlighted ? ConnTheme.raised : ConnTheme.base
                                     }
                                 }
                             }
@@ -5328,7 +5273,7 @@ Item {
                                     : []
                                 delegate: Rectangle {
                                     radius: 10
-                                    color: "#232325"
+                                    color: ConnTheme.raised
                                     border.width: 1
                                     border.color: cardEdge
                                     height: 26
@@ -5347,17 +5292,10 @@ Item {
                                             font.pixelSize: 12
                                             elide: Text.ElideRight
                                         }
-                                        ToolButton {
-                                            text: "×"
-                                            padding: 0
-                                            background: Rectangle { color: "transparent" }
-                                            contentItem: Text {
-                                                text: "×"
-                                                color: muted
-                                                font.pixelSize: 14
-                                                verticalAlignment: Text.AlignVCenter
-                                                horizontalAlignment: Text.AlignHCenter
-                                            }
+                                        CheremshaIconButton {
+                                            iconName: "x.svg"
+                                            implicitWidth: 26
+                                            implicitHeight: 26
                                             onClicked: {
                                                 if (root.selectedRule === null) return;
                                                 var ep = (root.editingTrigger && root.editingTrigger.params) || {};
@@ -5873,10 +5811,10 @@ Item {
                     Rectangle {
                         Layout.fillWidth: true
                         implicitHeight: thenInner.implicitHeight + 20
-                        radius: 12
-                        color: "#232325"
+                        radius: ConnTheme.cardRadius
+                        color: ConnTheme.raised
                         border.width: 1
-                        border.color: root.accent
+                        border.color: root.cardEdge
 
                         ColumnLayout {
                             id: thenInner
@@ -5944,7 +5882,7 @@ Item {
                         Layout.fillWidth: true
                         implicitHeight: emptyActionsCol.implicitHeight + 28
                         radius: 10
-                        color: "#141415"
+                        color: ConnTheme.base
                         border.width: 1
                         border.color: cardEdge
 
@@ -6014,9 +5952,9 @@ Item {
                             width: actionsList.width
                             Layout.minimumWidth: 0
                             radius: 10
-                            color: "#141415"
+                            color: ConnTheme.base
                             border.width: 1
-                            border.color: (index === page.selectedActionIdx) ? "#2a2a2c" : cardEdge
+                            border.color: (index === page.selectedActionIdx) ? ConnTheme.cardEdge : cardEdge
 
                             readonly property int aIdx: index
                             readonly property string aType: ((modelData && modelData.type) || "play_sound")
@@ -6048,10 +5986,10 @@ Item {
                                         Layout.preferredHeight: 34
                                         Layout.alignment: Qt.AlignTop
                                         radius: 9
-                                        color: "#2a2a2c"
+                                        color: ConnTheme.cardEdge
                                         border.width: 1
                                         border.color: aType === "play_sound" || aType === "play_random_myinstants_ua"
-                                            ? "#4a4a4d" : "#3a3a3d"
+                                            ? ConnTheme.checkEdge : ConnTheme.cardTop
                                         Image {
                                             anchors.centerIn: parent
                                             width: 18
@@ -6233,7 +6171,7 @@ Item {
                                             Layout.preferredHeight: 24
                                             Layout.alignment: Qt.AlignVCenter
                                             radius: 6
-                                            color: "#232325"
+                                            color: ConnTheme.raised
                                             border.width: 1
                                             border.color: cardEdge
                                             Text {
@@ -6267,7 +6205,7 @@ Item {
                                     ConnPillButton {
                                         // The rule-level Advanced row controls these fields now.
                                         visible: false
-                                        text: (api ? api.loc("actions.advanced_params") : "Advanced parameters") + (playSoundAdvOpen ? " −" : " +")
+                                        text: (api ? api.loc("actions.advanced_params") : "Advanced parameters")
                                         pillFontSize: 11
                                         onClicked: playSoundAdvOpen = !playSoundAdvOpen
                                     }
@@ -6342,7 +6280,7 @@ Item {
                                             Layout.preferredHeight: 24
                                             Layout.alignment: Qt.AlignVCenter
                                             radius: 6
-                                            color: "#232325"
+                                            color: ConnTheme.raised
                                             border.width: 1
                                             border.color: cardEdge
                                             Text {
@@ -6376,7 +6314,7 @@ Item {
                                     ConnPillButton {
                                         // The rule-level Advanced row controls these fields now.
                                         visible: false
-                                        text: (api ? api.loc("actions.advanced_params") : "Advanced parameters") + (playRandomAdvOpen ? " −" : " +")
+                                        text: (api ? api.loc("actions.advanced_params") : "Advanced parameters")
                                         pillFontSize: 11
                                         onClicked: playRandomAdvOpen = !playRandomAdvOpen
                                     }
@@ -6849,10 +6787,10 @@ Item {
                                             ConnPillButton { pillFontSize: 11; text: "End"; onClicked: insertKsTag("{END}") }
                                             ConnPillButton { pillFontSize: 11; text: "PgUp"; onClicked: insertKsTag("{PGUP}") }
                                             ConnPillButton { pillFontSize: 11; text: "PgDn"; onClicked: insertKsTag("{PGDN}") }
-                                            ConnPillButton { pillFontSize: 11; text: "↑"; onClicked: insertKsTag("{UP}") }
-                                            ConnPillButton { pillFontSize: 11; text: "↓"; onClicked: insertKsTag("{DOWN}") }
-                                            ConnPillButton { pillFontSize: 11; text: "←"; onClicked: insertKsTag("{LEFT}") }
-                                            ConnPillButton { pillFontSize: 11; text: "→"; onClicked: insertKsTag("{RIGHT}") }
+                                            ConnPillButton { pillFontSize: 11; iconName: "arrow-up.svg"; onClicked: insertKsTag("{UP}") }
+                                            ConnPillButton { pillFontSize: 11; iconName: "arrow-down.svg"; onClicked: insertKsTag("{DOWN}") }
+                                            ConnPillButton { pillFontSize: 11; iconName: "arrow-left.svg"; onClicked: insertKsTag("{LEFT}") }
+                                            ConnPillButton { pillFontSize: 11; iconName: "arrow-right.svg"; onClicked: insertKsTag("{RIGHT}") }
                                             ConnPillButton { pillFontSize: 11; text: "Ins"; onClicked: insertKsTag("{INSERT}") }
                                             ConnPillButton { pillFontSize: 11; text: "Del"; onClicked: insertKsTag("{DELETE}") }
                                         }
@@ -6982,7 +6920,7 @@ Item {
                                         text: api ? api.loc("actions.keystrokes_admin_hint") : "Admin hint"
                                         wrapMode: Text.WordWrap
                                         font.pixelSize: 11
-                                        color: "#85858b"
+                                        color: ConnTheme.muted
                                     }
                                 }
 
@@ -7387,7 +7325,7 @@ Item {
                         Layout.fillWidth: true
                         implicitHeight: advancedRuleRow.implicitHeight + 16
                         radius: 9
-                        color: "#232325"
+                        color: ConnTheme.raised
                         border.width: 1
                         border.color: cardEdge
 
@@ -7446,7 +7384,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 48
                     radius: 10
-                    color: "#141415"
+                    color: ConnTheme.base
                     border.width: 1
                     border.color: cardEdge
 
@@ -7502,10 +7440,10 @@ Item {
             anchors.centerIn: parent
             width: Math.min(parent.width - 80, 420)
             height: Math.min(parent.height - 80, pickerCol.implicitHeight + 28)
-            radius: 12
-            color: "#19191b"
+            radius: ConnTheme.cardRadius
+            color: ConnTheme.cardBase
             border.width: 1
-            border.color: root.accent
+            border.color: root.cardEdge
 
             ColumnLayout {
                 id: pickerCol
@@ -7572,9 +7510,9 @@ Item {
                             width: pickerList.width
                             height: 44
                             radius: 8
-                            color: pickerMouse.containsMouse ? "#232325" : "transparent"
+                            color: pickerMouse.containsMouse ? ConnTheme.raised : "transparent"
                             border.width: 1
-                            border.color: pickerMouse.containsMouse ? root.accent : "transparent"
+                            border.color: pickerMouse.containsMouse ? ConnTheme.cardTop : "transparent"
 
                             RowLayout {
                                 anchors.fill: parent
@@ -7683,10 +7621,10 @@ Item {
             }
             Rectangle {
                 anchors.fill: parent
-                radius: 8
-                color: "#232325"
+                radius: ConnTheme.buttonRadius
+                color: ConnTheme.raised
                 border.width: 1
-                border.color: root.accentInk
+                border.color: root.cardEdge
                 antialiasing: true
 
                 RowLayout {
@@ -7726,7 +7664,7 @@ Item {
                         Layout.preferredWidth: 30
                         Layout.preferredHeight: 26
                         radius: 8
-                        color: "#19191b"
+                        color: ConnTheme.cardBase
                         border.width: 1
                         border.color: root.cardEdge
                         Text {
@@ -7752,9 +7690,9 @@ Item {
         width: Math.min(parent.width - 36, savedToastText.implicitWidth + 24)
         height: savedToastText.implicitHeight + 16
         radius: 10
-        color: "#141415"
+        color: ConnTheme.base
         border.width: 1
-        border.color: "#2a2a2c"
+        border.color: ConnTheme.cardEdge
         visible: root._savedToastVisible
         opacity: root._savedToastVisible ? 1 : 0
 
@@ -7780,9 +7718,9 @@ Item {
         width: Math.min(parent.width - 36, previewToastText.implicitWidth + 24)
         height: previewToastText.implicitHeight + 16
         radius: 10
-        color: "#141415"
+        color: ConnTheme.base
         border.width: 1
-        border.color: "#2a2a2c"
+        border.color: ConnTheme.cardEdge
         visible: root._previewToastVisible
         opacity: root._previewToastVisible ? 1 : 0
 

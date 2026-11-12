@@ -15,9 +15,9 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.preferredHeight: 38
         radius: 10
-        color: "#19191b"
+        color: ConnTheme.cardBase
         border.width: 1
-        border.color: "#2a2a2c"
+        border.color: ConnTheme.cardEdge
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
@@ -34,9 +34,9 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.fillHeight: true
         radius: 12
-        color: "#141415"
+        color: ConnTheme.base
         border.width: 1
-        border.color: "#2a2a2c"
+        border.color: ConnTheme.cardEdge
         clip: true
 
         Item {

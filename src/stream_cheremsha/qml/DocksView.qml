@@ -24,18 +24,18 @@ Item {
         easing.type: Easing.OutCubic
     }
 
-    readonly property color base: "#141415"
-    readonly property color cardBase: "#19191b"
-    readonly property color cardEdge: "#2a2a2c"
-    readonly property color ink: "#ededed"
-    readonly property color muted: "#85858b"
-    readonly property color fieldBg: "#141415"
-    readonly property color primaryColor: "#d9822b"
-    readonly property color secondaryInk: "#a1a1a6"
+    readonly property color base: ConnTheme.base
+    readonly property color cardBase: ConnTheme.cardBase
+    readonly property color cardEdge: ConnTheme.cardEdge
+    readonly property color ink: ConnTheme.ink
+    readonly property color muted: ConnTheme.muted
+    readonly property color fieldBg: ConnTheme.fieldBg
+    readonly property color primaryColor: ConnTheme.accent
+    readonly property color secondaryInk: ConnTheme.ink2
 
     Rectangle {
         anchors.fill: parent
-        color: "#141415"
+        color: ConnTheme.base
     }
 
     component IconButton: Button {
@@ -55,7 +55,7 @@ Item {
         }
         background: Rectangle {
             radius: 6
-            color: iconBtn.hovered ? "#19191b" : "transparent"
+            color: iconBtn.hovered ? ConnTheme.cardBase : "transparent"
             border.width: 1
             border.color: root.cardEdge
         }
@@ -64,11 +64,11 @@ Item {
     component PillButton: Button {
         id: pillCtl
         property int pillFontSize: 13
-        property color colRest: "#19191b"
-        property color colHover: "#232325"
-        property color colPress: "#3a3a3d"
+        property color colRest: ConnTheme.cardBase
+        property color colHover: ConnTheme.raised
+        property color colPress: ConnTheme.cardTop
         property color borRest: root.cardEdge
-        property color borHover: "#2a2a2c"
+        property color borHover: ConnTheme.cardEdge
         hoverEnabled: true
         focusPolicy: Qt.NoFocus
         font.pixelSize: pillFontSize
@@ -90,76 +90,17 @@ Item {
         }
     }
 
-    component PrimaryButton: Button {
+    // Buttons are the shared ConnPillButton — no per-view button
+    // implementations. Primary is the amber fill, secondary the surface step.
+    component PrimaryButton: ConnPillButton {
         id: primaryBtn
-        property int fontSize: 13
-        property string btnIcon: ""
-        hoverEnabled: true
-        focusPolicy: Qt.NoFocus
-        font.pixelSize: fontSize
-        font.weight: Font.Medium
-        contentItem: Row {
-            anchors.centerIn: parent
-            spacing: 6
-            Image {
-                source: primaryBtn.btnIcon
-                visible: primaryBtn.btnIcon !== ""
-                width: 14
-                height: 14
-                anchors.verticalCenter: parent.verticalCenter
-            }
-            Text {
-                text: primaryBtn.text
-                color: "#1a1208"
-                font: primaryBtn.font
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-                anchors.verticalCenter: parent.verticalCenter
-            }
-        }
-        background: Rectangle {
-            radius: 6
-            color: primaryBtn.pressed ? "#b8681f" : (primaryBtn.hovered ? "#e0a45f" : root.primaryColor)
-            border.width: 1
-            border.color: primaryBtn.pressed ? "#8f5216" : (primaryBtn.hovered ? "#e0a45f" : "#d9822b")
-            Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-        }
+        primary: true
+        pillFontSize: 13
     }
 
-    component SecondaryButton: Button {
+    component SecondaryButton: ConnPillButton {
         id: secondaryBtn
-        property int fontSize: 13
-        property string btnIcon: ""
-        hoverEnabled: true
-        focusPolicy: Qt.NoFocus
-        font.pixelSize: fontSize
-        contentItem: Row {
-            anchors.centerIn: parent
-            spacing: 6
-            Image {
-                source: secondaryBtn.btnIcon
-                visible: secondaryBtn.btnIcon !== ""
-                width: 14
-                height: 14
-                anchors.verticalCenter: parent.verticalCenter
-            }
-            Text {
-                text: secondaryBtn.text
-                color: "#a1a1a6"
-                font: secondaryBtn.font
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-                anchors.verticalCenter: parent.verticalCenter
-            }
-        }
-        background: Rectangle {
-            radius: 8
-            color: secondaryBtn.hovered ? "#232325" : "#141415"
-            border.width: 1
-            border.color: secondaryBtn.hovered ? "#3a3a3d" : "#232325"
-            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-            Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-        }
+        pillFontSize: 13
     }
 
     component StatusPill: Rectangle {
@@ -169,9 +110,9 @@ Item {
         implicitWidth: pillRow.implicitWidth + 16
         implicitHeight: 26
         radius: 12
-        color: statusPill.active ? "#232325" : "#2a2a2c"
+        color: statusPill.active ? ConnTheme.raised : ConnTheme.cardEdge
         border.width: 1
-        border.color: statusPill.active ? "#3a3a3d" : "#3a3a3d"
+        border.color: statusPill.active ? ConnTheme.cardTop : ConnTheme.cardTop
         Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
         Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
         Row {
@@ -182,12 +123,12 @@ Item {
                 width: 7
                 height: 7
                 radius: 3.5
-                color: statusPill.active ? "#85858b" : "#85858b"
+                color: statusPill.active ? ConnTheme.muted : ConnTheme.muted
                 anchors.verticalCenter: parent.verticalCenter
             }
             Text {
                 text: statusPill.active ? (dockApi.strings.enabled || "Увімкнено") : (dockApi.strings.disabled || "Вимкнено")
-                color: statusPill.active ? "#a1a1a6" : "#a1a1a6"
+                color: statusPill.active ? ConnTheme.ink2 : ConnTheme.ink2
                 font.pixelSize: 12
                 font.weight: Font.Medium
                 anchors.verticalCenter: parent.verticalCenter
@@ -206,13 +147,13 @@ Item {
         implicitWidth: 28
         implicitHeight: 28
         radius: 6
-        color: "#232325"
+        color: ConnTheme.raised
         border.width: 1
-        border.color: "#3a3a3d"
+        border.color: ConnTheme.cardTop
         Text {
             anchors.centerIn: parent
             text: step
-            color: "#a1a1a6"
+            color: ConnTheme.ink2
             font.pixelSize: 12
             font.family: ConnTheme.monoFont
         }
@@ -225,7 +166,7 @@ Item {
             Layout.preferredWidth: 22
             Layout.preferredHeight: 1
             Layout.alignment: Qt.AlignVCenter
-            color: "#3a3a3d"
+            color: ConnTheme.cardTop
         }
         Image {
             source: Qt.resolvedUrl("../assets/icons/web_arrow_right.svg")
@@ -319,7 +260,7 @@ Item {
 
                     Rectangle {
                         radius: 9
-                        color: "#232325"
+                        color: ConnTheme.raised
                         border.width: 1
                         border.color: root.cardEdge
                         Layout.preferredWidth: countLabel.implicitWidth + 18
@@ -365,9 +306,9 @@ Item {
                         Rectangle {
                             anchors.fill: parent
                             radius: 8
-                            color: "#19191b"
+                            color: ConnTheme.cardBase
                             border.width: 1
-                            border.color: "#3a3a3d"
+                            border.color: ConnTheme.cardTop
                             clip: true
 
                             ColumnLayout {
@@ -379,7 +320,7 @@ Item {
                                     Layout.fillWidth: true
                                     spacing: 5
                                     Image {
-                                        source: Qt.resolvedUrl("../assets/twitch.svg")
+                                        source: Qt.resolvedUrl("../assets/icons/platform_twitch.svg")
                                         Layout.preferredWidth: 12
                                         Layout.preferredHeight: 12
                                     }
@@ -390,7 +331,7 @@ Item {
                                     Layout.fillWidth: true
                                     spacing: 5
                                     Image {
-                                        source: Qt.resolvedUrl("../assets/youtube.svg")
+                                        source: Qt.resolvedUrl("../assets/icons/platform_youtube.svg")
                                         Layout.preferredWidth: 12
                                         Layout.preferredHeight: 12
                                     }
@@ -401,7 +342,7 @@ Item {
                                     Layout.fillWidth: true
                                     spacing: 5
                                     Image {
-                                        source: Qt.resolvedUrl("../assets/tiktok.svg")
+                                        source: Qt.resolvedUrl("../assets/icons/platform_tiktok.svg")
                                         Layout.preferredWidth: 12
                                         Layout.preferredHeight: 12
                                     }
@@ -412,7 +353,7 @@ Item {
                                     Layout.fillWidth: true
                                     spacing: 5
                                     Image {
-                                        source: Qt.resolvedUrl("../assets/kick.svg")
+                                        source: Qt.resolvedUrl("../assets/icons/platform_kick.svg")
                                         Layout.preferredWidth: 12
                                         Layout.preferredHeight: 12
                                     }
@@ -440,9 +381,9 @@ Item {
                         Rectangle {
                             anchors.fill: parent
                             radius: 8
-                            color: "#19191b"
+                            color: ConnTheme.cardBase
                             border.width: 1
-                            border.color: "#3a3a3d"
+                            border.color: ConnTheme.cardTop
                             clip: true
 
                             ColumnLayout {
@@ -458,8 +399,8 @@ Item {
                                         Layout.preferredWidth: 13
                                         Layout.preferredHeight: 13
                                     }
-                                    Text { text: dockApi.strings.preview_sub || "Підписка"; color: "#ededed"; font.pixelSize: 10; font.weight: Font.Medium }
-                                    Text { text: "luna"; color: "#85858b"; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: dockApi.strings.preview_sub || "Підписка"; color: ConnTheme.ink; font.pixelSize: 10; font.weight: Font.Medium }
+                                    Text { text: "luna"; color: ConnTheme.muted; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
                                     Text { text: "2 хв"; color: root.muted; font.pixelSize: 9 }
                                 }
 
@@ -471,8 +412,8 @@ Item {
                                         Layout.preferredWidth: 13
                                         Layout.preferredHeight: 13
                                     }
-                                    Text { text: dockApi.strings.preview_donation || "Донат $5"; color: "#ededed"; font.pixelSize: 10; font.weight: Font.Medium }
-                                    Text { text: "darkness"; color: "#85858b"; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: dockApi.strings.preview_donation || "Донат $5"; color: ConnTheme.ink; font.pixelSize: 10; font.weight: Font.Medium }
+                                    Text { text: "darkness"; color: ConnTheme.muted; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
                                     Text { text: "5 хв"; color: root.muted; font.pixelSize: 9 }
                                 }
 
@@ -484,8 +425,8 @@ Item {
                                         Layout.preferredWidth: 13
                                         Layout.preferredHeight: 13
                                     }
-                                    Text { text: dockApi.strings.preview_gift || "Подарунок"; color: "#ededed"; font.pixelSize: 10; font.weight: Font.Medium }
-                                    Text { text: "sakura"; color: "#85858b"; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: dockApi.strings.preview_gift || "Подарунок"; color: ConnTheme.ink; font.pixelSize: 10; font.weight: Font.Medium }
+                                    Text { text: "sakura"; color: ConnTheme.muted; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
                                     Text { text: "9 хв"; color: root.muted; font.pixelSize: 9 }
                                 }
 
@@ -497,8 +438,8 @@ Item {
                                         Layout.preferredWidth: 13
                                         Layout.preferredHeight: 13
                                     }
-                                    Text { text: dockApi.strings.preview_raid || "Рейд ×42"; color: "#ededed"; font.pixelSize: 10; font.weight: Font.Medium }
-                                    Text { text: "void"; color: "#85858b"; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: dockApi.strings.preview_raid || "Рейд ×42"; color: ConnTheme.ink; font.pixelSize: 10; font.weight: Font.Medium }
+                                    Text { text: "void"; color: ConnTheme.muted; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
                                     Text { text: "12 хв"; color: root.muted; font.pixelSize: 9 }
                                 }
                             }
@@ -523,9 +464,9 @@ Item {
                         Rectangle {
                             anchors.fill: parent
                             radius: 8
-                            color: "#19191b"
+                            color: ConnTheme.cardBase
                             border.width: 1
-                            border.color: "#3a3a3d"
+                            border.color: ConnTheme.cardTop
                             clip: true
 
                             RowLayout {
@@ -545,14 +486,14 @@ Item {
                                         Layout.fillWidth: true
                                         Layout.preferredHeight: 3
                                         radius: 1.5
-                                        color: "#19191b"
+                                        color: ConnTheme.cardBase
                                         Rectangle {
                                             anchors.left: parent.left
                                             anchors.verticalCenter: parent.verticalCenter
                                             width: parent.width * 0.85
                                             height: 3
                                             radius: 1.5
-                                            color: "#85858b"
+                                            color: ConnTheme.muted
                                         }
                                     }
                                 }
@@ -566,14 +507,14 @@ Item {
                                         Layout.fillWidth: true
                                         Layout.preferredHeight: 3
                                         radius: 1.5
-                                        color: "#19191b"
+                                        color: ConnTheme.cardBase
                                         Rectangle {
                                             anchors.left: parent.left
                                             anchors.verticalCenter: parent.verticalCenter
                                             width: parent.width * 0.6
                                             height: 3
                                             radius: 1.5
-                                            color: "#85858b"
+                                            color: ConnTheme.muted
                                         }
                                     }
                                 }
@@ -587,14 +528,14 @@ Item {
                                         Layout.fillWidth: true
                                         Layout.preferredHeight: 3
                                         radius: 1.5
-                                        color: "#19191b"
+                                        color: ConnTheme.cardBase
                                         Rectangle {
                                             anchors.left: parent.left
                                             anchors.verticalCenter: parent.verticalCenter
                                             width: parent.width * 0.4
                                             height: 3
                                             radius: 1.5
-                                            color: "#4a4a4d"
+                                            color: ConnTheme.checkEdge
                                         }
                                     }
                                 }

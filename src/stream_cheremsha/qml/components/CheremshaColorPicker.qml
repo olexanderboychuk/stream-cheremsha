@@ -4,16 +4,19 @@ import QtQuick.Controls
 import QtQuick.Dialogs
 import QtQuick.Layouts
 
-// Shared color chooser for all widget settings, styled after the app theme
-// (WidgetsView tokens: cardBase #19191b, cardEdge #2a2a2c, fieldBg #141415,
-// ink #ededed, muted #85858b, accent #d9822b, hover #b8681f).
+import components
+
+// Shared color chooser for all widget settings, on the ConnTheme control
+// language: fieldBg wells, hairline edges, neutral focus ring.
 // value: css color string (#rrggbb, #rrggbbaa, rgba(...)). Emits accepted(colorValue).
 // The picker owns its display state (displayValue) so feedback is instant even
 // when the parent binds `value:` to a JS-object subproperty (no change notify).
 RowLayout {
     id: root
     property string value: "#d9822b"
-    property var presets: ["#d9822b", "#85858b", "#e0a45f", "#85858b", "#4cc38a", "#85858b", "#a1a1a6", "#85858b", "#ededed", "#85858b", "#19191b", "#000000"]
+    // Twelve distinct swatches: the graphite ramp first, then the accent, the
+// semantic tones and the two hues widgets use for text. No repeats.
+    property var presets: ["#ededed", "#a1a1a6", "#85858b", "#4a4a4d", "#19191b", "#000000", "#d9822b", "#e0a45f", "#4cc38a", "#e5484d", "#a970ff", "#4c8fd6"]
     signal accepted(string colorValue)
     spacing: 8
 
@@ -76,10 +79,10 @@ RowLayout {
         id: swatch
         Layout.preferredWidth: 36; Layout.minimumWidth: 36; Layout.maximumWidth: 36
         Layout.preferredHeight: 36
-        radius: 8
-        color: "#141415"
+        radius: ConnTheme.fieldRadius
+        color: ConnTheme.fieldBg
         border.width: 1
-        border.color: swatchArea.containsMouse ? "#a1a1a6" : "#2a2a2c"
+        border.color: swatchArea.containsMouse ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
         Behavior on border.color { ColorAnimation { duration: 160 } }
 
         Grid {
@@ -105,14 +108,11 @@ RowLayout {
             border.width: 1
             border.color: "#00000055"
         }
-        Text {
+        Image {
             anchors.centerIn: parent
-            text: "▾"
-            color: "#ededed"
-            opacity: 0.85
-            font.pixelSize: 11
-            style: Text.Outline
-            styleColor: "#000000aa"
+            source: Qt.resolvedUrl("../../assets/icons/chevron-down.svg")
+            width: 12; height: 12
+            fillMode: Image.PreserveAspectFit
         }
         MouseArea {
             id: swatchArea
@@ -132,7 +132,7 @@ RowLayout {
         Layout.preferredWidth: 112
         Layout.minimumWidth: 112
         Layout.maximumWidth: 112
-        implicitHeight: 36
+        implicitHeight: ConnTheme.controlH
         text: root.displayValue
         color: "#ededed"
         font.pixelSize: 12
@@ -140,10 +140,11 @@ RowLayout {
         selectByMouse: true
         hoverEnabled: true
         background: Rectangle {
-            radius: 8
-            color: "#141415"
+            radius: ConnTheme.fieldRadius
+            color: ConnTheme.fieldBg
             border.width: 1
-            border.color: hexField.activeFocus ? "#d9822b" : (hexField.hovered ? "#2a2a2c" : "#2a2a2c")
+            border.color: hexField.activeFocus ? ConnTheme.focusRing
+                : (hexField.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
             Behavior on border.color { ColorAnimation { duration: 160 } }
         }
         onEditingFinished: root.commit(text)
@@ -167,9 +168,10 @@ RowLayout {
                 required property int index
                 property bool isActive: root.displayValue.toLowerCase() === String(modelData).toLowerCase()
                 width: 22; height: 22; radius: 11
-                color: "#141415"
+                color: ConnTheme.fieldBg
                 border.width: isActive ? 2 : 1
-                border.color: isActive ? "#a1a1a6" : (dotArea.containsMouse ? "#2a2a2c" : "#2a2a2c")
+                border.color: isActive ? ConnTheme.ink2
+                    : (dotArea.containsMouse ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
                 Behavior on border.color { ColorAnimation { duration: 150 } }
                 Rectangle {
                     anchors.centerIn: parent

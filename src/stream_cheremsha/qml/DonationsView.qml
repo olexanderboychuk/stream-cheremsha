@@ -24,18 +24,17 @@ Item {
         easing.type: Easing.OutCubic
     }
 
-    readonly property color base: "#141415"
-    readonly property color cardBase: "#19191b"
-    readonly property color cardEdge: "#2a2a2c"
-    readonly property color ink: "#ededed"
-    readonly property color muted: "#85858b"
-    readonly property color fieldBg: "#141415"
-    readonly property color primaryColor: "#d9822b"
-    readonly property color divider: "#2a2a2c"
-    // List rows: larger / higher-contrast than global `muted` (#85858b)
-    readonly property color listBody: "#ededed"
-    readonly property color listSecondary: "#ededed"
-    readonly property color listHint: "#a1a1a6"
+    readonly property color base: ConnTheme.base
+    readonly property color cardBase: ConnTheme.cardBase
+    readonly property color cardEdge: ConnTheme.cardEdge
+    readonly property color ink: ConnTheme.ink
+    readonly property color muted: ConnTheme.muted
+    readonly property color fieldBg: ConnTheme.fieldBg
+    readonly property color primaryColor: ConnTheme.accent
+    readonly property color divider: ConnTheme.divider
+    readonly property color listBody: ConnTheme.ink
+    readonly property color listSecondary: ConnTheme.ink
+    readonly property color listHint: ConnTheme.ink2
 
     property string screen: "pick" // "pick" | "donatik" | "donatello"
     readonly property int stackIdx: {
@@ -71,7 +70,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: "#141415"
+        color: ConnTheme.base
     }
 
     // ---- Cheremsha button system (same language as DocksView) ----
@@ -103,11 +102,12 @@ Item {
             }
         }
         background: Rectangle {
-            implicitHeight: 34
-            radius: 6
-            color: primaryBtn.pressed ? "#b8681f" : (primaryBtn.hovered ? "#e0a45f" : root.primaryColor)
+            implicitHeight: ConnTheme.controlH
+            radius: ConnTheme.buttonRadius
+            color: primaryBtn.pressed ? ConnTheme.accentBtnPress
+                : (primaryBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
             border.width: 1
-            border.color: primaryBtn.pressed ? "#8f5216" : (primaryBtn.hovered ? "#e0a45f" : "#d9822b")
+            border.color: ConnTheme.accentHair
             Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
@@ -131,7 +131,7 @@ Item {
             }
             Text {
                 text: secondaryBtn.text
-                color: "#a1a1a6"
+                color: ConnTheme.ink2
                 font: secondaryBtn.font
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
@@ -141,9 +141,9 @@ Item {
         background: Rectangle {
             implicitHeight: 34
             radius: 8
-            color: secondaryBtn.hovered ? "#232325" : "#141415"
+            color: secondaryBtn.hovered ? ConnTheme.raised : ConnTheme.base
             border.width: 1
-            border.color: secondaryBtn.hovered ? "#3a3a3d" : "#232325"
+            border.color: secondaryBtn.hovered ? ConnTheme.cardTop : ConnTheme.raised
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
             Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
@@ -157,7 +157,7 @@ Item {
         font.pixelSize: fontSize
         contentItem: Text {
             text: dangerBtn.text
-            color: dangerBtn.hovered ? "#ededed" : "#e08585"
+            color: dangerBtn.hovered ? ConnTheme.ink : ConnTheme.negative
             font: dangerBtn.font
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -165,9 +165,9 @@ Item {
         background: Rectangle {
             implicitHeight: 32
             radius: 8
-            color: dangerBtn.pressed ? "#23161a" : (dangerBtn.hovered ? "#232325" : "#19191b")
+            color: dangerBtn.pressed ? "#23161a" : (dangerBtn.hovered ? ConnTheme.raised : ConnTheme.cardBase)
             border.width: 1
-            border.color: dangerBtn.hovered ? "#4a4a4d" : "#4a2527"
+            border.color: dangerBtn.hovered ? ConnTheme.checkEdge : "#4a2527"
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
             Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
@@ -184,7 +184,7 @@ Item {
         Layout.fillWidth: true
         implicitHeight: alertRow.implicitHeight + 20
         radius: 10
-        color: "#19191b"
+        color: ConnTheme.cardBase
         border.width: 1
         border.color: "#4a2527"
         RowLayout {
@@ -203,7 +203,7 @@ Item {
             }
             Text {
                 text: alertRoot.alertText
-                color: "#e08585"
+                color: ConnTheme.negative
                 font.pixelSize: 12
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
@@ -221,14 +221,14 @@ Item {
         property string sourceText: ""
         property string timeText: ""
         property string statusMain: ""
-        property color statusMainColor: "#ededed"
+        property color statusMainColor: ConnTheme.ink
         property string statusSub: ""
-        property color statusSubColor: "#e0a45f"
+        property color statusSubColor: ConnTheme.ink2
 
-        radius: 10
-        color: "#19191b"
+        radius: ConnTheme.cardRadius
+        color: ConnTheme.cardBase
         border.width: 1
-        border.color: "#2a2a2c"
+        border.color: ConnTheme.cardEdge
         height: rowBox.implicitHeight + 22
 
         RowLayout {
@@ -246,14 +246,14 @@ Item {
                 implicitWidth: amt.implicitWidth + 18
                 implicitHeight: 32
                 radius: 8
-                color: "#2a2a2c"
+                color: ConnTheme.cardEdge
                 border.width: 1
-                border.color: "#4cc38a"
+                border.color: ConnTheme.positive
                 Text {
                     id: amt
                     anchors.centerIn: parent
                     text: rowRoot.amountText
-                    color: "#ededed"
+                    color: ConnTheme.ink
                     font.pixelSize: 14
                     font.weight: Font.Medium
                 }
@@ -387,7 +387,7 @@ Item {
                     radius: 8
                     color: fieldBg
                     border.width: 1
-                    border.color: tokenField.activeFocus ? "#d9822b" : cardEdge
+                    border.color: tokenField.activeFocus ? ConnTheme.focusRing : ConnTheme.cardEdge
                     Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 }
             }
@@ -432,7 +432,7 @@ Item {
                 Rectangle {
                     anchors.fill: parent
                     radius: 9
-                    color: "#a1a1a6"
+                    color: ConnTheme.ink2
                     opacity: 0.12
                 }
                 Rectangle {
@@ -440,7 +440,7 @@ Item {
                     radius: 9
                     color: "transparent"
                     border.width: 1
-                    border.color: "#a1a1a6"
+                    border.color: ConnTheme.ink2
                     opacity: 0.45
                 }
                 Image {
@@ -464,7 +464,7 @@ Item {
                 Text {
                     text: infoHtml
                     textFormat: Text.RichText
-                    linkColor: "#85858b"
+                    linkColor: ConnTheme.muted
                     color: muted
                     font.pixelSize: 12
                     wrapMode: Text.WordWrap
@@ -565,14 +565,14 @@ Item {
                         background: Rectangle {
                             implicitWidth: 10
                             radius: 5
-                            color: "#141415"
+                            color: ConnTheme.base
                             border.width: 1
-                            border.color: "#2a2a2c"
+                            border.color: ConnTheme.cardEdge
                         }
                         contentItem: Rectangle {
                             implicitWidth: 6
                             radius: 4
-                            color: parent.pressed ? "#b8681f" : (parent.hovered ? "#3a3a3d" : "#2a2a2c")
+                            color: parent.pressed ? ConnTheme.btnPress : (parent.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
                         }
                     }
 
@@ -598,7 +598,7 @@ Item {
                                 title: "Donatik"
                                 description: { donApi.uiTick; return donApi.loc("donations.card_donatik_hint") }
                                 iconSource: Qt.resolvedUrl("../assets/icons/web_donatik.svg")
-                                accentColor: "#4a4a4d"
+                                accentColor: ConnTheme.checkEdge
                                 connected: donApi.donatikConfigured
                                 statusConnectedText: { donApi.uiTick; return donApi.loc("donations.status_connected") }
                                 statusDisconnectedText: { donApi.uiTick; return donApi.loc("donations.status_disconnected") }
@@ -626,7 +626,7 @@ Item {
                                 title: "Donatello"
                                 description: { donApi.uiTick; return donApi.loc("donations.card_donatello_hint") }
                                 iconSource: Qt.resolvedUrl("../assets/icons/web_donatello.svg")
-                                accentColor: "#4a4a4d"
+                                accentColor: ConnTheme.checkEdge
                                 connected: donApi.donatelloConfigured
                                 statusConnectedText: { donApi.uiTick; return donApi.loc("donations.status_connected") }
                                 statusDisconnectedText: { donApi.uiTick; return donApi.loc("donations.status_disconnected") }
@@ -707,7 +707,7 @@ Item {
                                 }
                                 statusSubColor: {
                                     var st = (modelData.payment && modelData.payment.status) || ""
-                                    return st === "COMPLETED" ? "#4cc38a" : "#e0a45f"
+                                    return st === "COMPLETED" ? ConnTheme.positive : ConnTheme.ink2
                                 }
                             }
                         }
@@ -832,7 +832,7 @@ Item {
                                         return donApi.loc("donations.donatello_published")
                                     return donApi.loc("donations.donatello_draft")
                                 }
-                                statusMainColor: modelData.isPublished ? "#4cc38a" : "#85858b"
+                                statusMainColor: modelData.isPublished ? ConnTheme.positive : ConnTheme.muted
                                 statusSub: modelData.pubId || ""
                             }
                         }

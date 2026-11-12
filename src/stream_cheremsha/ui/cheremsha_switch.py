@@ -1,15 +1,20 @@
-"""Modern toggle-switch control (Cheremsha visual language) for QWidget pages.
+"""The one switch control for QWidget pages: 40x22, radius 6, ink knob.
 
-Drop-in replacement for a two-state QCheckBox where the design calls for a
-pill toggle instead of a square checkbox. Same programmatic contract:
+Drop-in replacement for a two-state QCheckBox. Same programmatic contract:
 
 - ``setChecked(bool)`` / ``isChecked()`` / ``checkState()``
 - ``toggled(bool)`` (inherited from QAbstractButton)
 - ``stateChanged(int)`` with Qt.CheckState values (like QCheckBox)
 
-The knob slides with a very short (~90 ms) one-shot animation on user
-toggles. Programmatic changes (e.g. settings load with blocked signals)
-snap instantly. No timers, no polling, nothing runs continuously.
+OFF is a surface step with a hairline; ON is the amber on-air fill with a dark
+knob. No state text, no amber borders. The knob slides with a very short
+(~90 ms) one-shot animation on user toggles. Programmatic changes (e.g.
+settings load with blocked signals) snap instantly. No timers, no polling.
+
+Paint notes: the knob is drawn with ``drawEllipse``. The six-argument
+``drawRoundedRect(int, int, int, int, float, float)`` overload segfaults in this
+class's paint event under PySide 6.8 (reproduced in ``scratch/shots/probe_cur.py``),
+so the rounded-rect knob is not usable here. Keep the paint body in this shape.
 """
 
 from __future__ import annotations
@@ -18,25 +23,26 @@ from PySide6.QtCore import Property, QEasingCurve, QPropertyAnimation, QSize, Qt
 from PySide6.QtGui import QColor, QPainter
 from PySide6.QtWidgets import QAbstractButton, QSizePolicy, QWidget
 
-_SWITCH_WIDTH = 38
-_SWITCH_HEIGHT = 21
+_SWITCH_WIDTH = 40
+_SWITCH_HEIGHT = 22
 _SLIDE_MS = 90
+_RADIUS = 6.0
 
 _TRACK_OFF = QColor("#232325")
 _TRACK_OFF_BORDER = QColor("#2a2a2c")
 _TRACK_OFF_BORDER_HOVER = QColor("#3a3a3d")
-_KNOB_OFF = QColor("#85858b")
-_TRACK_ON = QColor("#b8681f")
-_TRACK_ON_BORDER = QColor("#a1a1a6")
-_KNOB_ON = QColor("#ededed")
+_KNOB_OFF = QColor("#ededed")
+_TRACK_ON = QColor("#d9822b")
+_TRACK_ON_BORDER = QColor("#8f5216")
+_KNOB_ON = QColor("#1a1208")
 _TRACK_DISABLED = QColor("#232325")
 _TRACK_DISABLED_BORDER = QColor("#3a3a3d")
 _KNOB_DISABLED = QColor("#85858b")
-_FOCUS_RING = QColor("#a1a1a6")
+_FOCUS_RING = QColor("#85858b")
 
 
 class CheremshaSwitch(QAbstractButton):
-    """Pill-style on/off toggle with the QCheckBox two-state contract."""
+    """On/off toggle with the QCheckBox two-state contract."""
 
     stateChanged = Signal(int)
 
@@ -77,8 +83,8 @@ class CheremshaSwitch(QAbstractButton):
         self._anim.start()
 
     def _knob_x(self, checked: bool, x0: int, track_w: int, knob_d: int) -> float:
-        off_x = x0 + 3
-        on_x = x0 + track_w - knob_d - 3
+        off_x = x0 + 4
+        on_x = x0 + track_w - knob_d - 4
         if self._anim.state() != QPropertyAnimation.State.Running:
             self._slide = 1.0 if checked else 0.0
         return off_x + (on_x - off_x) * self._slide
@@ -90,7 +96,7 @@ class CheremshaSwitch(QAbstractButton):
         track_w = min(_SWITCH_WIDTH, w)
         y0 = (h - track_h) // 2
         x0 = (w - track_w) // 2
-        radius = track_h / 2.0
+        radius = _RADIUS
         checked = self.isChecked()
         enabled = self.isEnabled()
 
@@ -114,8 +120,8 @@ class CheremshaSwitch(QAbstractButton):
         p.setBrush(track)
         p.drawRoundedRect(x0, y0, track_w, track_h, radius, radius)
 
-        knob_d = track_h - 6
-        knob_y = y0 + 3
+        knob_d = track_h - 8
+        knob_y = y0 + 4
         knob_x = self._knob_x(checked, x0, track_w, knob_d)
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(knob_color)

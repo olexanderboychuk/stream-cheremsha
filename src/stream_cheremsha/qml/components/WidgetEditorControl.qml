@@ -3,6 +3,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+import components
+
 ColumnLayout {
     id: root
     property string label: ""
@@ -19,26 +21,32 @@ ColumnLayout {
 
     component PlatField: TextField {
         implicitHeight: 36
-        color: "#ededed"
+        color: ConnTheme.ink
         font.pixelSize: 13
         padding: 9
         hoverEnabled: true
         selectByMouse: true
-        background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: parent.activeFocus ? "#d9822b" : (parent.hovered ? "#2a2a2c" : "#2a2a2c"); Behavior on border.color { ColorAnimation { duration: 160 } } }
+        background: Rectangle { radius: ConnTheme.fieldRadius; color: ConnTheme.fieldBg; border.width: 1; border.color: parent.activeFocus ? ConnTheme.focusRing : (parent.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge); Behavior on border.color { ColorAnimation { duration: 160 } } }
     }
     component IconBtn: Rectangle {
-        property string glyph: ""
+        property string iconName: ""
         property bool disabled: false
         signal clicked()
         implicitWidth: 36
         implicitHeight: 36
         radius: 6
         opacity: disabled ? 0.35 : 1.0
-        color: btnArea.pressed ? "#2a2a2c" : (btnArea.containsMouse && !disabled ? "#232325" : "#19191b")
+        color: btnArea.pressed ? ConnTheme.cardBase : (btnArea.containsMouse && !disabled ? ConnTheme.cardEdge : ConnTheme.raised)
         border.width: 1
-        border.color: btnArea.containsMouse && !disabled ? "#2a2a2c" : "#2a2a2c"
+        border.color: btnArea.containsMouse && !disabled ? ConnTheme.cardTop : ConnTheme.cardEdge
         Behavior on color { ColorAnimation { duration: 160 } }
-        Text { anchors.centerIn: parent; text: parent.glyph; color: "#ededed"; font.pixelSize: 14; verticalAlignment: Text.AlignVCenter; horizontalAlignment: Text.AlignHCenter }
+        Behavior on border.color { ColorAnimation { duration: 160 } }
+        Image {
+            anchors.centerIn: parent
+            width: ConnTheme.iconPx; height: ConnTheme.iconPx
+            fillMode: Image.PreserveAspectFit
+            source: iconName ? Qt.resolvedUrl("../../assets/icons/" + iconName) : ""
+        }
         MouseArea { id: btnArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; enabled: !parent.disabled; onClicked: parent.clicked() }
     }
 
@@ -53,11 +61,11 @@ ColumnLayout {
             Layout.fillWidth: true
             Layout.minimumWidth: 0
             spacing: 4
-            Text { text: root.label; color: "#ededed"; font.pixelSize: 12; font.weight: Font.Medium }
+            Text { text: root.label; color: ConnTheme.ink; font.pixelSize: 12; font.weight: Font.Medium }
             Text {
                 visible: root.description !== ""
                 text: root.description
-                color: "#85858b"
+                color: ConnTheme.muted
                 font.pixelSize: 10
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
@@ -72,11 +80,11 @@ ColumnLayout {
             Layout.maximumWidth: 150
             implicitHeight: 36
             text: root.value
-            color: "#ededed"
+            color: ConnTheme.ink
             padding: 9
             hoverEnabled: true
             placeholderText: root.type === "url" ? "https://" : "Введіть значення"
-            background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: textField.activeFocus ? "#d9822b" : (textField.hovered ? "#2a2a2c" : "#2a2a2c"); Behavior on border.color { ColorAnimation { duration: 160 } } }
+            background: Rectangle { radius: ConnTheme.fieldRadius; color: ConnTheme.fieldBg; border.width: 1; border.color: textField.activeFocus ? ConnTheme.focusRing : (textField.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge); Behavior on border.color { ColorAnimation { duration: 160 } } }
             onTextChanged: if (activeFocus) root.changed(root.field, text)
         }
         SpinBox {
@@ -94,20 +102,20 @@ ColumnLayout {
             editable: true
             implicitHeight: 36
             font.pixelSize: 13
-            contentItem: TextInput { text: spinBox.displayText; color: "#ededed"; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; readOnly: !spinBox.editable }
-            background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: spinBox.activeFocus ? "#d9822b" : "#2a2a2c" }
+            contentItem: TextInput { text: spinBox.displayText; color: ConnTheme.ink; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; readOnly: !spinBox.editable }
+            background: Rectangle { radius: ConnTheme.fieldRadius; color: ConnTheme.fieldBg; border.width: 1; border.color: spinBox.activeFocus ? ConnTheme.focusRing : ConnTheme.cardEdge; Behavior on border.color { ColorAnimation { duration: 160 } } }
             down.indicator: Item {
-                implicitWidth: 36; implicitHeight: 36
+                implicitWidth: 30; implicitHeight: 36
                 anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                Rectangle { anchors.fill: parent; color: spinDown.pressed ? "#b8681f" : (spinDown.containsMouse ? "#2a2a2c" : "#19191b"); border.color: "#2a2a2c"; border.width: 1 }
-                Text { anchors.centerIn: parent; text: "−"; color: "#ededed"; font.pixelSize: 16 }
+                Rectangle { anchors.fill: parent; radius: ConnTheme.fieldRadius; color: spinDown.pressed ? ConnTheme.cardBase : (spinDown.containsMouse ? ConnTheme.cardEdge : ConnTheme.fieldBg); border.color: spinDown.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge; border.width: 1 }
+                Image { anchors.centerIn: parent; width: ConnTheme.iconPx; height: ConnTheme.iconPx; fillMode: Image.PreserveAspectFit; source: Qt.resolvedUrl("../../assets/icons/chevron-down.svg") }
                 MouseArea { id: spinDown; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: spinBox.stepBy(-1) }
             }
             up.indicator: Item {
-                implicitWidth: 36; implicitHeight: 36
+                implicitWidth: 30; implicitHeight: 36
                 anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                Rectangle { anchors.fill: parent; color: spinUp.pressed ? "#b8681f" : (spinUp.containsMouse ? "#2a2a2c" : "#19191b"); border.color: "#2a2a2c"; border.width: 1 }
-                Text { anchors.centerIn: parent; text: "+"; color: "#ededed"; font.pixelSize: 16 }
+                Rectangle { anchors.fill: parent; radius: ConnTheme.fieldRadius; color: spinUp.pressed ? ConnTheme.cardBase : (spinUp.containsMouse ? ConnTheme.cardEdge : ConnTheme.fieldBg); border.color: spinUp.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge; border.width: 1 }
+                Image { anchors.centerIn: parent; width: ConnTheme.iconPx; height: ConnTheme.iconPx; fillMode: Image.PreserveAspectFit; source: Qt.resolvedUrl("../../assets/icons/chevron-up.svg") }
                 MouseArea { id: spinUp; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: spinBox.stepBy(1) }
             }
             onValueModified: root.changed(root.field, value)
@@ -121,32 +129,12 @@ ColumnLayout {
             value: Number(root.value === undefined || root.value === null || root.value === "" ? root.minimum : root.value)
             onMoved: root.changed(root.field, value)
         }
-        Switch {
+        CheremshaSwitch {
             visible: root.type === "toggle" || root.type === "checkbox"
             id: switchControl
-            leftPadding: 0
-            rightPadding: 0
-            implicitWidth: 46
-            implicitHeight: 26
-            Layout.preferredWidth: 46
-            Layout.minimumWidth: 46
-            Layout.maximumWidth: 46
-            indicator: Rectangle {
-                x: switchControl.leftPadding
-                y: switchControl.height / 2 - height / 2
-                width: 46; height: 24; radius: 12
-                color: switchControl.checked ? "#232325" : "#141415"
-                border.width: 1
-                border.color: switchControl.checked ? "#d9822b" : "#2a2a2c"
-                Behavior on color { ColorAnimation { duration: 160 } }
-                Rectangle {
-                    x: switchControl.checked ? parent.width - width - 3 : 3
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 18; height: 18; radius: 9
-                    color: switchControl.checked ? "#a1a1a6" : "#85858b"
-                    Behavior on x { NumberAnimation { duration: 160 } }
-                }
-            }
+            Layout.preferredWidth: ConnTheme.switchW
+            Layout.minimumWidth: ConnTheme.switchW
+            Layout.maximumWidth: ConnTheme.switchW
             checked: root.value === true || root.value === "true" || root.value === "1"
             onClicked: root.changed(root.field, checked)
         }
@@ -160,9 +148,9 @@ ColumnLayout {
             currentIndex: Math.max(0, root.options.indexOf(root.value))
             hoverEnabled: true
             implicitHeight: 36
-            contentItem: Text { text: comboBox.displayText; color: "#ededed"; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-            background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: comboBox.hovered ? "#2a2a2c" : "#2a2a2c"; Behavior on border.color { ColorAnimation { duration: 160 } } }
-            indicator: Text { x: comboBox.width - width - 10; y: comboBox.height / 2 - height / 2; text: "⌄"; color: comboBox.popup.visible ? "#a1a1a6" : "#85858b"; font.pixelSize: 14 }
+            contentItem: Text { text: comboBox.displayText; color: ConnTheme.ink; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+            background: Rectangle { radius: 8; color: ConnTheme.base; border.width: 1; border.color: comboBox.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge; Behavior on border.color { ColorAnimation { duration: 160 } } }
+            indicator: Image { x: comboBox.width - width - 12; y: (comboBox.height - height) / 2; source: Qt.resolvedUrl("../../assets/icons/chevron-down.svg"); width: ConnTheme.iconPx; height: ConnTheme.iconPx; fillMode: Image.PreserveAspectFit; color: comboBox.popup.visible ? ConnTheme.ink2 : ConnTheme.muted; font.pixelSize: 14 }
             delegate: ItemDelegate {
                 id: comboDelegate
                 required property int index
@@ -170,8 +158,8 @@ ColumnLayout {
                 implicitHeight: 35
                 highlighted: comboBox.currentIndex === index
                 hoverEnabled: true
-                contentItem: Text { text: comboBox.textAt(comboDelegate.index); color: "#ededed"; font.pixelSize: 12; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                background: Rectangle { radius: 6; color: comboDelegate.highlighted ? "#2a2a2c60" : (comboDelegate.hovered ? "#2a2a2c" : "transparent"); border.width: comboDelegate.highlighted ? 1 : 0; border.color: "#4a4a4d"; Behavior on color { ColorAnimation { duration: 150 } } }
+                contentItem: Text { text: comboBox.textAt(comboDelegate.index); color: ConnTheme.ink; font.pixelSize: 12; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                background: Rectangle { radius: 6; color: comboDelegate.highlighted ? "#2a2a2c60" : (comboDelegate.hovered ? ConnTheme.cardEdge : "transparent"); border.width: comboDelegate.highlighted ? 1 : 0; border.color: ConnTheme.checkEdge; Behavior on color { ColorAnimation { duration: 150 } } }
             }
             popup: Popup {
                 y: comboBox.height + 4
@@ -187,10 +175,10 @@ ColumnLayout {
                 }
                 background: Rectangle {
                     radius: 8
-                    color: "#19191b"
+                    color: ConnTheme.cardBase
                     border.width: 1
-                    border.color: "#2a2a2c"
-                    Rectangle { anchors.fill: parent; anchors.margins: 3; color: "transparent"; border.width: 1; border.color: "#141415"; opacity: 0.35; radius: 6; z: -1 }
+                    border.color: ConnTheme.cardEdge
+                    Rectangle { anchors.fill: parent; anchors.margins: 3; color: "transparent"; border.width: 1; border.color: ConnTheme.base; opacity: 0.35; radius: 6; z: -1 }
                 }
             }
             onActivated: root.changed(root.field, root.options[currentIndex])
@@ -218,8 +206,8 @@ ColumnLayout {
             Layout.preferredWidth: 120
             Layout.minimumWidth: 120
             leftPadding: 12; rightPadding: 12
-            contentItem: Text { text: utilityButton.text; color: "#ededed"; font.pixelSize: 12; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
-            background: Rectangle { radius: 8; color: utilityButton.pressed ? "#2a2a2c" : (utilityButton.hovered ? "#2a2a2c" : "#19191b"); border.width: 1; border.color: utilityButton.hovered ? "#2a2a2c" : "#2a2a2c"; Behavior on color { ColorAnimation { duration: 160 } } }
+            contentItem: Text { text: utilityButton.text; color: ConnTheme.ink; font.pixelSize: 12; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
+            background: Rectangle { radius: 8; color: utilityButton.pressed ? ConnTheme.cardEdge : (utilityButton.hovered ? ConnTheme.cardEdge : ConnTheme.cardBase); border.width: 1; border.color: utilityButton.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge; Behavior on color { ColorAnimation { duration: 160 } } }
             onClicked: {
                 if (root.type === "list") {
                     try { listEditor.text = JSON.stringify(root.value || [], null, 2) } catch (e) { listEditor.text = "[]" }
@@ -272,7 +260,7 @@ ColumnLayout {
         Text {
             visible: platEditor.entries.length === 0
             text: "No platforms yet — pick one below and press + Add platform."
-            color: "#85858b"
+            color: ConnTheme.muted
             font.pixelSize: 11
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
@@ -285,9 +273,9 @@ ColumnLayout {
                 Layout.fillWidth: true
                 implicitHeight: platCol.implicitHeight + 20
                 radius: 12
-                color: "#19191b"
+                color: ConnTheme.cardBase
                 border.width: 1
-                border.color: "#2a2a2c"
+                border.color: ConnTheme.cardEdge
                 ColumnLayout {
                     id: platCol
                     anchors.fill: parent
@@ -298,7 +286,7 @@ ColumnLayout {
                         spacing: 8
                         Text {
                             text: String(index + 1).padStart(2, "0")
-                            color: "#a1a1a6"
+                            color: ConnTheme.ink2
                             font.pixelSize: 11
                             font.weight: Font.Medium
                             Layout.preferredWidth: 22
@@ -312,17 +300,17 @@ ColumnLayout {
                             hoverEnabled: true
                             model: platEditor.platformOptions
                             currentIndex: Math.max(0, platEditor.platformOptions.indexOf(String(modelData.platform || "").toLowerCase()))
-                            contentItem: Text { text: platCombo.displayText; color: "#ededed"; font.pixelSize: 13; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                            background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: platCombo.hovered ? "#2a2a2c" : "#2a2a2c"; Behavior on border.color { ColorAnimation { duration: 160 } } }
-                            indicator: Text { x: platCombo.width - width - 10; y: platCombo.height / 2 - height / 2; text: "⌄"; color: platCombo.popup.visible ? "#a1a1a6" : "#85858b"; font.pixelSize: 14 }
+                            contentItem: Text { text: platCombo.displayText; color: ConnTheme.ink; font.pixelSize: 13; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                            background: Rectangle { radius: 8; color: ConnTheme.base; border.width: 1; border.color: platCombo.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge; Behavior on border.color { ColorAnimation { duration: 160 } } }
+                            indicator: Image { x: platCombo.width - width - 12; y: (platCombo.height - height) / 2; source: Qt.resolvedUrl("../../assets/icons/chevron-down.svg"); width: ConnTheme.iconPx; height: ConnTheme.iconPx; fillMode: Image.PreserveAspectFit; color: platCombo.popup.visible ? ConnTheme.ink2 : ConnTheme.muted; font.pixelSize: 14 }
                             delegate: ItemDelegate {
                                 required property int index
                                 width: platCombo.width - 8
                                 implicitHeight: 35
                                 highlighted: platCombo.currentIndex === index
                                 hoverEnabled: true
-                                contentItem: Text { text: platCombo.textAt(index); color: "#ededed"; font.pixelSize: 12; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                                background: Rectangle { radius: 6; color: highlighted ? "#2a2a2c60" : (hovered ? "#2a2a2c" : "transparent"); border.width: highlighted ? 1 : 0; border.color: "#4a4a4d" }
+                                contentItem: Text { text: platCombo.textAt(index); color: ConnTheme.ink; font.pixelSize: 12; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                                background: Rectangle { radius: 6; color: highlighted ? "#2a2a2c60" : (hovered ? ConnTheme.cardEdge : "transparent"); border.width: highlighted ? 1 : 0; border.color: ConnTheme.checkEdge }
                             }
                             popup: Popup {
                                 y: platCombo.height + 4
@@ -336,7 +324,7 @@ ColumnLayout {
                                     currentIndex: platCombo.highlightedIndex
                                     ScrollIndicator.vertical: ScrollIndicator { width: 5 }
                                 }
-                                background: Rectangle { radius: 8; color: "#19191b"; border.width: 1; border.color: "#2a2a2c" }
+                                background: Rectangle { radius: 8; color: ConnTheme.cardBase; border.width: 1; border.color: ConnTheme.cardEdge }
                             }
                             onActivated: function(idx) {
                                 var list = platEditor.cloneList();
@@ -354,31 +342,11 @@ ColumnLayout {
                                 platEditor.commit(list);
                             }
                         }
-                        Switch {
-                            leftPadding: 0
-                            rightPadding: 0
-                            implicitWidth: 46
-                            implicitHeight: 26
-                            Layout.preferredWidth: 46
-                            Layout.minimumWidth: 46
-                            Layout.maximumWidth: 46
+                        CheremshaSwitch {
+                            Layout.preferredWidth: ConnTheme.switchW
+                            Layout.minimumWidth: ConnTheme.switchW
+                            Layout.maximumWidth: ConnTheme.switchW
                             checked: modelData.enabled !== false
-                            indicator: Rectangle {
-                                x: 0
-                                y: parent.height / 2 - height / 2
-                                width: 46; height: 24; radius: 12
-                                color: parent.checked ? "#232325" : "#141415"
-                                border.width: 1
-                                border.color: parent.checked ? "#d9822b" : "#2a2a2c"
-                                Behavior on color { ColorAnimation { duration: 160 } }
-                                Rectangle {
-                                    x: parent.parent.checked ? parent.width - width - 3 : 3
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    width: 18; height: 18; radius: 9
-                                    color: parent.parent.checked ? "#a1a1a6" : "#85858b"
-                                    Behavior on x { NumberAnimation { duration: 160 } }
-                                }
-                            }
                             onClicked: {
                                 var list = platEditor.cloneList();
                                 list[index].enabled = checked;
@@ -392,7 +360,7 @@ ColumnLayout {
                         Item { Layout.preferredWidth: 22; Layout.minimumWidth: 22; Layout.maximumWidth: 22 }
                         PlatField {
                             Layout.fillWidth: true
-                            placeholderText: "https://… (optional URL override)"
+                            placeholderText: "https://"
                             font.pixelSize: 12
                             text: modelData.url || ""
                             onEditingFinished: {
@@ -401,9 +369,9 @@ ColumnLayout {
                                 platEditor.commit(list);
                             }
                         }
-                        IconBtn { glyph: "↑"; disabled: index <= 0; onClicked: { var l = platEditor.cloneList(); var t = l[index-1]; l[index-1] = l[index]; l[index] = t; platEditor.commit(l); } }
-                        IconBtn { glyph: "↓"; disabled: index >= platEditor.currentList().length - 1; onClicked: { var l = platEditor.cloneList(); var t = l[index+1]; l[index+1] = l[index]; l[index] = t; platEditor.commit(l); } }
-                        IconBtn { glyph: "✕"; onClicked: { var l = platEditor.cloneList(); l.splice(index, 1); platEditor.commit(l); } }
+                        IconBtn { iconName: "chevron-up.svg"; disabled: index <= 0; onClicked: { var l = platEditor.cloneList(); var t = l[index-1]; l[index-1] = l[index]; l[index] = t; platEditor.commit(l); } }
+                        IconBtn { iconName: "chevron-down.svg"; disabled: index >= platEditor.currentList().length - 1; onClicked: { var l = platEditor.cloneList(); var t = l[index+1]; l[index+1] = l[index]; l[index] = t; platEditor.commit(l); } }
+                        IconBtn { iconName: "x.svg"; onClicked: { var l = platEditor.cloneList(); l.splice(index, 1); platEditor.commit(l); } }
                     }
                 }
             }
@@ -414,13 +382,13 @@ ColumnLayout {
             radius: 12
             color: "transparent"
             border.width: 1
-            border.color: "#2a2a2c"
+            border.color: ConnTheme.cardEdge
             RowLayout {
                 id: addRow
                 anchors.fill: parent
                 anchors.margins: 10
                 spacing: 8
-                Text { text: "+"; color: "#a1a1a6"; font.pixelSize: 14; font.weight: Font.Medium }
+                Image { source: Qt.resolvedUrl("../../assets/icons/plus.svg"); width: ConnTheme.iconPx; height: ConnTheme.iconPx; fillMode: Image.PreserveAspectFit; Layout.alignment: Qt.AlignVCenter }
                 ComboBox {
                     id: platAddBox
                     Layout.preferredWidth: 140
@@ -429,9 +397,16 @@ ColumnLayout {
                     implicitHeight: 36
                     hoverEnabled: true
                     model: platEditor.platformOptions
-                    contentItem: Text { text: platAddBox.displayText; color: "#ededed"; font.pixelSize: 13; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                    background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: platAddBox.hovered ? "#2a2a2c" : "#2a2a2c" }
-                    indicator: Text { x: platAddBox.width - width - 10; y: platAddBox.height / 2 - height / 2; text: "⌄"; color: "#85858b"; font.pixelSize: 14 }
+                    contentItem: Text { text: platAddBox.displayText; color: ConnTheme.ink; font.pixelSize: 13; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                    background: Rectangle { radius: ConnTheme.fieldRadius; color: ConnTheme.fieldBg; border.width: 1; border.color: platAddBox.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge; Behavior on border.color { ColorAnimation { duration: 160 } } }
+                    indicator: Image {
+                        x: platAddBox.width - width - 10
+                        y: platAddBox.height / 2 - height / 2
+                        width: ConnTheme.iconPx; height: ConnTheme.iconPx
+                        fillMode: Image.PreserveAspectFit
+                        source: Qt.resolvedUrl("../../assets/icons/chevron-down.svg")
+                        opacity: platAddBox.pressed ? 0.7 : 1.0
+                    }
                     popup: Popup {
                         y: platAddBox.height + 4
                         width: platAddBox.width
@@ -442,16 +417,14 @@ ColumnLayout {
                             model: platAddBox.popup.visible ? platAddBox.delegateModel : null
                             ScrollIndicator.vertical: ScrollIndicator { width: 5 }
                         }
-                        background: Rectangle { radius: 8; color: "#19191b"; border.width: 1; border.color: "#2a2a2c" }
+                        background: Rectangle { radius: 8; color: ConnTheme.cardBase; border.width: 1; border.color: ConnTheme.cardEdge }
                     }
                 }
-                Button {
+                ConnPillButton {
                     Layout.fillWidth: true
-                    implicitHeight: 36
+                    primary: true
+                    pillFontSize: 12
                     text: "Add platform"
-                    hoverEnabled: true
-                    contentItem: Text { text: "Add platform"; color: "#141415"; font.pixelSize: 12; font.weight: Font.Medium; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
-                    background: Rectangle { radius: 8; color: parent.hovered ? "#b8681f" : "#d9822b"; Behavior on color { ColorAnimation { duration: 160 } } }
                     onClicked: {
                         var list = platEditor.cloneList();
                         var v = platEditor.platformOptions[platAddBox.currentIndex] || "twitch";
@@ -508,7 +481,7 @@ ColumnLayout {
         function cloneList() { return JSON.parse(JSON.stringify(entries)); }
         Text {
             text: root.label
-            color: "#ededed"
+            color: ConnTheme.ink
             font.pixelSize: 12
             font.weight: Font.Medium
             Layout.fillWidth: true
@@ -516,7 +489,7 @@ ColumnLayout {
         Text {
             visible: seqEditor.entries.length === 0
             text: "Порожньо — додайте крок нижче."
-            color: "#85858b"
+            color: ConnTheme.muted
             font.pixelSize: 11
             Layout.fillWidth: true
         }
@@ -528,9 +501,9 @@ ColumnLayout {
                 Layout.fillWidth: true
                 implicitHeight: seqRow.implicitHeight + 20
                 radius: 12
-                color: "#19191b"
+                color: ConnTheme.cardBase
                 border.width: 1
-                border.color: "#2a2a2c"
+                border.color: ConnTheme.cardEdge
                 ColumnLayout {
                     id: seqRow
                     anchors.fill: parent
@@ -541,7 +514,7 @@ ColumnLayout {
                         spacing: 8
                         Text {
                             text: String(index + 1).padStart(2, "0")
-                            color: "#a1a1a6"
+                            color: ConnTheme.ink2
                             font.pixelSize: 11
                             font.weight: Font.Medium
                             Layout.preferredWidth: 22
@@ -561,8 +534,8 @@ ColumnLayout {
                                 ListElement { value: "contributors"; text: "Контриб'ютори" }
                             }
                             currentIndex: Math.max(0, seqEditor.sourceOptions.indexOf(String(modelData.source_id || "likers")))
-                            contentItem: Text { text: seqSourceBox.displayText; color: "#ededed"; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                            background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: seqSourceBox.hovered ? "#2a2a2c" : "#2a2a2c" }
+                            contentItem: Text { text: seqSourceBox.displayText; color: ConnTheme.ink; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                            background: Rectangle { radius: 8; color: ConnTheme.base; border.width: 1; border.color: seqSourceBox.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge }
                             onActivated: function(idx) {
                                 var list = seqEditor.cloneList();
                                 list[index].source_id = seqEditor.sourceOptions[idx] || "likers";
@@ -582,8 +555,8 @@ ColumnLayout {
                                 ListElement { value: "energy_network"; text: "Енергомережа" }
                             }
                             currentIndex: Math.max(0, seqEditor.sceneOptions.indexOf(String(modelData.scene_id || "hall_of_fame")))
-                            contentItem: Text { text: seqSceneBox.displayText; color: "#ededed"; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                            background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: seqSceneBox.hovered ? "#2a2a2c" : "#2a2a2c" }
+                            contentItem: Text { text: seqSceneBox.displayText; color: ConnTheme.ink; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                            background: Rectangle { radius: 8; color: ConnTheme.base; border.width: 1; border.color: seqSceneBox.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge }
                             onActivated: function(idx) {
                                 var list = seqEditor.cloneList();
                                 list[index].scene_id = seqEditor.sceneOptions[idx] || "hall_of_fame";
@@ -594,7 +567,7 @@ ColumnLayout {
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 8
-                        Text { text: "Тривалість (с)"; color: "#85858b"; font.pixelSize: 11; Layout.fillWidth: true }
+                        Text { text: "Тривалість (с)"; color: ConnTheme.muted; font.pixelSize: 11; Layout.fillWidth: true }
                         SpinBox {
                             from: 1; to: 120; stepSize: 1
                             value: Math.max(1, Math.min(120, Number(modelData.duration_sec || 8)))
@@ -606,17 +579,17 @@ ColumnLayout {
                                 seqEditor.commit(list);
                             }
                         }
-                        IconBtn { glyph: "↑"; disabled: index === 0; onClicked: {
+                        IconBtn { iconName: "chevron-up.svg"; disabled: index === 0; onClicked: {
                             var list = seqEditor.cloneList();
                             var tmp = list[index - 1]; list[index - 1] = list[index]; list[index] = tmp;
                             seqEditor.commit(list);
                         } }
-                        IconBtn { glyph: "↓"; disabled: index >= seqEditor.entries.length - 1; onClicked: {
+                        IconBtn { iconName: "chevron-down.svg"; disabled: index >= seqEditor.entries.length - 1; onClicked: {
                             var list = seqEditor.cloneList();
                             var tmp = list[index + 1]; list[index + 1] = list[index]; list[index] = tmp;
                             seqEditor.commit(list);
                         } }
-                        IconBtn { glyph: "✕"; disabled: seqEditor.entries.length <= 1; onClicked: {
+                        IconBtn { iconName: "x.svg"; disabled: seqEditor.entries.length <= 1; onClicked: {
                             var list = seqEditor.cloneList();
                             list.splice(index, 1);
                             seqEditor.commit(list);
@@ -642,8 +615,16 @@ ColumnLayout {
                     ListElement { value: "commenters"; text: "Коментатори" }
                     ListElement { value: "contributors"; text: "Контриб'ютори" }
                 }
-                contentItem: Text { text: seqAddSource.displayText; color: "#ededed"; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: seqAddSource.hovered ? "#2a2a2c" : "#2a2a2c" }
+                contentItem: Text { text: seqAddSource.displayText; color: ConnTheme.ink; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                background: Rectangle { radius: ConnTheme.fieldRadius; color: ConnTheme.fieldBg; border.width: 1; border.color: seqAddSource.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge; Behavior on border.color { ColorAnimation { duration: 160 } } }
+                indicator: Image {
+                    x: seqAddSource.width - width - 10
+                    y: seqAddSource.height / 2 - height / 2
+                    width: ConnTheme.iconPx; height: ConnTheme.iconPx
+                    fillMode: Image.PreserveAspectFit
+                    source: Qt.resolvedUrl("../../assets/icons/chevron-down.svg")
+                    opacity: seqAddSource.pressed ? 0.7 : 1.0
+                }
             }
             ComboBox {
                 id: seqAddScene
@@ -657,10 +638,18 @@ ColumnLayout {
                     ListElement { value: "arena"; text: "Арена" }
                     ListElement { value: "energy_network"; text: "Енергомережа" }
                 }
-                contentItem: Text { text: seqAddScene.displayText; color: "#ededed"; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: seqAddScene.hovered ? "#2a2a2c" : "#2a2a2c" }
+                contentItem: Text { text: seqAddScene.displayText; color: ConnTheme.ink; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
+                background: Rectangle { radius: ConnTheme.fieldRadius; color: ConnTheme.fieldBg; border.width: 1; border.color: seqAddScene.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge; Behavior on border.color { ColorAnimation { duration: 160 } } }
+                indicator: Image {
+                    x: seqAddScene.width - width - 10
+                    y: seqAddScene.height / 2 - height / 2
+                    width: ConnTheme.iconPx; height: ConnTheme.iconPx
+                    fillMode: Image.PreserveAspectFit
+                    source: Qt.resolvedUrl("../../assets/icons/chevron-down.svg")
+                    opacity: seqAddScene.pressed ? 0.7 : 1.0
+                }
             }
-            IconBtn { glyph: "+"; onClicked: {
+            IconBtn { iconName: "plus.svg"; onClicked: {
                 var list = seqEditor.cloneList();
                 var src = seqAddSource.currentIndex >= 0 ? seqEditor.sourceOptions[seqAddSource.currentIndex] : "likers";
                 var scn = seqAddScene.currentIndex >= 0 ? seqEditor.sceneOptions[seqAddScene.currentIndex] : "hall_of_fame";
@@ -677,28 +666,36 @@ ColumnLayout {
         implicitHeight: 360
         modal: true
         padding: 16
-        background: Rectangle { radius: 8; color: "#19191b"; border.width: 1; border.color: "#2a2a2c" }
+        background: Rectangle { radius: ConnTheme.panelRadius; color: ConnTheme.cardBase; border.width: 1; border.color: ConnTheme.cardEdge }
         contentItem: ColumnLayout {
             spacing: 10
-            Text { text: root.label; color: "#ededed"; font.pixelSize: 13; font.weight: Font.Medium }
-            Text { text: "Edit the existing list entries without changing their stored schema."; color: "#85858b"; font.pixelSize: 10; wrapMode: Text.WordWrap; Layout.fillWidth: true }
+            Text { text: root.label; color: ConnTheme.ink; font.pixelSize: 13; font.weight: Font.Medium }
+            Text { text: "Edit the existing list entries without changing their stored schema."; color: ConnTheme.muted; font.pixelSize: 10; wrapMode: Text.WordWrap; Layout.fillWidth: true }
             TextArea {
                 id: listEditor
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                color: "#ededed"
+                color: ConnTheme.ink
                 font.family: "monospace"
                 font.pixelSize: 11
                 wrapMode: TextEdit.Wrap
                 selectByMouse: true
-                background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: listEditor.activeFocus ? "#d9822b" : "#2a2a2c" }
+                background: Rectangle { radius: ConnTheme.fieldRadius; color: ConnTheme.fieldBg; border.width: 1; border.color: listEditor.activeFocus ? ConnTheme.focusRing : ConnTheme.cardEdge; Behavior on border.color { ColorAnimation { duration: 160 } } }
             }
             RowLayout {
                 Layout.fillWidth: true
                 Item { Layout.fillWidth: true }
-                Button { text: "Скасувати"; onClicked: listPopup.close() }
-                Button {
+                ConnPillButton {
+                    text: "Скасувати"
+                    pillFontSize: 12
+                    implicitHeight: ConnTheme.compactH
+                    onClicked: listPopup.close()
+                }
+                ConnPillButton {
                     text: "Застосувати"
+                    primary: true
+                    pillFontSize: 12
+                    implicitHeight: ConnTheme.compactH
                     onClicked: {
                         try {
                             var parsed = JSON.parse(listEditor.text)

@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+import components
+
 // Now-playing console bar: NOW PLAYING / waveform-progress / time / volume /
 // output select / monitor+stream toggles / stop. All Cheremsha-styled.
 Rectangle {
@@ -25,9 +27,9 @@ Rectangle {
     }
 
     radius: 12
-    color: "#141415"
+    color: ConnTheme.base
     border.width: 1
-    border.color: root.active ? "#4a4a4d" : "#2a2a2c"
+    border.color: root.active ? ConnTheme.checkEdge : ConnTheme.cardEdge
     Behavior on border.color { ColorAnimation { duration: 160 } }
     implicitHeight: 68
 
@@ -45,7 +47,7 @@ Rectangle {
             spacing: 10
             Rectangle {
                 width: 7; height: 7; radius: 3.5
-                color: root.active ? "#85858b" : "#2a2a2c"
+                color: root.active ? ConnTheme.muted : ConnTheme.cardEdge
                 Layout.alignment: Qt.AlignVCenter
             }
             ColumnLayout {
@@ -54,13 +56,14 @@ Rectangle {
                 Text {
                     text: root.active ? (spApi.strings.np_playing || "Now playing")
                                       : (spApi.strings.np_idle || "SOUNDPAD IDLE")
-                    color: root.active ? "#85858b" : "#85858b"
+                    color: root.active ? ConnTheme.muted : ConnTheme.muted
                     font.pixelSize: 10
                     font.weight: Font.Medium
                 }
                 Text {
-                    text: root.active ? root.trackName : "—"
-                    color: "#ededed"
+                    text: root.trackName
+                    visible: root.active
+                    color: ConnTheme.ink
                     font.pixelSize: 13
                     font.weight: Font.Medium
                     elide: Text.ElideRight
@@ -83,23 +86,23 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     height: 5
                     radius: 2.5
-                    color: "#19191b"
+                    color: ConnTheme.cardBase
                     Rectangle {
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
                         width: parent.width * (root.duration > 0 ? Math.min(1, root.position / root.duration) : 0)
                         height: parent.height
                         radius: 2.5
-                        color: root.active ? "#d9822b" : "#4a4a4d"
+                        color: root.active ? ConnTheme.accent : ConnTheme.checkEdge
                     }
                     Rectangle {
                         visible: root.active
                         x: parent.width * (root.duration > 0 ? Math.min(1, root.position / root.duration) : 0) - 5
                         anchors.verticalCenter: parent.verticalCenter
                         width: 10; height: 10; radius: 5
-                        color: "#ededed"
+                        color: ConnTheme.ink
                         border.width: 2
-                        border.color: root.active ? "#d9822b" : "#4a4a4d"
+                        border.color: root.active ? ConnTheme.accent : ConnTheme.checkEdge
                     }
                 }
             }
@@ -108,13 +111,13 @@ Rectangle {
                 Text {
                     visible: root.active
                     text: root.fmt(root.position) + " / " + root.fmt(root.duration)
-                    color: "#85858b"
+                    color: ConnTheme.muted
                     font.pixelSize: 11
                 }
                 Text {
                     visible: root.active && root.trackCategory !== ""
                     text: "· " + root.trackCategory
-                    color: "#85858b"
+                    color: ConnTheme.muted
                     font.pixelSize: 11
                 }
                 Item { Layout.fillWidth: true }
@@ -132,7 +135,7 @@ Rectangle {
                 value: root.volume
                 onValueChanged: root.volumeRequested(value)
             }
-            Text { text: Math.round(vol.value * 100) + "%"; color: "#85858b"; font.pixelSize: 11; Layout.preferredWidth: 34 }
+            Text { text: Math.round(vol.value * 100) + "%"; color: ConnTheme.muted; font.pixelSize: 11; Layout.preferredWidth: 34 }
         }
 
         // output select (Cheremsha styled)
@@ -148,30 +151,30 @@ Rectangle {
                 width: ListView.view ? ListView.view.width : implicitWidth
                 contentItem: Text {
                     text: modelData
-                    color: parent.highlighted ? "#ffffff" : "#a1a1a6"
+                    color: parent.highlighted ? ConnTheme.ink : ConnTheme.ink2
                     font.pixelSize: 12
                     elide: Text.ElideRight
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
                     radius: 6
-                    color: parent.highlighted ? "#d9822b" : (parent.hovered ? "#19191b" : "transparent")
+                    color: parent.highlighted ? ConnTheme.btnHover : (parent.hovered ? ConnTheme.btnPress : "transparent")
                 }
                 highlighted: out.highlightedIndex === index
             }
             contentItem: Text {
                 leftPadding: 10; rightPadding: 26
                 text: out.displayText
-                color: "#a1a1a6"
+                color: ConnTheme.ink2
                 font: out.font
                 elide: Text.ElideRight
                 verticalAlignment: Text.AlignVCenter
             }
             background: Rectangle {
                 radius: 8
-                color: out.hovered ? "#232325" : "#141415"
+                color: out.hovered ? ConnTheme.raised : ConnTheme.base
                 border.width: 1
-                border.color: out.hovered ? "#3a3a3d" : "#232325"
+                border.color: out.hovered ? ConnTheme.cardTop : ConnTheme.raised
                 Behavior on border.color { ColorAnimation { duration: 120 } }
             }
             indicator: Image {
@@ -182,7 +185,7 @@ Rectangle {
             popup: Popup {
                 y: out.height + 4
                 width: out.width
-                background: Rectangle { radius: 8; color: "#141415"; border.width: 1; border.color: "#2a2a2c" }
+                background: Rectangle { radius: 8; color: ConnTheme.base; border.width: 1; border.color: ConnTheme.cardEdge }
                 contentItem: ListView {
                     clip: true
                     implicitHeight: Math.min(200, contentHeight)
@@ -205,9 +208,9 @@ Rectangle {
             }
             background: Rectangle {
                 radius: 8
-                color: parent.hovered ? "#2a2a2c" : "#19191b"
+                color: parent.hovered ? ConnTheme.cardEdge : ConnTheme.cardBase
                 border.width: 1
-                border.color: parent.hovered ? "#e08585" : "#2a2a2c"
+                border.color: parent.hovered ? ConnTheme.negative : ConnTheme.cardEdge
                 Behavior on color { ColorAnimation { duration: 120 } }
             }
             onClicked: root.stopRequested()

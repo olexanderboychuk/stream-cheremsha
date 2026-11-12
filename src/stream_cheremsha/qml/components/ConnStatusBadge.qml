@@ -9,32 +9,32 @@ Item {
     property string label: ""
 
     readonly property color _dot: {
-        if (kind === "live") return "#e5484d"
-        if (kind === "connected") return "#4cc38a"
-        if (kind === "attention") return "#85858b"
-        if (kind === "error") return "#e5484d"
-        return "#85858b"
+        if (kind === "live") return ConnTheme.negative
+        if (kind === "connected") return ConnTheme.positive
+        if (kind === "attention") return ConnTheme.muted
+        if (kind === "error") return ConnTheme.negative
+        return ConnTheme.muted
     }
     readonly property color _fg: {
-        if (kind === "live") return "#e08585"
-        if (kind === "connected") return "#4cc38a"
-        if (kind === "attention") return "#a1a1a6"
-        if (kind === "error") return "#e08585"
-        return "#85858b"
+        if (kind === "live") return ConnTheme.negative
+        if (kind === "connected") return ConnTheme.positive
+        if (kind === "attention") return ConnTheme.ink2
+        if (kind === "error") return ConnTheme.negative
+        return ConnTheme.muted
     }
     readonly property color _bg: {
-        if (kind === "live") return "#232325"
-        if (kind === "connected") return "#19191b"
-        if (kind === "attention") return "#232325"
-        if (kind === "error") return "#232325"
-        return "#19191b"
+        if (kind === "live") return ConnTheme.raised
+        if (kind === "connected") return ConnTheme.cardBase
+        if (kind === "attention") return ConnTheme.raised
+        if (kind === "error") return ConnTheme.raised
+        return ConnTheme.cardBase
     }
     readonly property color _bor: {
         if (kind === "live") return "#4a2527"
-        if (kind === "connected") return "#2a2a2c"
-        if (kind === "attention") return "#2a2a2c"
-        if (kind === "error") return "#2a2a2c"
-        return "#2a2a2c"
+        if (kind === "connected") return ConnTheme.cardEdge
+        if (kind === "attention") return ConnTheme.cardEdge
+        if (kind === "error") return ConnTheme.cardEdge
+        return ConnTheme.cardEdge
     }
 
     implicitWidth: row.implicitWidth + 12

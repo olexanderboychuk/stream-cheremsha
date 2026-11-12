@@ -146,7 +146,7 @@ class PointsSettingsDialog(QDialog):
         body.setObjectName("pointsSettingsScrollBody")
         body_lay = QVBoxLayout(body)
         body_lay.setContentsMargins(0, 0, 8, 0)
-        body_lay.setSpacing(14)
+        body_lay.setSpacing(12)
 
         defaults = PointsConfig()
         body_lay.addWidget(
@@ -264,7 +264,7 @@ class PointsSettingsDialog(QDialog):
         box = QGroupBox(self._tr(title_key))
         grid = QGridLayout(box)
         grid.setContentsMargins(6, 10, 6, 8)
-        grid.setHorizontalSpacing(14)
+        grid.setHorizontalSpacing(12)
         grid.setVerticalSpacing(8)
         grid.setColumnStretch(1, 1)
         grid.setColumnMinimumWidth(0, 124)
@@ -272,7 +272,7 @@ class PointsSettingsDialog(QDialog):
             spin = QSpinBox()
             spin.setMinimum(minimum)
             spin.setMaximum(maximum)
-            spin.setMinimumHeight(30)
+            spin.setMinimumHeight(36)
             lbl = _field_label(self._tr(label_key))
             lbl.setBuddy(spin)
             grid.addWidget(lbl, row_i, 0)

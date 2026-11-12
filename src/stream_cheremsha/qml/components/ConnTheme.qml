@@ -41,6 +41,30 @@ QtObject {
     readonly property int chipRadius: 6
     readonly property int keycapRadius: 5
     readonly property int panelRadius: 16
+    readonly property int buttonRadius: 8   // controls never go pill
+
+    // One control language: heights and states.
+    readonly property int controlH: 34
+    readonly property int compactH: 32
+    readonly property int switchW: 40
+    readonly property int switchH: 22
+    readonly property int switchKnob: 14
+    readonly property int switchKnobRadius: 4
+    readonly property int iconPx: 14
+    readonly property int iconGap: 8
+
+    // Button states are surface steps; the accent never gets brighter on hover.
+    readonly property color btnRest: raised
+    readonly property color btnHover: "#2a2a2c"
+    readonly property color btnPress: cardBase
+    readonly property color btnEdge: cardEdge
+    readonly property color btnEdgeHover: cardTop
+    readonly property color accentBtnRest: accent
+    readonly property color accentBtnHover: "#c97a24"
+    readonly property color accentBtnPress: accentDeep
+    readonly property color accentHair: "#8f5216"
+    readonly property color focusRing: muted
+    readonly property color checkEdge: "#4a4a4d"
 
     // Spacing on the 4px scale.
     readonly property int pageOuter: 24

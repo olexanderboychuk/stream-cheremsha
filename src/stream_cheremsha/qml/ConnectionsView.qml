@@ -250,7 +250,7 @@ Item {
                             contentItem: Rectangle {
                                 implicitWidth: 4
                                 radius: 2
-                                color: parent.pressed ? ConnTheme.cardTop : (parent.hovered ? "#3a3a3d" : "#3a3a3d")
+                                color: parent.pressed ? ConnTheme.cardTop : (parent.hovered ? ConnTheme.cardTop : ConnTheme.cardTop)
                             }
                         }
 
@@ -278,7 +278,7 @@ Item {
                         anchors.topMargin: 8
                         anchors.bottomMargin: 8
                         width: 1
-                        color: splitHover.containsMouse ? "#3a3a3d" : ConnTheme.divider
+                        color: splitHover.containsMouse ? ConnTheme.cardTop : ConnTheme.divider
                         Behavior on color { ColorAnimation { duration: 140 } }
                     }
 
@@ -292,7 +292,7 @@ Item {
                     SideCollapseHandle {
                         anchors.centerIn: parent
                         collapsed: root.platformCardsHidden
-                        accent: splitHover.containsMouse ? "#85858b" : "#3a3a3d"
+                        accent: splitHover.containsMouse ? ConnTheme.ink2 : ConnTheme.cardTop
                         onToggled: root.platformCardsHidden = !root.platformCardsHidden
                     }
                 }

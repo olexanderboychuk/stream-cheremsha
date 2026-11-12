@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+import components
+
 // CheremshaWidgetRow — LIST-density sibling of CheremshaSourceCard for the
 // Widgets gallery. Same card language (dark surface, hairline border, icon tile,
 // title/status header, toggle, copy/open/menu actions, hover treatment) in a
@@ -18,12 +20,12 @@ Item {
     property string title: ""
     property string description: ""
     property string iconSource: ""
-    property color accentColor: "#4a4a4d"
+    property color accentColor: ConnTheme.checkEdge
     property string statusText: ""
-    property color statusColor: "#85858b"
-    property color statusDotColor: "#4a4a4d"
+    property color statusColor: ConnTheme.muted
+    property color statusDotColor: ConnTheme.checkEdge
     property string platformBadgeText: ""
-    property color platformBadgeColor: "#e0a45f"
+    property color platformBadgeColor: ConnTheme.ink2
 
     // ---- chrome options ----
     property bool showToggle: false
@@ -61,9 +63,9 @@ Item {
         id: rowBg
         anchors.fill: parent
         radius: 12
-        color: clickMa.pressed ? "#232325" : (hoverMa.containsMouse ? "#232325" : "#19191b")
+        color: clickMa.pressed ? ConnTheme.raised : (hoverMa.containsMouse ? ConnTheme.raised : ConnTheme.cardBase)
         border.width: 1
-        border.color: hoverMa.containsMouse ? "#3a3a3d" : "#2a2a2c"
+        border.color: hoverMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge
         Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
         Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
@@ -100,9 +102,9 @@ Item {
                 Rectangle {
                     anchors.fill: parent
                     radius: 6
-                    color: "#19191b"
+                    color: ConnTheme.cardBase
                     border.width: 1
-                    border.color: "#2a2a2c"
+                    border.color: ConnTheme.cardEdge
                 }
                 Image {
                     anchors.centerIn: parent
@@ -119,7 +121,7 @@ Item {
 
                 Text {
                     text: row.title
-                    color: "#ededed"
+                    color: ConnTheme.ink
                     font.pixelSize: 15
                     font.weight: Font.Medium
                     Layout.fillWidth: true
@@ -149,7 +151,7 @@ Item {
                     Text {
                         visible: row.description !== ""
                         text: "· " + row.description
-                        color: "#85858b"
+                        color: ConnTheme.muted
                         font.pixelSize: 11
                         Layout.fillWidth: true
                         Layout.alignment: Qt.AlignVCenter
@@ -166,7 +168,7 @@ Item {
                 implicitHeight: 20
                 implicitWidth: badgeLabel.implicitWidth + 14
                 radius: 10
-                color: "#232325"
+                color: ConnTheme.raised
                 border.width: 1
                 border.color: "#6b4a22"
                 Text {
@@ -179,29 +181,13 @@ Item {
                 }
             }
 
-            // Enable/disable switch (same treatment as the card).
-            Rectangle {
+            // Enable/disable switch — the shared CheremshaSwitch, no state text.
+            CheremshaSwitch {
                 visible: row.showToggle
-                Layout.preferredWidth: 38
-                Layout.preferredHeight: 22
+                checked: row.toggleOn
                 Layout.alignment: Qt.AlignVCenter
-                radius: 11
-                color: row.toggleOn ? (toggleMa.containsMouse ? "#4cc38a" : "#4a4a4d") : (toggleMa.containsMouse ? "#4a4a4d" : "#3a3a3d")
-                border.width: 1
-                border.color: row.toggleOn ? "#4cc38a" : (toggleMa.containsMouse ? "#85858b" : "#4a4a4d")
-                Behavior on color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
-                Behavior on border.color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                 ToolTip.visible: toggleMa.containsMouse
                 ToolTip.text: row.toggleTipText !== "" ? row.toggleTipText : (row.toggleOn ? "Увімкнено" : "Вимкнено")
-                Rectangle {
-                    width: 16
-                    height: 16
-                    radius: 3
-                    color: "#ededed"
-                    anchors.verticalCenter: parent.verticalCenter
-                    x: row.toggleOn ? parent.width - width - 3 : 3
-                    Behavior on x { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
-                }
                 MouseArea {
                     id: toggleMa
                     anchors.fill: parent
@@ -211,11 +197,11 @@ Item {
                 }
             }
 
-            // Copy URL — icon-only in list density, same amber fill.
+            // Copy URL — icon-only in list density, the primary amber control.
             Button {
                 id: copyBtn
-                Layout.preferredWidth: 32
-                Layout.preferredHeight: 32
+                Layout.preferredWidth: ConnTheme.compactH
+                Layout.preferredHeight: ConnTheme.compactH
                 Layout.alignment: Qt.AlignVCenter
                 hoverEnabled: true
                 focusPolicy: Qt.NoFocus
@@ -228,10 +214,11 @@ Item {
                     anchors.centerIn: parent
                 }
                 background: Rectangle {
-                    radius: 6
-                    color: copyBtn.pressed ? "#b8681f" : (copyBtn.hovered ? "#e0a45f" : "#d9822b")
+                    radius: ConnTheme.buttonRadius
+                    color: copyBtn.pressed ? ConnTheme.accentBtnPress
+                        : (copyBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
                     border.width: 1
-                    border.color: copyBtn.pressed ? "#8f5216" : "#b8681f"
+                    border.color: ConnTheme.accentHair
                     Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 }
                 onClicked: row.copyClicked()
@@ -254,10 +241,11 @@ Item {
                     anchors.centerIn: parent
                 }
                 background: Rectangle {
-                    radius: 8
-                    color: openBtn.hovered ? "#232325" : "#141415"
+                    radius: ConnTheme.buttonRadius
+                    color: openBtn.pressed ? ConnTheme.btnPress
+                        : (openBtn.hovered ? ConnTheme.btnHover : ConnTheme.btnRest)
                     border.width: 1
-                    border.color: openBtn.hovered ? "#3a3a3d" : "#232325"
+                    border.color: openBtn.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
                     Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 }
@@ -269,10 +257,11 @@ Item {
                 Layout.preferredWidth: 32
                 Layout.preferredHeight: 32
                 Layout.alignment: Qt.AlignVCenter
-                radius: 8
-                color: kebabMa.pressed ? "#3a3a3d" : (kebabMa.containsMouse ? "#3a3a3d" : "#2a2a2c")
+                radius: ConnTheme.buttonRadius
+                color: kebabMa.pressed ? ConnTheme.btnPress
+                    : (kebabMa.containsMouse ? ConnTheme.btnHover : ConnTheme.btnRest)
                 border.width: 1
-                border.color: kebabMa.containsMouse ? "#4a4a4d" : "#3a3a3d"
+                border.color: kebabMa.containsMouse ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
                 Behavior on color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                 Behavior on border.color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                 Column {
@@ -280,7 +269,7 @@ Item {
                     spacing: 2
                     Repeater {
                         model: 3
-                        Rectangle { width: 4; height: 4; radius: 2; color: "#ededed" }
+                        Rectangle { width: 4; height: 4; radius: 2; color: ConnTheme.ink }
                     }
                 }
                 MouseArea {

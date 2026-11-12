@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
+import components
 // Generic centered modal overlay for Cheremsha desktop UI.
 // Lightweight: plain opacity/scale NumberAnimations (~160ms), no effects,
 // no blur, no shaders. Body/footer injected via Components; Loaders report
@@ -78,9 +79,9 @@ Item {
         scale: 0.97
         transformOrigin: Item.Center
         radius: 13
-        color: "#141415"
+        color: ConnTheme.base
         border.width: 1
-        border.color: "#2a2a2c"
+        border.color: ConnTheme.cardEdge
         Behavior on opacity { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
         Behavior on scale { NumberAnimation { duration: 170; easing.type: Easing.OutCubic } }
 
@@ -94,7 +95,7 @@ Item {
             anchors.rightMargin: 13
             height: 1
             radius: 0
-            color: "#3a3a3d"
+            color: ConnTheme.cardTop
         }
 
         MouseArea {
@@ -127,7 +128,7 @@ Item {
                     spacing: 4
                     Text {
                         text: modal.title
-                        color: "#ededed"
+                        color: ConnTheme.ink
                         font.pixelSize: 18
                         font.weight: Font.Medium
                         elide: Text.ElideRight
@@ -136,7 +137,7 @@ Item {
                     Text {
                         visible: modal.subtitle !== ""
                         text: modal.subtitle
-                        color: "#85858b"
+                        color: ConnTheme.muted
                         font.pixelSize: 12
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
@@ -147,9 +148,9 @@ Item {
                     Layout.preferredHeight: 36
                     Layout.alignment: Qt.AlignTop
                     radius: 8
-                    color: closeMa.containsMouse ? "#2a2a2c" : "#232325"
+                    color: closeMa.containsMouse ? ConnTheme.cardEdge : ConnTheme.raised
                     border.width: 1
-                    border.color: closeMa.containsMouse ? "#d9822b" : "#2a2a2c"
+                    border.color: closeMa.containsMouse ? ConnTheme.checkEdge : ConnTheme.cardEdge
                     Behavior on color { ColorAnimation { duration: 120 } }
                     Behavior on border.color { ColorAnimation { duration: 120 } }
                     scale: closeMa.pressed ? 0.96 : 1.0
@@ -185,7 +186,7 @@ Item {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 1
-                color: "#19191b"
+                color: ConnTheme.cardBase
             }
 
             Loader {

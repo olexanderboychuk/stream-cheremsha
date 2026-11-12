@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+import components
+
 // Reusable Cheremsha calendar popup.
 // Public API (preserved):
 //   property date current_date — selected date (JS Date / QDate representation)
@@ -11,8 +13,8 @@ Rectangle {
     width: 280
     implicitHeight: body.implicitHeight + 24
     height: implicitHeight
-    color: "#141415"
-    border.color: "#2a2a2c"
+    color: ConnTheme.base
+    border.color: ConnTheme.cardEdge
     border.width: 1
     radius: 10
 
@@ -21,9 +23,9 @@ Rectangle {
     property bool selected: false
     signal dateSelected(date newDate)
 
-    readonly property color primaryColor: "#d9822b"
-    readonly property color ink: "#ededed"
-    readonly property color muted: "#85858b"
+    readonly property color primaryColor: ConnTheme.accent
+    readonly property color ink: ConnTheme.ink
+    readonly property color muted: ConnTheme.muted
 
     readonly property var monthNames: ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"]
 
@@ -104,9 +106,9 @@ Rectangle {
                 Layout.preferredWidth: 26
                 Layout.preferredHeight: 26
                 radius: 7
-                color: prevArea.containsMouse ? "#19191b" : "transparent"
+                color: prevArea.containsMouse ? ConnTheme.cardBase : "transparent"
                 border.width: 1
-                border.color: prevArea.containsMouse ? "#2a2a2c" : "transparent"
+                border.color: prevArea.containsMouse ? ConnTheme.cardEdge : "transparent"
                 Text {
                     anchors.centerIn: parent
                     text: "<"
@@ -126,9 +128,9 @@ Rectangle {
                 Layout.preferredWidth: 26
                 Layout.preferredHeight: 26
                 radius: 7
-                color: nextArea.containsMouse ? "#19191b" : "transparent"
+                color: nextArea.containsMouse ? ConnTheme.cardBase : "transparent"
                 border.width: 1
-                border.color: nextArea.containsMouse ? "#2a2a2c" : "transparent"
+                border.color: nextArea.containsMouse ? ConnTheme.cardEdge : "transparent"
                 Text {
                     anchors.centerIn: parent
                     text: ">"
@@ -174,13 +176,14 @@ Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 30
                     radius: 7
-                    color: modelData.isSelected ? "#d9822b" : (dayArea.containsMouse ? "#232325" : "transparent")
+                    color: modelData.isSelected ? root.primaryColor
+                : (dayArea.containsMouse ? ConnTheme.btnHover : "transparent")
                     border.width: modelData.isToday && !modelData.isSelected ? 1 : 0
-                    border.color: "#3a3a3d"
+                    border.color: ConnTheme.cardTop
                     Text {
                         anchors.centerIn: parent
                         text: modelData.day
-                        color: modelData.isSelected ? "white" : (modelData.inMonth ? "#ededed" : "#4a4a4d")
+                        color: modelData.isSelected ? "white" : (modelData.inMonth ? ConnTheme.ink : ConnTheme.checkEdge)
                         font.pixelSize: 13
                         font.weight: modelData.isSelected ? Font.DemiBold : Font.Normal
                     }

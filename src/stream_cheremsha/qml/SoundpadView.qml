@@ -22,14 +22,14 @@ Item {
         easing.type: Easing.OutCubic
     }
 
-    readonly property color base: "#19191b"
-    readonly property color cardBase: "#19191b"
-    readonly property color cardEdge: "#2a2a2c"
-    readonly property color ink: "#ededed"
-    readonly property color muted: "#85858b"
-    readonly property color fieldBg: "#141415"
-    readonly property color primaryColor: "#a1a1a6"
-    readonly property color secondaryInk: "#85858b"
+    readonly property color base: ConnTheme.cardBase
+    readonly property color cardBase: ConnTheme.cardBase
+    readonly property color cardEdge: ConnTheme.cardEdge
+    readonly property color ink: ConnTheme.ink
+    readonly property color muted: ConnTheme.muted
+    readonly property color fieldBg: ConnTheme.fieldBg
+    readonly property color primaryColor: ConnTheme.ink2
+    readonly property color secondaryInk: ConnTheme.muted
 
     // ---- State (stable contract names) ----
     // Internal sentinel for the "All categories" chip — never displayed raw;
@@ -366,7 +366,7 @@ Item {
     // ---- Background ----
     Rectangle {
         anchors.fill: parent
-        color: "#141415"
+        color: ConnTheme.base
     }
 
     DropArea {
@@ -412,9 +412,9 @@ Item {
                 Layout.preferredWidth: 40
                 Layout.preferredHeight: 40
                 radius: 10
-                color: "#232325"
+                color: ConnTheme.raised
                 border.width: 1
-                border.color: "#3a3a3d"
+                border.color: ConnTheme.cardTop
                 Image {
                     anchors.centerIn: parent
                     source: Qt.resolvedUrl("../assets/icons/web_music.svg")
@@ -433,11 +433,11 @@ Item {
             // compact search with icon + focus ring
             Rectangle {
                 Layout.preferredWidth: 250
-                Layout.preferredHeight: 38
-                radius: 9
-                color: root.fieldBg
+                Layout.preferredHeight: ConnTheme.controlH
+                radius: ConnTheme.fieldRadius
+                color: ConnTheme.fieldBg
                 border.width: 1
-                border.color: headerSearchField.activeFocus ? root.primaryColor : root.cardEdge
+                border.color: headerSearchField.activeFocus ? ConnTheme.focusRing : ConnTheme.btnEdge
                 Behavior on border.color { ColorAnimation { duration: 130 } }
                 RowLayout {
                     anchors.fill: parent
@@ -449,9 +449,9 @@ Item {
                         id: headerSearchField
                         Layout.fillWidth: true
                         placeholderText: spApi.strings.search_ph || "Пошук звуків…"
-                        placeholderTextColor: "#3a3a3d"
+                        placeholderTextColor: ConnTheme.cardTop
                         color: root.ink
-                        selectionColor: "#a1a1a6"
+                        selectionColor: ConnTheme.ink2
                         font.pixelSize: 13
                         onTextChanged: { root.query = text; root.refresh(); }
                         background: null
@@ -466,17 +466,17 @@ Item {
                 focusPolicy: Qt.TabFocus
                 font.pixelSize: 13
                 implicitWidth: 140
-                implicitHeight: 38
+                implicitHeight: ConnTheme.controlH
                 contentItem: RowLayout {
                     spacing: 7
                     Image { source: Qt.resolvedUrl("../assets/icons/book.svg"); width: 15; height: 15 }
-                    Text { text: libraryBtn.text; color: "#ededed"; font: libraryBtn.font }
+                    Text { text: libraryBtn.text; color: ConnTheme.ink; font: libraryBtn.font }
                 }
                 background: Rectangle {
-                    radius: 9
-                    color: libraryBtn.hovered ? "#232325" : "transparent"
+                    radius: ConnTheme.buttonRadius
+                    color: libraryBtn.hovered ? ConnTheme.btnHover : "transparent"
                     border.width: 1
-                    border.color: libraryBtn.hovered ? "#b8681f" : "#2a2a2c"
+                    border.color: libraryBtn.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
                     Behavior on border.color { ColorAnimation { duration: 130 } }
                 }
                 scale: libraryBtn.pressed ? 0.97 : 1.0
@@ -492,16 +492,17 @@ Item {
                 font.pixelSize: 13
                 font.weight: Font.Medium
                 implicitWidth: 150
-                implicitHeight: 38
+                implicitHeight: ConnTheme.controlH
                 contentItem: Text {
                     text: addBtn.text; color: "#1a1208"; font: addBtn.font
                     horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    radius: 6
-                    color: addBtn.pressed ? "#b8681f" : (addBtn.hovered ? "#e0a45f" : "#d9822b")
+                    radius: ConnTheme.buttonRadius
+                    color: addBtn.pressed ? ConnTheme.accentBtnPress
+                        : (addBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
                     border.width: 1
-                    border.color: addBtn.pressed ? "#8f5216" : "#b8681f"
+                    border.color: ConnTheme.accentHair
                     Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 }
                 scale: addBtn.pressed ? 0.97 : 1.0
@@ -540,17 +541,17 @@ Item {
             Text {
                 visible: soundModel.count > 0
                 text: (spApi.strings.count || "{n} звуків").replace("{n}", String(soundModel.count))
-                color: "#85858b"
+                color: ConnTheme.muted
                 font.pixelSize: 12
             }
             // ---- View mode toggle: grid | list (segmented, same chrome) ----
             Rectangle {
                 Layout.preferredWidth: 72
                 Layout.preferredHeight: 32
-                radius: 9
-                color: root.fieldBg
+                radius: ConnTheme.fieldRadius
+                color: ConnTheme.fieldBg
                 border.width: 1
-                border.color: root.cardEdge
+                border.color: ConnTheme.btnEdge
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: 3
@@ -560,7 +561,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         radius: 6
-                        color: root.viewMode === "grid" ? "#2a2a2c" : "transparent"
+                        color: root.viewMode === "grid" ? ConnTheme.cardEdge : "transparent"
                         border.width: 1
                         border.color: root.viewMode === "grid" ? root.primaryColor : "transparent"
                         Behavior on color { ColorAnimation { duration: 130 } }
@@ -586,7 +587,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         radius: 6
-                        color: root.viewMode === "list" ? "#2a2a2c" : "transparent"
+                        color: root.viewMode === "list" ? ConnTheme.cardEdge : "transparent"
                         border.width: 1
                         border.color: root.viewMode === "list" ? root.primaryColor : "transparent"
                         Behavior on color { ColorAnimation { duration: 130 } }
@@ -597,7 +598,7 @@ Item {
                                 model: 3
                                 delegate: Rectangle {
                                     width: 14; height: 2; radius: 1
-                                    color: root.viewMode === "list" ? "#ededed" : "#85858b"
+                                    color: root.viewMode === "list" ? ConnTheme.ink : ConnTheme.muted
                                     Behavior on color { ColorAnimation { duration: 130 } }
                                 }
                             }
@@ -843,14 +844,15 @@ Item {
                     focusPolicy: Qt.TabFocus
                     font.pixelSize: 13
                     implicitWidth: 120
-                    implicitHeight: 38
+                    implicitHeight: ConnTheme.controlH
                     contentItem: Text {
-                        text: parent.text; color: "#a1a1a6"; font: parent.font
+                        text: parent.text; color: ConnTheme.ink2; font: parent.font
                         horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
-                        radius: 9; color: parent.hovered ? "#232325" : "#141415"
-                        border.width: 1; border.color: parent.hovered ? "#3a3a3d" : "#232325"
+                        radius: ConnTheme.buttonRadius
+                        color: parent.hovered ? ConnTheme.btnHover : ConnTheme.btnRest
+                        border.width: 1; border.color: parent.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
                     }
                     onClicked: addModal.closeRequested()
                 }
@@ -861,14 +863,15 @@ Item {
                     font.pixelSize: 13
                     font.weight: Font.Medium
                     implicitWidth: 150
-                    implicitHeight: 38
+                    implicitHeight: ConnTheme.controlH
                     contentItem: Text {
                         text: parent.text; color: "#1a1208"; font: parent.font
                         horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
-                        radius: 6; color: parent.hovered ? "#e0a45f" : root.primaryColor
-                        border.width: 1; border.color: "#d9822b"
+                        radius: ConnTheme.buttonRadius
+                        color: parent.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent
+                        border.width: 1; border.color: ConnTheme.accentHair
                     }
                     onClicked: root._saveAddSound()
                 }
@@ -929,9 +932,9 @@ Item {
                 spacing: 10
                 Rectangle {
                     Layout.fillWidth: true; Layout.preferredHeight: 40
-                    radius: 9; color: "#141415"
+                    radius: ConnTheme.fieldRadius; color: ConnTheme.fieldBg
                     border.width: 1
-                    border.color: editNameField.activeFocus ? "#d9822b" : "#2a2a2c"
+                    border.color: editNameField.activeFocus ? ConnTheme.focusRing : ConnTheme.btnEdge
                     TextField {
                         id: editNameField
                         anchors.fill: parent
@@ -954,25 +957,25 @@ Item {
                         width: ListView.view ? ListView.view.width : implicitWidth
                         contentItem: Text {
                             text: modelData
-                            color: parent.highlighted ? "#ffffff" : "#a1a1a6"
+                            color: parent.highlighted ? ConnTheme.ink : ConnTheme.ink2
                             font.pixelSize: 13
                             elide: Text.ElideRight
                             verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
                             radius: 6
-                            color: parent.highlighted ? "#d9822b" : (parent.hovered ? "#19191b" : "transparent")
+                            color: parent.highlighted ? ConnTheme.btnHover : (parent.hovered ? ConnTheme.btnPress : "transparent")
                         }
                         highlighted: editCatBox.highlightedIndex === index
                     }
                     contentItem: Text {
                         leftPadding: 12; rightPadding: 30
-                        text: editCatBox.displayText; color: "#ededed"; font: editCatBox.font
+                        text: editCatBox.displayText; color: ConnTheme.ink; font: editCatBox.font
                         verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
-                        radius: 9; color: "#141415"
-                        border.width: 1; border.color: editCatBox.hovered ? "#3a3a3d" : "#2a2a2c"
+                        radius: ConnTheme.fieldRadius; color: ConnTheme.fieldBg
+                        border.width: 1; border.color: editCatBox.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
                     }
                     indicator: Image {
                         x: editCatBox.width - width - 12; y: (editCatBox.height - height) / 2
@@ -982,27 +985,27 @@ Item {
                 }
                 Rectangle {
                     Layout.fillWidth: true; Layout.preferredHeight: 52
-                    radius: 9; color: "#19191b"
-                    border.width: 1; border.color: "#19191b"
+                    radius: ConnTheme.fieldRadius; color: ConnTheme.cardBase
+                    border.width: 1; border.color: ConnTheme.cardBase
                     RowLayout {
                         anchors.fill: parent; anchors.margins: 12; spacing: 10
-                        Text { text: spApi.strings.volume_label || "Гучність"; color: "#85858b"; font.pixelSize: 12 }
+                        Text { text: spApi.strings.volume_label || "Гучність"; color: ConnTheme.muted; font.pixelSize: 12 }
                         CheremshaSlider {
                             id: editVolSlider
                             Layout.fillWidth: true
                             from: 0; to: 1; value: root.editVolume
                             onValueChanged: root.editVolume = value
                         }
-                        Text { text: Math.round(editVolSlider.value * 100) + "%"; color: "#85858b"; font.pixelSize: 12 }
+                        Text { text: Math.round(editVolSlider.value * 100) + "%"; color: ConnTheme.muted; font.pixelSize: 12 }
                     }
                 }
                 RowLayout {
                     spacing: 10
-                    Text { text: spApi.strings.cooldown_label || "Кулдаун, с"; color: "#85858b"; font.pixelSize: 12 }
+                    Text { text: spApi.strings.cooldown_label || "Кулдаун, с"; color: ConnTheme.muted; font.pixelSize: 12 }
                     SpinBox {
                         id: cdSpin
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 38
+                        Layout.preferredHeight: ConnTheme.controlH
                         from: 0
                         to: 300
                         stepSize: 1
@@ -1014,8 +1017,8 @@ Item {
                             z: 2
                             text: cdSpin.displayText
                             font: cdSpin.font
-                            color: "#ededed"
-                            selectionColor: "#d9822b"
+                            color: ConnTheme.ink
+                            selectionColor: ConnTheme.focusRing
                             selectByMouse: true
                             horizontalAlignment: Qt.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -1024,10 +1027,10 @@ Item {
                             inputMethodHints: Qt.ImhDigitsOnly
                         }
                         background: Rectangle {
-                            radius: 9
-                            color: "#141415"
+                            radius: ConnTheme.fieldRadius
+                            color: ConnTheme.fieldBg
                             border.width: 1
-                            border.color: cdSpin.activeFocus ? "#d9822b" : "#2a2a2c"
+                            border.color: cdSpin.activeFocus ? ConnTheme.focusRing : ConnTheme.btnEdge
                             Behavior on border.color { ColorAnimation { duration: 130 } }
                         }
                         up.indicator: Rectangle {
@@ -1036,11 +1039,11 @@ Item {
                             width: 30
                             height: cdSpin.height - 8
                             radius: 6
-                            color: upHover.containsMouse ? "#2a2a2c" : "transparent"
+                            color: upHover.containsMouse ? ConnTheme.cardEdge : "transparent"
                             border.width: 1
-                            border.color: upHover.containsMouse ? "#3a3a3d" : "transparent"
+                            border.color: upHover.containsMouse ? ConnTheme.cardTop : "transparent"
                             Behavior on color { ColorAnimation { duration: 120 } }
-                            Text { anchors.centerIn: parent; text: "+"; color: "#a1a1a6"; font.pixelSize: 16 }
+                            Image { anchors.centerIn: parent; width: ConnTheme.iconPx; height: ConnTheme.iconPx; source: Qt.resolvedUrl("../assets/icons/plus.svg") }
                             MouseArea {
                                 id: upHover
                                 anchors.fill: parent
@@ -1055,11 +1058,11 @@ Item {
                             width: 30
                             height: cdSpin.height - 8
                             radius: 6
-                            color: downHover.containsMouse ? "#2a2a2c" : "transparent"
+                            color: downHover.containsMouse ? ConnTheme.cardEdge : "transparent"
                             border.width: 1
-                            border.color: downHover.containsMouse ? "#3a3a3d" : "transparent"
+                            border.color: downHover.containsMouse ? ConnTheme.cardTop : "transparent"
                             Behavior on color { ColorAnimation { duration: 120 } }
-                            Text { anchors.centerIn: parent; text: "−"; color: "#a1a1a6"; font.pixelSize: 16 }
+                            Image { anchors.centerIn: parent; width: ConnTheme.iconPx; height: ConnTheme.iconPx; source: Qt.resolvedUrl("../assets/icons/minus.svg") }
                             MouseArea {
                                 id: downHover
                                 anchors.fill: parent
@@ -1070,7 +1073,7 @@ Item {
                         }
                     }
                 }
-                Text { text: spApi.strings.mode_label || "Режим відтворення"; color: "#85858b"; font.pixelSize: 12; Layout.fillWidth: true }
+                Text { text: spApi.strings.mode_label || "Режим відтворення"; color: ConnTheme.muted; font.pixelSize: 12; Layout.fillWidth: true }
                 ComboBox {
                     id: editModeBox
                     Layout.fillWidth: true
@@ -1083,16 +1086,16 @@ Item {
                         leftPadding: 12
                         rightPadding: 30
                         text: editModeBox.displayText
-                        color: "#ededed"
+                        color: ConnTheme.ink
                         font: editModeBox.font
                         verticalAlignment: Text.AlignVCenter
                         elide: Text.ElideRight
                     }
                     background: Rectangle {
-                        radius: 9
-                        color: "#141415"
+                        radius: ConnTheme.fieldRadius
+                        color: ConnTheme.fieldBg
                         border.width: 1
-                        border.color: editModeBox.hovered ? "#3a3a3d" : "#2a2a2c"
+                        border.color: editModeBox.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
                         Behavior on border.color { ColorAnimation { duration: 130 } }
                     }
                     indicator: Image {
@@ -1105,7 +1108,10 @@ Item {
                     popup: Popup {
                         y: editModeBox.height + 4
                         width: editModeBox.width
-                        background: Rectangle { radius: 9; color: "#141415"; border.width: 1; border.color: "#2a2a2c" }
+                        background: Rectangle {
+                        radius: ConnTheme.fieldRadius; color: ConnTheme.fieldBg
+                        border.width: 1; border.color: ConnTheme.btnEdge
+                    }
                         contentItem: ListView {
                             clip: true
                             implicitHeight: Math.min(220, contentHeight)
@@ -1116,21 +1122,21 @@ Item {
                         width: ListView.view ? ListView.view.width : implicitWidth
                         contentItem: Text {
                             text: modelData
-                            color: parent.highlighted ? "#ffffff" : "#a1a1a6"
+                            color: parent.highlighted ? ConnTheme.ink : ConnTheme.ink2
                             font.pixelSize: 13
                             elide: Text.ElideRight
                             verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
                             radius: 6
-                            color: parent.highlighted ? "#d9822b" : (parent.hovered ? "#19191b" : "transparent")
+                            color: parent.highlighted ? ConnTheme.btnHover : (parent.hovered ? ConnTheme.btnPress : "transparent")
                         }
                         highlighted: editModeBox.highlightedIndex === index
                     }
                 }
                 Text {
                     text: spApi.strings.edit_hint || "Кулдаун — пауза між запусками. Режим — що робити, якщо звук уже грає: restart / replace — почати спочатку, overlap — грати поверх, queue — стати в чергу, hold — повторювати, поки тримаєш хоткей."
-                    color: "#85858b"
+                    color: ConnTheme.muted
                     font.pixelSize: 11
                     wrapMode: Text.Wrap
                     Layout.fillWidth: true
@@ -1150,14 +1156,15 @@ Item {
                 Button {
                     text: spApi.strings.cancel || "Скасувати"
                     hoverEnabled: true
-                    implicitWidth: 120; implicitHeight: 38
+                    implicitWidth: 120; implicitHeight: ConnTheme.controlH
                     contentItem: Text {
-                        text: parent.text; color: "#a1a1a6"; font.pixelSize: 13
+                        text: parent.text; color: ConnTheme.ink2; font.pixelSize: 13
                         horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
-                        radius: 9; color: parent.hovered ? "#232325" : "#141415"
-                        border.width: 1; border.color: "#232325"
+                        radius: ConnTheme.buttonRadius
+                        color: parent.hovered ? ConnTheme.btnHover : ConnTheme.btnRest
+                        border.width: 1; border.color: ConnTheme.btnEdge
                     }
                     onClicked: editModal.closeRequested()
                 }
@@ -1165,12 +1172,16 @@ Item {
                     text: spApi.strings.save || "Зберегти"
                     hoverEnabled: true
                     font.weight: Font.Medium
-                    implicitWidth: 130; implicitHeight: 38
+                    implicitWidth: 130; implicitHeight: ConnTheme.controlH
                     contentItem: Text {
                         text: parent.text; color: "#1a1208"; font.pixelSize: 13; font.weight: Font.Medium
                         horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                     }
-                    background: Rectangle { radius: 6; color: parent.hovered ? "#e0a45f" : root.primaryColor }
+                    background: Rectangle {
+                        radius: ConnTheme.buttonRadius
+                        color: parent.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent
+                        border.width: 1; border.color: ConnTheme.accentHair
+                    }
                     onClicked: root._saveEditSound()
                 }
             }
@@ -1221,14 +1232,14 @@ Item {
                     text: (spApi.strings.hotkey_conflict || "{combo} вже призначено: {name}")
                            .replace("{combo}", root.capturedCombo)
                            .replace("{name}", root._soundNameById(root.conflictOwnerId))
-                    color: "#d9822b"; font.pixelSize: 13
+                    color: ConnTheme.negative; font.pixelSize: 13
                     Layout.fillWidth: true; wrapMode: Text.Wrap
                 }
                 Text {
                     visible: root.capturedCombo !== "" && root.conflictOwnerId === ""
                     text: (spApi.strings.hotkey_assigned || "Призначено: {combo}")
                            .replace("{combo}", root.capturedCombo)
-                    color: "#4cc38a"; font.pixelSize: 13
+                    color: ConnTheme.positive; font.pixelSize: 13
                 }
                 RowLayout {
                     visible: root.conflictOwnerId !== ""
@@ -1241,7 +1252,7 @@ Item {
                             text: parent.text; color: "#1a1208"; font.pixelSize: 13; font.weight: Font.Medium
                             horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                         }
-                        background: Rectangle { radius: 8; color: parent.hovered ? "#a1a1a6" : root.primaryColor }
+                        background: Rectangle { radius: 8; color: parent.hovered ? ConnTheme.ink2 : root.primaryColor }
                         onClicked: {
                             spApi.clearHotkey(root.conflictOwnerId);
                             var res = spApi.assignHotkey(root.hotkeyTargetId, root.capturedCombo);
@@ -1253,11 +1264,11 @@ Item {
                         hoverEnabled: true
                         implicitWidth: 120; implicitHeight: 36
                         contentItem: Text {
-                            text: parent.text; color: "#a1a1a6"; font.pixelSize: 13
+                            text: parent.text; color: ConnTheme.ink2; font.pixelSize: 13
                             horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
-                            radius: 8; color: "#19191b"; border.width: 1; border.color: root.cardEdge
+                            radius: 8; color: ConnTheme.cardBase; border.width: 1; border.color: root.cardEdge
                         }
                         onClicked: hotkeyModal.closeRequested()
                     }
@@ -1270,11 +1281,11 @@ Item {
                         hoverEnabled: true
                         implicitWidth: 110; implicitHeight: 36
                         contentItem: Text {
-                            text: parent.text; color: "#a1a1a6"; font.pixelSize: 13
+                            text: parent.text; color: ConnTheme.ink2; font.pixelSize: 13
                             horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
-                            radius: 8; color: "#19191b"; border.width: 1; border.color: root.cardEdge
+                            radius: 8; color: ConnTheme.cardBase; border.width: 1; border.color: root.cardEdge
                         }
                         onClicked: spApi.clearHotkey(root.hotkeyTargetId)
                     }

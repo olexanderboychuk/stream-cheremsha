@@ -70,8 +70,8 @@ def test_switch_starts_unchecked(_qt_app) -> None:
     sw = CheremshaSwitch()
     assert sw.isCheckable()
     assert not sw.isChecked()
-    assert sw.sizeHint().width() == 38
-    assert sw.sizeHint().height() == 21
+    assert sw.sizeHint().width() == 40
+    assert sw.sizeHint().height() == 22
 
 
 def test_switch_set_checked_emits_checkbox_contract(_qt_app) -> None:

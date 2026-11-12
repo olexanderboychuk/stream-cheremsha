@@ -3,6 +3,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+import components
+
 // Universal font picker for all widget settings.
 // Compact trigger shows the current font name rendered in that font;
 // clicking opens a premium modal dialog (centered, shadowed) with search,
@@ -24,10 +26,10 @@ Rectangle {
     implicitHeight: 36
 
     // ── Style ───────────────────────────────────────────────────────
-    color: "#141415"
+    color: ConnTheme.base
     radius: 8
     border.width: 1
-    border.color: triggerArea.containsMouse ? "#2a2a2c" : "#2a2a2c"
+    border.color: triggerArea.containsMouse ? ConnTheme.cardEdge : ConnTheme.cardEdge
     Behavior on border.color { ColorAnimation { duration: 160 } }
 
     // ── Internal state ──────────────────────────────────────────────
@@ -92,17 +94,18 @@ Rectangle {
 
         Text {
             text: root.fontFamily || "Choose font…"
-            color: root.fontFamily ? "#ededed" : "#85858b"
+            color: root.fontFamily ? ConnTheme.ink : ConnTheme.muted
             font.family: root.fontFamily || "system-ui"
             font.pixelSize: 13
             Layout.fillWidth: true
             elide: Text.ElideRight
             verticalAlignment: Text.AlignVCenter
         }
-        Text {
-            text: "▾"
-            color: "#85858b"
-            font.pixelSize: 12
+        Image {
+            source: Qt.resolvedUrl("../../assets/icons/chevron-down.svg")
+            width: ConnTheme.iconPx
+            height: ConnTheme.iconPx
+            fillMode: Image.PreserveAspectFit
             Layout.alignment: Qt.AlignVCenter
         }
     }
@@ -143,7 +146,7 @@ Rectangle {
                     anchors.fill: parent
                     anchors.margins: -(3 + index * 3)
                     radius: 16 + (3 + index * 3)
-                    color: "#141415"
+                    color: ConnTheme.base
                     opacity: 0.11 * (1 - index / 8)
                 }
             }
@@ -152,9 +155,9 @@ Rectangle {
             Rectangle {
                 anchors.fill: parent
                 radius: 16
-                color: "#19191b"
+                color: ConnTheme.cardBase
                 border.width: 1
-                border.color: "#3a3a3d"
+                border.color: ConnTheme.cardTop
             }
         }
 
@@ -176,13 +179,13 @@ Rectangle {
                     spacing: 3
                     Text {
                         text: "Choose font"
-                        color: "#ededed"
+                        color: ConnTheme.ink
                         font.pixelSize: 17
                         font.weight: Font.Medium
                     }
                     Text {
                         text: "Pick a typeface for this widget"
-                        color: "#85858b"
+                        color: ConnTheme.muted
                         font.pixelSize: 12
                     }
                 }
@@ -197,11 +200,14 @@ Rectangle {
                     color: closeArea.containsMouse ? "#ffffff14" : "transparent"
                     Behavior on color { ColorAnimation { duration: 120 } }
 
-                    Text {
+                    Image {
                         anchors.centerIn: parent
-                        text: "×"
-                        color: closeArea.containsMouse ? "#ededed" : "#85858b"
-                        font.pixelSize: 11
+                        source: Qt.resolvedUrl("../../assets/icons/x.svg")
+                        width: 12
+                        height: 12
+                        fillMode: Image.PreserveAspectFit
+                        opacity: closeArea.containsMouse ? 1.0 : 0.7
+                        Behavior on opacity { NumberAnimation { duration: 120 } }
                     }
                     MouseArea {
                         id: closeArea
@@ -219,9 +225,9 @@ Rectangle {
                 Layout.fillWidth: true
                 implicitHeight: 40
                 radius: 12
-                color: "#19191b"
+                color: ConnTheme.cardBase
                 border.width: 1
-                border.color: searchField.activeFocus ? "#d9822b" : "#2a2a2c"
+                border.color: searchField.activeFocus ? ConnTheme.focusRing : ConnTheme.btnEdge
                 Behavior on border.color { ColorAnimation { duration: 160 } }
 
                 RowLayout {
@@ -244,7 +250,7 @@ Rectangle {
                         Layout.fillWidth: true
                         placeholderText: "Search fonts…"
                         text: root.searchText
-                        color: "#ededed"
+                        color: ConnTheme.ink
                         font.pixelSize: 13
                         padding: 0
                         selectByMouse: true
@@ -256,11 +262,13 @@ Rectangle {
                     }
 
                     // Clear button
-                    Text {
+                    Image {
                         visible: searchField.text.length > 0
-                        text: "×"
-                        color: "#85858b"
-                        font.pixelSize: 10
+                        source: Qt.resolvedUrl("../../assets/icons/x.svg")
+                        width: 11
+                        height: 11
+                        fillMode: Image.PreserveAspectFit
+                        opacity: 0.8
                         Layout.alignment: Qt.AlignVCenter
                         MouseArea {
                             anchors.fill: parent
@@ -282,9 +290,9 @@ Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 88
                 radius: 12
-                color: "#19191b"
+                color: ConnTheme.cardBase
                 border.width: 1
-                border.color: "#2a2a2c"
+                border.color: ConnTheme.cardEdge
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -297,7 +305,7 @@ Rectangle {
                         text: root.previewText
                         font.family: root.previewFont || "system-ui"
                         font.pixelSize: root.previewFontPx
-                        color: "#ededed"
+                        color: ConnTheme.ink
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                         elide: Text.ElideRight
@@ -305,7 +313,7 @@ Rectangle {
                     Text {
                         Layout.fillWidth: true
                         text: (root.previewFont || "—") + "  ·  " + root.previewFontPx + "px"
-                        color: "#85858b"
+                        color: ConnTheme.muted
                         font.pixelSize: 11
                         horizontalAlignment: Text.AlignHCenter
                     }
@@ -317,9 +325,9 @@ Rectangle {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 radius: 12
-                color: "#19191b"
+                color: ConnTheme.cardBase
                 border.width: 1
-                border.color: "#2a2a2c"
+                border.color: ConnTheme.cardEdge
 
                 ListView {
                     id: fontList
@@ -344,10 +352,10 @@ Rectangle {
                         height: 38
                         radius: 9
 
-                        color: (root.fontFamily === String(modelData)) ? "#d9822b26"
+                        color: (root.fontFamily === String(modelData)) ? ConnTheme.raised
                              : (rowHover.containsMouse ? "#ffffff0d" : "transparent")
                         border.width: (root.fontFamily === String(modelData)) ? 1 : 0
-                        border.color: "#d9822b70"
+                        border.color: ConnTheme.checkEdge
                         Behavior on color { ColorAnimation { duration: 120 } }
 
                         RowLayout {
@@ -360,7 +368,7 @@ Rectangle {
                                 text: String(modelData)
                                 font.family: String(modelData)
                                 font.pixelSize: root.rowFontPx
-                                color: (root.fontFamily === String(modelData)) ? "#ededed" : "#ededed"
+                                color: (root.fontFamily === String(modelData)) ? ConnTheme.ink : ConnTheme.ink
                                 Layout.fillWidth: true
                                 elide: Text.ElideRight
                                 verticalAlignment: Text.AlignVCenter
@@ -372,15 +380,15 @@ Rectangle {
                                 width: 18
                                 height: 18
                                 radius: 9
-                                color: "#4a4a4d"
+                                color: ConnTheme.checkEdge
                                 Layout.alignment: Qt.AlignVCenter
 
-                                Text {
+                                Image {
                                     anchors.centerIn: parent
-                                    text: "✓"
-                                    color: "#ededed"
-                                    font.pixelSize: 11
-                                    font.weight: Font.Medium
+                                    source: Qt.resolvedUrl("../../assets/icons/check.svg")
+                                    width: 10
+                                    height: 10
+                                    fillMode: Image.PreserveAspectFit
                                 }
                             }
                         }
@@ -400,7 +408,7 @@ Rectangle {
                     anchors.centerIn: parent
                     visible: root.filteredFamilies.length === 0
                     text: "No fonts found"
-                    color: "#85858b"
+                    color: ConnTheme.muted
                     font.pixelSize: 12
                 }
             }
@@ -410,13 +418,13 @@ Rectangle {
                 Layout.fillWidth: true
                 Text {
                     text: root.filteredFamilies.length + " font" + (root.filteredFamilies.length !== 1 ? "s" : "")
-                    color: "#85858b"
+                    color: ConnTheme.muted
                     font.pixelSize: 12
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     text: "Esc — close"
-                    color: "#85858b"
+                    color: ConnTheme.muted
                     font.pixelSize: 11
                 }
             }

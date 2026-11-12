@@ -62,13 +62,13 @@ Item {
     signal liveToggled(bool on)
     signal ttsToggled(bool on)
 
-    readonly property color cardBase: "#19191b"
-    readonly property color cardEdge: "#2a2a2c"
-    readonly property color ink: "#ededed"
-    readonly property color muted: "#85858b"
-    readonly property color fieldBg: "#141415"
-    readonly property color divider: "#2a2a2c"
-    readonly property color primaryColor: "#d9822b"
+    readonly property color cardBase: ConnTheme.cardBase
+    readonly property color cardEdge: ConnTheme.cardEdge
+    readonly property color ink: ConnTheme.ink
+    readonly property color muted: ConnTheme.muted
+    readonly property color fieldBg: ConnTheme.fieldBg
+    readonly property color divider: ConnTheme.divider
+    readonly property color primaryColor: ConnTheme.accent
 
     readonly property url calendarIcon: Qt.resolvedUrl("../../assets/icons/web_calendar.svg")
     readonly property url refreshIcon: Qt.resolvedUrl("../../assets/icons/web_refresh.svg")
@@ -113,12 +113,13 @@ Item {
             }
         }
         background: Rectangle {
-            implicitHeight: 34
+            implicitHeight: ConnTheme.controlH
             implicitWidth: 120
-            radius: 6
-            color: _primaryBtn.pressed ? "#b8681f" : (_primaryBtn.hovered ? "#e0a45f" : "#d9822b")
+            radius: ConnTheme.buttonRadius
+            color: _primaryBtn.pressed ? ConnTheme.accentBtnPress
+                : (_primaryBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
             border.width: 1
-            border.color: _primaryBtn.pressed ? "#8f5216" : "#b8681f"
+            border.color: ConnTheme.accentHair
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
@@ -130,7 +131,7 @@ Item {
         font.pixelSize: 13
         contentItem: Text {
             text: _secondaryBtn.text
-            color: "#a1a1a6"
+            color: ConnTheme.ink2
             font: _secondaryBtn.font
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -139,9 +140,9 @@ Item {
             implicitHeight: 34
             implicitWidth: 110
             radius: 8
-            color: _secondaryBtn.hovered ? "#232325" : "#141415"
+            color: _secondaryBtn.hovered ? ConnTheme.raised : ConnTheme.base
             border.width: 1
-            border.color: _secondaryBtn.hovered ? "#3a3a3d" : "#232325"
+            border.color: _secondaryBtn.hovered ? ConnTheme.cardTop : ConnTheme.raised
         }
     }
 
@@ -151,7 +152,7 @@ Item {
         Layout.fillWidth: true
         implicitHeight: _alertRow.implicitHeight + 20
         radius: 10
-        color: "#19191b"
+        color: ConnTheme.cardBase
         border.width: 1
         border.color: "#4a2527"
         RowLayout {
@@ -170,7 +171,7 @@ Item {
             }
             Text {
                 text: _alertRoot.alertText
-                color: "#e08585"
+                color: ConnTheme.negative
                 font.pixelSize: 12
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
@@ -183,9 +184,9 @@ Item {
     // provider renders something meaningful even without a custom delegate.
     component HistoryFallbackRow: Rectangle {
         radius: 10
-        color: "#19191b"
+        color: ConnTheme.cardBase
         border.width: 1
-        border.color: "#2a2a2c"
+        border.color: ConnTheme.cardEdge
         height: _fbBox.implicitHeight + 22
         RowLayout {
             id: _fbBox
@@ -203,7 +204,7 @@ Item {
                         var r = modelData || {}
                         return r.name || r.clientName || r.donor || r.username || "—"
                     }
-                    color: "#ededed"
+                    color: ConnTheme.ink
                     font.pixelSize: 15
                     font.weight: Font.Medium
                     elide: Text.ElideRight
@@ -215,7 +216,7 @@ Item {
                         var r = modelData || {}
                         return r.message || ""
                     }
-                    color: "#ededed"
+                    color: ConnTheme.ink
                     font.pixelSize: 13
                     wrapMode: Text.WordWrap
                     maximumLineCount: 3
@@ -231,7 +232,7 @@ Item {
                     var cur = pay.currency || r.currency || ""
                     return (amt + " " + cur).trim()
                 }
-                color: "#ededed"
+                color: ConnTheme.ink
                 font.pixelSize: 12
             }
         }
@@ -360,7 +361,7 @@ Item {
                             Layout.preferredWidth: 8
                             Layout.preferredHeight: 8
                             radius: 4
-                            color: root.livePoll ? "#4cc38a" : "#4a4a4d"
+                            color: root.livePoll ? ConnTheme.positive : ConnTheme.checkEdge
                             Layout.alignment: Qt.AlignVCenter
                         }
                         Text {

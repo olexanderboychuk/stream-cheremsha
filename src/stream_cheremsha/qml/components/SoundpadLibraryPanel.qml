@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+import components
+
 // Body of the MyInstants library modal (used inside CheremshaModal).
 // Talks to spApi directly: rows/status/page come from its properties,
 // actions go through its slots. All strings via spApi.libraryStrings.
@@ -10,10 +12,10 @@ Item {
     implicitHeight: 430
 
     // Palette — the app graphite ramp with the amber accent.
-    readonly property color rowBg: "#232325"
-    readonly property color rowHoverBg: "#232325"
-    readonly property color rowBorder: "#2a2a2c"
-    readonly property color accentSoft: "#85858b"   // hover border (rows, pagination)
+    readonly property color rowBg: ConnTheme.raised
+    readonly property color rowHoverBg: ConnTheme.raised
+    readonly property color rowBorder: ConnTheme.cardEdge
+    readonly property color accentSoft: ConnTheme.muted   // hover border (rows, pagination)
     readonly property color accentStrong: "#d9822b" // playing / active state
 
     readonly property var rows: _rows()
@@ -64,7 +66,7 @@ Item {
                     text: panel.loading ? (spApi.libraryStrings.loading || "Завантаження звуків…")
                                         : (panel.failed ? (spApi.libraryStrings.error_title || "Не вдалося завантажити звуки")
                                                         : (spApi.libraryStrings.empty_title || "На цій сторінці немає звуків"))
-                    color: "#ededed"
+                    color: ConnTheme.ink
                     font.pixelSize: 14
                     wrapMode: Text.Wrap
                 }
@@ -105,10 +107,11 @@ Item {
                         horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
-                        radius: 6
-                        color: retryBtn.pressed ? "#b8681f" : (retryBtn.hovered ? "#d9822b" : "#85858b")
+                        radius: ConnTheme.buttonRadius
+                        color: retryBtn.pressed ? ConnTheme.accentBtnPress
+                            : (retryBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
                         border.width: 1
-                        border.color: retryBtn.pressed ? "#8f5216" : "#b8681f"
+                        border.color: ConnTheme.accentHair
                         Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     }
                     onClicked: spApi.loadLibraryPage(panel.page)
@@ -134,12 +137,12 @@ Item {
                 background: Rectangle {
                     implicitWidth: 7
                     radius: 3
-                    color: "#141415"
+                    color: ConnTheme.base
                 }
                 contentItem: Rectangle {
                     implicitWidth: 4
                     radius: 2
-                    color: parent.pressed ? panel.accentStrong : (parent.hovered ? "#3a3a3d" : "#2a2a2c")
+                    color: parent.pressed ? panel.accentStrong : (parent.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge)
                 }
             }
 
@@ -178,7 +181,7 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         text: modelData.title || modelData.path
-                        color: "#ededed"
+                        color: ConnTheme.ink
                         font.pixelSize: 15
                         font.weight: Font.Medium
                         elide: Text.ElideRight
@@ -221,26 +224,26 @@ Item {
                             Text {
                                 text: addBtn.justAdded ? (spApi.libraryStrings.added || "Додано")
                                                        : (spApi.libraryStrings.add || "Додати")
-                                color: addBtn.justAdded ? "#4cc38a" : "#ededed"
+                                color: addBtn.justAdded ? ConnTheme.positive : ConnTheme.ink
                                 font.pixelSize: 13
                                 font.weight: Font.Medium
                             }
                         }
                         background: Rectangle {
                             radius: 9
-                            color: addBtn.justAdded ? "#2a2a2c" : "transparent"
+                            color: addBtn.justAdded ? ConnTheme.cardEdge : "transparent"
                             border.width: addBtn.justAdded || addBtn.hovered ? 1 : 0
-                            border.color: addBtn.justAdded ? "#4cc38a" : "#ededed"
+                            border.color: addBtn.justAdded ? ConnTheme.positive : ConnTheme.ink
                             Behavior on color { ColorAnimation { duration: 150 } }
 
                             Rectangle {
                                 anchors.fill: parent
                                 radius: parent.radius
                                 visible: !addBtn.justAdded
-                                color: addBtn.pressed ? "#2a2a2c"
-                                    : addBtn.hovered ? "#232325" : "#19191b"
+                                color: addBtn.pressed ? ConnTheme.cardEdge
+                                    : addBtn.hovered ? ConnTheme.raised : ConnTheme.cardBase
                                 border.width: 1
-                                border.color: addBtn.hovered ? "#3a3a3d" : "#2a2a2c"
+                                border.color: addBtn.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge
                                 Behavior on color { ColorAnimation { duration: 150 } }
                             }
                         }
@@ -274,12 +277,12 @@ Item {
                 scale: prevBtn.pressed && prevBtn.enabled ? 0.97 : 1.0
                 Behavior on scale { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
                 contentItem: Text {
-                    text: prevBtn.text; color: "#ededed"; font: prevBtn.font
+                    text: prevBtn.text; color: ConnTheme.ink; font: prevBtn.font
                     horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    radius: 9; color: (prevBtn.hovered && prevBtn.enabled) ? "#232325" : "#232325"
-                    border.width: 1; border.color: (prevBtn.hovered && prevBtn.enabled) ? panel.accentSoft : "#2a2a2c"
+                    radius: 9; color: (prevBtn.hovered && prevBtn.enabled) ? ConnTheme.raised : ConnTheme.raised
+                    border.width: 1; border.color: (prevBtn.hovered && prevBtn.enabled) ? panel.accentSoft : ConnTheme.cardEdge
                 }
                 onClicked: spApi.loadLibraryPage(panel.page - 1)
             }
@@ -288,7 +291,7 @@ Item {
 
             Text {
                 text: (spApi.libraryStrings.page || "Сторінка {n}").replace("{n}", String(panel.page))
-                color: "#85858b"
+                color: ConnTheme.muted
                 font.pixelSize: 12
             }
 
@@ -306,12 +309,12 @@ Item {
                 scale: nextBtn.pressed && nextBtn.enabled ? 0.97 : 1.0
                 Behavior on scale { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
                 contentItem: Text {
-                    text: nextBtn.text; color: "#ededed"; font: nextBtn.font
+                    text: nextBtn.text; color: ConnTheme.ink; font: nextBtn.font
                     horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    radius: 9; color: nextBtn.hovered ? "#232325" : "#232325"
-                    border.width: 1; border.color: nextBtn.hovered ? panel.accentSoft : "#2a2a2c"
+                    radius: 9; color: nextBtn.hovered ? ConnTheme.raised : ConnTheme.raised
+                    border.width: 1; border.color: nextBtn.hovered ? panel.accentSoft : ConnTheme.cardEdge
                 }
                 onClicked: spApi.loadLibraryPage(panel.page + 1)
             }

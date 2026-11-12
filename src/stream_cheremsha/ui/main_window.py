@@ -459,10 +459,17 @@ class _TitleBar(QFrame):
         self._title.setTextInteractionFlags(Qt.TextInteractionFlag.NoTextInteraction)
         row.addWidget(self._title, stretch=1, alignment=Qt.AlignmentFlag.AlignVCenter)
 
-        def _mk_btn(*, glyph: str, danger: bool = False) -> QToolButton:
+        def _mk_btn(*, glyph: str, icon: str | None = None, danger: bool = False) -> QToolButton:
             b = QToolButton()
             b.setObjectName("titleBarBtnDanger" if danger else "titleBarBtn")
-            b.setText(glyph)
+            # Text glyph is the fallback; the SVG line set is the real icon.
+            p = _asset_path(icon) if icon is not None else None
+            ico = QIcon(str(p)) if p is not None and p.is_file() else QIcon()
+            if not ico.isNull():
+                b.setIcon(ico)
+                b.setIconSize(QSize(14, 14))
+            else:
+                b.setText(glyph)
             b.setFocusPolicy(Qt.FocusPolicy.NoFocus)
             b.setCursor(Qt.CursorShape.PointingHandCursor)
             b.setFixedSize(34, 28)
@@ -470,7 +477,7 @@ class _TitleBar(QFrame):
 
         self.btn_min = _mk_btn(glyph="—")
         self.btn_max = _mk_btn(glyph="□")
-        self.btn_close = _mk_btn(glyph="×", danger=True)
+        self.btn_close = _mk_btn(glyph="×", icon="icons/x.svg", danger=True)
         row.addWidget(self.btn_min, 0, Qt.AlignmentFlag.AlignVCenter)
         row.addWidget(self.btn_max, 0, Qt.AlignmentFlag.AlignVCenter)
         row.addWidget(self.btn_close, 0, Qt.AlignmentFlag.AlignVCenter)
@@ -1690,10 +1697,11 @@ class MainWindow(FramelessWindow):
         self._foot_plats: dict[str, tuple[QLabel, QWidget]] = {}
         self._foot_plat_cards: list[QWidget] = []
         for key, asset, pname in (
-            ("twitch", "twitch.svg", "Twitch"),
-            ("youtube", "youtube.svg", "YouTube"),
-            ("tiktok", "tiktok.svg", "TikTok"),
-            ("kick", "kick.svg", "Kick"),
+            # Chrome copies of the platform marks: single graphite fill, no neon.
+            ("twitch", "platform_twitch.svg", "Twitch"),
+            ("youtube", "platform_youtube.svg", "YouTube"),
+            ("tiktok", "platform_tiktok.svg", "TikTok"),
+            ("kick", "platform_kick.svg", "Kick"),
         ):
             card = _foot_card()
             lay = QHBoxLayout(card)
@@ -1729,7 +1737,8 @@ class MainWindow(FramelessWindow):
             if asset is not None:
                 cell.addWidget(_plat_logo(asset, 16), 0, Qt.AlignmentFlag.AlignVCenter)
             elif i > 0:
-                sep = QLabel("☰")
+                # Queues separator: the sliders icon from the SVG set, not a text glyph.
+                sep = _plat_logo("icons/sliders.svg", 16)
                 sep.setObjectName("footCntIco")
                 cell.addWidget(sep, 0, Qt.AlignmentFlag.AlignVCenter)
             col = QVBoxLayout()
@@ -2620,6 +2629,7 @@ class MainWindow(FramelessWindow):
         chevron_url = _audio_asset_url("icons/chevron-down.svg")
         chevron_up_url = _audio_asset_url("icons/chevron-up.svg")
         clear_url = _audio_asset_url("icons/x.svg")
+        check_url = _audio_asset_url("icons/check.svg")
         # Unslop chrome: one graphite ramp tinted toward the studio world, one warm
         # amber "on air" accent, depth from surface steps + hairlines. No hue
         # gradients, no glows, weights 400-500, zero tracking, rows on the 4px scale.
@@ -2718,29 +2728,32 @@ class MainWindow(FramelessWindow):
             "width: 14px; height: 14px; }"
             'QLineEdit#audioTestInput::clear-button { image: url("' + clear_url + '"); '
             "width: 14px; height: 14px; }"
-            # Primary action: solid amber with dark ink. The one accent on the screen.
+            # Primary action: solid amber with dark ink and an #8f5216 hairline. Hover
+            # is a surface step, never a brighter amber. The one accent on the screen.
             "QPushButton#cheremshaPrimaryButton { background-color: #d9822b; "
-            "border: 1px solid #b8681f; border-radius: 6px; color: #1a1208; font-weight: 500; "
+            "border: 1px solid #8f5216; border-radius: 8px; color: #1a1208; font-weight: 500; "
             "padding: 0px 16px; min-height: 36px; }"
-            "QPushButton#cheremshaPrimaryButton:hover { background-color: #e0a45f; "
-            "border-color: #b8681f; }"
+            "QPushButton#cheremshaPrimaryButton:hover { background-color: #c97a24; "
+            "border-color: #8f5216; }"
             "QPushButton#cheremshaPrimaryButton:pressed { background-color: #b8681f; "
             "border-color: #8f5216; }"
             "QPushButton#cheremshaPrimaryButton:disabled { background-color: #232325; "
             "border-color: #2a2a2c; color: #85858b; }"
+            # Stop/quiet buttons follow the one secondary rule: #232325 fill, #ededed ink.
             "QPushButton#cheremshaStopButton { background-color: #232325; "
-            "border: 1px solid #2a2a2c; border-radius: 6px; color: #a1a1a6; font-weight: 500; "
+            "border: 1px solid #2a2a2c; border-radius: 8px; color: #ededed; font-weight: 500; "
             "padding: 0px 16px; min-height: 36px; }"
-            "QPushButton#cheremshaStopButton:hover { background-color: #232325; "
+            "QPushButton#cheremshaStopButton:hover { background-color: #2a2a2c; "
             "border-color: #3a3a3d; }"
             "QPushButton#cheremshaStopButton:pressed { background-color: #19191b; "
-            "border-color: #2a2a2c; }"
+            "border-color: #3a3a3d; }"
             "QPushButton#cheremshaQuietButton { background-color: #232325; "
-            "border: 1px solid #3a3a3d; border-radius: 6px; color: #a1a1a6; font-size: 13px; "
-            "font-weight: 400; padding: 4px 12px; min-height: 30px; }"
+            "border: 1px solid #2a2a2c; border-radius: 8px; color: #ededed; font-size: 13px; "
+            "font-weight: 400; padding: 8px 12px; min-height: 36px; }"
             "QPushButton#cheremshaQuietButton:hover { background-color: #2a2a2c; "
-            "border-color: #3a3a3d; color: #ededed; }"
-            "QPushButton#cheremshaQuietButton:pressed { background-color: #232325; }"
+            "border-color: #3a3a3d; }"
+            "QPushButton#cheremshaQuietButton:pressed { background-color: #19191b; "
+            "border-color: #3a3a3d; }"
             # Sliders: neutral groove and fill — level is shown by position, colour
             # stays reserved for live state.
             "QSlider::groove:horizontal { height: 4px; background: #232325; "
@@ -2764,43 +2777,63 @@ class MainWindow(FramelessWindow):
             'font-family: "JetBrains Mono", "Cascadia Mono", "DejaVu Sans Mono", monospace; '
             "background: transparent; }"
             "QSlider#musicVolumeSlider::sub-page:horizontal { background: #85858b; }"
+            # Fields: #1a1a1c fill, hairline, #85858b focus ring — never amber.
             "QLineEdit, QComboBox, QSpinBox, QTextEdit, QPlainTextEdit {"
-            " background: #232325; color: #ededed; border: 1px solid #2a2a2c; "
-            "border-radius: 6px; padding: 7px 10px; min-height: 36px; }"
+            " background: #1a1a1c; color: #ededed; border: 1px solid #2a2a2c; "
+            "border-radius: 6px; padding: 8px 10px; min-height: 36px; }"
+            "QLineEdit:hover, QComboBox:hover, QSpinBox:hover, QTextEdit:hover, "
+            "QPlainTextEdit:hover { border-color: #3a3a3d; }"
+            "QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QTextEdit:focus, "
+            "QPlainTextEdit:focus { border: 1px solid #85858b; }"
             "QComboBox::drop-down { border: none; width: 26px; }"
             # Every combo shows the same chevron: a control must show how to open it.
             'QComboBox::down-arrow { image: url("' + chevron_url + '"); '
             "width: 14px; height: 14px; subcontrol-position: center right; "
             "subcontrol-origin: padding; }"
-            # Spin box arrows: same chevron family, on a stepped surface.
-            'QSpinBox::up-button, QSpinBox::down-button { width: 18px; border: none; '
-            "background: #2a2a2c; }"
+            # Spin box arrows: same chevron family, vertically centered in a 26px column.
+            "QSpinBox { padding-right: 28px; }"
+            'QSpinBox::up-button, QSpinBox::down-button { subcontrol-origin: border; '
+            "width: 26px; border-left: 1px solid #2a2a2c; background: #232325; }"
+            "QSpinBox::up-button { subcontrol-position: top right; "
+            "border-top-right-radius: 5px; }"
+            "QSpinBox::down-button { subcontrol-position: bottom right; "
+            "border-bottom-right-radius: 5px; }"
+            "QSpinBox::up-button:hover, QSpinBox::down-button:hover { background: #2a2a2c; "
+            "border-color: #3a3a3d; }"
+            "QSpinBox::up-button:pressed, QSpinBox::down-button:pressed { background: #19191b; "
+            "border-color: #3a3a3d; }"
             'QSpinBox::up-arrow { image: url("' + chevron_up_url + '"); '
-            "width: 11px; height: 11px; }"
-            'QSpinBox::down-arrow { image: url("' + chevron_url + '"); width: 11px; height: 11px; }'
+            "width: 14px; height: 14px; subcontrol-position: center; }"
+            'QSpinBox::down-arrow { image: url("' + chevron_url + '"); width: 14px; height: 14px; '
+            "subcontrol-position: center; }"
             "QLabel { color: #a1a1a6; }"
             "QPushButton { min-height: 36px; }"
             "QCheckBox { min-height: 28px; }"
             "QTextEdit#chatMessageView { background-color: #232325; color: #ededed; "
             "border: none; border-radius: 0; padding: 8px; "
-            "selection-background-color: #e0a45f; selection-color: #1a1208; }"
+            "selection-background-color: #85858b; selection-color: #1a1208; }"
             "QWidget#chatToolbar { background-color: #19191b; "
             "border-bottom: 1px solid #2a2a2c; padding: 8px 12px; }"
-            "QPushButton { background-color: #232325; color: #a1a1a6; "
-            "border: 1px solid #2a2a2c; border-radius: 6px; padding: 8px 14px; font-weight: 500; }"
-            "QPushButton:hover { background-color: #232325; border-color: #3a3a3d; "
+            # One native button rule: #232325 fill, #2a2a2c hairline, #ededed ink.
+            "QPushButton { background-color: #232325; color: #ededed; "
+            "border: 1px solid #2a2a2c; border-radius: 8px; padding: 8px 14px; font-weight: 500; }"
+            "QPushButton:hover { background-color: #2a2a2c; border-color: #3a3a3d; "
             "color: #ededed; }"
-            "QPushButton:pressed { background-color: #232325; border-color: #3a3a3d; }"
-            "QPushButton:focus { border: 1px solid #a1a1a6; }"
+            "QPushButton:pressed { background-color: #19191b; border-color: #3a3a3d; }"
+            "QPushButton:disabled { background-color: #232325; border-color: #2a2a2c; "
+            "color: #85858b; }"
+            "QPushButton:focus { border: 1px solid #85858b; }"
             "QCheckBox { color: #ededed; spacing: 10px; font-size: 14px; }"
             "QCheckBox:disabled { color: #85858b; }"
             "QCheckBox::indicator { width: 18px; height: 18px; border-radius: 4px; "
             "border: 1px solid #4a4a4d; background: #19191b; }"
-            "QCheckBox::indicator:hover { border-color: #5f5f63; background: #19191b; }"
-            "QCheckBox::indicator:checked { background: #d9822b; "
-            "border: 1px solid #b8681f; }"
-            "QCheckBox::indicator:checked:hover { background: #e0a45f; "
-            "border-color: #b8681f; }"
+            "QCheckBox::indicator:hover { border-color: #3a3a3d; background: #19191b; }"
+            # Checked: surface step + the check glyph; no amber on indicators.
+            'QCheckBox::indicator:checked { background: #232325; '
+            "border: 1px solid #4a4a4d; "
+            'image: url("' + check_url + '"); }'
+            "QCheckBox::indicator:checked:hover { background: #2a2a2c; "
+            "border-color: #3a3a3d; }"
             "QCheckBox::indicator:unchecked { border: 1px solid #4a4a4d; background: #19191b; }"
             "QCheckBox::indicator:disabled { border: 1px solid #2a2a2c; background: #232325; }"
             "QCheckBox::indicator:checked:disabled { background: #3a3a3d; "
@@ -3273,14 +3306,17 @@ class MainWindow(FramelessWindow):
         self._settings_search.setMaximumWidth(260)
         self._settings_search.setMinimumHeight(32)
         self._settings_search.setStyleSheet(
-            "QLineEdit { background: #19191b; border: 1px solid #2a2a2c;"
-            " border-radius: 6px; padding: 6px 10px; color: #ededed; font-size: 12px; }"
+            "QLineEdit { background: #1a1a1c; border: 1px solid #2a2a2c;"
+            " border-radius: 6px; padding: 8px 10px; color: #ededed; font-size: 12px; }"
+            "QLineEdit:hover { border-color: #3a3a3d; }"
+            "QLineEdit:focus { border: 1px solid #85858b; }"
         )
         header.addWidget(self._settings_search)
+        # Status chip: quiet surface step, radius 8 — never competes with the primary.
         self._settings_saved = QLabel(self._tr("settings.saved"))
         self._settings_saved.setStyleSheet(
-            "QLabel { color: #85858b; font-size: 11px; background: #232325; "
-            "border: 1px solid #2a2a2c; border-radius: 6px; padding: 4px 10px; }"
+            "QLabel { color: #a1a1a6; font-size: 11px; background: #232325; "
+            "border: 1px solid #2a2a2c; border-radius: 8px; padding: 4px 10px; }"
         )
         header.addWidget(self._settings_saved, alignment=Qt.AlignmentFlag.AlignVCenter)
         # Settings is a fixed-width block: header and body share one column, so the
@@ -3307,7 +3343,7 @@ class MainWindow(FramelessWindow):
             " padding: 0 10px; color: #a1a1a6; font-size: 13px; font-weight: 400; }"
             "QListWidget#settingsNav::item:hover { background: #19191b; color: #ededed; }"
             "QListWidget#settingsNav::item:selected { background: #232325;"
-            " border: 1px solid #3a3a3d; color: #e0a45f; }"
+            " border: 1px solid #3a3a3d; color: #ededed; }"
         )
         stack = QStackedWidget()
         stack.setStyleSheet("QStackedWidget { background: transparent; }")
@@ -5175,9 +5211,11 @@ class MainWindow(FramelessWindow):
         if getattr(self, "_tts_test_busy", False):
             btn.setObjectName("cheremshaStopButton")
             btn.setText(self._tr("audio.speak_stop"))
+            self._set_button_icon(btn, "icons/stop.svg")
         else:
             btn.setObjectName("cheremshaPrimaryButton")
             btn.setText(self._tr("audio.speak_test_primary"))
+            self._set_button_icon(btn, "icons/play_ink.svg")
         btn.style().unpolish(btn)
         btn.style().polish(btn)
         btn.update()
@@ -5918,6 +5956,11 @@ class MainWindow(FramelessWindow):
         yt_btn = "yt.transport_stop" if self._youtube.running else "yt.transport_start"
         self._btn_twitch_transport.setText(self._tr(tw_btn))
         self._btn_youtube_transport.setText(self._tr(yt_btn))
+        # The start/stop affordance is an icon, never a text glyph.
+        tw_icon = "icons/stop.svg" if self._twitch.running else "icons/play.svg"
+        yt_icon = "icons/stop.svg" if self._youtube.running else "icons/play.svg"
+        self._set_button_icon(self._btn_twitch_transport, tw_icon)
+        self._set_button_icon(self._btn_youtube_transport, yt_icon)
 
     @Slot()
     def _on_tiktok_transport_clicked(self) -> None:

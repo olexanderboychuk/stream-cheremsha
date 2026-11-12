@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 
+import components
 // Category chip: default / hover / pressed / active / focus / disabled.
 Button {
     id: root
@@ -15,7 +16,7 @@ Button {
     contentItem: Text {
         id: chipText
         text: root.text
-        color: !root.enabled ? "#3a3a3d" : (root.active ? "#ededed" : (root.hovered ? "#ededed" : "#85858b"))
+        color: !root.enabled ? ConnTheme.cardTop : (root.active ? ConnTheme.ink : (root.hovered ? ConnTheme.ink : ConnTheme.muted))
         font: root.font
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
@@ -24,14 +25,14 @@ Button {
     background: Rectangle {
         radius: 6
         // Active category reads as a surface step, not an accent fill.
-        color: !root.enabled ? "#141415"
-            : root.active ? "#2a2a2c"
-            : root.pressed ? "#2a2a2c" : (root.hovered ? "#19191b" : "#14141524")
+        color: !root.enabled ? ConnTheme.base
+            : root.active ? ConnTheme.cardEdge
+            : root.pressed ? ConnTheme.cardEdge : (root.hovered ? ConnTheme.cardBase : "#14141524")
         border.width: 1
-        border.color: !root.enabled ? "#2a2a2c"
-            : root.active ? "#4a4a4d"
-            : root.visualFocus ? "#85858b"
-            : root.hovered ? "#3a3a3d" : "#232325"
+        border.color: !root.enabled ? ConnTheme.cardEdge
+            : root.active ? ConnTheme.checkEdge
+            : root.visualFocus ? ConnTheme.muted
+            : root.hovered ? ConnTheme.cardTop : ConnTheme.raised
         Behavior on color { ColorAnimation { duration: 130 } }
         Behavior on border.color { ColorAnimation { duration: 130 } }
     }

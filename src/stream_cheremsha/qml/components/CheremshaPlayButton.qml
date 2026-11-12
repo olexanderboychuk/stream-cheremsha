@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 
+import components
 // Cheremsha circular play/stop button — SVG only, no unicode glyphs.
 // States: default / hover (accent hairline) / pressed (compress) / playing / loading / disabled.
 // `accented` highlights the button while its parent row is hovered, so the
@@ -46,14 +47,14 @@ Button {
     background: Rectangle {
         radius: diameter / 2
         // Loading keeps the dark fill so the spinner stays readable.
-        color: !root.enabled ? "#232325"
+        color: !root.enabled ? ConnTheme.raised
             : root.playing ? "#d9822b"
             : root.pressed ? "#8f5216"
             : (root.loading || root.hovered || root.accented) ? "#2a2a2c" : "#19191b"
         border.width: 1
-        border.color: !root.enabled ? "#2a2a2c"
-            : root.playing ? "#e0a45f"
-            : (root.loading || root.hovered || root.accented) ? "#d9822b" : "#2a2a2c"
+        border.color: !root.enabled ? ConnTheme.cardEdge
+            : root.playing ? "#8f5216"
+            : (root.loading || root.hovered || root.accented) ? "#4a4a4d" : "#2a2a2c"
         Behavior on color { ColorAnimation { duration: 140 } }
         Behavior on border.color { ColorAnimation { duration: 140 } }
     }

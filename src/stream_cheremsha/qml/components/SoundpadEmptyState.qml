@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+import components
+
 // Content-area empty state: connected to the grid, with drag drop-zone feedback.
 Rectangle {
     id: root
@@ -9,10 +11,10 @@ Rectangle {
     property bool dragHover: false
     implicitWidth: 500
     implicitHeight: 260
-    radius: 14
-    color: dragHover ? "#232325" : "#232325"
+    radius: ConnTheme.cardRadius
+    color: ConnTheme.raised
     border.width: 1
-    border.color: dragHover ? "#d9822b" : "#2a2a2c"
+    border.color: dragHover ? ConnTheme.focusRing : ConnTheme.btnEdge
     Behavior on color { ColorAnimation { duration: 150 } }
     Behavior on border.color { ColorAnimation { duration: 150 } }
 
@@ -27,7 +29,7 @@ Rectangle {
             Rectangle {
                 anchors.fill: parent
                 radius: 14
-                color: "#4a4a4d"
+                color: ConnTheme.checkEdge
                 opacity: 0.14
             }
             Image {
@@ -40,7 +42,7 @@ Rectangle {
         Text {
             Layout.alignment: Qt.AlignHCenter
             text: spApi.strings.empty_title || "Soundpad порожній"
-            color: "#ededed"
+            color: ConnTheme.ink
             font.pixelSize: 19
             font.weight: Font.Medium
         }
@@ -48,7 +50,7 @@ Rectangle {
             Layout.alignment: Qt.AlignHCenter
             text: root.dragHover ? (spApi.strings.empty_drag || "Перетягніть файл сюди")
                                 : (spApi.strings.empty_hint || "Додайте перший звук або перетягніть аудіофайл сюди")
-            color: root.dragHover ? "#e0a45f" : "#85858b"
+            color: root.dragHover ? ConnTheme.ink : ConnTheme.muted
             font.pixelSize: 13
             font.weight: root.dragHover ? Font.DemiBold : Font.Normal
             horizontalAlignment: Text.AlignHCenter
@@ -71,10 +73,11 @@ Rectangle {
                 verticalAlignment: Text.AlignVCenter
             }
             background: Rectangle {
-                radius: 6
-                color: parent.pressed ? "#b8681f" : (parent.hovered ? "#e0a45f" : "#d9822b")
+                radius: ConnTheme.buttonRadius
+                color: parent.pressed ? ConnTheme.accentBtnPress
+                    : (parent.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
                 border.width: 1
-                border.color: parent.pressed ? "#8f5216" : "#b8681f"
+                border.color: ConnTheme.accentHair
                 Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
             }
             onClicked: root.addRequested()

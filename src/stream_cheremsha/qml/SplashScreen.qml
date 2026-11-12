@@ -1,10 +1,11 @@
 import QtQuick
 
+import components
 Rectangle {
     id: root
     width: 640
     height: 360
-    color: "#141415"
+    color: ConnTheme.base
     radius: 14
     clip: true
 
@@ -43,7 +44,7 @@ Rectangle {
         }
         Text {
             text: "Cheremsha"
-            color: "#ededed"
+            color: ConnTheme.ink
             font.pixelSize: 24
             font.weight: Font.Medium
             anchors.verticalCenter: parent.verticalCenter
@@ -55,7 +56,7 @@ Rectangle {
         y: 96
         width: 320
         text: root.tagline
-        color: "#85858b"
+        color: ConnTheme.muted
         font.pixelSize: 14
         wrapMode: Text.WordWrap
     }
@@ -66,7 +67,7 @@ Rectangle {
         y: 168
         width: parent.width - 88
         height: 1
-        color: "#2a2a2c"
+        color: ConnTheme.cardEdge
     }
 
     Column {
@@ -88,7 +89,7 @@ Rectangle {
 
             Text {
                 text: root.statusText
-                color: "#ededed"
+                color: ConnTheme.ink
                 font.pixelSize: 13
                 font.weight: Font.Medium
                 anchors.verticalCenter: parent.verticalCenter
@@ -102,7 +103,7 @@ Rectangle {
             width: parent.width
             height: 4
             radius: 2
-            color: "#232325"
+            color: ConnTheme.raised
             visible: root.progress >= 0
 
             Rectangle {
@@ -119,7 +120,7 @@ Rectangle {
         Text {
             visible: root.progress >= 0
             text: Math.round(root.progress * 100) + "%"
-            color: "#85858b"
+            color: ConnTheme.muted
             font.pixelSize: 12
             font.family: "JetBrains Mono, Cascadia Mono, Consolas, monospace"
         }

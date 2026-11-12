@@ -21,3 +21,8 @@
 - DO NOT eagerly call heavy tab constructors (`_build_settings_tab()`, `_load_qml_page()`) inside `_build_ui()`.
 - DO NOT modify stack index constants without updating every reference across `main_window.py`.
 - DO NOT mix QWidget lazy state with QML lazy sets (`_qml_pages_loaded`).
+- DO NOT load chrome QML in an engine that lacks the package `qml/` import path. Views get it
+  from `ui/main_window.py::_setup_qml_import_path`; the splash uses its own `QQuickView` before
+  `MainWindow` exists, so `app/main.py::build_splash` registers it itself. Without it,
+  `import components` (ConnTheme) fails with `module "components" is not installed` and the
+  splash renders with unresolved colors. Guard: `tests/test_splash_qml.py`.

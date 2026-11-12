@@ -19,7 +19,7 @@ Item {
     property string title: ""
     property string description: ""
     property string iconSource: ""
-    property color accentColor: "#4a4a4d"
+    property color accentColor: ConnTheme.checkEdge
     property bool connected: false
     property string statusConnectedText: ""
     property string statusDisconnectedText: ""
@@ -63,9 +63,9 @@ Item {
         id: cardBg
         anchors.fill: parent
         radius: 12
-        color: clickMa.pressed ? "#232325" : (hoverMa.containsMouse ? "#232325" : "#19191b")
+        color: clickMa.pressed ? ConnTheme.raised : (hoverMa.containsMouse ? ConnTheme.raised : ConnTheme.cardBase)
         border.width: 1
-        border.color: hoverMa.containsMouse ? "#3a3a3d" : "#2a2a2c"
+        border.color: hoverMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge
         Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
         Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
@@ -103,9 +103,9 @@ Item {
                     Rectangle {
                         anchors.fill: parent
                         radius: 6
-                        color: "#19191b"
+                        color: ConnTheme.cardBase
                         border.width: 1
-                        border.color: "#2a2a2c"
+                        border.color: ConnTheme.cardEdge
                     }
                     Image {
                         anchors.centerIn: parent
@@ -122,7 +122,7 @@ Item {
 
                     Text {
                         text: card.title
-                        color: "#ededed"
+                        color: ConnTheme.ink
                         font.pixelSize: 17
                         font.weight: Font.Medium
                         Layout.fillWidth: true
@@ -140,7 +140,7 @@ Item {
 
             Text {
                 text: card.description
-                color: "#85858b"
+                color: ConnTheme.muted
                 font.pixelSize: 13
                 Layout.fillWidth: true
                 Layout.topMargin: 10
@@ -158,7 +158,7 @@ Item {
 
                 Text {
                     text: card.liveLabel
-                    color: "#a1a1a6"
+                    color: ConnTheme.ink2
                     font.pixelSize: 11
                     font.weight: Font.Medium
                     Layout.alignment: Qt.AlignVCenter
@@ -170,7 +170,7 @@ Item {
                 }
                 Text {
                     text: card.ttsLabel
-                    color: "#a1a1a6"
+                    color: ConnTheme.ink2
                     font.pixelSize: 11
                     font.weight: Font.Medium
                     Layout.leftMargin: 12
@@ -195,6 +195,7 @@ Item {
                 focusPolicy: Qt.NoFocus
                 font.pixelSize: 13
                 font.weight: Font.Medium
+                Layout.preferredHeight: ConnTheme.compactH
                 contentItem: Row {
                     anchors.centerIn: parent
                     spacing: 6
@@ -207,7 +208,7 @@ Item {
                     }
                     Text {
                         text: actionBtn.text
-                        color: card.actionPrimary ? "#1a1208" : "#a1a1a6"
+                        color: card.actionPrimary ? ConnTheme.accentFg : ConnTheme.ink2
                         font: actionBtn.font
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
@@ -215,23 +216,17 @@ Item {
                     }
                 }
                 background: Rectangle {
-                    radius: 6
-                    color: card.actionPrimary ? "transparent" : (actionBtn.hovered ? "#232325" : "#141415")
+                    radius: ConnTheme.buttonRadius
+                    color: card.actionPrimary
+                        ? (actionBtn.pressed ? ConnTheme.accentBtnPress
+                            : (actionBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent))
+                        : (actionBtn.pressed ? ConnTheme.btnPress
+                            : (actionBtn.hovered ? ConnTheme.btnHover : ConnTheme.btnRest))
                     border.width: 1
-                    border.color: card.actionPrimary
-                        ? (actionBtn.pressed ? "#8f5216" : (actionBtn.hovered ? "#e0a45f" : "#d9822b"))
-                        : (actionBtn.hovered ? "#3a3a3d" : "#232325")
+                    border.color: card.actionPrimary ? ConnTheme.accentHair
+                        : (actionBtn.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
                     Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-
-                    Rectangle {
-                        visible: card.actionPrimary
-                        anchors.fill: parent
-                        anchors.margins: 1
-                        radius: 5
-                        color: actionBtn.pressed ? "#b8681f" : (actionBtn.hovered ? "#e0a45f" : "#d9822b")
-                        Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-                    }
                 }
                 text: card.actionText
                 onClicked: card.actionClicked()

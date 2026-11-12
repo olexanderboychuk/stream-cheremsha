@@ -5,8 +5,8 @@ from __future__ import annotations
 import sys
 from typing import TYPE_CHECKING
 
-from PySide6.QtCore import QPoint, QPointF, QRect, QSettings, Qt, Slot
-from PySide6.QtGui import QCloseEvent, QFont, QMouseEvent, QTextCursor
+from PySide6.QtCore import QPoint, QPointF, QRect, QSettings, QSize, Qt, Slot
+from PySide6.QtGui import QCloseEvent, QFont, QIcon, QMouseEvent, QTextCursor
 from PySide6.QtWidgets import (
     QDialog,
     QFontComboBox,
@@ -27,6 +27,7 @@ if TYPE_CHECKING:
     from stream_cheremsha.ui.main_window import MainWindow
 
 from stream_cheremsha.domain.models import ChatMessage
+from stream_cheremsha.paths import stream_cheremsha_root
 from stream_cheremsha.ui.chat_formatting import (
     CHAT_DEFAULT_FONT_FAMILY,
     chat_font_stack_css,
@@ -43,6 +44,25 @@ _SETTINGS_POPOUT_CONTROLS = "ui/chat_popout_controls_visible"
 _SETTINGS_POPOUT_FONT_PT = "ui/chat_popout_font_pt"
 _SETTINGS_POPOUT_FONT_FAMILY = "ui/chat_popout_font_family"
 _MAX_CHAT_DOCUMENT_BLOCKS = 450
+
+
+def _svg_icon(name: str, px: int = 14) -> QIcon:
+    """Icon from the project SVG set; a null icon falls back to the text glyph."""
+    p = stream_cheremsha_root() / "assets" / "icons" / name
+    if not p.is_file():
+        return QIcon()
+    return QIcon(str(p))
+
+
+def _set_glyph_icon(btn: QPushButton, glyph: str, name: str, px: int = 14) -> None:
+    """Show the SVG icon for a glyph button; keep the glyph text as fallback."""
+    ico = _svg_icon(name, px)
+    if ico.isNull():
+        btn.setText(glyph)
+        return
+    btn.setIcon(ico)
+    btn.setIconSize(QSize(px, px))
+    btn.setText("")
 
 
 def _read_bool_settings(value: object, default: bool) -> bool:
@@ -63,6 +83,8 @@ def _build_popout_stylesheet(bg_opacity: float) -> str:
     o = max(0.0, min(1.0, bg_opacity))
     a = int(round(o * 255))
     a_bar = int(round(max(0.15, o) * 255))
+    chevron_url = stream_cheremsha_root() / "assets" / "icons" / "chevron-down.svg"
+    chevron_up_url = stream_cheremsha_root() / "assets" / "icons" / "chevron-up.svg"
     return (
         f"QDialog#chatPopout {{ background-color: transparent; border: none; }}"
         f"QFrame#chatPopoutTitleBar {{ background-color: rgba(10, 12, 18, {a_bar}); "
@@ -75,16 +97,41 @@ def _build_popout_stylesheet(bg_opacity: float) -> str:
         f"QTextEdit#chatMessageView {{ background-color: rgba(7, 9, 16, {a}); color: #ededed; "
         f"border: none; border-radius: 0; padding: 6px 8px; "
         f"selection-background-color: #2a2a2c; selection-color: #ededed; }}"
+        # Fields: hairline + chevron indicators, 6px field radius, 36px control height.
         f"QLineEdit, QComboBox, QFontComboBox, QSpinBox {{ background: rgb(16, 20, 28); "
-        f"color: #ededed; border: 1px solid #2a2a2c; border-radius: 8px; padding: 4px; }}"
+        f"color: #ededed; border: 1px solid #2a2a2c; border-radius: 6px; "
+        f"padding: 8px 10px; min-height: 36px; }}"
+        f"QLineEdit:hover, QComboBox:hover, QFontComboBox:hover, QSpinBox:hover {{"
+        f" border-color: #3a3a3d; }}"
+        f"QSpinBox {{ padding-right: 28px; }}"
+        f"QSpinBox::up-button, QSpinBox::down-button {{ subcontrol-origin: border; "
+        f"width: 26px; border-left: 1px solid #2a2a2c; background: #232325; }}"
+        f"QSpinBox::up-button {{ subcontrol-position: top right; "
+        f"border-top-right-radius: 5px; }}"
+        f"QSpinBox::down-button {{ subcontrol-position: bottom right; "
+        f"border-bottom-right-radius: 5px; }}"
+        f"QSpinBox::up-button:hover, QSpinBox::down-button:hover {{ background: #2a2a2c; "
+        f"border-color: #3a3a3d; }}"
+        f"QSpinBox::up-button:pressed, QSpinBox::down-button:pressed {{ background: #19191b; "
+        f"border-color: #3a3a3d; }}"
+        f'QSpinBox::up-arrow {{ image: url("{chevron_up_url}"); width: 14px; height: 14px; '
+        f"subcontrol-position: center; }}"
+        f'QSpinBox::down-arrow {{ image: url("{chevron_url}"); width: 14px; height: 14px; '
+        f"subcontrol-position: center; }}"
+        f"QComboBox::drop-down {{ border: none; width: 26px; }}"
+        f'QComboBox::down-arrow {{ image: url("{chevron_url}"); width: 14px; height: 14px; '
+        f"subcontrol-position: center right; subcontrol-origin: padding; }}"
+        # One button rule: #232325 fill, #ededed ink, hover is a surface step.
         f"QPushButton {{ background-color: #232325; color: #ededed; "
-        f"border: 1px solid #2a2a2c; border-radius: 8px; padding: 6px 12px; }}"
+        f"border: 1px solid #2a2a2c; border-radius: 8px; padding: 8px 12px; "
+        f"min-height: 36px; }}"
+        f"QPushButton:hover {{ background-color: #2a2a2c; border-color: #3a3a3d; }}"
+        f"QPushButton:pressed {{ background-color: #19191b; border-color: #3a3a3d; }}"
         f"QPushButton#chatPopoutCloseBtn, QPushButton#chatPopoutPanelBtn {{ "
         f"background: transparent; "
         f"border: 1px solid #3a3a3d; max-width: 40px; min-width: 36px; padding: 2px; }}"
         f"QPushButton#chatPopoutCloseBtn:hover, QPushButton#chatPopoutPanelBtn:hover {{ "
-        f"background: #2a2a2c; border-color: #85858b; }}"
-        f"QPushButton:hover {{ background-color: #232325; border-color: #2a2a2c; }}"
+        f"background: #2a2a2c; border-color: #4a4a4d; }}"
         f"QSlider::groove:horizontal {{ height: 6px; background: #2a2a2c; border-radius: 3px; }}"
         f"QSlider::handle:horizontal {{ width: 16px; margin: -5px 0; background: #2a2a2c; "
         f"border-radius: 7px; }}"
@@ -266,14 +313,16 @@ class _PopoutTitleBar(QFrame):
         self._title.setObjectName("chatPopoutTitleLabel")
         self._title.setStyleSheet("color: #ededed; font-size: 13px; font-weight: 500;")
         h.addWidget(self._title, stretch=1)
-        self._btn_controls = QPushButton("☰")
+        self._btn_controls = QPushButton()
+        _set_glyph_icon(self._btn_controls, "☰", "sliders.svg")
         self._btn_controls.setObjectName("chatPopoutPanelBtn")
         self._btn_controls.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self._btn_controls.setCheckable(True)
         self._btn_controls.setChecked(controls_visible)
         self._btn_controls.toggled.connect(popout._on_controls_toggled)  # noqa: SLF001
         h.addWidget(self._btn_controls, 0, Qt.AlignmentFlag.AlignTop)
-        self._close = QPushButton("×")
+        self._close = QPushButton()
+        _set_glyph_icon(self._close, "×", "x.svg")
         self._close.setObjectName("chatPopoutCloseBtn")
         self._close.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self._close.clicked.connect(popout.close)

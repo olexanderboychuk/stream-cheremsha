@@ -27,6 +27,7 @@ CheremshaSoundRow 1.0 CheremshaSoundRow.qml
 CheremshaPlayButton 1.0 CheremshaPlayButton.qml
 CheremshaCategoryChip 1.0 CheremshaCategoryChip.qml
 CheremshaToggle 1.0 CheremshaToggle.qml
+CheremshaSwitch 1.0 CheremshaSwitch.qml
 CheremshaSlider 1.0 CheremshaSlider.qml
 SoundpadEmptyState 1.0 SoundpadEmptyState.qml
 SoundpadNowPlaying 1.0 SoundpadNowPlaying.qml

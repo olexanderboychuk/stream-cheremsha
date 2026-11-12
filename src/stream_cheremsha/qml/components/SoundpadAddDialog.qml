@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+import components
+
 // Compact grouped add-sound form — NOT a generic form builder.
 // Hotkey capture is an explicit 3-state flow: idle → listening → assigned.
 // Key events are captured page-side, only while `listening` is true.
@@ -29,7 +31,7 @@ ColumnLayout {
     component FieldLabel: Text {
         property string label: ""
         text: label
-        color: "#85858b"
+        color: ConnTheme.muted
         font.pixelSize: 12
         font.weight: Font.Medium
         Layout.fillWidth: true
@@ -38,20 +40,20 @@ ColumnLayout {
     FieldLabel { label: spApi.strings.name_label || "Назва звуку" }
     Rectangle {
         Layout.fillWidth: true; Layout.preferredHeight: 40
-        radius: 9; color: "#141415"
+        radius: ConnTheme.fieldRadius; color: ConnTheme.fieldBg
         border.width: 1
-        border.color: nameField.activeFocus ? "#d9822b" : "#2a2a2c"
+        border.color: nameField.activeFocus ? ConnTheme.focusRing : ConnTheme.btnEdge
         Behavior on border.color { ColorAnimation { duration: 130 } }
         TextField {
             id: nameField
             anchors.fill: parent
             anchors.leftMargin: 12; anchors.rightMargin: 12
             placeholderText: "Airhorn"
-            placeholderTextColor: "#3a3a3d"
+            placeholderTextColor: ConnTheme.cardTop
             text: root.draftName
             onTextChanged: root.nameChanged2(text)
-            color: "#ededed"
-            selectionColor: "#d9822b"
+            color: ConnTheme.ink
+            selectionColor: ConnTheme.focusRing
             font.pixelSize: 13
             background: null
         }
@@ -68,13 +70,13 @@ ColumnLayout {
         font.pixelSize: 13
         contentItem: Text {
             leftPadding: 12; rightPadding: 30
-            text: catBox.displayText; color: "#ededed"; font: catBox.font
+            text: catBox.displayText; color: ConnTheme.ink; font: catBox.font
             verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight
         }
         background: Rectangle {
-            radius: 9; color: "#141415"
+            radius: 9; color: ConnTheme.base
             border.width: 1
-            border.color: catBox.hovered ? "#3a3a3d" : "#2a2a2c"
+            border.color: catBox.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge
             Behavior on border.color { ColorAnimation { duration: 130 } }
         }
         indicator: Image {
@@ -84,7 +86,7 @@ ColumnLayout {
         }
         popup: Popup {
             y: catBox.height + 4; width: catBox.width
-            background: Rectangle { radius: 9; color: "#141415"; border.width: 1; border.color: "#2a2a2c" }
+            background: Rectangle { radius: 9; color: ConnTheme.base; border.width: 1; border.color: ConnTheme.cardEdge }
             contentItem: ListView {
                 clip: true; implicitHeight: Math.min(220, contentHeight)
                 model: catBox.popup.visible ? catBox.delegateModel : null
@@ -94,14 +96,14 @@ ColumnLayout {
             width: ListView.view ? ListView.view.width : implicitWidth
             contentItem: Text {
                 text: modelData
-                color: parent.highlighted ? "#ffffff" : "#a1a1a6"
+                color: parent.highlighted ? ConnTheme.ink : ConnTheme.ink2
                 font.pixelSize: 13
                 elide: Text.ElideRight
                 verticalAlignment: Text.AlignVCenter
             }
             background: Rectangle {
                 radius: 6
-                color: parent.highlighted ? "#d9822b" : (parent.hovered ? "#19191b" : "transparent")
+                color: parent.highlighted ? ConnTheme.btnHover : (parent.hovered ? ConnTheme.btnPress : "transparent")
             }
             highlighted: catBox.highlightedIndex === index
         }
@@ -118,13 +120,13 @@ ColumnLayout {
         font.pixelSize: 13
         contentItem: Text {
             leftPadding: 12; rightPadding: 30
-            text: modeBox.displayText; color: "#ededed"; font: modeBox.font
+            text: modeBox.displayText; color: ConnTheme.ink; font: modeBox.font
             verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight
         }
         background: Rectangle {
-            radius: 9; color: "#141415"
+            radius: 9; color: ConnTheme.base
             border.width: 1
-            border.color: modeBox.hovered ? "#3a3a3d" : "#2a2a2c"
+            border.color: modeBox.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge
             Behavior on border.color { ColorAnimation { duration: 130 } }
         }
         indicator: Image {
@@ -134,7 +136,7 @@ ColumnLayout {
         }
         popup: Popup {
             y: modeBox.height + 4; width: modeBox.width
-            background: Rectangle { radius: 9; color: "#141415"; border.width: 1; border.color: "#2a2a2c" }
+            background: Rectangle { radius: 9; color: ConnTheme.base; border.width: 1; border.color: ConnTheme.cardEdge }
             contentItem: ListView {
                 clip: true; implicitHeight: Math.min(220, contentHeight)
                 model: modeBox.popup.visible ? modeBox.delegateModel : null
@@ -144,14 +146,14 @@ ColumnLayout {
             width: ListView.view ? ListView.view.width : implicitWidth
             contentItem: Text {
                 text: modelData
-                color: parent.highlighted ? "#ffffff" : "#a1a1a6"
+                color: parent.highlighted ? ConnTheme.ink : ConnTheme.ink2
                 font.pixelSize: 13
                 elide: Text.ElideRight
                 verticalAlignment: Text.AlignVCenter
             }
             background: Rectangle {
                 radius: 6
-                color: parent.highlighted ? "#d9822b" : (parent.hovered ? "#19191b" : "transparent")
+                color: parent.highlighted ? ConnTheme.btnHover : (parent.hovered ? ConnTheme.btnPress : "transparent")
             }
             highlighted: modeBox.highlightedIndex === index
         }
@@ -160,19 +162,19 @@ ColumnLayout {
     // volume grouped surface
     Rectangle {
         Layout.fillWidth: true; Layout.preferredHeight: 52
-        radius: 9; color: "#19191b"
-        border.width: 1; border.color: "#19191b"
+        radius: 9; color: ConnTheme.cardBase
+        border.width: 1; border.color: ConnTheme.cardBase
         RowLayout {
             anchors.fill: parent; anchors.margins: 12; spacing: 10
             Image { source: Qt.resolvedUrl("../../assets/icons/web_volume.svg"); width: 15; height: 15 }
-            Text { text: spApi.strings.volume_label || "Гучність"; color: "#85858b"; font.pixelSize: 12 }
+            Text { text: spApi.strings.volume_label || "Гучність"; color: ConnTheme.muted; font.pixelSize: 12 }
             CheremshaSlider {
                 id: volS
                 Layout.fillWidth: true
                 from: 0; to: 1; value: root.draftVolume
                 onValueChanged: root.volumeChanged2(value)
             }
-            Text { text: Math.round(volS.value * 100) + "%"; color: "#85858b"; font.pixelSize: 12; Layout.preferredWidth: 40; horizontalAlignment: Text.AlignRight }
+            Text { text: Math.round(volS.value * 100) + "%"; color: ConnTheme.muted; font.pixelSize: 12; Layout.preferredWidth: 40; horizontalAlignment: Text.AlignRight }
         }
     }
 
@@ -180,10 +182,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         Layout.preferredHeight: root.conflictText !== "" ? 76 : 52
-        radius: 9
-        color: root.listening ? "#232325" : "#19191b"
+        radius: ConnTheme.fieldRadius
+        color: root.listening ? ConnTheme.btnHover : ConnTheme.cardBase
         border.width: 1
-        border.color: root.listening ? "#d9822b" : "#19191b"
+        border.color: root.listening ? ConnTheme.accentHair : ConnTheme.btnEdge
         Behavior on color { ColorAnimation { duration: 150 } }
         Behavior on border.color { ColorAnimation { duration: 150 } }
         // Whole-surface click starts listening when idle (big friendly target).
@@ -202,18 +204,18 @@ ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 10
                 Image { source: Qt.resolvedUrl("../../assets/icons/web_key.svg"); width: 15; height: 15 }
-                Text { text: spApi.strings.hotkey_label || "Хоткей"; color: "#85858b"; font.pixelSize: 12 }
+                Text { text: spApi.strings.hotkey_label || "Хоткей"; color: ConnTheme.muted; font.pixelSize: 12 }
                 // listening prompt (pulsing dot + instructions)
                 RowLayout {
                     visible: root.listening
                     spacing: 8
                     Rectangle {
                         width: 7; height: 7; radius: 3.5
-                        color: "#e0a45f"
+                        color: ConnTheme.accentInk
                     }
                     Text {
                         text: spApi.strings.hotkey_listening || "Натисніть клавіші… (Esc — скасувати)"
-                        color: "#e0a45f"
+                        color: ConnTheme.accentInk
                         font.pixelSize: 12
                         font.weight: Font.Medium
                     }
@@ -223,17 +225,17 @@ ColumnLayout {
                     visible: !root.listening && root.hotkeyDraft === ""
                     Layout.preferredWidth: assignLbl.implicitWidth + 28
                     Layout.preferredHeight: 30
-                    radius: 8
-                    color: assignMa.containsMouse ? "#2a2a2c" : "#19191b"
+                    radius: ConnTheme.buttonRadius
+                    color: assignMa.containsMouse ? ConnTheme.btnHover : ConnTheme.cardBase
                     border.width: 1
-                    border.color: assignMa.containsMouse ? "#d9822b" : "#2a2a2c"
+                    border.color: assignMa.containsMouse ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
                     Behavior on color { ColorAnimation { duration: 120 } }
                     Behavior on border.color { ColorAnimation { duration: 120 } }
                     Text {
                         id: assignLbl
                         anchors.centerIn: parent
                         text: spApi.strings.hotkey_assign || "+ Призначити"
-                        color: "#a1a1a6"
+                        color: ConnTheme.ink2
                         font.pixelSize: 12
                         font.weight: Font.Medium
                     }
@@ -257,9 +259,9 @@ ColumnLayout {
                     Layout.preferredWidth: 30
                     Layout.preferredHeight: 30
                     radius: 8
-                    color: clearMa.containsMouse ? "#2a2a2c" : "transparent"
+                    color: clearMa.containsMouse ? ConnTheme.cardEdge : "transparent"
                     border.width: 1
-                    border.color: clearMa.containsMouse ? "#e08585" : "#2a2a2c"
+                    border.color: clearMa.containsMouse ? ConnTheme.negative : ConnTheme.cardEdge
                     Behavior on color { ColorAnimation { duration: 120 } }
                     Image {
                         anchors.centerIn: parent
@@ -278,7 +280,7 @@ ColumnLayout {
                 Text {
                     visible: !root.listening && root.hotkeyDraft === ""
                     text: spApi.strings.optional || "необов'язково"
-                    color: "#85858b"; font.pixelSize: 11
+                    color: ConnTheme.muted; font.pixelSize: 11
                 }
             }
             Text {
@@ -286,7 +288,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 text: (spApi.strings.hotkey_in_use || "Вже використовується: {name}")
                        .replace("{name}", root.conflictText)
-                color: "#d9822b"
+                color: ConnTheme.negative
                 font.pixelSize: 11
                 wrapMode: Text.Wrap
                 elide: Text.ElideRight
@@ -296,7 +298,7 @@ ColumnLayout {
 
     Text {
         visible: root.errorMsg !== ""
-        text: root.errorMsg; color: "#e08585"; font.pixelSize: 12
+        text: root.errorMsg; color: ConnTheme.negative; font.pixelSize: 12
         Layout.fillWidth: true; wrapMode: Text.Wrap
     }
 }

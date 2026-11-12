@@ -171,14 +171,16 @@ Item {
     }
 
     function _kindColor(kind) {
+        // Three data classes only: graphite (money/join), green (new audience),
+        // one amber (live spikes: sub / raid / superchat). No second amber shade.
         if (kind === "gift" || kind === "kick_gift" || kind === "cheer") return "#85858b"
-        if (kind === "follow") return "#4cc38a"
-        if (kind === "sub" || kind === "subscription" || kind === "gift") return "#e0a45f"
-        if (kind === "raid") return "#d9822b"
-        if (kind === "join") return "#85858b"
-        if (kind === "superchat" || kind === "supersticker") return "#d9822b"
+        if (kind === "join") return ConnTheme.muted
+        if (kind === "follow") return ConnTheme.positive
         if (kind === "member" || kind === "membership") return "#4cc38a"
-        return "#85858b"
+        if (kind === "sub" || kind === "subscription") return "#d9822b"
+        if (kind === "raid") return "#d9822b"
+        if (kind === "superchat" || kind === "supersticker") return "#d9822b"
+        return ConnTheme.muted
     }
 
     component MetricTile: Rectangle {
@@ -235,9 +237,9 @@ Item {
         implicitWidth: pillTxt.implicitWidth + 16
         implicitHeight: 22
         radius: 6
-        color: online ? "#19191b" : "#19191b"
+        color: online ? ConnTheme.cardBase : ConnTheme.cardBase
         border.width: 1
-        border.color: online ? "#2a2a2c" : "#2a2a2c"
+        border.color: online ? ConnTheme.cardEdge : ConnTheme.cardEdge
         Row {
             anchors.centerIn: parent
             spacing: 5
@@ -245,7 +247,7 @@ Item {
                 width: 6
                 height: 6
                 radius: 3
-                color: online ? "#4cc38a" : "#85858b"
+                color: online ? ConnTheme.positive : ConnTheme.muted
                 anchors.verticalCenter: parent.verticalCenter
             }
             Text {
@@ -257,7 +259,7 @@ Item {
                         ? api.loc("connections.analytics_online_pill")
                         : api.loc("connections.status_disabled")
                 }
-                color: online ? "#4cc38a" : "#85858b"
+                color: online ? ConnTheme.positive : ConnTheme.muted
                 font.pixelSize: 10
                 font.weight: Font.Medium
                 anchors.verticalCenter: parent.verticalCenter
@@ -315,9 +317,9 @@ Item {
             implicitWidth: filterTxt.implicitWidth + 26
             implicitHeight: 26
             radius: 7
-            color: filterTap.containsMouse ? "#232325" : "#19191b"
+            color: filterTap.containsMouse ? ConnTheme.raised : ConnTheme.cardBase
             border.width: 1
-            border.color: filterTap.containsMouse ? "#3a3a3d" : ConnTheme.cardEdge
+            border.color: filterTap.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge
             Behavior on color { ColorAnimation { duration: 120 } }
             Behavior on border.color { ColorAnimation { duration: 120 } }
             RowLayout {
@@ -408,11 +410,11 @@ Item {
                     visible: !photoCell.photoOk
                     color: analyticsSlot._avatarColor(rowRoot.userName)
                     border.width: 1
-                    border.color: "#2a2a2c"
+                    border.color: ConnTheme.cardEdge
                     Text {
                         anchors.centerIn: parent
                         text: (rowRoot.userName || "?").charAt(0).toUpperCase()
-                        color: "#ededed"
+                        color: ConnTheme.ink
                         font.pixelSize: 13
                         font.weight: Font.Medium
                     }
@@ -518,7 +520,7 @@ Item {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             height: 1
-            color: "#232325"
+            color: ConnTheme.raised
             opacity: 0.7
         }
     }
@@ -532,7 +534,7 @@ Item {
                 height: 28
                 radius: 14
                 anchors.horizontalCenter: parent.horizontalCenter
-                color: "#19191b"
+                color: ConnTheme.cardBase
                 border.width: 1
                 border.color: ConnTheme.cardEdge
                 Text {
@@ -655,7 +657,7 @@ Item {
                             Layout.fillWidth: true
                             spacing: 10
                             Image {
-                                source: Qt.resolvedUrl("../../assets/tiktok.svg")
+                                source: Qt.resolvedUrl("../../assets/icons/platform_tiktok.svg")
                                 sourceSize: Qt.size(48, 48)
                                 Layout.preferredWidth: 24
                                 Layout.preferredHeight: 24
@@ -735,7 +737,7 @@ Item {
                             radius: 10
                             color: "transparent"
                             border.width: 1
-                            border.color: "#232325"
+                            border.color: ConnTheme.raised
                             clip: true
 
                             EventsEmpty {
@@ -781,7 +783,7 @@ Item {
                                     eventKind: model.eventKind || ""
                                     avatarUrl: model.avatarUrl || ""
                                     giftIcon: model.iconUrl || ""
-                                    platformIcon: Qt.resolvedUrl("../../assets/tiktok.svg")
+                                    platformIcon: Qt.resolvedUrl("../../assets/icons/platform_tiktok.svg")
                                     htmlBody: {
                                         var u = analyticsSlot._esc(model.userName || "?")
                                         var verb = analyticsSlot._tkEvVerb(model.eventKind)
@@ -800,14 +802,17 @@ Item {
                             }
                         }
 
-                        ConnPillButton {
+                        RowLayout {
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 36
-                            text: analyticsSlot._loc("connections.open_full_log") + "  →"
-                            pillFontSize: 12
-                            colRest: "#19191b"
-                            colHover: "#232325"
-                            colPress: "#2a2a2c"
+                            spacing: 0
+                            Item { Layout.fillWidth: true }
+                            ConnPillButton {
+                                Layout.alignment: Qt.AlignVCenter
+                                pillFontSize: 12
+                                implicitHeight: ConnTheme.compactH
+                                trailingArrow: true
+                                text: analyticsSlot._loc("connections.open_full_log")
+                            }
                         }
                     }
                 }
@@ -834,7 +839,7 @@ Item {
                             Layout.fillWidth: true
                             spacing: 10
                             Image {
-                                source: Qt.resolvedUrl("../../assets/twitch.svg")
+                                source: Qt.resolvedUrl("../../assets/icons/platform_twitch.svg")
                                 sourceSize: Qt.size(48, 48)
                                 Layout.preferredWidth: 24
                                 Layout.preferredHeight: 24
@@ -926,7 +931,7 @@ Item {
                             radius: 10
                             color: "transparent"
                             border.width: 1
-                            border.color: "#232325"
+                            border.color: ConnTheme.raised
                             clip: true
 
                             EventsEmpty {
@@ -971,7 +976,7 @@ Item {
                                     userName: model.userName || "?"
                                     eventKind: model.eventKind || ""
                                     avatarUrl: model.avatarUrl || ""
-                                    platformIcon: Qt.resolvedUrl("../../assets/twitch.svg")
+                                    platformIcon: Qt.resolvedUrl("../../assets/icons/platform_twitch.svg")
                                     htmlBody: {
                                         var u = analyticsSlot._esc(model.userName || "?")
                                         var kind = model.eventKind || ""
@@ -996,14 +1001,17 @@ Item {
                             }
                         }
 
-                        ConnPillButton {
+                        RowLayout {
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 36
-                            text: analyticsSlot._loc("connections.open_full_log") + "  →"
-                            pillFontSize: 12
-                            colRest: "#19191b"
-                            colHover: "#232325"
-                            colPress: "#2a2a2c"
+                            spacing: 0
+                            Item { Layout.fillWidth: true }
+                            ConnPillButton {
+                                Layout.alignment: Qt.AlignVCenter
+                                pillFontSize: 12
+                                implicitHeight: ConnTheme.compactH
+                                trailingArrow: true
+                                text: analyticsSlot._loc("connections.open_full_log")
+                            }
                         }
                     }
                 }
@@ -1030,7 +1038,7 @@ Item {
                             Layout.fillWidth: true
                             spacing: 10
                             Image {
-                                source: Qt.resolvedUrl("../../assets/youtube.svg")
+                                source: Qt.resolvedUrl("../../assets/icons/platform_youtube.svg")
                                 sourceSize: Qt.size(48, 48)
                                 Layout.preferredWidth: 24
                                 Layout.preferredHeight: 24
@@ -1122,7 +1130,7 @@ Item {
                             radius: 10
                             color: "transparent"
                             border.width: 1
-                            border.color: "#232325"
+                            border.color: ConnTheme.raised
                             clip: true
 
                             EventsEmpty {
@@ -1167,7 +1175,7 @@ Item {
                                     userName: model.userName || "?"
                                     eventKind: model.eventKind || ""
                                     avatarUrl: model.avatarUrl || ""
-                                    platformIcon: Qt.resolvedUrl("../../assets/youtube.svg")
+                                    platformIcon: Qt.resolvedUrl("../../assets/icons/platform_youtube.svg")
                                     htmlBody: {
                                         var u = analyticsSlot._esc(model.userName || "?")
                                         var kind = model.eventKind || ""
@@ -1187,14 +1195,17 @@ Item {
                             }
                         }
 
-                        ConnPillButton {
+                        RowLayout {
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 36
-                            text: analyticsSlot._loc("connections.open_full_log") + "  →"
-                            pillFontSize: 12
-                            colRest: "#19191b"
-                            colHover: "#232325"
-                            colPress: "#2a2a2c"
+                            spacing: 0
+                            Item { Layout.fillWidth: true }
+                            ConnPillButton {
+                                Layout.alignment: Qt.AlignVCenter
+                                pillFontSize: 12
+                                implicitHeight: ConnTheme.compactH
+                                trailingArrow: true
+                                text: analyticsSlot._loc("connections.open_full_log")
+                            }
                         }
                     }
                 }
@@ -1221,7 +1232,7 @@ Item {
                             Layout.fillWidth: true
                             spacing: 10
                             Image {
-                                source: Qt.resolvedUrl("../../assets/kick.svg")
+                                source: Qt.resolvedUrl("../../assets/icons/platform_kick.svg")
                                 sourceSize: Qt.size(48, 48)
                                 Layout.preferredWidth: 24
                                 Layout.preferredHeight: 24
@@ -1320,7 +1331,7 @@ Item {
                             radius: 10
                             color: "transparent"
                             border.width: 1
-                            border.color: "#232325"
+                            border.color: ConnTheme.raised
                             clip: true
 
                             EventsEmpty {
@@ -1365,7 +1376,7 @@ Item {
                                     userName: model.userName || "?"
                                     eventKind: model.eventKind || ""
                                     avatarUrl: model.avatarUrl || ""
-                                    platformIcon: Qt.resolvedUrl("../../assets/kick.svg")
+                                    platformIcon: Qt.resolvedUrl("../../assets/icons/platform_kick.svg")
                                     htmlBody: {
                                         var u = analyticsSlot._esc(model.userName || "?")
                                         var kind = model.eventKind || ""
@@ -1387,14 +1398,17 @@ Item {
                             }
                         }
 
-                        ConnPillButton {
+                        RowLayout {
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 36
-                            text: analyticsSlot._loc("connections.open_full_log") + "  →"
-                            pillFontSize: 12
-                            colRest: "#19191b"
-                            colHover: "#232325"
-                            colPress: "#2a2a2c"
+                            spacing: 0
+                            Item { Layout.fillWidth: true }
+                            ConnPillButton {
+                                Layout.alignment: Qt.AlignVCenter
+                                pillFontSize: 12
+                                implicitHeight: ConnTheme.compactH
+                                trailingArrow: true
+                                text: analyticsSlot._loc("connections.open_full_log")
+                            }
                         }
                     }
                 }

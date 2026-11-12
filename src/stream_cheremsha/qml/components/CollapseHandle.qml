@@ -3,62 +3,38 @@ import QtQuick.Controls
 
 import components
 
+// Collapse handle: a compact square control with the shared chevron icon.
+// States are surface steps (rest / hover / press) with a hairline; the press is
+// darker, never brighter.
 Item {
     id: h
     property bool collapsed: false
     property color accent: ConnTheme.twBar
     signal toggled()
 
-    implicitWidth: 26
-    implicitHeight: 26
-
-    readonly property color _bgRest: "#19191b"
-    readonly property color _bgHover: "#232325"
-    readonly property color _bgPress: "#2a2a2c"
+    implicitWidth: ConnTheme.compactH
+    implicitHeight: ConnTheme.compactH
 
     Rectangle {
-        id: pill
         anchors.fill: parent
-        radius: 6
+        radius: ConnTheme.buttonRadius
         border.width: 1
-        border.color: tap.containsMouse ? "#3a3a3d" : "#2a2a2c"
-        color: tap.pressed ? h._bgPress : (tap.containsMouse ? h._bgHover : h._bgRest)
+        border.color: tap.containsMouse ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
+        color: tap.pressed ? ConnTheme.btnPress
+            : (tap.containsMouse ? ConnTheme.btnHover : ConnTheme.btnRest)
         Behavior on color { ColorAnimation { duration: 140 } }
         Behavior on border.color { ColorAnimation { duration: 140 } }
     }
 
-    Item {
-        id: chev
-        width: 14
-        height: 10
+    Image {
         anchors.centerIn: parent
-        rotation: h.collapsed ? 0 : 180
-        transformOrigin: Item.Center
-        Behavior on rotation { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
-        Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
-
-        Rectangle {
-            width: 9
-            height: 2
-            radius: 1
-            color: ConnTheme.ink
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.horizontalCenterOffset: -3
-            rotation: 45
-            antialiasing: true
-        }
-        Rectangle {
-            width: 9
-            height: 2
-            radius: 1
-            color: ConnTheme.ink
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.horizontalCenterOffset: 3
-            rotation: -45
-            antialiasing: true
-        }
+        source: Qt.resolvedUrl("../../assets/icons/chevron-right.svg")
+        width: ConnTheme.iconPx
+        height: ConnTheme.iconPx
+        fillMode: Image.PreserveAspectFit
+        mirror: !h.collapsed
+        opacity: tap.containsMouse ? 1.0 : 0.65
+        Behavior on opacity { NumberAnimation { duration: 140 } }
     }
 
     MouseArea {

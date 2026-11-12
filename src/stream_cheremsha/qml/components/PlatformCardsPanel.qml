@@ -137,9 +137,9 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: hintCol.implicitHeight + 12
         radius: 8
-        color: "#19191b"
+        color: ConnTheme.cardBase
         border.width: 1
-        border.color: "#2a2a2c"
+        border.color: ConnTheme.cardEdge
 
         ColumnLayout {
             id: hintCol
@@ -152,7 +152,7 @@ ColumnLayout {
             Text {
                 Layout.fillWidth: true
                 text: message
-                color: "#a1a1a6"
+                color: ConnTheme.ink2
                 font.pixelSize: 11
                 wrapMode: Text.Wrap
             }
@@ -176,9 +176,9 @@ ColumnLayout {
             anchors.verticalCenter: parent.verticalCenter
             color: {
                 if (kind === "live" || kind === "connected") return "#4cc38a"
-                if (kind === "attention") return "#85858b"
-                if (kind === "error") return "#e5484d"
-                return "#85858b"
+                if (kind === "attention") return ConnTheme.muted
+                if (kind === "error") return ConnTheme.negative
+                return ConnTheme.muted
             }
         }
         Text {
@@ -188,9 +188,9 @@ ColumnLayout {
             font.weight: Font.Medium
             color: {
                 if (kind === "live" || kind === "connected") return "#4cc38a"
-                if (kind === "attention") return "#a1a1a6"
-                if (kind === "error") return "#e08585"
-                return "#85858b"
+                if (kind === "attention") return ConnTheme.ink2
+                if (kind === "error") return ConnTheme.negative
+                return ConnTheme.muted
             }
         }
     }
@@ -275,7 +275,7 @@ ColumnLayout {
         collapsed: root.twCollapsed
         forceCollapseHeight: !root.compact
         accent: ConnTheme.twBar
-        hoverEdge: "#3a3a3d"
+        hoverEdge: ConnTheme.cardTop
         headerHeight: twHeader.implicitHeight
         collapsedExtra: twSummary.visible ? (twSummary.implicitHeight + 6) : 0
         onCollapseToggled: root.twCollapsed = !root.twCollapsed
@@ -300,7 +300,7 @@ ColumnLayout {
                         anchors.centerIn: parent
                         width: root.twCollapsed ? 26 : 32
                         height: root.twCollapsed ? 26 : 32
-                        source: Qt.resolvedUrl("../../assets/twitch.svg")
+                        source: Qt.resolvedUrl("../../assets/icons/platform_twitch.svg")
                         sourceSize: Qt.size(64, 64)
                         fillMode: Image.PreserveAspectFit
                         smooth: true
@@ -411,9 +411,9 @@ ColumnLayout {
                         text: root._loc("tw.logout")
                         onClicked: api.twitchLogout()
                         pillFontSize: 12
-                        colRest: "#232325"
-                        colHover: "#2a2a2c"
-                        colPress: "#2a2a2c"
+                        colRest: ConnTheme.raised
+                        colHover: ConnTheme.cardEdge
+                        colPress: ConnTheme.cardEdge
                         Layout.alignment: Qt.AlignTop
                     }
                 }
@@ -536,7 +536,7 @@ ColumnLayout {
         collapsed: root.ytCollapsed
         forceCollapseHeight: !root.compact
         accent: ConnTheme.ytBar
-        hoverEdge: "#2a2a2c"
+        hoverEdge: ConnTheme.cardEdge
         headerHeight: ytHeader.implicitHeight
         collapsedExtra: ytSummary.visible ? (ytSummary.implicitHeight + 6) : 0
         onCollapseToggled: root.ytCollapsed = !root.ytCollapsed
@@ -561,7 +561,7 @@ ColumnLayout {
                         anchors.centerIn: parent
                         width: 26
                         height: 26
-                        source: Qt.resolvedUrl("../../assets/youtube.svg")
+                        source: Qt.resolvedUrl("../../assets/icons/platform_youtube.svg")
                         sourceSize: Qt.size(64, 64)
                         fillMode: Image.PreserveAspectFit
                         smooth: true
@@ -662,9 +662,9 @@ ColumnLayout {
                     text: root._loc("yt.forget_json")
                     onClicked: api.youtubeForgetClient()
                     pillFontSize: 12
-                    colRest: "#232325"
-                    colHover: "#2a2a2c"
-                    colPress: "#2a2a2c"
+                    colRest: ConnTheme.raised
+                    colHover: ConnTheme.cardEdge
+                    colPress: ConnTheme.cardEdge
                 }
 
                 RowLayout {
@@ -682,9 +682,9 @@ ColumnLayout {
                         text: root._loc("yt.logout")
                         onClicked: api.youtubeLogout()
                         pillFontSize: 12
-                        colRest: "#232325"
-                        colHover: "#2a2a2c"
-                        colPress: "#2a2a2c"
+                        colRest: ConnTheme.raised
+                        colHover: ConnTheme.cardEdge
+                        colPress: ConnTheme.cardEdge
                     }
                 }
                 Text {
@@ -812,7 +812,7 @@ ColumnLayout {
         collapsed: root.tkCollapsed
         forceCollapseHeight: !root.compact
         accent: ConnTheme.tkBar
-        hoverEdge: "#2a2a2c"
+        hoverEdge: ConnTheme.cardEdge
         headerHeight: tkHeader.implicitHeight
         collapsedExtra: tkSummary.visible ? (tkSummary.implicitHeight + 6) : 0
         onCollapseToggled: root.tkCollapsed = !root.tkCollapsed
@@ -837,7 +837,7 @@ ColumnLayout {
                         anchors.centerIn: parent
                         width: 26
                         height: 26
-                        source: Qt.resolvedUrl("../../assets/tiktok.svg")
+                        source: Qt.resolvedUrl("../../assets/icons/platform_tiktok.svg")
                         sourceSize: Qt.size(64, 64)
                         fillMode: Image.PreserveAspectFit
                         smooth: true
@@ -1011,7 +1011,7 @@ ColumnLayout {
         collapsed: root.kkCollapsed
         forceCollapseHeight: !root.compact
         accent: ConnTheme.kkBar
-        hoverEdge: "#2a2a2c"
+        hoverEdge: ConnTheme.cardEdge
         headerHeight: kkHeader.implicitHeight
         collapsedExtra: kkSummary.visible ? (kkSummary.implicitHeight + 6) : 0
         onCollapseToggled: root.kkCollapsed = !root.kkCollapsed
@@ -1036,7 +1036,7 @@ ColumnLayout {
                         anchors.centerIn: parent
                         width: 26
                         height: 26
-                        source: Qt.resolvedUrl("../../assets/kick.svg")
+                        source: Qt.resolvedUrl("../../assets/icons/platform_kick.svg")
                         sourceSize: Qt.size(64, 64)
                         fillMode: Image.PreserveAspectFit
                         smooth: true
@@ -1179,9 +1179,9 @@ ColumnLayout {
                         text: root._loc("kick.logout")
                         onClicked: api.kickLogout()
                         pillFontSize: 12
-                        colRest: "#232325"
-                        colHover: "#2a2a2c"
-                        colPress: "#2a2a2c"
+                        colRest: ConnTheme.raised
+                        colHover: ConnTheme.cardEdge
+                        colPress: ConnTheme.cardEdge
                         Layout.alignment: Qt.AlignTop
                     }
                 }

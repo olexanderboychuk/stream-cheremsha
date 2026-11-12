@@ -14,6 +14,7 @@ os.environ.setdefault("QT_QPA_PLATFORMTHEME", "")
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 
 from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import QEventLoop as QtEventLoop
 from PySide6.QtWidgets import QApplication
 from qasync import QEventLoop
 
@@ -66,12 +67,16 @@ def main() -> None:
             shoot(idx)
             win._exit_big_picture()
         else:
+            print(f"entering tab {idx}", flush=True)
             try:
                 win._set_main_page(idx)
             except Exception as exc:  # noqa: BLE001
                 print(f"tab {idx} failed: {exc}", flush=True)
-            app.processEvents()
-            app.processEvents()
+            # QML settles asynchronously (component completion, bindings,
+            # animations), so pump the loop for a moment before grabbing:
+            # an immediate grab catches half-applied state.
+            app.processEvents(QtEventLoop.ProcessEventsFlag.AllEvents, 250)
+            app.processEvents(QtEventLoop.ProcessEventsFlag.AllEvents, 250)
             shoot(idx)
         QTimer.singleShot(120, lambda: step(i + 1))
 

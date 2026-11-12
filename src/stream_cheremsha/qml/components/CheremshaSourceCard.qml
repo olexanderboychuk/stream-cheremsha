@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+import components
 // CheremshaSourceCard — ONE reusable source card for the Docks and Widgets
 // pages. Owns the shared Cheremsha card language: dark surface, hairline border,
 // 44px icon tile, title/status header, description, preview container,
@@ -17,10 +18,10 @@ Item {
     property string title: ""
     property string description: ""
     property string iconSource: ""
-    property color accentColor: "#4a4a4d"
+    property color accentColor: ConnTheme.checkEdge
     property string statusText: ""
-    property color statusColor: "#85858b"
-    property color statusDotColor: "#4a4a4d"
+    property color statusColor: ConnTheme.muted
+    property color statusDotColor: ConnTheme.checkEdge
     property string url: ""
     property int previewHeight: 96
     // Optional single-root content instantiated inside the preview container.
@@ -29,7 +30,7 @@ Item {
     // Optional corner badge overlaid top-right of the preview
     // (e.g. widget platforms). Empty hides it.
     property string previewBadgeText: ""
-    property color previewBadgeColor: "#85858b"
+    property color previewBadgeColor: ConnTheme.muted
 
     // ---- chrome options ----
     property bool showOpenButton: true
@@ -77,9 +78,9 @@ Item {
         id: cardBg
         anchors.fill: parent
         radius: 12
-        color: clickMa.pressed ? "#232325" : (hoverMa.containsMouse ? "#232325" : "#19191b")
+        color: clickMa.pressed ? ConnTheme.raised : (hoverMa.containsMouse ? ConnTheme.raised : ConnTheme.cardBase)
         border.width: 1
-        border.color: hoverMa.containsMouse ? "#3a3a3d" : "#2a2a2c"
+        border.color: hoverMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge
         Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
         Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
@@ -144,7 +145,7 @@ Item {
 
                     Text {
                         text: card.title
-                        color: "#ededed"
+                        color: ConnTheme.ink
                         font.pixelSize: 17
                         font.weight: Font.Medium
                         Layout.fillWidth: true
@@ -174,28 +175,12 @@ Item {
                 }
 
                 // Enable/disable switch (widgets). Hidden for Docks.
-                Rectangle {
+                CheremshaSwitch {
                     visible: card.showToggle
-                    Layout.preferredWidth: 38
-                    Layout.preferredHeight: 22
+                    checked: card.toggleOn
                     Layout.alignment: Qt.AlignVCenter
-                    radius: 11
-                    color: card.toggleOn ? (toggleMa.containsMouse ? "#4cc38a" : "#4a4a4d") : (toggleMa.containsMouse ? "#4a4a4d" : "#3a3a3d")
-                    border.width: 1
-                    border.color: card.toggleOn ? "#4cc38a" : (toggleMa.containsMouse ? "#85858b" : "#4a4a4d")
-                    Behavior on color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
-                    Behavior on border.color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                     ToolTip.visible: toggleMa.containsMouse
                     ToolTip.text: card.toggleTipText !== "" ? card.toggleTipText : (card.toggleOn ? "Увімкнено" : "Вимкнено")
-                    Rectangle {
-                        width: 16
-                        height: 16
-                        radius: 8
-                        color: "#1a1208"
-                        anchors.verticalCenter: parent.verticalCenter
-                        x: card.toggleOn ? parent.width - width - 3 : 3
-                        Behavior on x { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
-                    }
                     MouseArea {
                         id: toggleMa
                         anchors.fill: parent
@@ -208,7 +193,7 @@ Item {
 
             Text {
                 text: card.description
-                color: "#85858b"
+                color: ConnTheme.muted
                 font.pixelSize: 13
                 Layout.fillWidth: true
                 Layout.minimumHeight: card.descriptionMinHeight
@@ -239,7 +224,7 @@ Item {
                     implicitHeight: 20
                     implicitWidth: badgeLabel.implicitWidth + 14
                     radius: 10
-                    color: "#232325"
+                    color: ConnTheme.raised
                     border.width: 1
                     border.color: "#6b4a22"
                     Text {
@@ -257,13 +242,13 @@ Item {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 32
                 radius: 8
-                color: "#141415"
+                color: ConnTheme.base
                 border.width: 1
-                border.color: "#2a2a2c"
+                border.color: ConnTheme.cardEdge
 
                 Text {
                     text: card.url
-                    color: "#85858b"
+                    color: ConnTheme.muted
                     font.pixelSize: 11
                     font.family: "monospace"
                     horizontalAlignment: Text.AlignLeft
@@ -301,7 +286,7 @@ Item {
                         }
                         Text {
                             text: copyBtn.text
-                            color: "#ededed"
+                            color: ConnTheme.ink
                             font: copyBtn.font
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -310,9 +295,9 @@ Item {
                     }
                     background: Rectangle {
                         radius: 6
-                        color: copyBtn.pressed ? "#19191b" : (copyBtn.hovered ? "#2a2a2c" : "#232325")
+                        color: copyBtn.pressed ? ConnTheme.cardBase : (copyBtn.hovered ? ConnTheme.cardEdge : ConnTheme.raised)
                         border.width: 1
-                        border.color: copyBtn.hovered ? "#4a4a4d" : "#3a3a3d"
+                        border.color: copyBtn.hovered ? ConnTheme.checkEdge : ConnTheme.cardTop
                         Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     }
                     text: card.copyButtonText
@@ -347,7 +332,7 @@ Item {
                         }
                         Text {
                             text: openBtn.text
-                            color: "#a1a1a6"
+                            color: ConnTheme.ink2
                             font: openBtn.font
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -364,9 +349,9 @@ Item {
                     }
                     background: Rectangle {
                         radius: 8
-                        color: openBtn.hovered ? "#232325" : "#141415"
+                        color: openBtn.hovered ? ConnTheme.raised : ConnTheme.base
                         border.width: 1
-                        border.color: openBtn.hovered ? "#3a3a3d" : "#232325"
+                        border.color: openBtn.hovered ? ConnTheme.cardTop : ConnTheme.raised
                         Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                         Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     }
@@ -381,9 +366,9 @@ Item {
                     Layout.preferredHeight: 32
                     Layout.alignment: Qt.AlignVCenter
                     radius: 8
-                    color: kebabMa.pressed ? "#3a3a3d" : (kebabMa.containsMouse ? "#3a3a3d" : "#2a2a2c")
+                    color: kebabMa.pressed ? ConnTheme.cardTop : (kebabMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge)
                     border.width: 1
-                    border.color: kebabMa.containsMouse ? "#4a4a4d" : "#3a3a3d"
+                    border.color: kebabMa.containsMouse ? ConnTheme.checkEdge : ConnTheme.cardTop
                     Behavior on color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                     Behavior on border.color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                     Column {
@@ -391,7 +376,7 @@ Item {
                         spacing: 2
                         Repeater {
                             model: 3
-                            Rectangle { width: 4; height: 4; radius: 2; color: "#ededed" }
+                            Rectangle { width: 4; height: 4; radius: 2; color: ConnTheme.ink }
                         }
                     }
                     MouseArea {

@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+import components
+
 // Reusable Cheremsha date field with calendar popup.
 // Data contract: `text` is always "YYYY-MM-DD" (backend format, preserved).
 // Internally the picked value is also exposed as `value` (QDate/JS date).
@@ -11,8 +13,9 @@ Rectangle {
     implicitHeight: 38
     width: 200
     height: 38
-    color: "#141415"
-    border.color: fieldArea.containsMouse || calendarPopup.visible ? "#d9822b" : "#2a2a2c"
+    color: ConnTheme.base
+    border.color: calendarPopup.visible ? ConnTheme.focusRing
+            : (fieldArea.containsMouse ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
     border.width: 1
     radius: 8
 
@@ -21,9 +24,9 @@ Rectangle {
     signal datePicked(string isoDate)
 
     property bool __syncing: false
-    readonly property color ink: "#ededed"
-    readonly property color muted: "#85858b"
-    readonly property color cardEdge: "#2a2a2c"
+    readonly property color ink: ConnTheme.ink
+    readonly property color muted: ConnTheme.muted
+    readonly property color cardEdge: ConnTheme.cardEdge
     readonly property url iconSource: Qt.resolvedUrl("../../assets/icons/web_calendar.svg")
 
     function _pad2(n) { return (n < 10 ? "0" : "") + n }

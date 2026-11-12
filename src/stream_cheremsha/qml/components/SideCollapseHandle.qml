@@ -6,18 +6,19 @@ import components
 Item {
     id: sh
     property bool collapsed: false
-    property color accent: ConnTheme.twBar
+    property color accent: ConnTheme.cardEdge
     signal toggled()
 
-    implicitWidth: 22
+    implicitWidth: ConnTheme.compactH
     implicitHeight: 88
 
     Rectangle {
         anchors.fill: parent
-        radius: 6
+        radius: ConnTheme.buttonRadius
         border.width: 1
-        border.color: tap.containsMouse ? "#3a3a3d" : "#2a2a2c"
-        color: tap.pressed ? "#232325" : (tap.containsMouse ? "#232325" : "#19191b")
+        border.color: tap.containsMouse ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
+        color: tap.pressed ? ConnTheme.btnPress
+            : (tap.containsMouse ? ConnTheme.btnHover : ConnTheme.btnRest)
         Behavior on color { ColorAnimation { duration: 140 } }
         Behavior on border.color { ColorAnimation { duration: 140 } }
     }
@@ -26,8 +27,9 @@ Item {
         anchors.centerIn: parent
         source: Qt.resolvedUrl("../../assets/icons/chevron-right.svg")
         mirror: !sh.collapsed
-        width: 14
-        height: 14
+        width: ConnTheme.iconPx
+        height: ConnTheme.iconPx
+        fillMode: Image.PreserveAspectFit
         opacity: tap.containsMouse ? 1.0 : 0.65
         Behavior on opacity { NumberAnimation { duration: 140 } }
     }
