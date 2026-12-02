@@ -202,7 +202,7 @@ Rectangle {
                     anchors.bottom: parent.bottom
                     radius: 1.5
                     color: root.playing
-                        ? (filled ? ConnTheme.accent : "#8f8c8af6")
+                        ? (filled ? ConnTheme.accent : ConnTheme.muted)
                         : (filled ? ConnTheme.muted : ConnTheme.cardTop)
                     Behavior on color { ColorAnimation { duration: 150 } }
                 }

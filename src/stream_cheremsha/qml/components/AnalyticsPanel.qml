@@ -163,23 +163,25 @@ Item {
     }
 
     function _avatarColor(name) {
-        var palette = ["#262423", "#2b2927", "#2b2927", "#2b2927", "#2b2927", "#262423", "#262423", "#262423"]
+        // Avatars read as graphite: two surface steps, no hue. A hue avatar would be
+        // a data element on a list that has no data to show.
+        var steps = [ConnTheme.raised, ConnTheme.btnEdge]
         var h = 0
         var s = String(name || "?")
         for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 997
-        return palette[h % palette.length]
+        return steps[h % steps.length]
     }
 
     function _kindColor(kind) {
         // Three data classes only: graphite (money/join), green (new audience),
         // one amber (live spikes: sub / raid / superchat). No second amber shade.
-        if (kind === "gift" || kind === "kick_gift" || kind === "cheer") return "#8f8c8a"
+        if (kind === "gift" || kind === "kick_gift" || kind === "cheer") return ConnTheme.muted
         if (kind === "join") return ConnTheme.muted
         if (kind === "follow") return ConnTheme.positive
-        if (kind === "member" || kind === "membership") return "#4cc38a"
-        if (kind === "sub" || kind === "subscription") return "#d9822b"
-        if (kind === "raid") return "#d9822b"
-        if (kind === "superchat" || kind === "supersticker") return "#d9822b"
+        if (kind === "member" || kind === "membership") return ConnTheme.positive
+        if (kind === "sub" || kind === "subscription") return ConnTheme.accent
+        if (kind === "raid") return ConnTheme.accent
+        if (kind === "superchat" || kind === "supersticker") return ConnTheme.accent
         return ConnTheme.muted
     }
 
@@ -737,7 +739,7 @@ Item {
                             radius: ConnTheme.cardRadius
                             color: "transparent"
                             border.width: 1
-                            border.color: ConnTheme.raised
+                            border.color: ConnTheme.cardEdge
                             clip: true
 
                             EventsEmpty {
@@ -931,7 +933,7 @@ Item {
                             radius: ConnTheme.cardRadius
                             color: "transparent"
                             border.width: 1
-                            border.color: ConnTheme.raised
+                            border.color: ConnTheme.cardEdge
                             clip: true
 
                             EventsEmpty {
@@ -1130,7 +1132,7 @@ Item {
                             radius: ConnTheme.cardRadius
                             color: "transparent"
                             border.width: 1
-                            border.color: ConnTheme.raised
+                            border.color: ConnTheme.cardEdge
                             clip: true
 
                             EventsEmpty {
@@ -1331,7 +1333,7 @@ Item {
                             radius: ConnTheme.cardRadius
                             color: "transparent"
                             border.width: 1
-                            border.color: ConnTheme.raised
+                            border.color: ConnTheme.cardEdge
                             clip: true
 
                             EventsEmpty {
