@@ -8,9 +8,10 @@ native widgets and the QML views cannot drift to two palettes. The rule is gated
 from __future__ import annotations
 
 from stream_cheremsha.paths import stream_cheremsha_root
-from stream_cheremsha.ui.palette import palette, qss_font_family, rgba
+from stream_cheremsha.ui.palette import metrics, palette, qss_font_family, rgba
 
 P = palette()
+METRICS = metrics()
 INK = P["ink"]
 INK2 = P["ink2"]
 MUTED = P["muted"]
@@ -172,6 +173,19 @@ def chrome_qss(chevron_url: str, chevron_up_url: str, clear_url: str, check_url:
         f"text-align: left; padding: 0px 10px; min-height: 32px; }}"
         f"QToolButton#sideUtil:hover {{ color: {INK}; background: {RAISED}; }}"
         f"QLabel#sideVersion {{ color: {MUTED}; font-size: 12px; }}"
+        # The on-air strip: the desk states the stream in words. Tone step on the sidebar,
+        # no hairline; the dot is the only hue, the title carries it when live.
+        f"QFrame#onAirStrip {{ background-color: {RAISED}; border: none; "
+        f"border-radius: {METRICS['cardRadius']}px; }}"
+        f"QLabel#onAirTitle {{ color: {INK}; font-size: 12px; font-weight: 500; "
+        "background: transparent; }"
+        f"QLabel#onAirTitle[live='on'] {{ color: {ACCENT}; }}"
+        f"QLabel#onAirSub {{ color: {MUTED}; font-size: 12px; background: transparent; }}"
+        f"QLabel#onAirKeycap {{ color: {MUTED}; background-color: {RAISED}; "
+        f"border: 1px solid {EDGE}; border-radius: {METRICS['keycapRadius']}px; "
+        "padding: 0 9px; font-size: 10px; font-family: " + UI_FONT_STACK + "; }"
+        f"QLabel#onAirKeycap[keycap='key'] {{ color: {INK}; background-color: {CARD}; "
+        "font-size: 12px; font-weight: 500; font-family: " + MONO_FONT_STACK + "; }"
         f"QFrame#appFooter {{ background-color: {CARD}; border: none; "
         f"border-top: 1px solid {EDGE}; padding: 4px; }}"
         # The footer cards are a tone step above the footer: no hairline as well.

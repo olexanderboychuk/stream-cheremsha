@@ -65,6 +65,11 @@ class StreamInfoController(QObject):
     def initial_state(self) -> dict[str, Any]:
         return self._build_state()
 
+    def stream_started_at_ms(self) -> int | None:
+        """When the current stream session began, in epoch ms; None before the first start."""
+        ms = self._stats.stream_started_at_ms
+        return int(ms) if ms is not None else None
+
     def on_follow(
         self,
         user: str,

@@ -247,6 +247,7 @@ from stream_cheremsha.ui.cheremsha_switch import CheremshaSwitch
 from stream_cheremsha.ui.docks_qml_api import DocksQmlApi
 from stream_cheremsha.ui.donations_qml_api import DonationsQmlApi
 from stream_cheremsha.ui.kick_analytics_api import KickAnalyticsApi
+from stream_cheremsha.ui.on_air_strip import make_on_air_strip, on_air_state
 from stream_cheremsha.ui.overlay_tunnel_qml_api import OverlayTunnelQmlApi
 from stream_cheremsha.ui.palette import palette
 from stream_cheremsha.ui.points_settings_dialog import (
@@ -1566,6 +1567,10 @@ class MainWindow(FramelessWindow):
         self._btn_side_settings.setObjectName("sideUtil")
         side_lay.addWidget(self._btn_side_settings)
         side_lay.addSpacing(8)
+        # The on-air strip: the desk states the stream in words, in the sidebar foot.
+        self._on_air_strip = make_on_air_strip(self._tr)
+        side_lay.addWidget(self._on_air_strip)
+        side_lay.addSpacing(6)
         self._lbl_side_version = QLabel(f"Cheremsha v{self._app_version()}")
         self._lbl_side_version.setObjectName("sideVersion")
         self._lbl_side_version.setContentsMargins(12, 0, 0, 0)
@@ -5673,6 +5678,28 @@ class MainWindow(FramelessWindow):
         return
 
     @Slot()
+    def _on_air_channel(self) -> str:
+        """The stream the desk is on: the first configured channel of a running platform."""
+        for running, field in (
+            (self._twitch.running, self._twitch_channel),
+            (self._tiktok.running, self._tiktok_username),
+            (self._kick.running, self._kick_channel),
+        ):
+            if running:
+                name = (field.text() or "").strip().lstrip("@").strip()
+                if name:
+                    return name
+        return ""
+
+    def _actions_live_hotkey(self) -> str:
+        """The registered hotkey for the live transport action; "" when none is registered.
+
+        The Actions layer binds triggers to platform events, not to keyboard keys, so today
+        nothing is registered: the strip shows the keycap as the `Set hotkey` affordance,
+        never a dash.
+        """
+        return ""
+
     def _refresh_footer(self) -> None:
         cq = self._coordinator.chat_in.qsize()
         tq = self._coordinator.tts_jobs.qsize() + self._coordinator.audio_jobs.qsize()
@@ -5702,6 +5729,16 @@ class MainWindow(FramelessWindow):
             self._foot_sys_title.setText(sys_line)
             live = sum(1 for on in states.values() if on)
             self._foot_sys_sub.setText(self._tr("footer.platforms_connected", n=live))
+        # The on-air strip: words first, the dot carries the live hue.
+        if hasattr(self, "_on_air_strip"):
+            dot, title, sub, key = on_air_state(
+                states,
+                self._stream_info.stream_started_at_ms(),
+                self._on_air_channel(),
+                self._actions_live_hotkey(),
+                self._locale,
+            )
+            self._on_air_strip.set_state(dot == "live", title, sub, key)
         # The dot carries the platform identity (its own hue when connected); the words
         # stay neutral: hue is state, never decoration.
         pal = palette()

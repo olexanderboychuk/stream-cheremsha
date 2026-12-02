@@ -1789,6 +1789,13 @@ _TABLE: dict[str, dict[AppLocale, str]] = {
         "uk": "{n} з 4 платформ підключено",
         "en": "{n} of 4 platforms connected",
     },
+    # The on-air strip in the sidebar foot: the desk states the stream in its own words.
+    "ui.on_air.idle": {"uk": "ПОЗА ЕФІРОМ", "en": "OFF AIR"},
+    "ui.on_air.live": {"uk": "В ЕФІРІ", "en": "ON AIR"},
+    "ui.on_air.no_channel": {"uk": "Не підключено канал", "en": "No channel connected"},
+    "ui.on_air.on_uptime": {"uk": "{channel} · {uptime}", "en": "{channel} · {uptime}"},
+    "ui.on_air.hotkey": {"uk": "Хоткей {key}", "en": "Hotkey {key}"},
+    "ui.on_air.hotkey_set": {"uk": "Призначити", "en": "Assign"},
     # Main-window status messages (exact match routing uses all locales)
     "status.logout_twitch": {"uk": "Вийшли з Twitch.", "en": "Signed out of Twitch."},
     "status.logout_youtube": {
