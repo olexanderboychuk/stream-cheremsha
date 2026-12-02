@@ -42,6 +42,14 @@ class QmlFixture:
         self._dir = Path(tempfile.mkdtemp(prefix="qml_fixture_"))
         self._n = 0
 
+    def _pump(self, ms: int) -> None:
+        # A deleted PySide wrapper can make processEvents raise from inside a queued
+        # signal; the widgets we care about are alive, so pump again.
+        try:
+            self._app.processEvents(QtEventLoop.ProcessEventsFlag.AllEvents, ms)
+        except RuntimeError:
+            self._app.processEvents(QtEventLoop.ProcessEventsFlag.AllEvents, ms)
+
     def render(self, source: str, size: tuple[int, int]) -> QQuickWidget:
         self._n += 1
         path = self._dir / f"fixture{self._n}.qml"
@@ -52,15 +60,18 @@ class QmlFixture:
         w.setSource(QUrl.fromLocalFile(str(path)))
         w.resize(QSize(*size))
         w.show()
-        self._app.processEvents(QtEventLoop.ProcessEventsFlag.AllEvents, 300)
+        self._pump(300)
         self._widgets.append(w)
         assert w.status() == QQuickWidget.Status.Ready, w.errors()
         return w
 
     def close(self) -> None:
         for w in self._widgets:
+            # Stop the engine's async jobs before the wrapper goes away.
+            w.setSource(QUrl())
             w.deleteLater()
         self._widgets.clear()
+        self._pump(100)
 
 
 @pytest.fixture()
