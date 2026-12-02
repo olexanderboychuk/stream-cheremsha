@@ -1501,85 +1501,21 @@ Item {
         }
     }
 
-    component LayoutCardButton: Button {
-        id: layoutCardButton
-        property string iconName: ""
-        property string toolTipText: ""
-        property bool primary: false
+    // One button language: the shared ConnPillButton. Primary is the amber fill with
+    // dark ink and no ring; secondary is the surface step with a hairline.
+    component LayoutCardButton: ConnPillButton {
+        id: lcb
         property int buttonFontSize: 11
-        implicitHeight: 32
+        pillFontSize: buttonFontSize
+        implicitHeight: ConnTheme.compactH
         leftPadding: 10
         rightPadding: 10
-        hoverEnabled: true
-        focusPolicy: Qt.NoFocus
-        contentItem: Row {
-            anchors.centerIn: parent
-            spacing: 6
-            Image {
-                source: layoutCardButton.iconName ? Qt.resolvedUrl("../assets/icons/" + layoutCardButton.iconName) : ""
-                visible: layoutCardButton.iconName !== ""
-                width: 18
-                height: 18
-                sourceSize.width: 36
-                sourceSize.height: 36
-                smooth: true
-                mipmap: true
-                fillMode: Image.PreserveAspectFit
-                anchors.verticalCenter: parent.verticalCenter
-            }
-            Text {
-                text: layoutCardButton.text
-                color: layoutCardButton.primary ? ink : root.ink
-                font.pixelSize: layoutCardButton.buttonFontSize
-                font.weight: layoutCardButton.primary ? Font.Medium : Font.Normal
-                anchors.verticalCenter: parent.verticalCenter
-            }
-        }
-        background: Rectangle {
-            radius: ConnTheme.buttonRadius
-            color: layoutCardButton.primary
-                ? (layoutCardButton.pressed ? ConnTheme.btnPress
-                    : (layoutCardButton.hovered ? ConnTheme.cardTop : ConnTheme.raised))
-                : (layoutCardButton.pressed ? ConnTheme.btnPress
-                    : (layoutCardButton.hovered ? ConnTheme.btnHover : ConnTheme.btnRest))
-            border.width: 1
-            border.color: layoutCardButton.primary
-                ? ConnTheme.cardTop
-                : (layoutCardButton.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
-        }
-        ToolTip.visible: layoutCardButton.hovered && layoutCardButton.toolTipText !== ""
-        ToolTip.text: layoutCardButton.toolTipText
+        ToolTip.visible: hovered && toolTipText !== ""
+        ToolTip.text: toolTipText
         ToolTip.delay: 450
     }
 
-    component PillButton: Button {
-        id: pillCtl
-        property int pillFontSize: 13
-        property bool primary: false
-        hoverEnabled: true
-        focusPolicy: Qt.NoFocus
-        font.pixelSize: pillFontSize
-        contentItem: Text {
-            text: pillCtl.text
-            color: pillCtl.primary ? ConnTheme.base : root.ink
-            font.pixelSize: pillCtl.pillFontSize
-            font.weight: pillCtl.primary ? Font.DemiBold : Font.Normal
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-        }
-        background: Rectangle {
-            radius: ConnTheme.buttonRadius
-            color: pillCtl.primary
-                ? (pillCtl.pressed ? ConnTheme.accentBtnPress
-                    : (pillCtl.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent))
-                : (pillCtl.pressed ? ConnTheme.btnPress
-                    : (pillCtl.hovered ? ConnTheme.btnHover : ConnTheme.btnRest))
-            border.width: 1
-            border.color: pillCtl.primary ? ConnTheme.accentDeep
-                : (pillCtl.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
-            Behavior on color { ColorAnimation { duration: 80; easing.type: Easing.OutCubic } }
-            Behavior on border.color { ColorAnimation { duration: 80; easing.type: Easing.OutCubic } }
-        }
+    component PillButton: ConnPillButton {
     }
 
     component StyledComboBox: ComboBox {

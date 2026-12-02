@@ -52,11 +52,11 @@ Rectangle {
                 : buttonRoot.pressed ? (buttonRoot.primary ? root.accentPress : ConnTheme.btnPress)
                 : (buttonRoot.hovered ? (buttonRoot.primary ? root.accentHover : ConnTheme.btnHover)
                     : (buttonRoot.primary ? ConnTheme.accent : ConnTheme.btnRest))
-            border.width: 1
-            border.color: buttonRoot.primary && buttonRoot.enabled ? ConnTheme.accentDeep
+            border.width: buttonRoot.primary ? 0 : 1
+            border.color: buttonRoot.primary ? "transparent"
                 : (buttonRoot.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
-            Behavior on color { ColorAnimation { duration: 160 } }
-            Behavior on border.color { ColorAnimation { duration: 160 } }
+            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
+            Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
 

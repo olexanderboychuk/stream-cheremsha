@@ -1638,7 +1638,10 @@ Item {
             anchors.centerIn: parent
             spacing: 6
             Image {
-                source: iconName ? root._assetUrl(iconName) : ""
+                // A glyph on the amber fill is the ink variant, so it reads as dark ink.
+                source: iconName
+                    ? root._assetUrl(iconName.replace(".svg", "_ink.svg"))
+                    : ""
                 visible: iconName !== ""
                 width: 14
                 height: 14
@@ -1647,7 +1650,7 @@ Item {
             }
             Text {
                 text: primaryButton.text
-                color: "#1a1208"
+                color: ConnTheme.accentFg
                 font.pixelSize: primaryButton.buttonFontSize
                 font.weight: Font.Medium
                 anchors.verticalCenter: parent.verticalCenter
@@ -1655,10 +1658,10 @@ Item {
         }
         background: Rectangle {
             radius: ConnTheme.buttonRadius
+            // Ring off: colour is the whole feedback, so hover and press change the fill only.
             color: primaryButton.pressed ? ConnTheme.accentBtnPress
                 : (primaryButton.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-            border.width: 1
-            border.color: ConnTheme.accentDeep
+            border.width: 0
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
@@ -1673,6 +1676,8 @@ Item {
         rightPadding: 11
         hoverEnabled: true
         focusPolicy: Qt.NoFocus
+        scale: pressed ? 0.98 : 1.0
+        Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
         contentItem: Row {
             anchors.centerIn: parent
             spacing: 6
@@ -1686,18 +1691,22 @@ Item {
             }
             Text {
                 text: secondaryButton.text
-                color: secondaryButton.danger ? root.dangerRed : root.ink
+                color: secondaryButton.danger ? ConnTheme.negative : ConnTheme.ink
                 font.pixelSize: secondaryButton.buttonFontSize
                 anchors.verticalCenter: parent.verticalCenter
             }
         }
         background: Rectangle {
-            radius: 8
-            color: secondaryButton.pressed ? ConnTheme.cardBase : (secondaryButton.hovered ? ConnTheme.cardEdge : ConnTheme.raised)
+            // Secondary is a surface step with a hairline, never the accent.
+            radius: ConnTheme.buttonRadius
+            color: secondaryButton.pressed ? ConnTheme.btnPress
+                : (secondaryButton.hovered ? ConnTheme.btnHover : ConnTheme.btnRest)
             border.width: 1
             border.color: secondaryButton.danger
                 ? (secondaryButton.hovered ? ConnTheme.negative : ConnTheme.cardTop)
-                : (secondaryButton.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge)
+                : (secondaryButton.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
+            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
+            Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
 
@@ -4255,8 +4264,8 @@ Item {
                     Layout.fillWidth: true
                     spacing: 8
 
-                    // Compact primary action: add rule.
-                    CheremshaPrimaryButton {
+                    // Library toolbar: a surface-step button, not the screen's CTA.
+                    CheremshaSecondaryButton {
                         text: api ? api.loc("actions.add_rule") : "Add rule"
                         iconName: "web_plus.svg"
                         Layout.preferredWidth: 150
@@ -7409,7 +7418,7 @@ Item {
                                 root._load();
                             }
                         }
-                        CheremshaPrimaryButton {
+                        CheremshaSecondaryButton {
                             text: api ? api.loc("actions.save_changes") : "Зберегти зміни"
                             iconName: "check.svg"
                             onClicked: root._commitSelectedRuleActions(true)

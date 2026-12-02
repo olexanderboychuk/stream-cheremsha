@@ -28,7 +28,7 @@ Button {
             fillMode: Image.PreserveAspectFit
             anchors.verticalCenter: parent.verticalCenter
             opacity: linkCtl.hovered ? 1.0 : 0.7
-            Behavior on opacity { NumberAnimation { duration: 100 } }
+            Behavior on opacity { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
         }
     }
     background: Item {}

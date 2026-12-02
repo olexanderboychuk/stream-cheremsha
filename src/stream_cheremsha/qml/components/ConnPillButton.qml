@@ -3,11 +3,12 @@ import QtQuick.Controls
 
 import components
 
-// ConnPillButton — the shared button language. Secondary (default): raised
-// surface, hairline, primary ink, radius 8 (never a pill). primary: the amber
-// on-air fill with dark text and an amber hairline. States are surface steps:
-// rest #262423, hover #2b2927 + #4b4846, press #1c1a19 — the accent never gets
-// brighter on hover. Optional leading line icon and trailing arrow.
+// ConnPillButton — the shared button language. Secondary (default): raised surface,
+// hairline, primary ink, radius 6 (never a pill). primary: the amber on-air fill with dark
+// ink and no ring — colour is the whole feedback, so hover/press change the fill only.
+// States are surface steps: rest #262423, hover #2b2927 + #4b4846 outline, press #1c1a19;
+// the accent never gets brighter on hover. A glyph on the amber fill is the `_ink.svg`
+// variant, so it reads as dark ink. `ringWidth` / `fillColor` / `iconInk` are the test seam.
 Button {
     id: pillCtl
     property int pillFontSize: 13
@@ -19,6 +20,17 @@ Button {
     property color borHover: ConnTheme.btnEdgeHover
     property string iconName: ""
     property bool trailingArrow: false
+    property string toolTipText: ""
+    readonly property int ringWidth: primary ? 0 : 1
+    readonly property color fillColor: !enabled ? ConnTheme.raised
+        : primary ? (pressed ? ConnTheme.accentBtnPress
+            : (hovered ? ConnTheme.accentBtnHover : ConnTheme.accent))
+        : (pressed ? colPress : (hovered ? colHover : colRest))
+    readonly property color iconInk: primary ? ConnTheme.iconOnAccent : ConnTheme.iconInk
+    readonly property url iconSource: iconName
+        ? Qt.resolvedUrl("../../assets/icons/"
+            + (primary ? iconName.replace(".svg", "_ink.svg") : iconName))
+        : ""
     hoverEnabled: true
     focusPolicy: Qt.NoFocus
     leftPadding: 12
@@ -33,7 +45,7 @@ Button {
         anchors.centerIn: parent
         spacing: ConnTheme.iconGap
         Image {
-            source: pillCtl.iconName ? Qt.resolvedUrl("../../assets/icons/" + pillCtl.iconName) : ""
+            source: pillCtl.iconSource
             visible: pillCtl.iconName !== ""
             width: ConnTheme.iconPx
             height: ConnTheme.iconPx
@@ -49,7 +61,10 @@ Button {
             anchors.verticalCenter: parent.verticalCenter
         }
         Image {
-            source: pillCtl.trailingArrow ? Qt.resolvedUrl("../../assets/icons/arrow-right.svg") : ""
+            source: pillCtl.trailingArrow
+                ? Qt.resolvedUrl("../../assets/icons/"
+                    + (pillCtl.primary ? "arrow-right_ink.svg" : "arrow-right.svg"))
+                : ""
             visible: pillCtl.trailingArrow
             width: ConnTheme.iconPx
             height: ConnTheme.iconPx
@@ -60,17 +75,17 @@ Button {
 
     background: Rectangle {
         radius: ConnTheme.buttonRadius
-        color: !pillCtl.enabled ? ConnTheme.raised
-            : pillCtl.primary ? (pillCtl.pressed ? ConnTheme.accentBtnPress
-                : (pillCtl.hovered ? ConnTheme.accentBtnHover : ConnTheme.accentBtnRest))
-            : pillCtl.pressed ? pillCtl.colPress
-            : (pillCtl.hovered ? pillCtl.colHover : pillCtl.colRest)
-        border.width: 1
-        border.color: !pillCtl.enabled ? ConnTheme.divider
+        color: pillCtl.fillColor
+        border.width: pillCtl.ringWidth
+        border.color: pillCtl.ringWidth === 0 ? "transparent"
+            : !pillCtl.enabled ? ConnTheme.divider
             : (pillCtl.visualFocus ? ConnTheme.focusRing
-                : (pillCtl.primary ? ConnTheme.accentDeep
-                    : (pillCtl.hovered || pillCtl.pressed ? pillCtl.borHover : pillCtl.borRest)))
+                : (pillCtl.hovered || pillCtl.pressed ? pillCtl.borHover : pillCtl.borRest))
         Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
     }
+
+    ToolTip.visible: hovered && toolTipText !== ""
+    ToolTip.text: toolTipText
+    ToolTip.delay: 450
 }

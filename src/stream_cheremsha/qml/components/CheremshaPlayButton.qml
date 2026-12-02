@@ -21,8 +21,9 @@ Button {
     contentItem: Item {
         Image {
             anchors.centerIn: parent
+            // Amber fill (playing) takes the ink glyph; the dark fill keeps the muted glyph.
             source: Qt.resolvedUrl("../../assets/icons/"
-                + (root.playing ? "stop_onair.svg" : "play_cyan.svg"))
+                + (root.playing ? "stop_ink.svg" : "play_cyan.svg"))
             width: root.playing ? 13 : 14
             height: root.playing ? 13 : 14
             anchors.horizontalCenterOffset: (!root.playing && !root.loading) ? 1 : 0
@@ -46,17 +47,18 @@ Button {
     }
     background: Rectangle {
         radius: diameter / 2
-        // Loading keeps the dark fill so the spinner stays readable.
+        // Loading keeps the dark fill so the spinner stays readable. Ring off on the
+        // amber fill: colour is the whole feedback.
         color: !root.enabled ? ConnTheme.raised
-            : root.playing ? "#d9822b"
-            : root.pressed ? "#b8681f"
-            : (root.loading || root.hovered || root.accented) ? "#2b2927" : "#1c1a19"
-        border.width: 1
-        border.color: !root.enabled ? ConnTheme.cardEdge
-            : root.playing ? "#b8681f"
-            : (root.loading || root.hovered || root.accented) ? "#4b4846" : "#2b2927"
-        Behavior on color { ColorAnimation { duration: 140 } }
-        Behavior on border.color { ColorAnimation { duration: 140 } }
+            : root.playing ? ConnTheme.accent
+            : root.pressed ? ConnTheme.accentBtnPress
+            : (root.loading || root.hovered || root.accented) ? ConnTheme.btnHover : ConnTheme.btnRest
+        border.width: root.playing ? 0 : 1
+        border.color: root.playing ? "transparent"
+            : !root.enabled ? ConnTheme.cardEdge
+            : (root.loading || root.hovered || root.accented) ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
+        Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
+        Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
     }
     scale: root.pressed ? 0.96 : 1.0
     Behavior on scale { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
