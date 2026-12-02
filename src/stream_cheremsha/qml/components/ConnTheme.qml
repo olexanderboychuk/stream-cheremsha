@@ -13,6 +13,7 @@ QtObject {
     readonly property color cardTop: "#4b4846"        // interactive outline: fields, controls
     readonly property color focusRing: "#8f8c8a"      // focus is the muted ink, one step brighter
     readonly property color divider: "#2b2927"        // same value as cardEdge: one line role
+    readonly property color scrim: "#000000"          // modal veil and drop shadows over the page
 
     // Two text greys, far apart (1.78x in luminance): hierarchy from tone, no third grey.
     readonly property color ink: "#ededed"            // primary text role

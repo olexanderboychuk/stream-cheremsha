@@ -235,6 +235,7 @@ from stream_cheremsha.tts.edge_tts import (
 )
 from stream_cheremsha.tts.google_translate_tts import GoogleTranslateTts
 from stream_cheremsha.tts.respeecher_tts import REPEECHER_VOICES, ReSpeecherTts
+from stream_cheremsha.ui.app_styles import chrome_qss, title_bar_qss
 from stream_cheremsha.ui.chat_formatting import (
     CHAT_DEFAULT_FONT_FAMILY,
     chat_font_stack_css,
@@ -247,6 +248,7 @@ from stream_cheremsha.ui.docks_qml_api import DocksQmlApi
 from stream_cheremsha.ui.donations_qml_api import DonationsQmlApi
 from stream_cheremsha.ui.kick_analytics_api import KickAnalyticsApi
 from stream_cheremsha.ui.overlay_tunnel_qml_api import OverlayTunnelQmlApi
+from stream_cheremsha.ui.palette import palette
 from stream_cheremsha.ui.points_settings_dialog import (
     SETTINGS_POINTS_ENABLED,
     PointsSettingsDialog,
@@ -482,40 +484,7 @@ class _TitleBar(QFrame):
         row.addWidget(self.btn_max, 0, Qt.AlignmentFlag.AlignVCenter)
         row.addWidget(self.btn_close, 0, Qt.AlignmentFlag.AlignVCenter)
 
-        self.setStyleSheet(
-            """
-            QFrame#appTitleBar {
-              background: #19191b;
-              border-bottom: 1px solid #2a2a2c;
-            }
-            QLabel#titleBarTitle {
-              color: #ededed;
-              font-size: 13px;
-              font-weight: 500;
-            }
-            QToolButton#titleBarBtn, QToolButton#titleBarBtnDanger {
-              background: #19191b;
-              border: 1px solid #2a2a2c;
-              border-radius: 8px;
-              color: #ededed;
-              padding: 0px;
-            }
-            QToolButton#titleBarBtn:hover, QToolButton#titleBarBtn[ncHover="true"] {
-              background: #232325;
-              border-color: #2a2a2c;
-            }
-            QToolButton#titleBarBtn:pressed, QToolButton#titleBarBtn[ncPressed="true"] {
-              background: #3a3a3d;
-            }
-            QToolButton#titleBarBtnDanger:hover, QToolButton#titleBarBtnDanger[ncHover="true"] {
-              background: #4a4a4d;
-              border-color: #2a2a2c;
-            }
-            QToolButton#titleBarBtnDanger:pressed, QToolButton#titleBarBtnDanger[ncPressed="true"] {
-              background: #4a2527;
-            }
-            """,
-        )
+        self.setStyleSheet(title_bar_qss("appTitleBar"))
 
     def set_title(self, text: str) -> None:
         self._title.setText(text or "")
@@ -547,20 +516,13 @@ class _CheremshaTitleBar(StandardTitleBar):
         self.setObjectName("cheremshaTitleBar")
         self.setFixedHeight(44)
 
+        _p = palette()
         self.titleLabel.setStyleSheet(
-            """
-            QLabel{
-                background: transparent;
-                color: #ededed;
-                font-size: 13px;
-                font-weight: 500;
-                padding: 0 6px;
-            }
-            """,
+            f"QLabel {{ background: transparent; color: {_p['ink']}; font-size: 13px; "
+            f"font-weight: 500; padding: 0 6px; }}"
         )
 
-        # Make caption buttons visible on dark chrome.
-        ink = QColor("#ededed")
+        ink = QColor(_p["ink"])
         self.minBtn.setNormalColor(ink)
         self.minBtn.setHoverColor(ink)
         self.minBtn.setPressedColor(ink)
@@ -570,30 +532,39 @@ class _CheremshaTitleBar(StandardTitleBar):
         self.closeBtn.setNormalColor(ink)
 
         self.setStyleSheet(
-            """
-            QWidget#cheremshaTitleBar {
-              background: #19191b;
-              border-bottom: 1px solid #2a2a2c;
-            }
-
-            TitleBarButton {
-              qproperty-normalColor: #ededed;
-              qproperty-hoverColor: #ededed;
-              qproperty-pressedColor: #ededed;
-              qproperty-normalBackgroundColor: rgba(0, 0, 0, 0);
-              qproperty-hoverBackgroundColor: #232325;
-              qproperty-pressedBackgroundColor: #3a3a3d;
-            }
-
-            CloseButton {
-              qproperty-normalColor: #ededed;
-              qproperty-hoverColor: #ededed;
-              qproperty-pressedColor: #ededed;
-              qproperty-normalBackgroundColor: rgba(0, 0, 0, 0);
-              qproperty-hoverBackgroundColor: #4a4a4d;
-              qproperty-pressedBackgroundColor: #4a2527;
-            }
-            """,
+            title_bar_qss("cheremshaTitleBar")
+            + "TitleBarButton { qproperty-normalColor: "
+            + _p["ink"]
+            + ";"
+            + " qproperty-hoverColor: "
+            + _p["ink"]
+            + ";"
+            + " qproperty-pressedColor: "
+            + _p["ink"]
+            + ";"
+            + " qproperty-normalBackgroundColor: rgba(0, 0, 0, 0);"
+            + " qproperty-hoverBackgroundColor: "
+            + _p["raised"]
+            + ";"
+            + " qproperty-pressedBackgroundColor: "
+            + _p["cardTop"]
+            + "; }"
+            + "CloseButton { qproperty-normalColor: "
+            + _p["ink"]
+            + ";"
+            + " qproperty-hoverColor: "
+            + _p["ink"]
+            + ";"
+            + " qproperty-pressedColor: "
+            + _p["ink"]
+            + ";"
+            + " qproperty-normalBackgroundColor: rgba(0, 0, 0, 0);"
+            + " qproperty-hoverBackgroundColor: "
+            + _p["cardTop"]
+            + ";"
+            + " qproperty-pressedBackgroundColor: "
+            + _p["pillNegativeBg"]
+            + "; }"
         )
 
     def canDrag(self, pos):  # type: ignore[override]
@@ -603,8 +574,8 @@ class _CheremshaTitleBar(StandardTitleBar):
         # Force a non-transparent dark chrome background regardless of the app-wide
         # stylesheet (which sets QWidget backgrounds to transparent).
         p = QPainter(self)
-        p.fillRect(self.rect(), QColor("#19191b"))
-        pen = QPen(QColor("#2a2a2c"))
+        p.fillRect(self.rect(), QColor(palette()["cardBase"]))
+        pen = QPen(QColor(palette()["cardEdge"]))
         pen.setCosmetic(True)
         p.setPen(pen)
         y = self.height() - 1
@@ -1635,8 +1606,8 @@ class MainWindow(FramelessWindow):
         self._qml_loading_veil.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._qml_loading_veil.setStyleSheet(
             "QLabel#qmlLoadingVeil {"
-            " color: #85858b; font-size: 13px;"
-            " background-color: rgba(10, 11, 14, 230);"
+            " color: #8f8c8a; font-size: 13px;"
+            " background-color: rgba(16, 15, 16, 230);"
             "}",
         )
         self._qml_loading_veil.hide()
@@ -1817,7 +1788,7 @@ class MainWindow(FramelessWindow):
     def _build_big_picture_tab(self) -> QWidget:
         w = QWidget()
         w.setObjectName("bigPictureRoot")
-        w.setStyleSheet("QWidget#bigPictureRoot { background: #141415; }")
+        w.setStyleSheet("QWidget#bigPictureRoot { background: #151413; }")
         lay = QHBoxLayout(w)
         lay.setSpacing(0)
         lay.setContentsMargins(0, 0, 0, 0)
@@ -1841,13 +1812,13 @@ class MainWindow(FramelessWindow):
         chat_col.setStyleSheet(
             """
             QWidget#bigPictureChatHost {
-                background: #141415;
-                border-left: 1px solid #2a2a2c;
-                border-right: 1px solid #2a2a2c;
+                background: #151413;
+                border-left: 1px solid #2b2927;
+                border-right: 1px solid #2b2927;
             }
             QWidget#bigPictureChatHeaderBar {
-                background: #19191b;
-                border-bottom: 1px solid #2a2a2c;
+                background: #1c1a19;
+                border-bottom: 1px solid #2b2927;
             }
             QLabel#bigPictureChatHeader {
                 color: #ededed;
@@ -1857,8 +1828,8 @@ class MainWindow(FramelessWindow):
                 background: transparent;
             }
             QWidget#chatToolbar[bpMode="true"] {
-                background: #141415;
-                border-bottom: 1px solid #2a2a2c;
+                background: #151413;
+                border-bottom: 1px solid #2b2927;
             }
             QWidget#chatToolbar[bpMode="true"] QLabel {
                 font-size: 11px;
@@ -1873,7 +1844,7 @@ class MainWindow(FramelessWindow):
                 max-height: 26px;
             }
             QTextEdit#chatMessageView {
-                background: #141415;
+                background: #151413;
                 border: none;
                 padding: 8px 12px;
             }
@@ -1896,8 +1867,8 @@ class MainWindow(FramelessWindow):
         chat_body = QWidget()
         chat_body.setObjectName("bigPictureChatBody")
         chat_body.setStyleSheet(
-            "QWidget#bigPictureChatBody { background: #141415; "
-            "border: 1px solid #2a2a2c; border-radius: 12px; }",
+            "QWidget#bigPictureChatBody { background: #151413; "
+            "border: 1px solid #2b2927; border-radius: 12px; }",
         )
         self._bp_chat_body_layout = QVBoxLayout(chat_body)
         self._bp_chat_body_layout.setSpacing(0)
@@ -2634,210 +2605,12 @@ class MainWindow(FramelessWindow):
         # amber "on air" accent, depth from surface steps + hairlines. No hue
         # gradients, no glows, weights 400-500, zero tracking, rows on the 4px scale.
         self.setStyleSheet(
-            "QWidget { background-color: transparent; color: #ededed; "
-            'font-family: "Geist", "Inter", "IBM Plex Sans", "Segoe UI", "DejaVu Sans"; }'
-            "MainWindow { background-color: #19191b; }"
-            # Page roots: flat page surface, never a hue gradient.
-            "QWidget#connectionsPageRoot, QWidget#settingsPageRoot, QWidget#chatPageRoot, "
-            "QWidget#musicPageRoot, QWidget#audioPageRoot { background-color: #19191b; }"
-            "QWidget#settingsScrollBody { background-color: transparent; }"
-            "QFrame#appSidebar { background-color: #19191b; border: none; "
-            "border-right: 1px solid #2a2a2c; }"
-            "QWidget#sidebarBrand:hover { background: #232325; border-radius: 8px; }"
-            "QLabel#sidebarBrandName { color: #ededed; font-size: 17px; font-weight: 500; }"
-            "QLabel#sidebarBrandTagline { color: #85858b; font-size: 12px; font-weight: 400; }"
-            # Section labels: sentence case, normal tracking.
-            "QLabel#sideNavGroup { color: #85858b; font-size: 12px; font-weight: 400; "
-            "background: transparent; }"
-            "QToolButton#sideNav { background: transparent; color: #a1a1a6; "
-            "border: 1px solid transparent; border-radius: 8px; font-weight: 500; font-size: 14px; "
-            "text-align: left; padding: 0px 10px; min-height: 34px; max-height: 34px; }"
-            "QToolButton#sideNav:hover { color: #ededed; background: #232325; }"
-            # Active row: surface step + hairline highlight, amber strip marks selection.
-            'QToolButton#sideNav[activeNav="on"] { background-color: #232325; '
-            "border: 1px solid #3a3a3d; border-left: 2px solid #85858b; color: #ededed; "
-            "font-weight: 500; border-radius: 8px; padding: 0px 10px; "
-            "min-height: 34px; max-height: 34px; }"
-            "QToolButton#sideUtil { background: transparent; color: #85858b; "
-            "border: 1px solid transparent; border-radius: 8px; font-weight: 400; font-size: 13px; "
-            "text-align: left; padding: 0px 10px; min-height: 32px; }"
-            "QToolButton#sideUtil:hover { color: #ededed; background: #232325; }"
-            "QLabel#sideVersion { color: #85858b; font-size: 12px; }"
-            "QFrame#appFooter { background-color: #19191b; border: none; "
-            "border-top: 1px solid #2a2a2c; padding: 4px; }"
-            "QFrame#footCard { background-color: #232325; border: 1px solid #2a2a2c; "
-            "border-radius: 8px; }"
-            # One dot carries the live state; the words stay neutral.
-            "QLabel#footSysDot { color: #85858b; font-size: 12px; background: transparent; }"
-            "QLabel#footSysTitle { color: #ededed; font-size: 13px; font-weight: 500; "
-            "background: transparent; }"
-            "QLabel#footSysSub { color: #85858b; font-size: 12px; background: transparent; }"
-            "QLabel#footLogo { background: transparent; }"
-            "QLabel#footPlatName { color: #a1a1a6; font-size: 13px; font-weight: 500; "
-            "background: transparent; }"
-            "QLabel#footPlatSt { color: #85858b; font-size: 12px; background: transparent; }"
-            "QLabel#footCntIco { color: #85858b; font-size: 14px; background: transparent; }"
-            "QLabel#footCntName { color: #85858b; font-size: 12px; background: transparent; }"
-            "QLabel#footCntVal { color: #ededed; font-size: 14px; font-weight: 500; "
-            'font-family: "JetBrains Mono", "Cascadia Mono", "DejaVu Sans Mono", monospace; '
-            "background: transparent; }"
-            "QLabel#footerStatus { color: #a1a1a6; font-size: 13px; }"
-            "QGroupBox { border: 1px solid #2a2a2c; border-radius: 12px; margin-top: 24px; "
-            "padding-top: 12px; padding-bottom: 12px; padding-left: 16px; padding-right: 16px; "
-            "font-weight: 500; background-color: #232325; }"
-            "QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; "
-            "left: 12px; padding: 2px 8px; color: #a1a1a6; font-size: 12px; font-weight: 500; "
-            "background: #19191b; border-radius: 6px; }"
-            "QScrollArea { border: none; background: transparent; }"
-            "QScrollBar:vertical { width: 10px; background: transparent; margin: 4px 2px 4px 0; }"
-            "QScrollBar::handle:vertical { background: #3a3a3d; min-height: 32px; "
-            "border-radius: 4px; margin: 2px; }"
-            "QScrollBar::handle:vertical:hover { background: #3a3a3d; }"
-            "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; "
-            "border: none; }"
-            "QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { "
-            "background: transparent; }"
-            "QScrollBar:horizontal { height: 10px; background: transparent; "
-            "margin: 0 4px 2px 4px; }"
-            "QScrollBar::handle:horizontal { background: #3a3a3d; min-width: 32px; "
-            "border-radius: 4px; margin: 2px; }"
-            "QScrollBar::handle:horizontal:hover { background: #3a3a3d; }"
-            "QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; "
-            "border: none; }"
-            "QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal { "
-            "background: transparent; }"
-            "QFrame#audioCard { background-color: #232325; border: 1px solid #2a2a2c; "
-            "border-radius: 12px; }"
-            "QLabel#audioCardTitle { color: #ededed; font-size: 15px; font-weight: 500; }"
-            "QLabel#audioCardIcon { background: transparent; }"
-            "QLabel#audioCardSub { color: #85858b; font-size: 12px; }"
-            "QLabel#audioMutedCaption { color: #85858b; font-size: 12px; }"
-            "QLabel#audioFieldLabel { color: #a1a1a6; font-size: 13px; }"
-            "QLabel#audioPageTitle { color: #ededed; font-size: 28px; font-weight: 500; }"
-            "QLabel#audioPageSub { color: #a1a1a6; font-size: 14px; }"
-            "QLabel#audioStatusBadge { color: #85858b; font-size: 12px; font-weight: 500; "
-            "background-color: transparent; border: 1px solid #2a2a2c; border-radius: 6px; "
-            "padding: 2px 8px; }"
-            "QLabel#audioSummary { color: #85858b; font-size: 13px; }"
-            "QLabel#audioValueBox { color: #ededed; font-size: 13px; font-weight: 500; "
-            'font-family: "JetBrains Mono", "Cascadia Mono", "DejaVu Sans Mono", monospace; '
-            "background-color: #232325; border: 1px solid #2a2a2c; border-radius: 8px; "
-            "padding: 6px 10px; min-width: 56px; qproperty-alignment: AlignCenter; }"
-            "QLineEdit#audioTestInput { min-height: 40px; }"
-            'QComboBox#audioCombo::down-arrow { image: url("' + chevron_url + '"); '
-            "width: 14px; height: 14px; }"
-            'QLineEdit#audioTestInput::clear-button { image: url("' + clear_url + '"); '
-            "width: 14px; height: 14px; }"
-            # Primary action: solid amber with dark ink and an #8f5216 hairline. Hover
-            # is a surface step, never a brighter amber. The one accent on the screen.
-            "QPushButton#cheremshaPrimaryButton { background-color: #d9822b; "
-            "border: 1px solid #8f5216; border-radius: 8px; color: #1a1208; font-weight: 500; "
-            "padding: 0px 16px; min-height: 36px; }"
-            "QPushButton#cheremshaPrimaryButton:hover { background-color: #c97a24; "
-            "border-color: #8f5216; }"
-            "QPushButton#cheremshaPrimaryButton:pressed { background-color: #b8681f; "
-            "border-color: #8f5216; }"
-            "QPushButton#cheremshaPrimaryButton:disabled { background-color: #232325; "
-            "border-color: #2a2a2c; color: #85858b; }"
-            # Stop/quiet buttons follow the one secondary rule: #232325 fill, #ededed ink.
-            "QPushButton#cheremshaStopButton { background-color: #232325; "
-            "border: 1px solid #2a2a2c; border-radius: 8px; color: #ededed; font-weight: 500; "
-            "padding: 0px 16px; min-height: 36px; }"
-            "QPushButton#cheremshaStopButton:hover { background-color: #2a2a2c; "
-            "border-color: #3a3a3d; }"
-            "QPushButton#cheremshaStopButton:pressed { background-color: #19191b; "
-            "border-color: #3a3a3d; }"
-            "QPushButton#cheremshaQuietButton { background-color: #232325; "
-            "border: 1px solid #2a2a2c; border-radius: 8px; color: #ededed; font-size: 13px; "
-            "font-weight: 400; padding: 8px 12px; min-height: 36px; }"
-            "QPushButton#cheremshaQuietButton:hover { background-color: #2a2a2c; "
-            "border-color: #3a3a3d; }"
-            "QPushButton#cheremshaQuietButton:pressed { background-color: #19191b; "
-            "border-color: #3a3a3d; }"
-            # Sliders: neutral groove and fill — level is shown by position, colour
-            # stays reserved for live state.
-            "QSlider::groove:horizontal { height: 4px; background: #232325; "
-            "border: 1px solid #2a2a2c; border-radius: 2px; }"
-            "QSlider::sub-page:horizontal { background: #4a4a4d; border-radius: 2px; }"
-            "QSlider::handle:horizontal { width: 16px; height: 16px; margin: -6px 0; "
-            "background: #ededed; border: 1px solid #a1a1a6; border-radius: 8px; }"
-            "QSlider::handle:horizontal:hover { background: #ededed; }"
-            "QSlider#audioVolumeSlider::sub-page:horizontal, "
-            "QSlider#audioRateSlider::sub-page:horizontal { background: #85858b; }"
-            "QSlider#audioVolumeSlider::handle:horizontal, "
-            "QSlider#audioRateSlider::handle:horizontal { background: #ededed; "
-            "border: 1px solid #a1a1a6; }"
-            "QSlider#audioVolumeSlider::handle:horizontal:hover, "
-            "QSlider#audioRateSlider::handle:horizontal:hover { background: #ededed; }"
-            # Music transport strip: one bar, hairline frame, live value readout.
-            "QFrame#musicTransportBar { background-color: #19191b; "
-            "border: 1px solid #2a2a2c; border-radius: 10px; }"
-            "QLabel#musicVolumeLabel { color: #85858b; font-size: 12px; background: transparent; }"
-            'QLabel#musicVolValue { color: #ededed; font-size: 13px; font-weight: 500; '
-            'font-family: "JetBrains Mono", "Cascadia Mono", "DejaVu Sans Mono", monospace; '
-            "background: transparent; }"
-            "QSlider#musicVolumeSlider::sub-page:horizontal { background: #85858b; }"
-            # Fields: #1a1a1c fill, hairline, #85858b focus ring — never amber.
-            "QLineEdit, QComboBox, QSpinBox, QTextEdit, QPlainTextEdit {"
-            " background: #1a1a1c; color: #ededed; border: 1px solid #2a2a2c; "
-            "border-radius: 6px; padding: 8px 10px; min-height: 36px; }"
-            "QLineEdit:hover, QComboBox:hover, QSpinBox:hover, QTextEdit:hover, "
-            "QPlainTextEdit:hover { border-color: #3a3a3d; }"
-            "QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QTextEdit:focus, "
-            "QPlainTextEdit:focus { border: 1px solid #85858b; }"
-            "QComboBox::drop-down { border: none; width: 26px; }"
-            # Every combo shows the same chevron: a control must show how to open it.
-            'QComboBox::down-arrow { image: url("' + chevron_url + '"); '
-            "width: 14px; height: 14px; subcontrol-position: center right; "
-            "subcontrol-origin: padding; }"
-            # Spin box arrows: same chevron family, vertically centered in a 26px column.
-            "QSpinBox { padding-right: 28px; }"
-            'QSpinBox::up-button, QSpinBox::down-button { subcontrol-origin: border; '
-            "width: 26px; border-left: 1px solid #2a2a2c; background: #232325; }"
-            "QSpinBox::up-button { subcontrol-position: top right; "
-            "border-top-right-radius: 5px; }"
-            "QSpinBox::down-button { subcontrol-position: bottom right; "
-            "border-bottom-right-radius: 5px; }"
-            "QSpinBox::up-button:hover, QSpinBox::down-button:hover { background: #2a2a2c; "
-            "border-color: #3a3a3d; }"
-            "QSpinBox::up-button:pressed, QSpinBox::down-button:pressed { background: #19191b; "
-            "border-color: #3a3a3d; }"
-            'QSpinBox::up-arrow { image: url("' + chevron_up_url + '"); '
-            "width: 14px; height: 14px; subcontrol-position: center; }"
-            'QSpinBox::down-arrow { image: url("' + chevron_url + '"); width: 14px; height: 14px; '
-            "subcontrol-position: center; }"
-            "QLabel { color: #a1a1a6; }"
-            "QPushButton { min-height: 36px; }"
-            "QCheckBox { min-height: 28px; }"
-            "QTextEdit#chatMessageView { background-color: #232325; color: #ededed; "
-            "border: none; border-radius: 0; padding: 8px; "
-            "selection-background-color: #85858b; selection-color: #1a1208; }"
-            "QWidget#chatToolbar { background-color: #19191b; "
-            "border-bottom: 1px solid #2a2a2c; padding: 8px 12px; }"
-            # One native button rule: #232325 fill, #2a2a2c hairline, #ededed ink.
-            "QPushButton { background-color: #232325; color: #ededed; "
-            "border: 1px solid #2a2a2c; border-radius: 8px; padding: 8px 14px; font-weight: 500; }"
-            "QPushButton:hover { background-color: #2a2a2c; border-color: #3a3a3d; "
-            "color: #ededed; }"
-            "QPushButton:pressed { background-color: #19191b; border-color: #3a3a3d; }"
-            "QPushButton:disabled { background-color: #232325; border-color: #2a2a2c; "
-            "color: #85858b; }"
-            "QPushButton:focus { border: 1px solid #85858b; }"
-            "QCheckBox { color: #ededed; spacing: 10px; font-size: 14px; }"
-            "QCheckBox:disabled { color: #85858b; }"
-            "QCheckBox::indicator { width: 18px; height: 18px; border-radius: 4px; "
-            "border: 1px solid #4a4a4d; background: #19191b; }"
-            "QCheckBox::indicator:hover { border-color: #3a3a3d; background: #19191b; }"
-            # Checked: surface step + the check glyph; no amber on indicators.
-            'QCheckBox::indicator:checked { background: #232325; '
-            "border: 1px solid #4a4a4d; "
-            'image: url("' + check_url + '"); }'
-            "QCheckBox::indicator:checked:hover { background: #2a2a2c; "
-            "border-color: #3a3a3d; }"
-            "QCheckBox::indicator:unchecked { border: 1px solid #4a4a4d; background: #19191b; }"
-            "QCheckBox::indicator:disabled { border: 1px solid #2a2a2c; background: #232325; }"
-            "QCheckBox::indicator:checked:disabled { background: #3a3a3d; "
-            "border: 1px solid #2a2a2c; }",
+            chrome_qss(
+                chevron_url=chevron_url,
+                chevron_up_url=chevron_up_url,
+                clear_url=clear_url,
+                check_url=check_url,
+            )
         )
 
     def _build_settings_tab(self) -> QWidget:
@@ -2971,7 +2744,7 @@ class MainWindow(FramelessWindow):
             QSizePolicy.Policy.Expanding,
             QSizePolicy.Policy.Minimum,
         )
-        self._lbl_obs_test_hint.setStyleSheet("color: #85858b; font-size: 11px;")
+        self._lbl_obs_test_hint.setStyleSheet("color: #8f8c8a; font-size: 11px;")
         obs_grid.addWidget(self._lbl_obs_test_hint, row, 0, 1, 2)
         row += 1
 
@@ -3063,7 +2836,7 @@ class MainWindow(FramelessWindow):
         o_row = 0
 
         self._lbl_ai_shield_tts_caption = QLabel()
-        self._lbl_ai_shield_tts_caption.setStyleSheet("color: #85858b; font-size: 11px;")
+        self._lbl_ai_shield_tts_caption.setStyleSheet("color: #8f8c8a; font-size: 11px;")
         ai_grid.addWidget(self._lbl_ai_shield_tts_caption, o_row, 0, 1, 2)
         o_row += 1
 
@@ -3079,12 +2852,12 @@ class MainWindow(FramelessWindow):
         o_row += 1
         self._lbl_openai_api_hint = QLabel()
         self._lbl_openai_api_hint.setWordWrap(True)
-        self._lbl_openai_api_hint.setStyleSheet("color: #85858b; font-size: 11px;")
+        self._lbl_openai_api_hint.setStyleSheet("color: #8f8c8a; font-size: 11px;")
         ai_grid.addWidget(self._lbl_openai_api_hint, o_row, 0, 1, 2)
         o_row += 1
 
         self._lbl_ai_shield_songs_caption = QLabel()
-        self._lbl_ai_shield_songs_caption.setStyleSheet("color: #85858b; font-size: 11px;")
+        self._lbl_ai_shield_songs_caption.setStyleSheet("color: #8f8c8a; font-size: 11px;")
         ai_grid.addWidget(self._lbl_ai_shield_songs_caption, o_row, 0, 1, 2)
         o_row += 1
 
@@ -3104,7 +2877,7 @@ class MainWindow(FramelessWindow):
         o_row += 1
 
         self._lbl_tg_tiktok_filter_hint.setWordWrap(True)
-        self._lbl_tg_tiktok_filter_hint.setStyleSheet("color: #85858b; font-size: 11px;")
+        self._lbl_tg_tiktok_filter_hint.setStyleSheet("color: #8f8c8a; font-size: 11px;")
         ai_grid.addWidget(self._lbl_tg_tiktok_filter_hint, o_row, 0, 1, 2)
         o_row += 1
 
@@ -3141,7 +2914,7 @@ class MainWindow(FramelessWindow):
         music_grid.addWidget(self._music_use_mpv, mr, 0, 1, 2)
         mr += 1
         self._lbl_music_backend_hint.setWordWrap(True)
-        self._lbl_music_backend_hint.setStyleSheet("color: #85858b; font-size: 11px;")
+        self._lbl_music_backend_hint.setStyleSheet("color: #8f8c8a; font-size: 11px;")
         music_grid.addWidget(self._lbl_music_backend_hint, mr, 0, 1, 2)
         mr += 1
 
@@ -3151,7 +2924,7 @@ class MainWindow(FramelessWindow):
         mr += 1
 
         self._lbl_mpv_check_result.setWordWrap(True)
-        self._lbl_mpv_check_result.setStyleSheet("color: #85858b; font-size: 11px;")
+        self._lbl_mpv_check_result.setStyleSheet("color: #8f8c8a; font-size: 11px;")
         music_grid.addWidget(self._lbl_mpv_check_result, mr, 0, 1, 2)
         mr += 1
 
@@ -3164,7 +2937,7 @@ class MainWindow(FramelessWindow):
         music_grid.addWidget(self._stretch_field(self._music_max_duration_min), mr, 1)
         mr += 1
         self._lbl_music_max_duration_hint.setWordWrap(True)
-        self._lbl_music_max_duration_hint.setStyleSheet("color: #85858b; font-size: 11px;")
+        self._lbl_music_max_duration_hint.setStyleSheet("color: #8f8c8a; font-size: 11px;")
         music_grid.addWidget(self._lbl_music_max_duration_hint, mr, 0, 1, 2)
         mr += 1
 
@@ -3179,7 +2952,7 @@ class MainWindow(FramelessWindow):
         music_grid.addWidget(self._btn_points_configure, mr, 0, 1, 2, Qt.AlignmentFlag.AlignLeft)
         mr += 1
         self._lbl_points_hint.setWordWrap(True)
-        self._lbl_points_hint.setStyleSheet("color: #85858b; font-size: 11px;")
+        self._lbl_points_hint.setStyleSheet("color: #8f8c8a; font-size: 11px;")
         music_grid.addWidget(self._lbl_points_hint, mr, 0, 1, 2)
         mr += 1
 
@@ -3225,7 +2998,7 @@ class MainWindow(FramelessWindow):
 
         self._lbl_updates_status = QLabel()
         self._lbl_updates_status.setWordWrap(True)
-        self._lbl_updates_status.setStyleSheet("color: #85858b; font-size: 11px;")
+        self._lbl_updates_status.setStyleSheet("color: #8f8c8a; font-size: 11px;")
         upd_grid.addWidget(self._lbl_updates_status, 2, 0, 1, 2)
 
         upd_outer.addLayout(upd_grid)
@@ -3245,11 +3018,11 @@ class MainWindow(FramelessWindow):
             lay.removeWidget(_gb)
             _gb.setParent(body)
             _gb.setStyleSheet(
-                "QGroupBox { background-color: #19191b; border: 1px solid #2a2a2c;"
+                "QGroupBox { background-color: #1c1a19; border: 1px solid #2b2927;"
                 " border-radius: 12px; margin-top: 8px; padding: 12px 14px;"
                 " font-size: 13px; font-weight: 500; color: #ededed; }"
                 "QGroupBox::title { subcontrol-origin: margin; left: 12px; padding: 0 4px;"
-                " color: #a1a1a6; }"
+                " color: #b9b6b4; }"
             )
         categories: list[tuple[str, str, list]] = [
             ("general", self._tr("settings.general_group"), [self._gb_settings_general]),
@@ -3287,7 +3060,7 @@ class MainWindow(FramelessWindow):
                 ),
             )
         hdr_icon.setStyleSheet(
-            "background: #232325; border: 1px solid #2a2a2c; border-radius: 6px;"
+            "background: #262423; border: 1px solid #2b2927; border-radius: 6px;"
         )
         header.addWidget(hdr_icon, alignment=Qt.AlignmentFlag.AlignTop)
         title_col = QVBoxLayout()
@@ -3295,7 +3068,7 @@ class MainWindow(FramelessWindow):
         lbl_title = QLabel(self._tr("tab.settings"))
         lbl_title.setStyleSheet("color: #ededed; font-size: 20px; font-weight: 500;")
         lbl_sub = QLabel(self._settings_intro.text())
-        lbl_sub.setStyleSheet("color: #85858b; font-size: 12px;")
+        lbl_sub.setStyleSheet("color: #8f8c8a; font-size: 12px;")
         lbl_sub.setWordWrap(True)
         title_col.addWidget(lbl_title)
         title_col.addWidget(lbl_sub)
@@ -3306,17 +3079,17 @@ class MainWindow(FramelessWindow):
         self._settings_search.setMaximumWidth(260)
         self._settings_search.setMinimumHeight(32)
         self._settings_search.setStyleSheet(
-            "QLineEdit { background: #1a1a1c; border: 1px solid #2a2a2c;"
+            "QLineEdit { background: #1a1918; border: 1px solid #2b2927;"
             " border-radius: 6px; padding: 8px 10px; color: #ededed; font-size: 12px; }"
-            "QLineEdit:hover { border-color: #3a3a3d; }"
-            "QLineEdit:focus { border: 1px solid #85858b; }"
+            "QLineEdit:hover { border-color: #4b4846; }"
+            "QLineEdit:focus { border: 1px solid #8f8c8a; }"
         )
         header.addWidget(self._settings_search)
         # Status chip: quiet surface step, radius 8 — never competes with the primary.
         self._settings_saved = QLabel(self._tr("settings.saved"))
         self._settings_saved.setStyleSheet(
-            "QLabel { color: #a1a1a6; font-size: 11px; background: #232325; "
-            "border: 1px solid #2a2a2c; border-radius: 8px; padding: 4px 10px; }"
+            "QLabel { color: #b9b6b4; font-size: 11px; background: #262423; "
+            "border: 1px solid #2b2927; border-radius: 8px; padding: 4px 10px; }"
         )
         header.addWidget(self._settings_saved, alignment=Qt.AlignmentFlag.AlignVCenter)
         # Settings is a fixed-width block: header and body share one column, so the
@@ -3337,13 +3110,13 @@ class MainWindow(FramelessWindow):
         nav.setFixedWidth(232)
         nav.setSpacing(2)
         nav.setStyleSheet(
-            "QListWidget#settingsNav { background: #141415; border: 1px solid #2a2a2c;"
+            "QListWidget#settingsNav { background: #151413; border: 1px solid #2b2927;"
             " border-radius: 12px; padding: 8px; }"
             "QListWidget#settingsNav::item { height: 38px; border-radius: 6px;"
-            " padding: 0 10px; color: #a1a1a6; font-size: 13px; font-weight: 400; }"
-            "QListWidget#settingsNav::item:hover { background: #19191b; color: #ededed; }"
-            "QListWidget#settingsNav::item:selected { background: #232325;"
-            " border: 1px solid #3a3a3d; color: #ededed; }"
+            " padding: 0 10px; color: #b9b6b4; font-size: 13px; font-weight: 400; }"
+            "QListWidget#settingsNav::item:hover { background: #1c1a19; color: #ededed; }"
+            "QListWidget#settingsNav::item:selected { background: #262423;"
+            " border: 1px solid #4b4846; color: #ededed; }"
         )
         stack = QStackedWidget()
         stack.setStyleSheet("QStackedWidget { background: transparent; }")
@@ -4203,14 +3976,14 @@ class MainWindow(FramelessWindow):
         w.setObjectName("chatPageRoot")
         self._chat_page_root = w
         w.setStyleSheet(
-            "QWidget#chatPageRoot { background: #141415; }"
-            "QFrame#chatToolbar { background: #19191b; border: 1px solid #2a2a2c;"
+            "QWidget#chatPageRoot { background: #151413; }"
+            "QFrame#chatToolbar { background: #1c1a19; border: 1px solid #2b2927;"
             " border-radius: 12px; }"
-            "QFrame#chatBodyCard { background: #19191b; border: 1px solid #2a2a2c;"
+            "QFrame#chatBodyCard { background: #1c1a19; border: 1px solid #2b2927;"
             " border-radius: 12px; }"
             "QLabel#chatTitle { color: #ededed; font-size: 28px; font-weight: 500; }"
-            "QLabel#chatSub { color: #85858b; font-size: 12px; }"
-            "QLabel#chatEmpty { color: #85858b; font-size: 13px; }"
+            "QLabel#chatSub { color: #8f8c8a; font-size: 12px; }"
+            "QLabel#chatEmpty { color: #8f8c8a; font-size: 13px; }"
             "QTextEdit#chatMessageView { background: transparent; border: none;"
             " padding: 10px 12px; }",
         )
@@ -4288,7 +4061,7 @@ class MainWindow(FramelessWindow):
         self._chat_view.setUndoRedoEnabled(False)
         self._chat_view.setLineWrapMode(QTextEdit.LineWrapMode.WidgetWidth)
         self._chat_view.document().setDefaultStyleSheet(
-            "body { margin: 0; } a { color: #a1a1a6; }",
+            "body { margin: 0; } a { color: #b9b6b4; }",
         )
         chat_grid.addWidget(self._chat_view, 0, 0)
 
@@ -4311,21 +4084,21 @@ class MainWindow(FramelessWindow):
         w = QWidget()
         w.setObjectName("musicPageRoot")
         w.setStyleSheet(
-            "QWidget#musicPageRoot { background: #141415; }"
+            "QWidget#musicPageRoot { background: #151413; }"
             "QFrame#musicNowCard, QFrame#musicQueueCard {"
-            " background: #19191b; border: 1px solid #2a2a2c; border-radius: 12px; }"
+            " background: #1c1a19; border: 1px solid #2b2927; border-radius: 12px; }"
             "QLabel#musicTitle { color: #ededed; font-size: 28px; font-weight: 500; }"
-            "QLabel#musicSub { color: #85858b; font-size: 12px; }"
-            "QLabel#musicCardTitle { color: #a1a1a6; font-size: 11px; font-weight: 500; }"
-            "QLabel#musicNowKey { color: #85858b; font-size: 11px; }"
+            "QLabel#musicSub { color: #8f8c8a; font-size: 12px; }"
+            "QLabel#musicCardTitle { color: #b9b6b4; font-size: 11px; font-weight: 500; }"
+            "QLabel#musicNowKey { color: #8f8c8a; font-size: 11px; }"
             "QLabel#musicNowValue { color: #ededed; font-size: 16px; font-weight: 500; }"
-            "QLabel#musicQueueCount { color: #85858b; font-size: 12px; }"
-            "QLabel#musicQueueEmpty { color: #85858b; font-size: 12px; }"
+            "QLabel#musicQueueCount { color: #8f8c8a; font-size: 12px; }"
+            "QLabel#musicQueueEmpty { color: #8f8c8a; font-size: 12px; }"
             "QListWidget#musicQueueList {"
             " background: transparent; border: none; padding: 4px 8px;"
             " color: #ededed; font-size: 13px; }"
             "QListWidget#musicQueueList::item { height: 34px; padding-left: 6px; }"
-            "QListWidget#musicQueueList::item:selected { background: #232325; color: #ededed; }",
+            "QListWidget#musicQueueList::item:selected { background: #262423; color: #ededed; }",
         )
         lay = QVBoxLayout(w)
         lay.setContentsMargins(24, 24, 24, 24)
@@ -4428,9 +4201,7 @@ class MainWindow(FramelessWindow):
         self._lbl_music_vol_value.setObjectName("musicVolValue")
         self._lbl_music_vol_value.setMinimumWidth(44)
         self._lbl_music_vol_value.setAlignment(Qt.AlignmentFlag.AlignRight)
-        self._music_vol.valueChanged.connect(
-            lambda v: self._lbl_music_vol_value.setText(f"{v}%")
-        )
+        self._music_vol.valueChanged.connect(lambda v: self._lbl_music_vol_value.setText(f"{v}%"))
         controls.addWidget(self._lbl_music_vol_value, alignment=Qt.AlignmentFlag.AlignVCenter)
         lay.addWidget(transport_bar)
 
@@ -4719,7 +4490,7 @@ class MainWindow(FramelessWindow):
         header_row.setSpacing(10)
         title_bar = QFrame()
         title_bar.setFixedSize(2, 26)
-        title_bar.setStyleSheet("background-color: #a1a1a6; border-radius: 1px;")
+        title_bar.setStyleSheet("background-color: #b9b6b4; border-radius: 1px;")
         header_row.addWidget(title_bar, alignment=Qt.AlignmentFlag.AlignVCenter)
         title_col = QVBoxLayout()
         title_col.setContentsMargins(0, 0, 0, 0)
@@ -4794,7 +4565,7 @@ class MainWindow(FramelessWindow):
 
         # --- CARD 2: TTS language & engine (two-column internals) ---
         self._frm_audio_tts, tts_body, self._lbl_audio_tts_card_h, self._lbl_audio_lang_sub = (
-            self._make_audio_card("#a1a1a6", "icons/globe.svg", "audio.card_lang_sub")
+            self._make_audio_card("#b9b6b4", "icons/globe.svg", "audio.card_lang_sub")
         )
         self._lbl_tts_lang = QLabel()
         self._lbl_tts_lang.setObjectName("audioFieldLabel")
@@ -4856,7 +4627,7 @@ class MainWindow(FramelessWindow):
 
         # --- CARD 3: filtering & behavior (full width, two columns) ---
         _f_card, f_body, self._lbl_audio_filter_card_h, self._lbl_audio_filter_sub = (
-            self._make_audio_card("#a1a1a6", "icons/filter.svg", "audio.card_filter_sub")
+            self._make_audio_card("#b9b6b4", "icons/filter.svg", "audio.card_filter_sub")
         )
         self._cb_tts_speak_author = CheremshaSwitch()
         self._cb_tts_speak_author.stateChanged.connect(self._persist_tts_speak_author)
@@ -4969,7 +4740,7 @@ class MainWindow(FramelessWindow):
             respeecher_body,
             self._lbl_audio_respeecher_card_h,
             self._lbl_audio_voice_sub,
-        ) = self._make_audio_card("#85858b", "icons/mic.svg", "audio.card_voice_sub")
+        ) = self._make_audio_card("#8f8c8a", "icons/mic.svg", "audio.card_voice_sub")
         self._lbl_respeecher_voice = QLabel()
         self._lbl_respeecher_voice.setObjectName("audioFieldLabel")
         self._combo_respeecher_voice = QComboBox()
@@ -5011,7 +4782,7 @@ class MainWindow(FramelessWindow):
 
         # --- CARD 5: audio output (compact) ---
         _o_card, out_body, self._lbl_audio_output_card_h, self._lbl_audio_output_sub = (
-            self._make_audio_card("#85858b", "icons/web_volume.svg", "audio.card_output_sub")
+            self._make_audio_card("#8f8c8a", "icons/web_volume.svg", "audio.card_output_sub")
         )
         self._lbl_audio_output = QLabel()
         self._lbl_audio_output.setObjectName("audioMutedCaption")
@@ -5035,7 +4806,7 @@ class MainWindow(FramelessWindow):
 
         # --- CARD 6: audio levels (separate full-width compact card) ---
         _lv_card, lv_body, self._lbl_audio_levels_card_h, _ = self._make_audio_card(
-            "#85858b", "icons/sliders.svg"
+            "#8f8c8a", "icons/sliders.svg"
         )
         self._lbl_audio_volume = QLabel()
         self._lbl_audio_volume.setObjectName("audioFieldLabel")
@@ -5931,17 +5702,22 @@ class MainWindow(FramelessWindow):
             self._foot_sys_title.setText(sys_line)
             live = sum(1 for on in states.values() if on)
             self._foot_sys_sub.setText(self._tr("footer.platforms_connected", n=live))
+        # The dot carries the platform identity (its own hue when connected); the words
+        # stay neutral: hue is state, never decoration.
+        pal = palette()
+        hue = {
+            "twitch": pal["twBar"],
+            "youtube": pal["ytBar"],
+            "tiktok": pal["tkBar"],
+            "kick": pal["kkBar"],
+        }
         for key, on in states.items():
             pair = getattr(self, "_foot_plats", {}).get(key)
             if not pair:
                 continue
             st, _card = pair
-            if on:
-                st.setText(f"● {self._tr('footer.connected')}")
-                st.setStyleSheet("color: #85858b; background: transparent;")
-            else:
-                st.setText(f"● {self._tr('footer.disabled')}")
-                st.setStyleSheet("color: #85858b; background: transparent;")
+            st.setText(f"● {self._tr('footer.connected' if on else 'footer.disabled')}")
+            st.setStyleSheet(f"color: {hue[key] if on else pal['muted']}; background: transparent;")
         # Counter cards.
         vals = {"chat": cq, "tts": tq, "queues": cq + tq}
         names = {
@@ -7319,7 +7095,7 @@ class MainWindow(FramelessWindow):
         if not self._obs_ws_enabled.isChecked():
             msg = self._tr("settings.obs_test_when_disabled")
             res.setText(msg)
-            res.setStyleSheet("color: #85858b;")
+            res.setStyleSheet("color: #8f8c8a;")
             self._on_user_status(msg)
             QMessageBox.information(self, title, msg)
             return
@@ -7345,14 +7121,14 @@ class MainWindow(FramelessWindow):
         except ObsControlError as e:
             msg = self._tr("obs.test_fail", detail=str(e))
             res.setText(msg)
-            res.setStyleSheet("color: #e08585;")
+            res.setStyleSheet("color: #ef6b70;")
             self._on_user_status(msg)
             self._show_nonmodal_message_box(QMessageBox.Icon.Warning, title, msg)
         except (OSError, ValueError, TypeError) as e:
             logger.exception("OBS WebSocket test failed")
             msg = self._tr("obs.test_fail", detail=str(e))
             res.setText(msg)
-            res.setStyleSheet("color: #e08585;")
+            res.setStyleSheet("color: #ef6b70;")
             self._on_user_status(msg)
             self._show_nonmodal_message_box(QMessageBox.Icon.Warning, title, msg)
         else:

@@ -41,7 +41,7 @@ Item {
     readonly property color accent: ConnTheme.accent
     readonly property color accentHover: ConnTheme.accentBtnHover
     readonly property color accentPress: ConnTheme.accentBtnPress
-    readonly property color accentSoft: "#2a2a2c33"
+    readonly property color accentSoft: "#2b292733"
     readonly property color selection: ConnTheme.btnHover
     readonly property color overlayBg: ConnTheme.base
     readonly property color canvasGrid: ConnTheme.raised
@@ -1036,7 +1036,7 @@ Item {
 
     function layoutPreviewAccent(index) {
         // Neutral ramp: scene tiles read as depth, colour stays reserved for live state.
-        var colors = ["#85858b", "#5f5f63", "#4a4a4d", "#3a3a3d", "#4a4a4d"];
+        var colors = ["#8f8c8a", "#4b4846", "#4b4846", "#4b4846", "#4b4846"];
         return colors[index % colors.length];
     }
 
@@ -2627,7 +2627,7 @@ Item {
                         implicitHeight: ConnTheme.compactH
                         radius: ConnTheme.buttonRadius
                         border.width: 1
-                        color: ma.pressed ? (danger ? "#4a2527" : bgPress)
+                        color: ma.pressed ? (danger ? "#2c1a20" : bgPress)
                             : (ma.containsMouse ? (danger ? ConnTheme.cardTop : bgHover) : bgRest)
                         border.color: ma.containsMouse ? borHover : bor
                         Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
@@ -3057,9 +3057,9 @@ Item {
                                                     {icon: "web_crown", label: "void", user: "9 днів", time: "#3"}]};
                                             case "chat":
                                                 return {kind: "chat", rows: [
-                                                    {platform: "twitch", html: "<b><font color=\"#a1a1a6\">luna</font></b> <font color=\"#a1a1a6\">Крутий стрім!</font>"},
-                                                    {platform: "youtube", html: "<b><font color=\"#e08585\">darkness</font></b> <font color=\"#a1a1a6\">Всім привіт!</font>"},
-                                                    {platform: "tiktok", html: "<b><font color=\"#85858b\">sakura</font></b> <font color=\"#a1a1a6\">love it!</font>"}]};
+                                                    {platform: "twitch", html: "<b><font color=\"#b9b6b4\">luna</font></b> <font color=\"#b9b6b4\">Крутий стрім!</font>"},
+                                                    {platform: "youtube", html: "<b><font color=\"#ef6b70\">darkness</font></b> <font color=\"#b9b6b4\">Всім привіт!</font>"},
+                                                    {platform: "tiktok", html: "<b><font color=\"#8f8c8a\">sakura</font></b> <font color=\"#b9b6b4\">love it!</font>"}]};
                                             case "online":
                                                 return {kind: "stats", cols: [
                                                     {value: "01:24", label: "Онлайн", frac: 0.85, color: ConnTheme.muted},
@@ -3789,7 +3789,7 @@ Item {
                                                 visible: layoutModel.id === root.activeLayoutId
                                                 spacing: 5
                                                 Rectangle { width: 7; height: 7; radius: 4; color: ConnTheme.positive }
-                                                Text { text: root.loc("widgets.layouts.active_status"); color: "#5eead4"; font.pixelSize: 10 }
+                                                Text { text: root.loc("widgets.layouts.active_status"); color: "#4cc38a"; font.pixelSize: 10 }
                                             }
                                         }
 
@@ -3880,7 +3880,7 @@ Item {
                                                     width: Math.max(16, Number(modelData.width || 320) * layoutPreviewCanvas.previewScale)
                                                     height: Math.max(12, Number(modelData.height || 180) * layoutPreviewCanvas.previewScale)
                                                     radius: 4
-                                                    color: "#141415cc"
+                                                    color: "#151413cc"
                                                     border.width: 1
                                                     border.color: root.layoutPreviewAccent(index)
                                                     z: modelData.z_index !== undefined ? Number(modelData.z_index) : index
@@ -4824,8 +4824,8 @@ Item {
                                         // Too dense: show major lines only.
                                         var showMinor = minorPx >= 6;
                                         var majorEvery = 5;
-                                        var minorColor = "rgba(58, 58, 61, 0.16)";
-                                        var majorColor = "rgba(85, 85, 91, 0.34)";
+                                        var minorColor = "rgba(43, 41, 39, 0.16)";
+                                        var majorColor = "rgba(75, 72, 70, 0.34)";
                                         var docW = layoutCanvas.documentWidth;
                                         var docH = layoutCanvas.documentHeight;
                                         var nX = Math.floor(docW / step);
@@ -4863,7 +4863,7 @@ Item {
                                         }
                                         ctx.stroke();
                                         // Document border emphasis inside grid layer.
-                                        ctx.strokeStyle = "#2a2a2c";
+                                        ctx.strokeStyle = "#2b2927";
                                         ctx.strokeRect(0.5, 0.5, width - 1, height - 1);
                                     }
                                     Connections {
@@ -4933,7 +4933,7 @@ Item {
                                         if (!guides.length) return;
 
                                         ctx.save();
-                                        ctx.strokeStyle = "#85858b";
+                                        ctx.strokeStyle = "#8f8c8a";
                                         ctx.lineWidth = 1.5;
                                         ctx.setLineDash([4, 4]);
                                         var s = layoutCanvas.editorScale;

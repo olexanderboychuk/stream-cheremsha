@@ -1,8 +1,37 @@
-"""Shared Qt stylesheets for Cheremsha UI surfaces."""
+"""Shared Qt stylesheets for Cheremsha UI surfaces.
+
+Every colour here comes from `ui/palette.py` (the parsed `qml/components/ConnTheme.qml`), so the
+native widgets and the QML views cannot drift to two palettes. The rule is gated by
+`tests/test_palette.py`. Radii follow the token family: panels 12, cards 8, controls 6.
+"""
 
 from __future__ import annotations
 
 from stream_cheremsha.paths import stream_cheremsha_root
+from stream_cheremsha.ui.palette import palette, qss_font_family, rgba
+
+P = palette()
+INK = P["ink"]
+INK2 = P["ink2"]
+MUTED = P["muted"]
+BASE = P["base"]
+SIDEBAR = P["sidebar"]
+CARD = P["cardBase"]
+RAISED = P["raised"]
+FIELD = P["fieldBg"]
+EDGE = P["cardEdge"]
+TOP = P["cardTop"]
+FOCUS = P["focusRing"]
+ACCENT = P["accent"]
+ACCENT_HOVER = P["accentHover"]
+ACCENT_PRESS = P["accentDeep"]
+ACCENT_FG = P["accentFg"]
+POSITIVE = P["positive"]
+NEGATIVE = P["negative"]
+
+# The bundled face is registered at startup; DejaVu is the fallback on a machine without it.
+UI_FONT_STACK = qss_font_family("uiFont")
+MONO_FONT_STACK = qss_font_family("monoFont")
 
 
 def _icon_url(name: str) -> str:
@@ -16,75 +45,296 @@ def _icon_url(name: str) -> str:
 def settings_panel_stylesheet() -> str:
     """Dark settings-panel chrome (group boxes, inputs, buttons, scrollbars).
 
-    Used by the main settings tab and modal settings dialogs so they share the
-    same visual language: graphite ramp, one amber accent, 8px control radii.
+    Used by the main settings tab and modal settings dialogs so they share the same visual
+    language: the warm graphite ramp, one amber accent, radius 12 panels / 6 controls.
     """
     chevron_url = _icon_url("chevron-down.svg")
     chevron_up_url = _icon_url("chevron-up.svg")
     return (
-        "QWidget { background-color: transparent; color: #ededed; }"
-        "QDialog#pointsSettingsDialog { background-color: #141415; }"
-        "QGroupBox { border: 1px solid #2a2a2c; border-radius: 12px; margin-top: 16px; "
-        "padding-top: 10px; padding-bottom: 12px; padding-left: 14px; padding-right: 14px; "
-        "font-weight: 500; background-color: rgba(25, 25, 27, 210); }"
-        "QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left; "
-        "left: 12px; padding: 1px 8px; color: #a1a1a6; font-size: 12px; "
-        "background: rgba(15, 15, 16, 170); border-radius: 6px; }"
+        f"QWidget {{ background-color: transparent; color: {INK}; }}"
+        f"QDialog#pointsSettingsDialog {{ background-color: {BASE}; }}"
+        f"QGroupBox {{ border: 1px solid {EDGE}; border-radius: 12px; margin-top: 16px; "
+        f"padding-top: 10px; padding-bottom: 12px; padding-left: 14px; padding-right: 14px; "
+        f"font-weight: 500; background-color: {rgba('cardBase', 210)}; }}"
+        f"QGroupBox::title {{ subcontrol-origin: margin; subcontrol-position: top left; "
+        f"left: 12px; padding: 1px 8px; color: {INK2}; font-size: 12px; "
+        f"background: {rgba('sidebar', 170)}; border-radius: 6px; }}"
         "QScrollArea { border: none; background: transparent; }"
-        "QScrollBar:vertical { width: 10px; background: #141415; margin: 4px 2px 4px 0; "
-        "border-radius: 5px; border: 1px solid #2a2a2c; }"
-        "QScrollBar::handle:vertical { background: #2a2a2c; min-height: 32px; "
-        "border-radius: 5px; margin: 2px; }"
-        "QScrollBar::handle:vertical:hover { background: #3a3a3d; }"
-        "QScrollBar::handle:vertical:pressed { background: #4a4a4d; }"
+        f"QScrollBar:vertical {{ width: 10px; background: {BASE}; margin: 4px 2px 4px 0; "
+        f"border-radius: 5px; border: 1px solid {EDGE}; }}"
+        f"QScrollBar::handle:vertical {{ background: {EDGE}; min-height: 32px; "
+        f"border-radius: 5px; margin: 2px; }}"
+        f"QScrollBar::handle:vertical:hover {{ background: {TOP}; }}"
+        f"QScrollBar::handle:vertical:pressed {{ background: {TOP}; }}"
         "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; "
         "border: none; }"
         "QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { "
         "background: transparent; }"
-        "QLabel { color: #a1a1a6; }"
-        "QLabel#mutedHint { color: #85858b; font-size: 11px; }"
-        "QLabel#formFieldLabel { color: #a1a1a6; }"
-        # Fields: one rule — #1a1a1c fill, hairline, focus ring #85858b (never amber).
-        "QLineEdit, QComboBox, QSpinBox {"
-        " background: #1a1a1c; color: #ededed; border: 1px solid #2a2a2c; "
-        "border-radius: 6px; padding: 8px 10px; min-height: 36px; }"
-        "QLineEdit:hover, QComboBox:hover, QSpinBox:hover { border-color: #3a3a3d; }"
-        "QLineEdit:focus, QComboBox:focus, QSpinBox:focus { border: 1px solid #85858b; }"
-        "QSpinBox { padding-right: 28px; }"
-        "QSpinBox::up-button, QSpinBox::down-button {"
-        " subcontrol-origin: border; width: 26px; border-left: 1px solid #2a2a2c; "
-        "background: #232325; }"
+        f"QLabel {{ color: {INK2}; }}"
+        f"QLabel#mutedHint {{ color: {MUTED}; font-size: 11px; }}"
+        f"QLabel#formFieldLabel {{ color: {INK2}; }}"
+        # Fields: one rule — field fill, hairline, focus ring (never amber).
+        f"QLineEdit, QComboBox, QSpinBox {{ background: {FIELD}; color: {INK}; "
+        f"border: 1px solid {EDGE}; border-radius: 6px; padding: 8px 10px; min-height: 34px; }}"
+        f"QLineEdit:hover, QComboBox:hover, QSpinBox:hover {{ border-color: {TOP}; }}"
+        f"QLineEdit:focus, QComboBox:focus, QSpinBox:focus {{ border: 1px solid {FOCUS}; }}"
+        f"QSpinBox {{ padding-right: 28px; }}"
+        f"QSpinBox::up-button, QSpinBox::down-button {{ subcontrol-origin: border; width: 26px; "
+        f"border-left: 1px solid {EDGE}; background: {RAISED}; }}"
         "QSpinBox::up-button { subcontrol-position: top right; border-top-right-radius: 5px; }"
         "QSpinBox::down-button { subcontrol-position: bottom right; "
         "border-bottom-right-radius: 5px; }"
-        "QSpinBox::up-button:hover, QSpinBox::down-button:hover { background: #2a2a2c; "
-        "border-color: #3a3a3d; }"
-        "QSpinBox::up-button:pressed, QSpinBox::down-button:pressed { background: #19191b; "
-        "border-color: #3a3a3d; }"
+        f"QSpinBox::up-button:hover, QSpinBox::down-button:hover {{ background: {EDGE}; "
+        f"border-color: {TOP}; }}"
+        f"QSpinBox::up-button:pressed, QSpinBox::down-button:pressed {{ background: {CARD}; "
+        f"border-color: {TOP}; }}"
         # Chevron family for every native indicator, vertically centered in the column.
-        'QSpinBox::up-arrow { image: url("' + chevron_up_url + '"); width: 14px; height: 14px; '
+        f'QSpinBox::up-arrow {{ image: url("{chevron_up_url}"); width: 14px; height: 14px; '
         "subcontrol-position: center; }"
-        'QSpinBox::down-arrow { image: url("' + chevron_url + '"); width: 14px; height: 14px; '
+        f'QSpinBox::down-arrow {{ image: url("{chevron_url}"); width: 14px; height: 14px; '
         "subcontrol-position: center; }"
         "QComboBox::drop-down { border: none; width: 26px; }"
-        'QComboBox::down-arrow { image: url("' + chevron_url + '"); width: 14px; height: 14px; '
+        f'QComboBox::down-arrow {{ image: url("{chevron_url}"); width: 14px; height: 14px; '
         "subcontrol-position: center right; subcontrol-origin: padding; }"
-        # One button rule: #232325 fill + #2a2a2c hairline + #ededed ink.
-        "QPushButton { background-color: #232325; color: #ededed; "
-        "border: 1px solid #2a2a2c; border-radius: 8px; padding: 8px 12px; min-height: 36px; }"
-        "QPushButton:hover { background-color: #2a2a2c; border-color: #3a3a3d; }"
-        "QPushButton:pressed { background-color: #19191b; border-color: #3a3a3d; }"
-        "QPushButton:disabled { background-color: #232325; border-color: #2a2a2c; "
-        "color: #85858b; }"
-        "QPushButton:focus { outline: none; border: 1px solid #85858b; }"
-        # The one accent: amber fill, dark ink, hairline #8f5216; hover is a surface
-        # step (#c97a24), never a brighter amber.
-        "QPushButton#primaryButton {"
-        " background-color: #d9822b; border: 1px solid #8f5216; color: #1a1208; }"
-        "QPushButton#primaryButton:hover {"
-        " background-color: #c97a24; border-color: #8f5216; }"
-        "QPushButton#primaryButton:pressed {"
-        " background-color: #b8681f; border-color: #8f5216; color: #1a1208; }"
-        "QPushButton#primaryButton:disabled { background-color: #232325; "
-        "border-color: #2a2a2c; color: #85858b; }"
+        # One button rule: raised fill, hairline, ink; press is a surface step.
+        f"QPushButton {{ background-color: {RAISED}; color: {INK}; "
+        f"border: 1px solid {EDGE}; border-radius: 6px; padding: 8px 12px; min-height: 34px; }}"
+        f"QPushButton:hover {{ background-color: {EDGE}; border-color: {TOP}; }}"
+        f"QPushButton:pressed {{ background-color: {CARD}; border-color: {TOP}; }}"
+        f"QPushButton:disabled {{ background-color: {RAISED}; border-color: {EDGE}; "
+        f"color: {MUTED}; }}"
+        f"QPushButton:focus {{ outline: none; border: 1px solid {FOCUS}; }}"
+        # The one accent: amber fill, dark ink, ring off; hover is a surface step.
+        f"QPushButton#primaryButton {{ background-color: {ACCENT}; border: none; "
+        f"color: {ACCENT_FG}; }}"
+        f"QPushButton#primaryButton:hover {{ background-color: {ACCENT_HOVER}; "
+        f"color: {ACCENT_FG}; }}"
+        f"QPushButton#primaryButton:pressed {{ background-color: {ACCENT_PRESS}; "
+        f"color: {ACCENT_FG}; }}"
+        f"QPushButton#primaryButton:disabled {{ background-color: {RAISED}; border: none; "
+        f"color: {MUTED}; }}"
+    )
+
+
+def title_bar_qss(object_name: str) -> str:
+    """The custom title bar: deepest surface, hairline bottom, controls as steps.
+
+    Shared by the frameless `StandardTitleBar` and `_CheremshaTitleBar` so both read the same.
+    """
+    return (
+        f"QWidget#{object_name} {{ background: {CARD}; border-bottom: 1px solid {EDGE}; }}"
+        f"QLabel#titleBarTitle {{ color: {INK}; font-size: 13px; font-weight: 500; }}"
+        f"QToolButton#titleBarBtn, QToolButton#titleBarBtnDanger {{ background: {CARD}; "
+        f"border: 1px solid {EDGE}; border-radius: 6px; color: {INK}; padding: 0px; }}"
+        f"QToolButton#titleBarBtn:hover, QToolButton#titleBarBtn[ncHover='true'] {{ "
+        f"background: {RAISED}; border-color: {EDGE}; }}"
+        f"QToolButton#titleBarBtn:pressed, QToolButton#titleBarBtn[ncPressed='true'] {{ "
+        f"background: {TOP}; }}"
+        f"QToolButton#titleBarBtnDanger:hover, QToolButton#titleBarBtnDanger[ncHover='true'] {{ "
+        f"background: {TOP}; border-color: {EDGE}; }}"
+        f"QToolButton#titleBarBtnDanger:pressed, QToolButton#titleBarBtnDanger[ncPressed='true'] "
+        f"{{ background: {P['pillNegativeBg']}; }}"
+    )
+
+
+def chrome_qss(chevron_url: str, chevron_up_url: str, clear_url: str, check_url: str) -> str:
+    """The whole MainWindow stylesheet. Every hex here is a ConnTheme token via `palette()`.
+
+    The warm graphite ramp: deepest sidebar, page and card tone steps, one amber accent for the
+    primary action, controls with one interactive outline, focus ring as the muted ink.
+    """
+    return (
+        f"QWidget {{ background-color: transparent; color: {INK}; "
+        f"font-family: {UI_FONT_STACK}; }}"
+        f"MainWindow {{ background-color: {CARD}; }}"
+        # Page roots: flat page surface, never a hue gradient.
+        "QWidget#connectionsPageRoot, QWidget#settingsPageRoot, QWidget#chatPageRoot, "
+        f"QWidget#musicPageRoot, QWidget#audioPageRoot {{ background-color: {CARD}; }}"
+        "QWidget#settingsScrollBody { background-color: transparent; }"
+        f"QFrame#appSidebar {{ background-color: {SIDEBAR}; border: none; "
+        f"border-right: 1px solid {EDGE}; }}"
+        f"QLabel#sidebarBrandName {{ color: {INK}; font-size: 17px; font-weight: 500; }}"
+        f"QLabel#sidebarBrandTagline {{ color: {MUTED}; font-size: 12px; font-weight: 400; }}"
+        # Section labels: sentence case, normal tracking.
+        f"QLabel#sideNavGroup {{ color: {MUTED}; font-size: 12px; font-weight: 400; "
+        "background: transparent; }"
+        f"QToolButton#sideNav {{ background: transparent; color: {INK2}; "
+        f"border: 1px solid transparent; border-radius: 6px; font-weight: 500; font-size: 14px; "
+        f"text-align: left; padding: 0px 10px; min-height: 34px; max-height: 34px; }}"
+        f"QToolButton#sideNav:hover {{ color: {INK}; background: {RAISED}; }}"
+        # Active row: surface step + one brighter outline; selection stays neutral ink.
+        f"QToolButton#sideNav[activeNav='on'] {{ background-color: {RAISED}; "
+        f"border: 1px solid {TOP}; border-left: 2px solid {MUTED}; color: {INK}; "
+        f"font-weight: 500; border-radius: 6px; padding: 0px 10px; "
+        f"min-height: 34px; max-height: 34px; }}"
+        f"QToolButton#sideUtil {{ background: transparent; color: {MUTED}; "
+        f"border: 1px solid transparent; border-radius: 6px; font-weight: 400; font-size: 13px; "
+        f"text-align: left; padding: 0px 10px; min-height: 32px; }}"
+        f"QToolButton#sideUtil:hover {{ color: {INK}; background: {RAISED}; }}"
+        f"QLabel#sideVersion {{ color: {MUTED}; font-size: 12px; }}"
+        f"QFrame#appFooter {{ background-color: {CARD}; border: none; "
+        f"border-top: 1px solid {EDGE}; padding: 4px; }}"
+        # The footer cards are a tone step above the footer: no hairline as well.
+        f"QFrame#footCard {{ background-color: {RAISED}; border: none; border-radius: 8px; }}"
+        # One dot carries the live state; the words stay neutral.
+        f"QLabel#footSysDot {{ color: {MUTED}; font-size: 12px; background: transparent; }}"
+        f"QLabel#footSysTitle {{ color: {INK}; font-size: 13px; font-weight: 500; "
+        "background: transparent; }"
+        f"QLabel#footSysSub {{ color: {MUTED}; font-size: 12px; background: transparent; }}"
+        "QLabel#footLogo { background: transparent; }"
+        f"QLabel#footPlatName {{ color: {INK2}; font-size: 13px; font-weight: 500; "
+        "background: transparent; }"
+        f"QLabel#footPlatSt {{ color: {MUTED}; font-size: 12px; background: transparent; }}"
+        f"QLabel#footCntIco {{ color: {MUTED}; font-size: 14px; background: transparent; }}"
+        f"QLabel#footCntName {{ color: {MUTED}; font-size: 12px; background: transparent; }}"
+        f"QLabel#footCntVal {{ color: {INK}; font-size: 14px; font-weight: 500; "
+        f"font-family: {MONO_FONT_STACK}; background: transparent; }}"
+        f"QLabel#footerStatus {{ color: {INK2}; font-size: 13px; }}"
+        f"QGroupBox {{ border: 1px solid {EDGE}; border-radius: 12px; margin-top: 24px; "
+        f"padding-top: 12px; padding-bottom: 12px; padding-left: 16px; padding-right: 16px; "
+        f"font-weight: 500; background-color: {RAISED}; }}"
+        f"QGroupBox::title {{ subcontrol-origin: margin; subcontrol-position: top left; "
+        f"left: 12px; padding: 2px 8px; color: {INK2}; font-size: 12px; font-weight: 500; "
+        f"background: {CARD}; border-radius: 6px; }}"
+        "QScrollArea { border: none; background: transparent; }"
+        "QScrollBar:vertical { width: 10px; background: transparent; margin: 4px 2px 4px 0; }"
+        f"QScrollBar::handle:vertical {{ background: {TOP}; min-height: 32px; "
+        "border-radius: 5px; margin: 2px; }"
+        f"QScrollBar::handle:vertical:hover {{ background: {TOP}; }}"
+        "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; "
+        "border: none; }"
+        "QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { "
+        "background: transparent; }"
+        "QScrollBar:horizontal { height: 10px; background: transparent; "
+        "margin: 0 4px 2px 4px; }"
+        f"QScrollBar::handle:horizontal {{ background: {TOP}; min-width: 32px; "
+        "border-radius: 5px; margin: 2px; }"
+        f"QScrollBar::handle:horizontal:hover {{ background: {TOP}; }}"
+        "QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; "
+        "border: none; }"
+        "QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal { "
+        "background: transparent; }"
+        f"QFrame#audioCard {{ background-color: {RAISED}; border: none; border-radius: 12px; }}"
+        f"QLabel#audioCardTitle {{ color: {INK}; font-size: 15px; font-weight: 500; }}"
+        "QLabel#audioCardIcon { background: transparent; }"
+        f"QLabel#audioCardSub {{ color: {MUTED}; font-size: 12px; }}"
+        f"QLabel#audioMutedCaption {{ color: {MUTED}; font-size: 12px; }}"
+        f"QLabel#audioFieldLabel {{ color: {INK2}; font-size: 13px; }}"
+        f"QLabel#audioPageTitle {{ color: {INK}; font-size: 28px; font-weight: 500; }}"
+        f"QLabel#audioPageSub {{ color: {INK2}; font-size: 14px; }}"
+        f"QLabel#audioStatusBadge {{ color: {MUTED}; font-size: 12px; font-weight: 500; "
+        f"background-color: transparent; border: 1px solid {EDGE}; border-radius: 6px; "
+        "padding: 2px 8px; }"
+        f"QLabel#audioSummary {{ color: {MUTED}; font-size: 13px; }}"
+        f"QLabel#audioValueBox {{ color: {INK}; font-size: 13px; font-weight: 500; "
+        f"font-family: {MONO_FONT_STACK}; background-color: {RAISED}; "
+        f"border: 1px solid {EDGE}; border-radius: 6px; padding: 6px 10px; min-width: 56px; "
+        "qproperty-alignment: AlignCenter; }"
+        "QLineEdit#audioTestInput { min-height: 40px; }"
+        f'QComboBox#audioCombo::down-arrow {{ image: url("{chevron_url}"); '
+        "width: 14px; height: 14px; }"
+        f'QLineEdit#audioTestInput::clear-button {{ image: url("{clear_url}"); '
+        "width: 14px; height: 14px; }"
+        # Primary action: solid amber with dark ink, ring off. Hover is a surface step, never
+        # a brighter amber. The one accent on the screen.
+        f"QPushButton#cheremshaPrimaryButton {{ background-color: {ACCENT}; border: none; "
+        f"border-radius: 6px; color: {ACCENT_FG}; font-weight: 500; padding: 0px 16px; "
+        "min-height: 34px; }"
+        f"QPushButton#cheremshaPrimaryButton:hover {{ background-color: {ACCENT_HOVER}; }}"
+        f"QPushButton#cheremshaPrimaryButton:pressed {{ background-color: {ACCENT_PRESS}; }}"
+        f"QPushButton#cheremshaPrimaryButton:disabled {{ background-color: {RAISED}; "
+        f"border: none; color: {MUTED}; }}"
+        f"QPushButton#cheremshaPrimaryButton:focus {{ border: 2px solid {FOCUS}; }}"
+        # Stop/quiet buttons follow the one secondary rule: raised fill, ink.
+        f"QPushButton#cheremshaStopButton {{ background-color: {RAISED}; "
+        f"border: 1px solid {EDGE}; border-radius: 6px; color: {INK}; font-weight: 500; "
+        f"padding: 0px 16px; min-height: 34px; }}"
+        f"QPushButton#cheremshaStopButton:hover {{ background-color: {EDGE}; "
+        f"border-color: {TOP}; }}"
+        f"QPushButton#cheremshaStopButton:pressed {{ background-color: {CARD}; "
+        f"border-color: {TOP}; }}"
+        f"QPushButton#cheremshaQuietButton {{ background-color: {RAISED}; "
+        f"border: 1px solid {EDGE}; border-radius: 6px; color: {INK}; font-size: 13px; "
+        f"font-weight: 400; padding: 8px 12px; min-height: 34px; }}"
+        f"QPushButton#cheremshaQuietButton:hover {{ background-color: {EDGE}; "
+        f"border-color: {TOP}; }}"
+        f"QPushButton#cheremshaQuietButton:pressed {{ background-color: {CARD}; "
+        f"border-color: {TOP}; }}"
+        # Sliders: neutral groove and fill - level is shown by position, colour stays
+        # reserved for live state.
+        f"QSlider::groove:horizontal {{ height: 4px; background: {RAISED}; "
+        f"border: 1px solid {EDGE}; border-radius: 2px; }}"
+        f"QSlider::sub-page:horizontal {{ background: {TOP}; border-radius: 2px; }}"
+        f"QSlider::handle:horizontal {{ width: 16px; height: 16px; margin: -6px 0; "
+        f"background: {INK}; border: 1px solid {INK2}; border-radius: 8px; }}"
+        f"QSlider::handle:horizontal:hover {{ background: {INK}; }}"
+        f"QSlider#audioVolumeSlider::sub-page:horizontal, "
+        f"QSlider#audioRateSlider::sub-page:horizontal {{ background: {MUTED}; }}"
+        f"QSlider#audioVolumeSlider::handle:horizontal, "
+        f"QSlider#audioRateSlider::handle:horizontal {{ background: {INK}; "
+        f"border: 1px solid {INK2}; }}"
+        f"QSlider#audioVolumeSlider::handle:horizontal:hover, "
+        f"QSlider#audioRateSlider::handle:horizontal:hover {{ background: {INK}; }}"
+        # Music transport strip: one bar, tone step, live value readout.
+        f"QFrame#musicTransportBar {{ background-color: {CARD}; border: none; "
+        "border-radius: 8px; }"
+        f"QLabel#musicVolumeLabel {{ color: {MUTED}; font-size: 12px; background: transparent; }}"
+        f"QLabel#musicVolValue {{ color: {INK}; font-size: 13px; font-weight: 500; "
+        f"font-family: {MONO_FONT_STACK}; background: transparent; }}"
+        f"QSlider#musicVolumeSlider::sub-page:horizontal {{ background: {MUTED}; }}"
+        # Fields: field fill, one interactive outline, focus ring as the muted ink.
+        f"QLineEdit, QComboBox, QSpinBox, QTextEdit, QPlainTextEdit {{ background: {FIELD}; "
+        f"color: {INK}; border: 1px solid {TOP}; border-radius: 6px; padding: 8px 10px; "
+        "min-height: 34px; }"
+        f"QLineEdit:hover, QComboBox:hover, QSpinBox:hover, QTextEdit:hover, "
+        f"QPlainTextEdit:hover {{ border-color: {TOP}; }}"
+        f"QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QTextEdit:focus, "
+        f"QPlainTextEdit:focus {{ border: 2px solid {FOCUS}; }}"
+        "QComboBox::drop-down { border: none; width: 26px; }"
+        # Every combo shows the same chevron: a control must show how to open it.
+        f'QComboBox::down-arrow {{ image: url("{chevron_url}"); width: 14px; height: 14px; '
+        "subcontrol-position: center right; subcontrol-origin: padding; }"
+        # Spin box arrows: same chevron family, vertically centered in a 26px column.
+        "QSpinBox { padding-right: 28px; }"
+        f"QSpinBox::up-button, QSpinBox::down-button {{ subcontrol-origin: border; width: 26px; "
+        f"border-left: 1px solid {EDGE}; background: {RAISED}; }}"
+        "QSpinBox::up-button { subcontrol-position: top right; border-top-right-radius: 5px; }"
+        "QSpinBox::down-button { subcontrol-position: bottom right; "
+        "border-bottom-right-radius: 5px; }"
+        f"QSpinBox::up-button:hover, QSpinBox::down-button:hover {{ background: {EDGE}; "
+        f"border-color: {TOP}; }}"
+        f"QSpinBox::up-button:pressed, QSpinBox::down-button:pressed {{ background: {CARD}; "
+        f"border-color: {TOP}; }}"
+        f'QSpinBox::up-arrow {{ image: url("{chevron_up_url}"); width: 14px; height: 14px; '
+        "subcontrol-position: center; }"
+        f'QSpinBox::down-arrow {{ image: url("{chevron_url}"); width: 14px; height: 14px; '
+        "subcontrol-position: center; }"
+        f"QLabel {{ color: {INK2}; }}"
+        "QPushButton { min-height: 34px; }"
+        "QCheckBox { min-height: 28px; }"
+        f"QTextEdit#chatMessageView {{ background-color: {RAISED}; color: {INK}; "
+        f"border: none; border-radius: 0; padding: 8px; selection-background-color: {MUTED}; "
+        f"selection-color: {ACCENT_FG}; }}"
+        f"QWidget#chatToolbar {{ background-color: {CARD}; border-bottom: 1px solid {EDGE}; "
+        "padding: 8px 12px; }"
+        # One native button rule: raised fill, hairline, ink.
+        f"QPushButton {{ background-color: {RAISED}; color: {INK}; border: 1px solid {EDGE}; "
+        f"border-radius: 6px; padding: 8px 14px; font-weight: 500; }}"
+        f"QPushButton:hover {{ background-color: {EDGE}; border-color: {TOP}; color: {INK}; }}"
+        f"QPushButton:pressed {{ background-color: {CARD}; border-color: {TOP}; }}"
+        f"QPushButton:disabled {{ background-color: {RAISED}; border-color: {EDGE}; "
+        f"color: {MUTED}; }}"
+        f"QPushButton:focus {{ border: 2px solid {FOCUS}; }}"
+        f"QCheckBox {{ color: {INK}; spacing: 10px; font-size: 14px; }}"
+        f"QCheckBox:disabled {{ color: {MUTED}; }}"
+        f"QCheckBox::indicator {{ width: 18px; height: 18px; border-radius: 5px; "
+        f"border: 1px solid {TOP}; background: {FIELD}; }}"
+        f"QCheckBox::indicator:hover {{ border-color: {TOP}; background: {FIELD}; }}"
+        # Checked: surface step + the check glyph; no amber on indicators.
+        f"QCheckBox::indicator:checked {{ background: {RAISED}; border: 1px solid {TOP}; "
+        f'image: url("{check_url}"); }}'
+        f"QCheckBox::indicator:checked:hover {{ background: {EDGE}; border-color: {TOP}; }}"
+        f"QCheckBox::indicator:unchecked {{ border: 1px solid {TOP}; background: {FIELD}; }}"
+        f"QCheckBox::indicator:disabled {{ border: 1px solid {EDGE}; background: {RAISED}; }}"
+        f"QCheckBox::indicator:checked:disabled {{ background: {TOP}; border: 1px solid {EDGE}; }}"
     )

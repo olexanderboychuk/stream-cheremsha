@@ -165,9 +165,9 @@ Item {
         background: Rectangle {
             implicitHeight: 32
             radius: 8
-            color: dangerBtn.pressed ? "#23161a" : (dangerBtn.hovered ? ConnTheme.raised : ConnTheme.cardBase)
+            color: dangerBtn.pressed ? "#2c1a20" : (dangerBtn.hovered ? ConnTheme.raised : ConnTheme.cardBase)
             border.width: 1
-            border.color: dangerBtn.hovered ? ConnTheme.cardTop : "#4a2527"
+            border.color: dangerBtn.hovered ? ConnTheme.cardTop : "#2c1a20"
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
             Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
@@ -186,7 +186,7 @@ Item {
         radius: 10
         color: ConnTheme.cardBase
         border.width: 1
-        border.color: "#4a2527"
+        border.color: "#2c1a20"
         RowLayout {
             id: alertRow
             anchors.left: parent.left

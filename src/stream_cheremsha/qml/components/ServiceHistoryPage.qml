@@ -154,7 +154,7 @@ Item {
         radius: 10
         color: ConnTheme.cardBase
         border.width: 1
-        border.color: "#4a2527"
+        border.color: "#2c1a20"
         RowLayout {
             id: _alertRow
             anchors.left: parent.left

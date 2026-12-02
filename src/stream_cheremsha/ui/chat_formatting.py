@@ -13,6 +13,11 @@ from PySide6.QtGui import QImage, QPainter
 from PySide6.QtSvg import QSvgRenderer
 
 from stream_cheremsha.domain.models import ChatMessage, ChatPlatform
+from stream_cheremsha.ui.palette import palette
+
+# Chat line roles come from the chrome token set, so the chat reads as the desk.
+_MUTED = palette()["muted"]
+_INK = palette()["ink"]
 
 CHAT_ICON_PX = 18
 # Whitespace between time / platform icon / nick (Qt often ignores margin on <span>).
@@ -111,10 +116,10 @@ def format_chat_message_html(
     # MainWindow._append_chat (insertBlock), not a second <p> in one QTextBlock.
     return (
         f'<div style="margin:0 0 3px 0;{block_style}">'
-        f'<span style="color:#85858b;font-size:0.88em;">{ts}</span>'
+        f'<span style="color:{_MUTED};font-size:0.88em;">{ts}</span>'
         f"{CHAT_HEADER_GAP}{icon_html}{CHAT_HEADER_GAP if icon_html else ''}"
         f'<span style="font-weight:500;color:{nick_color};">{auth_esc}</span>'
-        f'<span style="color:#85858b;">:</span> '
-        f'<span style="color:#ededed;white-space:pre-wrap;word-wrap:break-word;">{text_esc}</span>'
+        f'<span style="color:{_MUTED};">:</span> '
+        f'<span style="color:{_INK};white-space:pre-wrap;word-wrap:break-word;">{text_esc}</span>'
         f"</div>"
     )

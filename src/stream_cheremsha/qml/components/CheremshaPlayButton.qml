@@ -49,12 +49,12 @@ Button {
         // Loading keeps the dark fill so the spinner stays readable.
         color: !root.enabled ? ConnTheme.raised
             : root.playing ? "#d9822b"
-            : root.pressed ? "#8f5216"
-            : (root.loading || root.hovered || root.accented) ? "#2a2a2c" : "#19191b"
+            : root.pressed ? "#b8681f"
+            : (root.loading || root.hovered || root.accented) ? "#2b2927" : "#1c1a19"
         border.width: 1
         border.color: !root.enabled ? ConnTheme.cardEdge
-            : root.playing ? "#8f5216"
-            : (root.loading || root.hovered || root.accented) ? "#4a4a4d" : "#2a2a2c"
+            : root.playing ? "#b8681f"
+            : (root.loading || root.hovered || root.accented) ? "#4b4846" : "#2b2927"
         Behavior on color { ColorAnimation { duration: 140 } }
         Behavior on border.color { ColorAnimation { duration: 140 } }
     }

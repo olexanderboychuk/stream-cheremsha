@@ -170,7 +170,7 @@ Item {
                 radius: 10
                 color: ConnTheme.raised
                 border.width: 1
-                border.color: "#6b4a22"
+                border.color: "#b8681f"
                 Text {
                     id: badgeLabel
                     anchors.centerIn: parent

@@ -11,9 +11,7 @@ into the 55-65 band; the design draft's `#5fb0ad` / `#c05858` measured 53.1 / 54
 from __future__ import annotations
 
 import re
-from pathlib import Path
 
-import stream_cheremsha
 from stream_cheremsha.paths import stream_cheremsha_root
 
 CONN_THEME = stream_cheremsha_root() / "qml" / "components" / "ConnTheme.qml"

@@ -6,7 +6,7 @@ import components
 // ConnPillButton — the shared button language. Secondary (default): raised
 // surface, hairline, primary ink, radius 8 (never a pill). primary: the amber
 // on-air fill with dark text and an amber hairline. States are surface steps:
-// rest #232325, hover #2a2a2c + #3a3a3d, press #19191b — the accent never gets
+// rest #262423, hover #2b2927 + #4b4846, press #1c1a19 — the accent never gets
 // brighter on hover. Optional leading line icon and trailing arrow.
 Button {
     id: pillCtl

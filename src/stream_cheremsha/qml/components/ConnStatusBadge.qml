@@ -30,7 +30,7 @@ Item {
         return ConnTheme.cardBase
     }
     readonly property color _bor: {
-        if (kind === "live") return "#4a2527"
+        if (kind === "live") return "#2c1a20"
         if (kind === "connected") return ConnTheme.cardEdge
         if (kind === "attention") return ConnTheme.cardEdge
         if (kind === "error") return ConnTheme.cardEdge

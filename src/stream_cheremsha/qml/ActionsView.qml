@@ -2122,7 +2122,7 @@ Item {
                 anchors.fill: parent
                 radius: folderHeader.radius
                 color: root.dndActive && root.dndTargetMode === "folder"
-                    && root.dndTargetFolderId === folderRoot.fid ? "#85858b33" : "transparent"
+                    && root.dndTargetFolderId === folderRoot.fid ? "#8f8c8a33" : "transparent"
                 border.width: root.dndActive && root.dndTargetMode === "folder"
                     && root.dndTargetFolderId === folderRoot.fid ? 1 : 0
                 border.color: root.accentInk
@@ -7424,7 +7424,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         visible: root.showActionPicker
-        color: "#141415aa"
+        color: "#151413aa"
         z: 50
 
         MouseArea {

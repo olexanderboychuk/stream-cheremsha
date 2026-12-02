@@ -28,17 +28,17 @@ _SWITCH_HEIGHT = 22
 _SLIDE_MS = 90
 _RADIUS = 6.0
 
-_TRACK_OFF = QColor("#232325")
-_TRACK_OFF_BORDER = QColor("#2a2a2c")
-_TRACK_OFF_BORDER_HOVER = QColor("#3a3a3d")
+_TRACK_OFF = QColor("#262423")
+_TRACK_OFF_BORDER = QColor("#2b2927")
+_TRACK_OFF_BORDER_HOVER = QColor("#4b4846")
 _KNOB_OFF = QColor("#ededed")
 _TRACK_ON = QColor("#d9822b")
-_TRACK_ON_BORDER = QColor("#8f5216")
+_TRACK_ON_BORDER = QColor("#b8681f")
 _KNOB_ON = QColor("#1a1208")
-_TRACK_DISABLED = QColor("#232325")
-_TRACK_DISABLED_BORDER = QColor("#3a3a3d")
-_KNOB_DISABLED = QColor("#85858b")
-_FOCUS_RING = QColor("#85858b")
+_TRACK_DISABLED = QColor("#262423")
+_TRACK_DISABLED_BORDER = QColor("#4b4846")
+_KNOB_DISABLED = QColor("#8f8c8a")
+_FOCUS_RING = QColor("#8f8c8a")
 
 
 class CheremshaSwitch(QAbstractButton):

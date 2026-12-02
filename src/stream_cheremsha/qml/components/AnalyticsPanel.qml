@@ -163,7 +163,7 @@ Item {
     }
 
     function _avatarColor(name) {
-        var palette = ["#232325", "#2a2a2c", "#2a2a2c", "#2a2a2c", "#2a2a2c", "#232325", "#232325", "#232325"]
+        var palette = ["#262423", "#2b2927", "#2b2927", "#2b2927", "#2b2927", "#262423", "#262423", "#262423"]
         var h = 0
         var s = String(name || "?")
         for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 997
@@ -173,7 +173,7 @@ Item {
     function _kindColor(kind) {
         // Three data classes only: graphite (money/join), green (new audience),
         // one amber (live spikes: sub / raid / superchat). No second amber shade.
-        if (kind === "gift" || kind === "kick_gift" || kind === "cheer") return "#85858b"
+        if (kind === "gift" || kind === "kick_gift" || kind === "cheer") return "#8f8c8a"
         if (kind === "join") return ConnTheme.muted
         if (kind === "follow") return ConnTheme.positive
         if (kind === "member" || kind === "membership") return "#4cc38a"
@@ -792,11 +792,11 @@ Item {
                                             var nm = analyticsSlot._esc(model.detailText || "")
                                             var c = model.giftCount || 1
                                             return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#85858b\"> × " + c + " </font>"
-                                                + "<font color=\"#85858b\">" + nm + "</font>"
+                                                + "<font color=\"#8f8c8a\"> × " + c + " </font>"
+                                                + "<font color=\"#8f8c8a\">" + nm + "</font>"
                                         }
                                         return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                            + "<font color=\"#85858b\"> " + analyticsSlot._esc(verb) + "</font>"
+                                            + "<font color=\"#8f8c8a\"> " + analyticsSlot._esc(verb) + "</font>"
                                     }
                                 }
                             }
@@ -985,17 +985,17 @@ Item {
                                         var d = analyticsSlot._esc(model.detailText || "")
                                         if (kind === "cheer")
                                             return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#85858b\"> " + verb + " </font>"
-                                                + "<font color=\"#85858b\">" + c + " Bits</font>"
+                                                + "<font color=\"#8f8c8a\"> " + verb + " </font>"
+                                                + "<font color=\"#8f8c8a\">" + c + " Bits</font>"
                                         if (kind === "raid")
                                             return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#85858b\"> " + verb + " </font>"
-                                                + "<font color=\"#85858b\">(viewers: " + c + ")</font>"
+                                                + "<font color=\"#8f8c8a\"> " + verb + " </font>"
+                                                + "<font color=\"#8f8c8a\">(viewers: " + c + ")</font>"
                                         if (kind === "sub")
                                             return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#85858b\"> " + verb + (d.length ? " (" + d + ")" : "") + "</font>"
+                                                + "<font color=\"#8f8c8a\"> " + verb + (d.length ? " (" + d + ")" : "") + "</font>"
                                         return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                            + "<font color=\"#85858b\"> " + verb + "</font>"
+                                            + "<font color=\"#8f8c8a\"> " + verb + "</font>"
                                     }
                                 }
                             }
@@ -1183,13 +1183,13 @@ Item {
                                         var d = analyticsSlot._esc(model.detailText || "")
                                         if (kind === "chat")
                                             return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#85858b\">: " + d + "</font>"
+                                                + "<font color=\"#8f8c8a\">: " + d + "</font>"
                                         if (d.length)
                                             return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#85858b\"> " + verb + " </font>"
-                                                + "<font color=\"#e08585\">" + d + "</font>"
+                                                + "<font color=\"#8f8c8a\"> " + verb + " </font>"
+                                                + "<font color=\"#ef6b70\">" + d + "</font>"
                                         return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                            + "<font color=\"#85858b\"> " + verb + "</font>"
+                                            + "<font color=\"#8f8c8a\"> " + verb + "</font>"
                                     }
                                 }
                             }
@@ -1385,14 +1385,14 @@ Item {
                                         var d = analyticsSlot._esc(model.detailText || "")
                                         if (kind === "kick_gift")
                                             return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#85858b\"> " + verb + " </font>"
+                                                + "<font color=\"#8f8c8a\"> " + verb + " </font>"
                                                 + "<font color=\"#4cc38a\">× " + c + "</font>"
                                         if (d.length)
                                             return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#85858b\"> " + verb + " </font>"
+                                                + "<font color=\"#8f8c8a\"> " + verb + " </font>"
                                                 + "<font color=\"#4cc38a\">" + d + "</font>"
                                         return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                            + "<font color=\"#85858b\"> " + verb + "</font>"
+                                            + "<font color=\"#8f8c8a\"> " + verb + "</font>"
                                     }
                                 }
                             }

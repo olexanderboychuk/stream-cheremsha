@@ -16,7 +16,7 @@ RowLayout {
     property string value: "#d9822b"
     // Twelve distinct swatches: the graphite ramp first, then the accent, the
 // semantic tones and the two hues widgets use for text. No repeats.
-    property var presets: ["#ededed", "#a1a1a6", "#85858b", "#4a4a4d", "#19191b", "#000000", "#d9822b", "#e0a45f", "#4cc38a", "#e5484d", "#a970ff", "#4c8fd6"]
+    property var presets: ["#ededed", "#b9b6b4", "#8f8c8a", "#4b4846", "#1c1a19", "#000000", "#d9822b", "#e0a45f", "#4cc38a", "#e5484d", "#a970ff", "#4c8fd6"]
     signal accepted(string colorValue)
     spacing: 8
 
@@ -96,7 +96,7 @@ RowLayout {
                     required property int index
                     width: (swatch.width - 8) / 4
                     height: (swatch.height - 8) / 4
-                    color: (Math.floor(index / 4) + index) % 2 ? "#232325" : "#19191b"
+                    color: (Math.floor(index / 4) + index) % 2 ? "#262423" : "#1c1a19"
                 }
             }
         }

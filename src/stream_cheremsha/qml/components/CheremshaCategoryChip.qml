@@ -27,7 +27,7 @@ Button {
         // Active category reads as a surface step, not an accent fill.
         color: !root.enabled ? ConnTheme.base
             : root.active ? ConnTheme.cardEdge
-            : root.pressed ? ConnTheme.cardEdge : (root.hovered ? ConnTheme.cardBase : "#14141524")
+            : root.pressed ? ConnTheme.cardEdge : (root.hovered ? ConnTheme.cardBase : "#15141324")
         border.width: 1
         border.color: !root.enabled ? ConnTheme.cardEdge
             : root.active ? ConnTheme.cardTop

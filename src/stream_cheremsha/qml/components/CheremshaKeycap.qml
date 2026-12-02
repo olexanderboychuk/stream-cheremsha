@@ -32,7 +32,7 @@ Rectangle {
         anchors.margins: 1
         height: 1
         radius: 4
-        color: "#85858b55"
+        color: "#8f8c8a55"
     }
 
     Text {

@@ -39,7 +39,7 @@ Rectangle {
     border.width: 1
     border.color: root.activeFocus ? ConnTheme.focusRing
         : root.playing ? ConnTheme.accentDeep
-        : root.broken ? "#4a2527"
+        : root.broken ? "#2c1a20"
         : hoverMa.containsMouse ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
     Behavior on color { ColorAnimation { duration: 150 } }
     Behavior on border.color { ColorAnimation { duration: 150 } }
@@ -83,14 +83,14 @@ Rectangle {
         // Category tags are data labels on a card, not chrome accent: the family is a
         // surface step with one hairline and ink.
         switch (c) {
-        case "Меми": return ["#232325", "#a1a1a6"];
-        case "Реакції": return ["#232325", "#85858b"];
-        case "Голоси": return ["#232325", "#a1a1a6"];
-        case "Музика": return ["#232325", "#85858b"];
-        case "Ігри": return ["#232325", "#a1a1a6"];
-        case "Alerts": return ["#232325", "#85858b"];
-        case "Атмосфера": return ["#232325", "#a1a1a6"];
-        default: return ["#232325", "#85858b"];
+        case "Меми": return ["#262423", "#b9b6b4"];
+        case "Реакції": return ["#262423", "#8f8c8a"];
+        case "Голоси": return ["#262423", "#b9b6b4"];
+        case "Музика": return ["#262423", "#8f8c8a"];
+        case "Ігри": return ["#262423", "#b9b6b4"];
+        case "Alerts": return ["#262423", "#8f8c8a"];
+        case "Атмосфера": return ["#262423", "#b9b6b4"];
+        default: return ["#262423", "#8f8c8a"];
         }
     }
 
@@ -202,7 +202,7 @@ Rectangle {
                     anchors.bottom: parent.bottom
                     radius: 1.5
                     color: root.playing
-                        ? (filled ? ConnTheme.accent : "#85858bf6")
+                        ? (filled ? ConnTheme.accent : "#8f8c8af6")
                         : (filled ? ConnTheme.muted : ConnTheme.cardTop)
                     Behavior on color { ColorAnimation { duration: 150 } }
                 }

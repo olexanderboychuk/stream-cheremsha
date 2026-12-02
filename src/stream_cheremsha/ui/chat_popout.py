@@ -33,6 +33,7 @@ from stream_cheremsha.ui.chat_formatting import (
     chat_font_stack_css,
     format_chat_message_html,
 )
+from stream_cheremsha.ui.palette import palette
 from stream_cheremsha.ui.window_geometry import (
     KEY_CHAT_POPOUT,
     restore_window_geometry,
@@ -79,66 +80,82 @@ def _read_bool_settings(value: object, default: bool) -> bool:
 
 
 def _build_popout_stylesheet(bg_opacity: float) -> str:
-    """QDialog is transparent; title bar, toolbars, and chat body use the same alpha curve."""
+    """QDialog is transparent; title bar, toolbars, and chat body use the same alpha curve.
+
+    Every colour is a ConnTheme token through `palette()`; only the alpha is local, so the
+    popout reads as the same desk as the main window.
+    """
     o = max(0.0, min(1.0, bg_opacity))
     a = int(round(o * 255))
     a_bar = int(round(max(0.15, o) * 255))
+    pal = palette()
     chevron_url = stream_cheremsha_root() / "assets" / "icons" / "chevron-down.svg"
     chevron_up_url = stream_cheremsha_root() / "assets" / "icons" / "chevron-up.svg"
+
+    def tint(name: str, alpha: int) -> str:
+        hex_value = pal[name]
+        red, green, blue = (int(hex_value[i : i + 2], 16) for i in (1, 3, 5))
+        return f"rgba({red}, {green}, {blue}, {alpha})"
+
     return (
-        f"QDialog#chatPopout {{ background-color: transparent; border: none; }}"
-        f"QFrame#chatPopoutTitleBar {{ background-color: rgba(10, 12, 18, {a_bar}); "
-        f"border-bottom: 1px solid #2a2a2c; min-height: 32px; }}"
-        f"QWidget#chatPopoutBar {{ background-color: rgba(10, 11, 14, {a_bar}); "
-        f"border: none; border-bottom: 1px solid #2a2a2c; }}"
-        f"QWidget#chatToolbar {{ background-color: rgba(10, 11, 14, {a_bar}); border: none; "
-        f"border-bottom: 1px solid #2a2a2c; padding: 6px 10px; }}"
-        f"QLabel {{ color: #a1a1a6; }}"
-        f"QTextEdit#chatMessageView {{ background-color: rgba(7, 9, 16, {a}); color: #ededed; "
+        "QDialog#chatPopout { background-color: transparent; border: none; }"
+        f"QFrame#chatPopoutTitleBar {{ background-color: {tint('sidebar', a_bar)}; "
+        f"border-bottom: 1px solid {pal['cardEdge']}; min-height: 32px; }}"
+        f"QWidget#chatPopoutBar {{ background-color: {tint('cardBase', a_bar)}; "
+        f"border: none; border-bottom: 1px solid {pal['cardEdge']}; }}"
+        f"QWidget#chatToolbar {{ background-color: {tint('cardBase', a_bar)}; border: none; "
+        f"border-bottom: 1px solid {pal['cardEdge']}; padding: 6px 10px; }}"
+        f"QLabel {{ color: {pal['ink2']}; }}"
+        f"QLabel#chatPopoutTitle {{ color: {pal['ink']}; font-size: 13px; font-weight: 500; }}"
+        f"QTextEdit#chatMessageView {{ background-color: {tint('base', a)}; color: {pal['ink']}; "
         f"border: none; border-radius: 0; padding: 6px 8px; "
-        f"selection-background-color: #2a2a2c; selection-color: #ededed; }}"
-        # Fields: hairline + chevron indicators, 6px field radius, 36px control height.
-        f"QLineEdit, QComboBox, QFontComboBox, QSpinBox {{ background: rgb(16, 20, 28); "
-        f"color: #ededed; border: 1px solid #2a2a2c; border-radius: 6px; "
-        f"padding: 8px 10px; min-height: 36px; }}"
-        f"QLineEdit:hover, QComboBox:hover, QFontComboBox:hover, QSpinBox:hover {{"
-        f" border-color: #3a3a3d; }}"
+        f"selection-background-color: {pal['muted']}; selection-color: {pal['accentFg']}; }}"
+        # Fields: field fill, one interactive outline, focus ring as the muted ink.
+        f"QLineEdit, QComboBox, QFontComboBox, QSpinBox {{ background: {pal['fieldBg']}; "
+        f"color: {pal['ink']}; border: 1px solid {pal['cardTop']}; border-radius: 6px; "
+        f"padding: 8px 10px; min-height: 34px; }}"
+        f"QLineEdit:hover, QComboBox:hover, QFontComboBox:hover, QSpinBox:hover "
+        f"{{ border-color: {pal['cardTop']}; }}"
+        f"QLineEdit:focus, QComboBox:focus, QFontComboBox:focus, QSpinBox:focus "
+        f"{{ border: 2px solid {pal['focusRing']}; }}"
         f"QSpinBox {{ padding-right: 28px; }}"
         f"QSpinBox::up-button, QSpinBox::down-button {{ subcontrol-origin: border; "
-        f"width: 26px; border-left: 1px solid #2a2a2c; background: #232325; }}"
-        f"QSpinBox::up-button {{ subcontrol-position: top right; "
-        f"border-top-right-radius: 5px; }}"
-        f"QSpinBox::down-button {{ subcontrol-position: bottom right; "
-        f"border-bottom-right-radius: 5px; }}"
-        f"QSpinBox::up-button:hover, QSpinBox::down-button:hover {{ background: #2a2a2c; "
-        f"border-color: #3a3a3d; }}"
-        f"QSpinBox::up-button:pressed, QSpinBox::down-button:pressed {{ background: #19191b; "
-        f"border-color: #3a3a3d; }}"
+        f"width: 26px; border-left: 1px solid {pal['cardEdge']}; background: {pal['raised']}; }}"
+        "QSpinBox::up-button { subcontrol-position: top right; "
+        "border-top-right-radius: 5px; }"
+        "QSpinBox::down-button { subcontrol-position: bottom right; "
+        "border-bottom-right-radius: 5px; }"
+        f"QSpinBox::up-button:hover, QSpinBox::down-button:hover "
+        f"{{ background: {pal['cardEdge']}; border-color: {pal['cardTop']}; }}"
+        f"QSpinBox::up-button:pressed, QSpinBox::down-button:pressed "
+        f"{{ background: {pal['cardBase']}; border-color: {pal['cardTop']}; }}"
         f'QSpinBox::up-arrow {{ image: url("{chevron_up_url}"); width: 14px; height: 14px; '
-        f"subcontrol-position: center; }}"
+        "subcontrol-position: center; }}"
         f'QSpinBox::down-arrow {{ image: url("{chevron_url}"); width: 14px; height: 14px; '
-        f"subcontrol-position: center; }}"
-        f"QComboBox::drop-down {{ border: none; width: 26px; }}"
+        "subcontrol-position: center; }}"
+        "QComboBox::drop-down { border: none; width: 26px; }"
         f'QComboBox::down-arrow {{ image: url("{chevron_url}"); width: 14px; height: 14px; '
-        f"subcontrol-position: center right; subcontrol-origin: padding; }}"
-        # One button rule: #232325 fill, #ededed ink, hover is a surface step.
-        f"QPushButton {{ background-color: #232325; color: #ededed; "
-        f"border: 1px solid #2a2a2c; border-radius: 8px; padding: 8px 12px; "
-        f"min-height: 36px; }}"
-        f"QPushButton:hover {{ background-color: #2a2a2c; border-color: #3a3a3d; }}"
-        f"QPushButton:pressed {{ background-color: #19191b; border-color: #3a3a3d; }}"
+        "subcontrol-position: center right; subcontrol-origin: padding; }}"
+        # One button rule: raised fill, ink; hover is a surface step.
+        f"QPushButton {{ background-color: {pal['raised']}; color: {pal['ink']}; "
+        f"border: 1px solid {pal['cardEdge']}; border-radius: 6px; padding: 8px 12px; "
+        "min-height: 34px; }"
+        f"QPushButton:hover {{ background-color: {pal['cardEdge']}; "
+        f"border-color: {pal['cardTop']}; }}"
+        f"QPushButton:pressed {{ background-color: {pal['cardBase']}; "
+        f"border-color: {pal['cardTop']}; }}"
         f"QPushButton#chatPopoutCloseBtn, QPushButton#chatPopoutPanelBtn {{ "
-        f"background: transparent; "
-        f"border: 1px solid #3a3a3d; max-width: 40px; min-width: 36px; padding: 2px; }}"
-        f"QPushButton#chatPopoutCloseBtn:hover, QPushButton#chatPopoutPanelBtn:hover {{ "
-        f"background: #2a2a2c; border-color: #4a4a4d; }}"
-        f"QSlider::groove:horizontal {{ height: 6px; background: #2a2a2c; border-radius: 3px; }}"
-        f"QSlider::handle:horizontal {{ width: 16px; margin: -5px 0; background: #2a2a2c; "
-        f"border-radius: 7px; }}"
+        f"background: transparent; border: 1px solid {pal['cardTop']}; max-width: 40px; "
+        "min-width: 36px; padding: 2px; }"
+        f"QPushButton#chatPopoutCloseBtn:hover, QPushButton#chatPopoutPanelBtn:hover "
+        f"{{ background: {pal['cardEdge']}; border-color: {pal['cardTop']}; }}"
+        f"QSlider::groove:horizontal {{ height: 6px; background: {pal['cardEdge']}; "
+        "border-radius: 3px; }}"
+        f"QSlider::handle:horizontal {{ width: 16px; margin: -5px 0; "
+        f"background: {pal['muted']}; border-radius: 8px; }}"
     )
 
 
-# NCHitTest / edge widgets: keep in sync
 _RESIZE_MARGIN = 8
 
 
@@ -237,7 +254,7 @@ class _EdgeResizeHandle(QFrame):
         # Fully transparent can fail hit-testing on Windows layered windows; keep tiny alpha.
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.setFrameShape(QFrame.Shape.NoFrame)
-        self.setStyleSheet("background: rgba(12, 14, 20, 12);")
+        self.setStyleSheet("background: rgba(16, 15, 16, 12);")
         if e in (L | T, R | T, L | B, R | B):
             self.setFixedSize(_RESIZE_MARGIN, _RESIZE_MARGIN)
         elif e in (L, R):
@@ -480,7 +497,7 @@ class ChatPopoutWindow(QDialog):
         self._view.setUndoRedoEnabled(False)
         self._view.setLineWrapMode(QTextEdit.LineWrapMode.WidgetWidth)
         self._view.document().setDefaultStyleSheet(
-            "body { margin: 0; } a { color: #a1a1a6; }",
+            "body { margin: 0; } a { color: #b9b6b4; }",
         )
         self._view.setAutoFillBackground(False)
 

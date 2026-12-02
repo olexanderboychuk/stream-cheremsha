@@ -324,7 +324,7 @@ Item {
                                         Layout.preferredWidth: 12
                                         Layout.preferredHeight: 12
                                     }
-                                    Text { text: "<b><font color=\"#a1a1a6\">luna</font></b> <font color=\"#a1a1a6\">Крутий стрім, друзі!</font> <font color=\"#4a4a4d\">12:04</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: "<b><font color=\"#b9b6b4\">luna</font></b> <font color=\"#b9b6b4\">Крутий стрім, друзі!</font> <font color=\"#4b4846\">12:04</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
                                 }
 
                                 RowLayout {
@@ -335,7 +335,7 @@ Item {
                                         Layout.preferredWidth: 12
                                         Layout.preferredHeight: 12
                                     }
-                                    Text { text: "<b><font color=\"#e08585\">darkness</font></b> <font color=\"#a1a1a6\">Всім привіт!</font> <font color=\"#4a4a4d\">12:05</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: "<b><font color=\"#ef6b70\">darkness</font></b> <font color=\"#b9b6b4\">Всім привіт!</font> <font color=\"#4b4846\">12:05</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
                                 }
 
                                 RowLayout {
@@ -346,7 +346,7 @@ Item {
                                         Layout.preferredWidth: 12
                                         Layout.preferredHeight: 12
                                     }
-                                    Text { text: "<b><font color=\"#85858b\">sakura</font></b> <font color=\"#a1a1a6\">great stream, love it!</font> <font color=\"#4a4a4d\">12:06</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: "<b><font color=\"#8f8c8a\">sakura</font></b> <font color=\"#b9b6b4\">great stream, love it!</font> <font color=\"#4b4846\">12:06</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
                                 }
 
                                 RowLayout {
@@ -357,7 +357,7 @@ Item {
                                         Layout.preferredWidth: 12
                                         Layout.preferredHeight: 12
                                     }
-                                    Text { text: "<b><font color=\"#a1a1a6\">mira</font></b> <font color=\"#a1a1a6\">Саунд топ!</font> <font color=\"#4a4a4d\">12:07</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
+                                    Text { text: "<b><font color=\"#b9b6b4\">mira</font></b> <font color=\"#b9b6b4\">Саунд топ!</font> <font color=\"#4b4846\">12:07</font>"; textFormat: Text.RichText; font.pixelSize: 9; Layout.fillWidth: true; elide: Text.ElideRight }
                                 }
                             }
                         }
