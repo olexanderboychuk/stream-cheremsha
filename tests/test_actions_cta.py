@@ -18,7 +18,8 @@ def _component(name: str) -> str:
     """The text of `component <name>: ...` up to the next component at the same indent."""
     start = next(i for i, line in enumerate(LINES) if line.startswith(f"    component {name}"))
     end = next(
-        i for i, line in enumerate(LINES[start + 1 :], start + 1)
+        i
+        for i, line in enumerate(LINES[start + 1 :], start + 1)
         if line.startswith("    component ")
     )
     return "\n".join(LINES[start:end])

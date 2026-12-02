@@ -116,5 +116,3 @@ def test_chrome_alpha_comes_from_a_token_not_a_raw_triple():
         for match in rgba.findall(path.read_text()):
             triple = tuple(int(v) for v in match)
             assert triple in allowed, f"{path.name}: rgba{triple}"
-
-

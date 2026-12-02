@@ -61,8 +61,11 @@ painter.setPen(QColor(p["ink"]))
 font = QFont(UI_FONT_FAMILY)
 font.setPixelSize(13)
 painter.setFont(font)
-painter.drawText(QRect(4, 4, 196, 22), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft,
-                 "Поточний гравець")
+painter.drawText(
+    QRect(4, 4, 196, 22),
+    Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft,
+    "Поточний гравець",
+)
 painter.end()
 ref.save("scratch/shots/out/z11_ref.png")
 count = 0

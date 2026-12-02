@@ -94,9 +94,7 @@ class OnAirStrip(QFrame):
         self._key.setProperty("keycap", "prompt")
         self._key.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._key.setMinimumHeight(28)
-        grid.addWidget(
-            self._key, 0, 2, Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignRight
-        )
+        grid.addWidget(self._key, 0, 2, Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignRight)
 
         # The words get the full width on their own line: the state is read first.
         self._sub = QLabel(self)

@@ -110,7 +110,7 @@ def test_the_qml_stack_resolves_to_the_bundled_face(qml_fixture):
     w = qml_fixture.render(
         "import QtQuick\nimport components\nRectangle { color: ConnTheme.cardBase;"
         ' Text { x: 4; y: 4; text: "Поточний гравець"; font.pixelSize: 13;'
-        ' font.family: ConnTheme.uiFont }'
+        " font.family: ConnTheme.uiFont }"
         ' Text { x: 4; y: 30; text: "Поточний гравець"; font.pixelSize: 13;'
         ' font.family: "JetBrains Mono" } }',
         (260, 60),

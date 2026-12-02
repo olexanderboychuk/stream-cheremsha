@@ -15,7 +15,11 @@ app = QApplication([])
 register_ui_fonts()
 p = palette()
 
-LINES = ("Повідомлення з усіх підключених платформ", "Поточний гравець", "Шрифт · Розмір · Очистити чат")
+LINES = (
+    "Повідомлення з усіх підключених платформ",
+    "Поточний гравець",
+    "Шрифт · Розмір · Очистити чат",
+)
 
 img = QImage(420, 150, QImage.Format_ARGB32_Premultiplied)
 img.fill(QColor(p["cardBase"]))

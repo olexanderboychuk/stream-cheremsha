@@ -54,5 +54,15 @@ for collapsed in (False, True):
     rows, xs = render(collapsed)
     left = sum(rows[x] for x in xs[:3])
     right = sum(rows[x] for x in xs[-3:])
-    print("collapsed", collapsed, "xs", xs, "left", left, "right", right, "->",
-          "points right" if left > right else "points left")
+    print(
+        "collapsed",
+        collapsed,
+        "xs",
+        xs,
+        "left",
+        left,
+        "right",
+        right,
+        "->",
+        "points right" if left > right else "points left",
+    )

@@ -20,7 +20,11 @@ from PySide6.QtGui import QImage
 from stream_cheremsha.ui.palette import palette
 
 OUT = Path(__file__).resolve().parent / "out"
-TABS = [f"tab{i:02d}.png" for i in range(12)] + ["chat_popout.png", "points_dialog.png", "splash.png"]
+TABS = [f"tab{i:02d}.png" for i in range(12)] + [
+    "chat_popout.png",
+    "points_dialog.png",
+    "splash.png",
+]
 HUE_LIMIT = 3.0
 BIG_PICTURE = 6.0  # tab 10: the composer shows the viewer-facing preview, hue is the content
 
@@ -51,6 +55,7 @@ def saturation_share(name: str) -> float:
 
 def _lum(hex_value: str) -> float:
     """Relative luminance of `#rrggbb` (WCAG 2.1)."""
+
     def channel(v: int) -> float:
         s = v / 255
         return s / 12.92 if s <= 0.03928 else ((s + 0.055) / 1.055) ** 2.4
