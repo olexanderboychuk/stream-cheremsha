@@ -21,8 +21,8 @@ Rectangle {
     border.color: !root.enabled ? ConnTheme.cardEdge
         : flashActive ? ConnTheme.accent
         : keyMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge
-    Behavior on color { ColorAnimation { duration: 130 } }
-    Behavior on border.color { ColorAnimation { duration: 130 } }
+    Behavior on color { ColorAnimation { duration: 130; easing.type: Easing.OutCubic } }
+    Behavior on border.color { ColorAnimation { duration: 130; easing.type: Easing.OutCubic } }
 
     // subtle top highlight for keycap depth
     Rectangle {
@@ -43,11 +43,11 @@ Rectangle {
         font.pixelSize: root.empty ? 10 : 12
         font.weight: Font.Medium
         font.family: root.empty ? ConnTheme.uiFont : ConnTheme.monoFont
-        Behavior on color { ColorAnimation { duration: 130 } }
+        Behavior on color { ColorAnimation { duration: 130; easing.type: Easing.OutCubic } }
     }
 
-    scale: keyMa.pressed ? 0.98 : 1.0
-    Behavior on scale { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
+    scale: keyMa.pressed ? ConnTheme.pressScale : 1.0
+    Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
 
     function flash() {
         flashActive = true;

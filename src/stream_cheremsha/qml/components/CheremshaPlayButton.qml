@@ -60,6 +60,6 @@ Button {
         Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
     }
-    scale: root.pressed ? 0.96 : 1.0
+    scale: root.pressed ? ConnTheme.pressScale : 1.0
     Behavior on scale { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
 }

@@ -38,7 +38,7 @@ Button {
     implicitHeight: ConnTheme.controlH
     font.pixelSize: pillFontSize
     font.weight: Font.Medium
-    scale: pressed ? 0.98 : 1.0
+    scale: pressed ? ConnTheme.pressScale : 1.0
     Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
     contentItem: Row {

@@ -18,7 +18,7 @@ from functools import lru_cache
 from stream_cheremsha.paths import stream_cheremsha_root
 
 _HEX = re.compile(r"#[0-9a-fA-F]{6}")
-_PROP = re.compile(r"^\s*readonly property (color|int|string) (\w+):\s*(.+?)\s*$")
+_PROP = re.compile(r"^\s*readonly property (color|int|real|string) (\w+):\s*(.+?)\s*$")
 
 
 def conntheme_path():
@@ -71,6 +71,18 @@ def metrics() -> dict[str, int]:
         kind, value = _resolve(raw, name)
         if kind == "int" and value.isdigit():
             out[name] = int(value)
+    return out
+
+
+@lru_cache(maxsize=1)
+def reals() -> dict[str, float]:
+    """The `readonly property real` tokens (the press scale) — the same values QML resolves."""
+    raw = _declared(conntheme_path().read_text(encoding="utf-8"))
+    out: dict[str, float] = {}
+    for name in raw:
+        kind, value = _resolve(raw, name)
+        if kind == "real":
+            out[name] = float(value)
     return out
 
 

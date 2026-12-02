@@ -9,9 +9,9 @@ Drop-in replacement for a two-state QCheckBox. Same programmatic contract:
 OFF is a surface step with a hairline; ON is the amber on-air fill with a dark knob and the
 ring off (colour is the whole feedback, the same rule as the primary button). No state text,
 no amber borders. Colours and the radius are read from `ui/palette.py`, so a token change in
-`ConnTheme.qml` moves the native switch with the QML one. The knob slides with a very short
-(~90 ms) one-shot animation on user toggles. Programmatic changes (e.g. settings load with
-blocked signals) snap instantly. No timers, no polling.
+`ConnTheme.qml` moves the native switch with the QML one. The knob slides with a one-shot
+OutCubic animation in the motion band (~140 ms, the same beat as the QML knob). Programmatic
+changes (e.g. settings load with blocked signals) snap instantly. No timers, no polling.
 
 Paint notes: the knob is drawn with ``drawEllipse``. The six-argument
 ``drawRoundedRect(int, int, int, int, float, float)`` overload segfaults in this
@@ -32,7 +32,7 @@ _M = metrics()
 
 _SWITCH_WIDTH = 40
 _SWITCH_HEIGHT = 22
-_SLIDE_MS = 90
+_SLIDE_MS = 140
 _RADIUS = float(_M["buttonRadius"])
 
 # Every colour is a ConnTheme token value, so the switch cannot drift from the QML switch.

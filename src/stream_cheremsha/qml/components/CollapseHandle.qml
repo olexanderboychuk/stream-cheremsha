@@ -22,8 +22,8 @@ Item {
         border.color: tap.containsMouse ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
         color: tap.pressed ? ConnTheme.btnPress
             : (tap.containsMouse ? ConnTheme.btnHover : ConnTheme.btnRest)
-        Behavior on color { ColorAnimation { duration: 140 } }
-        Behavior on border.color { ColorAnimation { duration: 140 } }
+        Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
+        Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
     }
 
     Image {
@@ -32,9 +32,15 @@ Item {
         width: ConnTheme.iconPx
         height: ConnTheme.iconPx
         fillMode: Image.PreserveAspectFit
-        mirror: !h.collapsed
+        // The chevron glyph is vertically symmetric, so the turn is a rotation, not a mirror:
+        // the handle shows where the panel goes, and the turn is the feedback of the toggle.
+        transform: Rotation {
+            origin: Qt.point(ConnTheme.iconPx / 2, ConnTheme.iconPx / 2)
+            angle: h.collapsed ? 0 : 180
+            Behavior on angle { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+        }
         opacity: tap.containsMouse ? 1.0 : 0.65
-        Behavior on opacity { NumberAnimation { duration: 140 } }
+        Behavior on opacity { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
     }
 
     MouseArea {

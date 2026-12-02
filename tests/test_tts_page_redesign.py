@@ -20,7 +20,7 @@ from pathlib import Path
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import pytest
-from PySide6.QtCore import QSize, Qt
+from PySide6.QtCore import QEasingCurve, QSize, Qt
 from PySide6.QtGui import QImage, QPainter
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import QApplication
@@ -97,11 +97,13 @@ def test_switch_click_toggles(_qt_app) -> None:
     assert not sw.isChecked()
 
 
-def test_switch_user_toggle_starts_short_slide_animation(_qt_app) -> None:
+def test_switch_user_toggle_starts_a_band_slide(_qt_app) -> None:
+    """User toggles animate on the motion band (100-200 ms, OutCubic), same beat as the QML knob."""
     sw = CheremshaSwitch()
     sw.setChecked(True)
     assert sw._anim.endValue() == 1.0
-    assert sw._anim.duration() <= 120
+    assert 100 <= sw._anim.duration() <= 200
+    assert sw._anim.easingCurve() == QEasingCurve.Type.OutCubic
     sw.setChecked(False)
     assert sw._anim.endValue() == 0.0
 

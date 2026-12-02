@@ -41,6 +41,8 @@ Item {
         radius: badge.pillRadius
         color: badge.fillColor
         border.width: badge.ringWidth
+        // The state arrives in the band: the pill does not snap when a platform connects.
+        Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
     }
 
     RowLayout {
@@ -54,12 +56,14 @@ Item {
             radius: badge.statusPx / 2
             // The dot is the same mark as the text: one hue per pill.
             color: badge.textColor
+            Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
             Layout.alignment: Qt.AlignVCenter
         }
 
         Text {
             text: badge.label
             color: badge.textColor
+            Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
             font.pixelSize: badge.fontSize
             font.weight: Font.Medium
             Layout.alignment: Qt.AlignVCenter
