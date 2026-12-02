@@ -244,7 +244,7 @@ Rectangle {
             Layout.preferredWidth: 28
             Layout.preferredHeight: 28
             Layout.alignment: Qt.AlignVCenter
-            radius: 7
+            radius: ConnTheme.buttonRadius
             color: root.menuOpen || menuMa.containsMouse ? ConnTheme.cardBase : "transparent"
             border.width: 1
             border.color: root.menuOpen ? ConnTheme.cardEdge : "transparent"
@@ -287,7 +287,7 @@ Rectangle {
         signal clicked()
         implicitWidth: 198
         implicitHeight: 32
-        radius: 7
+        radius: ConnTheme.buttonRadius
         color: !mrow.rowEnabled ? "transparent"
             : rowMa.pressed ? ConnTheme.cardEdge
             : (rowMa.containsMouse ? ConnTheme.cardBase : "transparent")

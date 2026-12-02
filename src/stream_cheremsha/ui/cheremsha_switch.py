@@ -6,10 +6,12 @@ Drop-in replacement for a two-state QCheckBox. Same programmatic contract:
 - ``toggled(bool)`` (inherited from QAbstractButton)
 - ``stateChanged(int)`` with Qt.CheckState values (like QCheckBox)
 
-OFF is a surface step with a hairline; ON is the amber on-air fill with a dark
-knob. No state text, no amber borders. The knob slides with a very short
-(~90 ms) one-shot animation on user toggles. Programmatic changes (e.g.
-settings load with blocked signals) snap instantly. No timers, no polling.
+OFF is a surface step with a hairline; ON is the amber on-air fill with a dark knob and the
+ring off (colour is the whole feedback, the same rule as the primary button). No state text,
+no amber borders. Colours and the radius are read from `ui/palette.py`, so a token change in
+`ConnTheme.qml` moves the native switch with the QML one. The knob slides with a very short
+(~90 ms) one-shot animation on user toggles. Programmatic changes (e.g. settings load with
+blocked signals) snap instantly. No timers, no polling.
 
 Paint notes: the knob is drawn with ``drawEllipse``. The six-argument
 ``drawRoundedRect(int, int, int, int, float, float)`` overload segfaults in this
@@ -23,22 +25,27 @@ from PySide6.QtCore import Property, QEasingCurve, QPropertyAnimation, QSize, Qt
 from PySide6.QtGui import QColor, QPainter
 from PySide6.QtWidgets import QAbstractButton, QSizePolicy, QWidget
 
+from stream_cheremsha.ui.palette import metrics, palette
+
+_P = palette()
+_M = metrics()
+
 _SWITCH_WIDTH = 40
 _SWITCH_HEIGHT = 22
 _SLIDE_MS = 90
-_RADIUS = 6.0
+_RADIUS = float(_M["buttonRadius"])
 
-_TRACK_OFF = QColor("#262423")
-_TRACK_OFF_BORDER = QColor("#2b2927")
-_TRACK_OFF_BORDER_HOVER = QColor("#4b4846")
-_KNOB_OFF = QColor("#ededed")
-_TRACK_ON = QColor("#d9822b")
-_TRACK_ON_BORDER = QColor("#b8681f")
-_KNOB_ON = QColor("#1a1208")
-_TRACK_DISABLED = QColor("#262423")
-_TRACK_DISABLED_BORDER = QColor("#4b4846")
-_KNOB_DISABLED = QColor("#8f8c8a")
-_FOCUS_RING = QColor("#8f8c8a")
+# Every colour is a ConnTheme token value, so the switch cannot drift from the QML switch.
+_TRACK_OFF = QColor(_P["btnRest"])
+_TRACK_OFF_BORDER = QColor(_P["btnEdge"])
+_TRACK_OFF_BORDER_HOVER = QColor(_P["btnEdgeHover"])
+_KNOB_OFF = QColor(_P["iconInk"])
+_TRACK_ON = QColor(_P["accentBtnRest"])
+_KNOB_ON = QColor(_P["iconOnAccent"])
+_TRACK_DISABLED = QColor(_P["btnRest"])
+_TRACK_DISABLED_BORDER = QColor(_P["btnEdgeHover"])
+_KNOB_DISABLED = QColor(_P["muted"])
+_FOCUS_RING = QColor(_P["muted"])
 
 
 class CheremshaSwitch(QAbstractButton):
@@ -103,10 +110,12 @@ class CheremshaSwitch(QAbstractButton):
         if not enabled:
             track, border, knob_color = _TRACK_DISABLED, _TRACK_DISABLED_BORDER, _KNOB_DISABLED
         elif checked:
-            track, border, knob_color = _TRACK_ON, _TRACK_ON_BORDER, _KNOB_ON
+            # Ring off on the amber fill: colour is the whole feedback, same rule as the
+            # primary button. OFF keeps the hairline because it is a surface step.
+            track, border, knob_color = _TRACK_ON, None, _KNOB_ON
         else:
-            hover_border = _TRACK_OFF_BORDER_HOVER if self.underMouse() else _TRACK_OFF_BORDER
-            track, border, knob_color = _TRACK_OFF, hover_border, _KNOB_OFF
+            border = _TRACK_OFF_BORDER_HOVER if self.underMouse() else _TRACK_OFF_BORDER
+            track, knob_color = _TRACK_OFF, _KNOB_OFF
 
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing, True)
@@ -116,7 +125,9 @@ class CheremshaSwitch(QAbstractButton):
             p.setBrush(Qt.BrushStyle.NoBrush)
             p.drawRoundedRect(x0 - 2, y0 - 2, track_w + 4, track_h + 4, radius + 2, radius + 2)
 
-        p.setPen(border)
+        # Ring off on the amber fill: colour is the whole feedback, same rule as the
+        # primary button. OFF keeps the hairline because it is a surface step.
+        p.setPen(Qt.PenStyle.NoPen if checked else border)
         p.setBrush(track)
         p.drawRoundedRect(x0, y0, track_w, track_h, radius, radius)
 

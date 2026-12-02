@@ -21,9 +21,10 @@ Switch {
         color: !sw.enabled ? ConnTheme.raised
             : sw.checked ? ConnTheme.accentBtnRest
             : (sw.hovered ? ConnTheme.btnHover : ConnTheme.btnRest)
-        border.width: 1
+        // Ring off on the amber fill (same rule as the native paint body and the primary
+        // button); the hairline stays on the OFF surface step.
+        border.width: sw.checked ? 0 : 1
         border.color: !sw.enabled ? ConnTheme.divider
-            : sw.checked ? ConnTheme.accentDeep
             : (sw.hovered ? ConnTheme.btnEdgeHover : ConnTheme.divider)
         opacity: sw.enabled ? 1.0 : 0.55
         Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }

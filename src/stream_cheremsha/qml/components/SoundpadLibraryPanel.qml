@@ -103,15 +103,14 @@ Item {
                     scale: retryBtn.pressed ? 0.97 : 1.0
                     Behavior on scale { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
                     contentItem: Text {
-                        text: retryBtn.text; color: "#1a1208"; font: retryBtn.font
+                        text: retryBtn.text; color: ConnTheme.accentFg; font: retryBtn.font
                         horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
                         radius: ConnTheme.buttonRadius
                         color: retryBtn.pressed ? ConnTheme.accentBtnPress
                             : (retryBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-                        border.width: 1
-                        border.color: ConnTheme.accentDeep
+                        border.width: 0
                         Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     }
                     onClicked: spApi.loadLibraryPage(panel.page)
@@ -150,7 +149,7 @@ Item {
                 id: rowItem
                 width: listView.width
                 height: 68
-                radius: 10
+                radius: ConnTheme.cardRadius
                 readonly property bool isPlaying: spApi.previewPlayingId === modelData.path
                 readonly property bool isLoading: spApi.previewLoadingId === modelData.path
                 color: (isPlaying || isLoading) ? panel.rowHoverBg
@@ -230,7 +229,7 @@ Item {
                             }
                         }
                         background: Rectangle {
-                            radius: 9
+                            radius: ConnTheme.buttonRadius
                             color: addBtn.justAdded ? ConnTheme.cardEdge : "transparent"
                             border.width: addBtn.justAdded || addBtn.hovered ? 1 : 0
                             border.color: addBtn.justAdded ? ConnTheme.positive : ConnTheme.ink
@@ -281,7 +280,7 @@ Item {
                     horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    radius: 9; color: (prevBtn.hovered && prevBtn.enabled) ? ConnTheme.raised : ConnTheme.raised
+                    radius: ConnTheme.buttonRadius; color: (prevBtn.hovered && prevBtn.enabled) ? ConnTheme.raised : ConnTheme.raised
                     border.width: 1; border.color: (prevBtn.hovered && prevBtn.enabled) ? panel.accentSoft : ConnTheme.cardEdge
                 }
                 onClicked: spApi.loadLibraryPage(panel.page - 1)
@@ -313,7 +312,7 @@ Item {
                     horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    radius: 9; color: nextBtn.hovered ? ConnTheme.raised : ConnTheme.raised
+                    radius: ConnTheme.buttonRadius; color: nextBtn.hovered ? ConnTheme.raised : ConnTheme.raised
                     border.width: 1; border.color: nextBtn.hovered ? panel.accentSoft : ConnTheme.cardEdge
                 }
                 onClicked: spApi.loadLibraryPage(panel.page + 1)

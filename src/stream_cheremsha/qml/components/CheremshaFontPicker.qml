@@ -27,7 +27,7 @@ Rectangle {
 
     // ── Style ───────────────────────────────────────────────────────
     color: ConnTheme.base
-    radius: 8
+    radius: ConnTheme.cardRadius
     border.width: 1
     border.color: triggerArea.containsMouse ? ConnTheme.cardEdge : ConnTheme.cardEdge
     Behavior on border.color { ColorAnimation { duration: 160 } }
@@ -154,7 +154,8 @@ Rectangle {
             // Card
             Rectangle {
                 anchors.fill: parent
-                radius: 16
+                // Elevated on the scrim: the ring is the separator here.
+                radius: ConnTheme.panelRadius
                 color: ConnTheme.cardBase
                 border.width: 1
                 border.color: ConnTheme.cardTop
@@ -224,7 +225,7 @@ Rectangle {
                 id: searchBox
                 Layout.fillWidth: true
                 implicitHeight: 40
-                radius: 12
+                radius: ConnTheme.panelRadius
                 color: ConnTheme.cardBase
                 border.width: 1
                 border.color: searchField.activeFocus ? ConnTheme.focusRing : ConnTheme.btnEdge
@@ -289,7 +290,7 @@ Rectangle {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 88
-                radius: 12
+                radius: ConnTheme.panelRadius
                 color: ConnTheme.cardBase
                 border.width: 1
                 border.color: ConnTheme.cardEdge
@@ -324,7 +325,7 @@ Rectangle {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                radius: 12
+                radius: ConnTheme.panelRadius
                 color: ConnTheme.cardBase
                 border.width: 1
                 border.color: ConnTheme.cardEdge

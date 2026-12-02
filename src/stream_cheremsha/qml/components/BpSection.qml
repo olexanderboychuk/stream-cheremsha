@@ -14,10 +14,10 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         Layout.preferredHeight: 38
-        radius: 10
+        // Section band: tone step on the panel, no hairline.
+        radius: ConnTheme.cardRadius
         color: ConnTheme.cardBase
-        border.width: 1
-        border.color: ConnTheme.cardEdge
+        border.width: 0
 
         Text {
             anchors.verticalCenter: parent.verticalCenter
@@ -33,7 +33,7 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         Layout.fillHeight: true
-        radius: 12
+        radius: ConnTheme.panelRadius
         color: ConnTheme.base
         border.width: 1
         border.color: ConnTheme.cardEdge

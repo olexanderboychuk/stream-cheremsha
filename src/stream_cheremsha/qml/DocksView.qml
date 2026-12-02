@@ -54,7 +54,7 @@ Item {
             anchors.centerIn: parent
         }
         background: Rectangle {
-            radius: 6
+            radius: ConnTheme.buttonRadius
             color: iconBtn.hovered ? ConnTheme.cardBase : "transparent"
             border.width: 1
             border.color: root.cardEdge
@@ -81,7 +81,7 @@ Item {
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
         background: Rectangle {
-            radius: 8
+            radius: ConnTheme.cardRadius
             color: pillCtl.pressed ? pillCtl.colPress : (pillCtl.hovered ? pillCtl.colHover : pillCtl.colRest)
             border.width: 1
             border.color: pillCtl.hovered ? pillCtl.borHover : pillCtl.borRest
@@ -109,7 +109,7 @@ Item {
         signal toggled()
         implicitWidth: pillRow.implicitWidth + 16
         implicitHeight: 26
-        radius: 12
+        radius: ConnTheme.panelRadius
         color: statusPill.active ? ConnTheme.raised : ConnTheme.cardEdge
         border.width: 1
         border.color: statusPill.active ? ConnTheme.cardTop : ConnTheme.cardTop
@@ -146,7 +146,7 @@ Item {
         property string step: "01"
         implicitWidth: 28
         implicitHeight: 28
-        radius: 6
+        radius: ConnTheme.buttonRadius
         color: ConnTheme.raised
         border.width: 1
         border.color: ConnTheme.cardTop
@@ -259,7 +259,7 @@ Item {
                     }
 
                     Rectangle {
-                        radius: 9
+                        radius: ConnTheme.buttonRadius
                         color: ConnTheme.raised
                         border.width: 1
                         border.color: root.cardEdge
@@ -305,10 +305,8 @@ Item {
                     previewContent: Component {
                         Rectangle {
                             anchors.fill: parent
-                            radius: 8
+                            radius: ConnTheme.cardRadius
                             color: ConnTheme.cardBase
-                            border.width: 1
-                            border.color: ConnTheme.cardTop
                             clip: true
 
                             ColumnLayout {
@@ -380,10 +378,8 @@ Item {
                     previewContent: Component {
                         Rectangle {
                             anchors.fill: parent
-                            radius: 8
+                            radius: ConnTheme.cardRadius
                             color: ConnTheme.cardBase
-                            border.width: 1
-                            border.color: ConnTheme.cardTop
                             clip: true
 
                             ColumnLayout {
@@ -463,10 +459,8 @@ Item {
                     previewContent: Component {
                         Rectangle {
                             anchors.fill: parent
-                            radius: 8
+                            radius: ConnTheme.cardRadius
                             color: ConnTheme.cardBase
-                            border.width: 1
-                            border.color: ConnTheme.cardTop
                             clip: true
 
                             RowLayout {
@@ -553,10 +547,8 @@ Item {
                 // Content-driven height: anchored children do not propagate
                 // implicit size, so derive it from the internal column.
                 implicitHeight: howBody.implicitHeight + 20
-                radius: 12
+                radius: ConnTheme.panelRadius
                 color: root.cardBase
-                border.width: 1
-                border.color: root.cardEdge
 
                 ColumnLayout {
                     id: howBody

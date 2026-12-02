@@ -105,7 +105,7 @@ Item {
             }
             Text {
                 text: _primaryBtn.text
-                color: "#1a1208"
+                color: ConnTheme.accentFg
                 font: _primaryBtn.font
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
@@ -118,8 +118,7 @@ Item {
             radius: ConnTheme.buttonRadius
             color: _primaryBtn.pressed ? ConnTheme.accentBtnPress
                 : (_primaryBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-            border.width: 1
-            border.color: ConnTheme.accentDeep
+            border.width: 0
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
@@ -139,7 +138,7 @@ Item {
         background: Rectangle {
             implicitHeight: 34
             implicitWidth: 110
-            radius: 8
+            radius: ConnTheme.cardRadius
             color: _secondaryBtn.hovered ? ConnTheme.raised : ConnTheme.base
             border.width: 1
             border.color: _secondaryBtn.hovered ? ConnTheme.cardTop : ConnTheme.raised
@@ -151,10 +150,11 @@ Item {
         property string alertText: ""
         Layout.fillWidth: true
         implicitHeight: _alertRow.implicitHeight + 20
-        radius: 10
-        color: ConnTheme.cardBase
+        radius: ConnTheme.cardRadius
+        // Danger is marked by hue: the tint is the surface, the ring is the signal.
+        color: ConnTheme.pillNegativeBg
         border.width: 1
-        border.color: "#2c1a20"
+        border.color: ConnTheme.negative
         RowLayout {
             id: _alertRow
             anchors.left: parent.left
@@ -171,7 +171,7 @@ Item {
             }
             Text {
                 text: _alertRoot.alertText
-                color: ConnTheme.negative
+                color: ConnTheme.negativeOnTint
                 font.pixelSize: 12
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
@@ -183,10 +183,10 @@ Item {
     // Generic fallback row: probes common service field aliases so any
     // provider renders something meaningful even without a custom delegate.
     component HistoryFallbackRow: Rectangle {
-        radius: 10
+        // A row on the panel is a tone step: no hairline.
+        radius: ConnTheme.cardRadius
         color: ConnTheme.cardBase
-        border.width: 1
-        border.color: ConnTheme.cardEdge
+        border.width: 0
         height: _fbBox.implicitHeight + 22
         RowLayout {
             id: _fbBox
@@ -256,10 +256,9 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: _toolbarBody.implicitHeight + 32
-            radius: 14
+            radius: ConnTheme.panelRadius
             color: cardBase
-            border.width: 1
-            border.color: cardEdge
+            border.width: 0
 
             ColumnLayout {
                 id: _toolbarBody
@@ -419,10 +418,9 @@ Item {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.minimumHeight: 240
-            radius: 14
+            radius: ConnTheme.panelRadius
             color: cardBase
-            border.width: 1
-            border.color: cardEdge
+            border.width: 0
 
             ColumnLayout {
                 anchors.fill: parent

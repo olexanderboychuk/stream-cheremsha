@@ -245,10 +245,8 @@ Rectangle {
                          Layout.minimumHeight: 240
                          Layout.maximumHeight: 360
                          color: ConnTheme.cardBase
-                         border.color: ConnTheme.cardEdge
-                         border.width: 1
-                         radius: 12
-
+                         border.width: 0
+                         radius: ConnTheme.panelRadius
                          ColumnLayout {
                              anchors.centerIn: parent
                              width: Math.min(parent.width - 48, 300)
@@ -258,7 +256,7 @@ Rectangle {
                                  Layout.alignment: Qt.AlignHCenter
                                  implicitWidth: 52
                                  implicitHeight: 52
-                                 radius: 6
+                                 radius: ConnTheme.buttonRadius
                                  color: ConnTheme.raised
                                  border.color: ConnTheme.cardTop
                                  border.width: 1

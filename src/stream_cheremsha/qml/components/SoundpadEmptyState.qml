@@ -28,7 +28,7 @@ Rectangle {
             Layout.preferredHeight: 56
             Rectangle {
                 anchors.fill: parent
-                radius: 14
+                radius: ConnTheme.panelRadius
                 color: ConnTheme.cardTop
                 opacity: 0.14
             }
@@ -67,7 +67,7 @@ Rectangle {
             implicitHeight: 38
             contentItem: Text {
                 text: parent.text
-                color: "#1a1208"
+                color: ConnTheme.accentFg
                 font: parent.font
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
@@ -76,8 +76,7 @@ Rectangle {
                 radius: ConnTheme.buttonRadius
                 color: parent.pressed ? ConnTheme.accentBtnPress
                     : (parent.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-                border.width: 1
-                border.color: ConnTheme.accentDeep
+                border.width: 0
                 Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
             }
             onClicked: root.addRequested()

@@ -6,7 +6,7 @@ Rectangle {
     width: 640
     height: 360
     color: ConnTheme.base
-    radius: 14
+    radius: ConnTheme.panelRadius
     clip: true
 
     // Startup phase text, set from Python via l10n (splash.* keys).

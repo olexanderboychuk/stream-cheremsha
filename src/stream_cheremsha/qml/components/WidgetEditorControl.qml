@@ -34,7 +34,7 @@ ColumnLayout {
         signal clicked()
         implicitWidth: 36
         implicitHeight: 36
-        radius: 6
+        radius: ConnTheme.buttonRadius
         opacity: disabled ? 0.35 : 1.0
         color: btnArea.pressed ? ConnTheme.cardBase : (btnArea.containsMouse && !disabled ? ConnTheme.cardEdge : ConnTheme.raised)
         border.width: 1
@@ -149,7 +149,7 @@ ColumnLayout {
             hoverEnabled: true
             implicitHeight: 36
             contentItem: Text { text: comboBox.displayText; color: ConnTheme.ink; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-            background: Rectangle { radius: 8; color: ConnTheme.base; border.width: 1; border.color: comboBox.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge; Behavior on border.color { ColorAnimation { duration: 160 } } }
+            background: Rectangle { radius: ConnTheme.cardRadius; color: ConnTheme.base; border.width: 1; border.color: comboBox.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge; Behavior on border.color { ColorAnimation { duration: 160 } } }
             indicator: Image { x: comboBox.width - width - 12; y: (comboBox.height - height) / 2; source: Qt.resolvedUrl("../../assets/icons/chevron-down.svg"); width: ConnTheme.iconPx; height: ConnTheme.iconPx; fillMode: Image.PreserveAspectFit; color: comboBox.popup.visible ? ConnTheme.ink2 : ConnTheme.muted; font.pixelSize: 14 }
             delegate: ItemDelegate {
                 id: comboDelegate
@@ -159,7 +159,7 @@ ColumnLayout {
                 highlighted: comboBox.currentIndex === index
                 hoverEnabled: true
                 contentItem: Text { text: comboBox.textAt(comboDelegate.index); color: ConnTheme.ink; font.pixelSize: 12; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                background: Rectangle { radius: 6; color: comboDelegate.highlighted ? "#2b292760" : (comboDelegate.hovered ? ConnTheme.cardEdge : "transparent"); border.width: comboDelegate.highlighted ? 1 : 0; border.color: ConnTheme.cardTop; Behavior on color { ColorAnimation { duration: 150 } } }
+                background: Rectangle { radius: ConnTheme.buttonRadius; color: comboDelegate.highlighted ? "#2b292760" : (comboDelegate.hovered ? ConnTheme.cardEdge : "transparent"); border.width: comboDelegate.highlighted ? 1 : 0; border.color: ConnTheme.cardTop; Behavior on color { ColorAnimation { duration: 150 } } }
             }
             popup: Popup {
                 y: comboBox.height + 4
@@ -174,11 +174,11 @@ ColumnLayout {
                     ScrollIndicator.vertical: ScrollIndicator { width: 5 }
                 }
                 background: Rectangle {
-                    radius: 8
+                    radius: ConnTheme.cardRadius
                     color: ConnTheme.cardBase
                     border.width: 1
                     border.color: ConnTheme.cardEdge
-                    Rectangle { anchors.fill: parent; anchors.margins: 3; color: "transparent"; border.width: 1; border.color: ConnTheme.base; opacity: 0.35; radius: 6; z: -1 }
+                    Rectangle { anchors.fill: parent; anchors.margins: 3; color: "transparent"; border.width: 1; border.color: ConnTheme.base; opacity: 0.35; radius: ConnTheme.buttonRadius; z: -1 }
                 }
             }
             onActivated: root.changed(root.field, root.options[currentIndex])
@@ -207,7 +207,7 @@ ColumnLayout {
             Layout.minimumWidth: 120
             leftPadding: 12; rightPadding: 12
             contentItem: Text { text: utilityButton.text; color: ConnTheme.ink; font.pixelSize: 12; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
-            background: Rectangle { radius: 8; color: utilityButton.pressed ? ConnTheme.cardEdge : (utilityButton.hovered ? ConnTheme.cardEdge : ConnTheme.cardBase); border.width: 1; border.color: utilityButton.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge; Behavior on color { ColorAnimation { duration: 160 } } }
+            background: Rectangle { radius: ConnTheme.cardRadius; color: utilityButton.pressed ? ConnTheme.cardEdge : (utilityButton.hovered ? ConnTheme.cardEdge : ConnTheme.cardBase); border.width: 1; border.color: utilityButton.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge; Behavior on color { ColorAnimation { duration: 160 } } }
             onClicked: {
                 if (root.type === "list") {
                     try { listEditor.text = JSON.stringify(root.value || [], null, 2) } catch (e) { listEditor.text = "[]" }
@@ -272,7 +272,7 @@ ColumnLayout {
                 required property var modelData
                 Layout.fillWidth: true
                 implicitHeight: platCol.implicitHeight + 20
-                radius: 12
+                radius: ConnTheme.panelRadius
                 color: ConnTheme.cardBase
                 border.width: 1
                 border.color: ConnTheme.cardEdge
@@ -301,7 +301,7 @@ ColumnLayout {
                             model: platEditor.platformOptions
                             currentIndex: Math.max(0, platEditor.platformOptions.indexOf(String(modelData.platform || "").toLowerCase()))
                             contentItem: Text { text: platCombo.displayText; color: ConnTheme.ink; font.pixelSize: 13; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                            background: Rectangle { radius: 8; color: ConnTheme.base; border.width: 1; border.color: platCombo.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge; Behavior on border.color { ColorAnimation { duration: 160 } } }
+                            background: Rectangle { radius: ConnTheme.cardRadius; color: ConnTheme.base; border.width: 1; border.color: platCombo.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge; Behavior on border.color { ColorAnimation { duration: 160 } } }
                             indicator: Image { x: platCombo.width - width - 12; y: (platCombo.height - height) / 2; source: Qt.resolvedUrl("../../assets/icons/chevron-down.svg"); width: ConnTheme.iconPx; height: ConnTheme.iconPx; fillMode: Image.PreserveAspectFit; color: platCombo.popup.visible ? ConnTheme.ink2 : ConnTheme.muted; font.pixelSize: 14 }
                             delegate: ItemDelegate {
                                 required property int index
@@ -310,7 +310,7 @@ ColumnLayout {
                                 highlighted: platCombo.currentIndex === index
                                 hoverEnabled: true
                                 contentItem: Text { text: platCombo.textAt(index); color: ConnTheme.ink; font.pixelSize: 12; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                                background: Rectangle { radius: 6; color: highlighted ? "#2b292760" : (hovered ? ConnTheme.cardEdge : "transparent"); border.width: highlighted ? 1 : 0; border.color: ConnTheme.cardTop }
+                                background: Rectangle { radius: ConnTheme.buttonRadius; color: highlighted ? "#2b292760" : (hovered ? ConnTheme.cardEdge : "transparent"); border.width: highlighted ? 1 : 0; border.color: ConnTheme.cardTop }
                             }
                             popup: Popup {
                                 y: platCombo.height + 4
@@ -324,7 +324,7 @@ ColumnLayout {
                                     currentIndex: platCombo.highlightedIndex
                                     ScrollIndicator.vertical: ScrollIndicator { width: 5 }
                                 }
-                                background: Rectangle { radius: 8; color: ConnTheme.cardBase; border.width: 1; border.color: ConnTheme.cardEdge }
+                                background: Rectangle { radius: ConnTheme.cardRadius; color: ConnTheme.cardBase; border.width: 1; border.color: ConnTheme.cardEdge }
                             }
                             onActivated: function(idx) {
                                 var list = platEditor.cloneList();
@@ -379,7 +379,7 @@ ColumnLayout {
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: addRow.implicitHeight + 20
-            radius: 12
+            radius: ConnTheme.panelRadius
             color: "transparent"
             border.width: 1
             border.color: ConnTheme.cardEdge
@@ -417,7 +417,7 @@ ColumnLayout {
                             model: platAddBox.popup.visible ? platAddBox.delegateModel : null
                             ScrollIndicator.vertical: ScrollIndicator { width: 5 }
                         }
-                        background: Rectangle { radius: 8; color: ConnTheme.cardBase; border.width: 1; border.color: ConnTheme.cardEdge }
+                        background: Rectangle { radius: ConnTheme.cardRadius; color: ConnTheme.cardBase; border.width: 1; border.color: ConnTheme.cardEdge }
                     }
                 }
                 ConnPillButton {
@@ -500,7 +500,7 @@ ColumnLayout {
                 required property var modelData
                 Layout.fillWidth: true
                 implicitHeight: seqRow.implicitHeight + 20
-                radius: 12
+                radius: ConnTheme.panelRadius
                 color: ConnTheme.cardBase
                 border.width: 1
                 border.color: ConnTheme.cardEdge
@@ -535,7 +535,7 @@ ColumnLayout {
                             }
                             currentIndex: Math.max(0, seqEditor.sourceOptions.indexOf(String(modelData.source_id || "likers")))
                             contentItem: Text { text: seqSourceBox.displayText; color: ConnTheme.ink; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                            background: Rectangle { radius: 8; color: ConnTheme.base; border.width: 1; border.color: seqSourceBox.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge }
+                            background: Rectangle { radius: ConnTheme.cardRadius; color: ConnTheme.base; border.width: 1; border.color: seqSourceBox.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge }
                             onActivated: function(idx) {
                                 var list = seqEditor.cloneList();
                                 list[index].source_id = seqEditor.sourceOptions[idx] || "likers";
@@ -556,7 +556,7 @@ ColumnLayout {
                             }
                             currentIndex: Math.max(0, seqEditor.sceneOptions.indexOf(String(modelData.scene_id || "hall_of_fame")))
                             contentItem: Text { text: seqSceneBox.displayText; color: ConnTheme.ink; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                            background: Rectangle { radius: 8; color: ConnTheme.base; border.width: 1; border.color: seqSceneBox.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge }
+                            background: Rectangle { radius: ConnTheme.cardRadius; color: ConnTheme.base; border.width: 1; border.color: seqSceneBox.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge }
                             onActivated: function(idx) {
                                 var list = seqEditor.cloneList();
                                 list[index].scene_id = seqEditor.sceneOptions[idx] || "hall_of_fame";

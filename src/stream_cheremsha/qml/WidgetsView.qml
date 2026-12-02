@@ -1485,7 +1485,7 @@ Item {
             }
             Text {
                 text: layoutPrimaryButton.text
-                color: "#1a1208"
+                color: ConnTheme.accentFg
                 font.pixelSize: layoutPrimaryButton.buttonFontSize
                 font.weight: Font.Medium
                 anchors.verticalCenter: parent.verticalCenter
@@ -1495,8 +1495,7 @@ Item {
             radius: ConnTheme.buttonRadius
             color: layoutPrimaryButton.pressed ? ConnTheme.accentBtnPress
                 : (layoutPrimaryButton.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-            border.width: 1
-            border.color: ConnTheme.accentDeep
+            border.width: 0
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
@@ -1874,7 +1873,7 @@ Item {
             y: sl.topPadding + sl.availableHeight / 2 - height / 2
             implicitWidth: 14
             implicitHeight: 14
-            radius: 7
+            radius: ConnTheme.buttonRadius
             color: sl.pressed ? root.ink : ink
             border.width: 1
             border.color: sl.hovered ? muted : ConnTheme.cardTop
@@ -2521,10 +2520,9 @@ Item {
                 Layout.fillWidth: true
                 implicitHeight: root.titleBarH
                 visible: typeof winApi !== "undefined" && winApi !== null
-                radius: 12
+                radius: ConnTheme.panelRadius
                 color: cardBase
-                border.width: 1
-                border.color: cardEdge
+                border.width: 0
 
                 MouseArea {
                     anchors.fill: parent
@@ -2643,10 +2641,9 @@ Item {
                 id: galleryCard
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                radius: 12
+                radius: ConnTheme.panelRadius
                 color: cardBase
-                border.width: 1
-                border.color: cardEdge
+                border.width: 0
                 visible: root.widgetMode === "grid" && !root.layoutsOnly
                 implicitHeight: gridCol.implicitHeight + 20
 
@@ -2711,8 +2708,7 @@ Item {
                             implicitWidth: 160; implicitHeight: ConnTheme.controlH; radius: ConnTheme.buttonRadius
                             property bool hovered: createWidgetMa.containsMouse
                             color: createWidgetMa.pressed ? ConnTheme.accentBtnPress : ConnTheme.accent
-                            border.width: 1
-                            border.color: ConnTheme.accentDeep
+                            border.width: 0
                             Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
                             Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
                             RowLayout {
@@ -2753,7 +2749,7 @@ Item {
                             ]
                             delegate: Rectangle {
                                 required property var modelData
-                                implicitHeight: 30; implicitWidth: catLbl.implicitWidth + 24; radius: 6
+                                implicitHeight: 30; implicitWidth: catLbl.implicitWidth + 24; radius: ConnTheme.buttonRadius
                                 property bool hovered: catMa.containsMouse
                                 // Active filter is a surface step, not an accent fill.
                                 color: catMa.pressed ? cardEdge : (root.galleryCategory === modelData.id ? cardEdge : (hovered ? cardBase : "transparent"))
@@ -2797,7 +2793,7 @@ Item {
                                 Rectangle {
                                     Layout.fillWidth: true
                                     Layout.fillHeight: true
-                                    radius: 6
+                                    radius: ConnTheme.buttonRadius
                                     color: root.galleryViewMode === "grid" ? ConnTheme.raised : "transparent"
                                     border.width: 1
                                     border.color: root.galleryViewMode === "grid" ? ConnTheme.cardTop : "transparent"
@@ -2822,7 +2818,7 @@ Item {
                                 Rectangle {
                                     Layout.fillWidth: true
                                     Layout.fillHeight: true
-                                    radius: 6
+                                    radius: ConnTheme.buttonRadius
                                     color: root.galleryViewMode === "list" ? ConnTheme.raised : "transparent"
                                     border.width: 1
                                     border.color: root.galleryViewMode === "list" ? ConnTheme.cardTop : "transparent"
@@ -3152,7 +3148,7 @@ Item {
                                                 anchors.margins: 6
                                                 spacing: 2
                                                 Rectangle {
-                                                    Layout.fillWidth: true; implicitHeight: 34; radius: 8
+                                                    Layout.fillWidth: true; implicitHeight: 34; radius: ConnTheme.cardRadius
                                                     color: dupMa.pressed ? cardEdgeStrong : (dupMa.containsMouse ? cardEdge : "transparent")
                                                     Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
                                                     RowLayout {
@@ -3177,7 +3173,7 @@ Item {
                                                 Rectangle {
                                                     // Fallback widgets have nothing stored to delete yet.
                                                     visible: gcard.instance && gcard.instance.id
-                                                    Layout.fillWidth: true; implicitHeight: 34; radius: 8
+                                                    Layout.fillWidth: true; implicitHeight: 34; radius: ConnTheme.cardRadius
                                                     color: delMa.pressed ? cardEdge : (delMa.containsMouse ? ConnTheme.raised : "transparent")
                                                     Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
                                                     RowLayout {
@@ -3213,7 +3209,7 @@ Item {
                              Layout.minimumWidth: 250
                              Layout.fillHeight: true
                              implicitHeight: 300
-                             radius: 12
+                             radius: ConnTheme.panelRadius
                              property bool hovered: createNewMa.containsMouse
                              transformOrigin: Item.Center
                              color: hovered ? cardBase : "transparent"
@@ -3392,7 +3388,7 @@ Item {
                                             anchors.margins: 6
                                             spacing: 2
                                             Rectangle {
-                                                Layout.fillWidth: true; implicitHeight: 34; radius: 8
+                                                Layout.fillWidth: true; implicitHeight: 34; radius: ConnTheme.cardRadius
                                                 color: dupMa.pressed ? cardEdgeStrong : (dupMa.containsMouse ? cardEdge : "transparent")
                                                 Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
                                                 RowLayout {
@@ -3417,7 +3413,7 @@ Item {
                                             Rectangle {
                                                 // Fallback widgets have nothing stored to delete yet.
                                                 visible: grow.instance && grow.instance.id
-                                                Layout.fillWidth: true; implicitHeight: 34; radius: 8
+                                                Layout.fillWidth: true; implicitHeight: 34; radius: ConnTheme.cardRadius
                                                 color: delMa.pressed ? cardEdge : (delMa.containsMouse ? ConnTheme.raised : "transparent")
                                                 Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
                                                 RowLayout {
@@ -3451,7 +3447,7 @@ Item {
                             Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 64
-                                radius: 12
+                                radius: ConnTheme.panelRadius
                                 property bool hovered: createNewRowMa.containsMouse
                                 color: hovered ? cardBase : "transparent"
                                 border.width: 1
@@ -3517,7 +3513,7 @@ Item {
                         Rectangle {
                             Layout.preferredWidth: 50
                             Layout.preferredHeight: 50
-                            radius: 12
+                            radius: ConnTheme.panelRadius
                             color: ConnTheme.cardEdge
                             border.width: 1
                             border.color: ConnTheme.muted
@@ -3573,8 +3569,6 @@ Item {
                             Layout.preferredHeight: 58
                             radius: ConnTheme.cardRadius
                             color: ConnTheme.cardBase
-                            border.width: 1
-                            border.color: cardEdge
                             RowLayout {
                                 anchors.fill: parent
                                 anchors.margins: 11
@@ -3601,8 +3595,6 @@ Item {
                             Layout.preferredHeight: 58
                             radius: ConnTheme.cardRadius
                             color: ConnTheme.cardBase
-                            border.width: 1
-                            border.color: cardEdge
                             RowLayout {
                                 anchors.fill: parent
                                 anchors.margins: 11
@@ -3629,8 +3621,6 @@ Item {
                             Layout.preferredHeight: 58
                             radius: ConnTheme.cardRadius
                             color: ConnTheme.cardBase
-                            border.width: 1
-                            border.color: cardEdge
                             RowLayout {
                                 anchors.fill: parent
                                 anchors.margins: 11
@@ -3640,7 +3630,7 @@ Item {
                                     Layout.preferredHeight: 32
                                     radius: ConnTheme.fieldRadius
                                     color: ConnTheme.raised
-                                    Rectangle { anchors.centerIn: parent; width: 12; height: 12; radius: 6; color: ConnTheme.positive }
+                                    Rectangle { anchors.centerIn: parent; width: 12; height: 12; radius: ConnTheme.buttonRadius; color: ConnTheme.positive }
                                 }
                                 ColumnLayout {
                                     Layout.fillWidth: true
@@ -3694,7 +3684,7 @@ Item {
                                 property bool hovered: layoutCardHover.hovered
                                 width: layoutBrowserGrid.cardWidth
                                 height: layoutBrowserGrid.cardHeight
-                                radius: 12
+                                radius: ConnTheme.panelRadius
                                 color: isCreateCard
                                     ? (hovered ? ConnTheme.raised : ConnTheme.cardBase)
                                     : (hovered ? ConnTheme.raised : ConnTheme.raised)
@@ -3761,7 +3751,7 @@ Item {
                                                 fillMode: Image.PreserveAspectFit
                                             }
                                             background: Rectangle {
-                                                radius: 8
+                                                radius: ConnTheme.cardRadius
                                                 color: parent.hovered ? cardEdge : ConnTheme.raised
                                                 border.width: 1
                                                 border.color: parent.hovered ? ConnTheme.cardTop : cardEdgeStrong
@@ -3798,10 +3788,8 @@ Item {
 
                                         Rectangle {
                                             anchors.fill: parent
-                                            radius: 12
+                                            radius: ConnTheme.panelRadius
                                             color: ConnTheme.cardBase
-                                            border.width: 1
-                                            border.color: hovered ? ConnTheme.cardTop : cardEdge
                                         }
 
                                         Item {
@@ -3816,10 +3804,8 @@ Item {
 
                                             Rectangle {
                                                 anchors.fill: parent
-                                                radius: 8
+                                                radius: ConnTheme.cardRadius
                                                 color: ConnTheme.cardBase
-                                                border.width: 1
-                                                border.color: hovered ? ConnTheme.cardTop : cardEdgeStrong
 
                                             }
 
@@ -4018,7 +4004,7 @@ Item {
                                 Layout.alignment: Qt.AlignHCenter
                                 Layout.preferredWidth: 58
                                 Layout.preferredHeight: 58
-                                radius: 16
+                                radius: ConnTheme.panelRadius
                                 color: ConnTheme.cardEdge
                                 border.width: 1
                                 border.color: ConnTheme.muted
@@ -4339,7 +4325,7 @@ Item {
                                                     Rectangle {
                                                         Layout.preferredWidth: 28
                                                         Layout.preferredHeight: 28
-                                                        radius: 6
+                                                        radius: ConnTheme.buttonRadius
                                                         color: ConnTheme.cardEdge
                                                         Image {
                                                             anchors.centerIn: parent
@@ -4422,7 +4408,7 @@ Item {
                                 anchors.margins: 8
                                 width: canvasControlsRow.implicitWidth + 12
                                 height: 38
-                                radius: 8
+                                radius: ConnTheme.cardRadius
                                 color: ConnTheme.cardBase
                                 border.width: 1
                                 border.color: cardEdge
@@ -5550,7 +5536,7 @@ Item {
                                 // once the overlay server has started (Slot
                                 // calls alone never re-evaluate the binding).
                                 text: (api && api.overlayBaseUrl) ? api.layoutOverlayUrl(root.activeLayoutId || "default") : ""
-                                background: Rectangle { radius: 6; color: fieldBg }
+                                background: Rectangle { radius: ConnTheme.buttonRadius; color: fieldBg }
                             }
                             EditorIconButton {
                                 iconName: "copy.svg"

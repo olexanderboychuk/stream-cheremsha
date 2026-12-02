@@ -16,8 +16,7 @@ Rectangle {
     color: ConnTheme.base
     border.color: ConnTheme.cardEdge
     border.width: 1
-    radius: 10
-
+    radius: ConnTheme.cardRadius
     property date current_date: new Date(2026, 0, 1)
     property date viewDate: current_date
     property bool selected: false
@@ -105,7 +104,7 @@ Rectangle {
             Rectangle {
                 Layout.preferredWidth: 26
                 Layout.preferredHeight: 26
-                radius: 7
+                radius: ConnTheme.buttonRadius
                 color: prevArea.containsMouse ? ConnTheme.cardBase : "transparent"
                 border.width: 1
                 border.color: prevArea.containsMouse ? ConnTheme.cardEdge : "transparent"
@@ -127,7 +126,7 @@ Rectangle {
             Rectangle {
                 Layout.preferredWidth: 26
                 Layout.preferredHeight: 26
-                radius: 7
+                radius: ConnTheme.buttonRadius
                 color: nextArea.containsMouse ? ConnTheme.cardBase : "transparent"
                 border.width: 1
                 border.color: nextArea.containsMouse ? ConnTheme.cardEdge : "transparent"
@@ -175,7 +174,7 @@ Rectangle {
                     required property var modelData
                     Layout.fillWidth: true
                     Layout.preferredHeight: 30
-                    radius: 7
+                    radius: ConnTheme.buttonRadius
                     color: modelData.isSelected ? root.primaryColor
                 : (dayArea.containsMouse ? ConnTheme.btnHover : "transparent")
                     border.width: modelData.isToday && !modelData.isSelected ? 1 : 0

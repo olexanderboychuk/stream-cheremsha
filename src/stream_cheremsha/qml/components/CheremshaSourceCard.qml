@@ -79,12 +79,11 @@ Item {
     Rectangle {
         id: cardBg
         anchors.fill: parent
-        radius: 12
+        // A card on the panel is already a tone step: no hairline, hover is the step up.
+        radius: ConnTheme.cardRadius
         color: clickMa.pressed ? ConnTheme.raised : (hoverMa.containsMouse ? ConnTheme.raised : ConnTheme.cardBase)
-        border.width: 1
-        border.color: hoverMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge
-        Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
-        Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
+        border.width: 0
+        Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
 
         // Below the action buttons so they keep click priority.
         MouseArea {
@@ -120,13 +119,13 @@ Item {
 
                     Rectangle {
                         anchors.fill: parent
-                        radius: 9
+                        radius: ConnTheme.buttonRadius
                         color: card.accentColor
                         opacity: 0.15
                     }
                     Rectangle {
                         anchors.fill: parent
-                        radius: 9
+                        radius: ConnTheme.buttonRadius
                         color: "transparent"
                         border.width: 1
                         border.color: card.accentColor
@@ -225,7 +224,7 @@ Item {
                     anchors.rightMargin: 6
                     implicitHeight: 20
                     implicitWidth: badgeLabel.implicitWidth + 14
-                    radius: 10
+                    radius: ConnTheme.cardRadius
                     color: card.previewBadgeTint
                     border.width: 0
                     Text {
@@ -242,7 +241,7 @@ Item {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 32
-                radius: 8
+                radius: ConnTheme.cardRadius
                 color: ConnTheme.base
                 border.width: 1
                 border.color: ConnTheme.cardEdge
@@ -295,7 +294,7 @@ Item {
                         }
                     }
                     background: Rectangle {
-                        radius: 6
+                        radius: ConnTheme.buttonRadius
                         color: copyBtn.pressed ? ConnTheme.cardBase : (copyBtn.hovered ? ConnTheme.cardEdge : ConnTheme.raised)
                         border.width: 1
                         border.color: copyBtn.hovered ? ConnTheme.cardTop : ConnTheme.cardTop
@@ -349,7 +348,7 @@ Item {
                         anchors.centerIn: parent
                     }
                     background: Rectangle {
-                        radius: 8
+                        radius: ConnTheme.cardRadius
                         color: openBtn.hovered ? ConnTheme.raised : ConnTheme.base
                         border.width: 1
                         border.color: openBtn.hovered ? ConnTheme.cardTop : ConnTheme.raised
@@ -366,7 +365,7 @@ Item {
                     Layout.preferredWidth: 34
                     Layout.preferredHeight: 32
                     Layout.alignment: Qt.AlignVCenter
-                    radius: 8
+                    radius: ConnTheme.cardRadius
                     color: kebabMa.pressed ? ConnTheme.cardTop : (kebabMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge)
                     border.width: 1
                     border.color: kebabMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardTop

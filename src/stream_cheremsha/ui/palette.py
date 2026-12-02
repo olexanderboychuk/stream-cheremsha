@@ -62,6 +62,18 @@ def qss_tokens() -> dict[str, str]:
     return palette()
 
 
+@lru_cache(maxsize=1)
+def metrics() -> dict[str, int]:
+    """The `readonly property int` tokens (the radius family, control heights)."""
+    raw = _declared(conntheme_path().read_text(encoding="utf-8"))
+    out: dict[str, int] = {}
+    for name in raw:
+        kind, value = _resolve(raw, name)
+        if kind == "int" and value.isdigit():
+            out[name] = int(value)
+    return out
+
+
 def qss_string_token(name: str) -> str:
     """A QML string token (the font stacks) for the QSS `font-family` declarations."""
     raw = _declared(conntheme_path().read_text(encoding="utf-8"))

@@ -39,7 +39,7 @@ Slider {
         y: root.topPadding + root.availableHeight / 2 - height / 2
         width: 14
         height: 14
-        radius: 7
+        radius: ConnTheme.buttonRadius
         color: !root.enabled ? ConnTheme.cardEdge : ConnTheme.ink
         border.width: 1
         border.color: root.visualFocus ? ConnTheme.muted : ConnTheme.cardTop

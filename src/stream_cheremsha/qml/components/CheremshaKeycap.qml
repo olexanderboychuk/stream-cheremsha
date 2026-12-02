@@ -13,7 +13,7 @@ Rectangle {
 
     implicitWidth: Math.max(40, label.implicitWidth + 18)
     implicitHeight: 28
-    radius: 5
+    radius: ConnTheme.keycapRadius
     color: !root.enabled ? ConnTheme.cardBase
         : flashActive ? ConnTheme.cardTop
         : keyMa.containsMouse ? ConnTheme.cardEdge : (empty ? ConnTheme.raised : ConnTheme.cardBase)

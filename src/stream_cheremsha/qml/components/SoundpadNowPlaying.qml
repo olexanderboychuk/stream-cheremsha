@@ -26,7 +26,7 @@ Rectangle {
         return "00:" + (s < 10 ? "0" + s : s);
     }
 
-    radius: 12
+    radius: ConnTheme.panelRadius
     color: ConnTheme.base
     border.width: 1
     border.color: root.active ? ConnTheme.cardTop : ConnTheme.cardEdge
@@ -99,7 +99,7 @@ Rectangle {
                         visible: root.active
                         x: parent.width * (root.duration > 0 ? Math.min(1, root.position / root.duration) : 0) - 5
                         anchors.verticalCenter: parent.verticalCenter
-                        width: 10; height: 10; radius: 5
+                        width: 10; height: 10; radius: ConnTheme.keycapRadius
                         color: ConnTheme.ink
                         border.width: 2
                         border.color: root.active ? ConnTheme.accent : ConnTheme.cardTop
@@ -157,7 +157,7 @@ Rectangle {
                     verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
-                    radius: 6
+                    radius: ConnTheme.buttonRadius
                     color: parent.highlighted ? ConnTheme.btnHover : (parent.hovered ? ConnTheme.btnPress : "transparent")
                 }
                 highlighted: out.highlightedIndex === index
@@ -171,7 +171,7 @@ Rectangle {
                 verticalAlignment: Text.AlignVCenter
             }
             background: Rectangle {
-                radius: 8
+                radius: ConnTheme.cardRadius
                 color: out.hovered ? ConnTheme.raised : ConnTheme.base
                 border.width: 1
                 border.color: out.hovered ? ConnTheme.cardTop : ConnTheme.raised
@@ -185,7 +185,7 @@ Rectangle {
             popup: Popup {
                 y: out.height + 4
                 width: out.width
-                background: Rectangle { radius: 8; color: ConnTheme.base; border.width: 1; border.color: ConnTheme.cardEdge }
+                background: Rectangle { radius: ConnTheme.cardRadius; color: ConnTheme.base; border.width: 1; border.color: ConnTheme.cardEdge }
                 contentItem: ListView {
                     clip: true
                     implicitHeight: Math.min(200, contentHeight)
@@ -207,7 +207,7 @@ Rectangle {
                 anchors.centerIn: parent
             }
             background: Rectangle {
-                radius: 8
+                radius: ConnTheme.cardRadius
                 color: parent.hovered ? ConnTheme.cardEdge : ConnTheme.cardBase
                 border.width: 1
                 border.color: parent.hovered ? ConnTheme.negative : ConnTheme.cardEdge

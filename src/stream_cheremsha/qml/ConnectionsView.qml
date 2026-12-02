@@ -324,8 +324,6 @@ Item {
                         anchors.leftMargin: 10
                         radius: ConnTheme.cardRadius
                         color: ConnTheme.cardBase
-                        border.width: 1
-                        border.color: ConnTheme.cardEdge
 
                         Column {
                             anchors.centerIn: parent

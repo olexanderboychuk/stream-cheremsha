@@ -36,6 +36,8 @@ Item {
     property string copyButtonText: "Копіювати URL"
     property string openButtonText: "Відкрити"
     property string copyIconSource: Qt.resolvedUrl("../../assets/icons/web_copy.svg")
+    // The same glyph for the amber fill: dark ink so it reads on the lamp.
+    property string copyInkIconSource: Qt.resolvedUrl("../../assets/icons/web_copy_ink.svg")
     property string openIconSource: Qt.resolvedUrl("../../assets/icons/web_open.svg")
     // Whole-row click (widget edit affordance).
     property bool clickEnabled: false
@@ -64,12 +66,11 @@ Item {
     Rectangle {
         id: rowBg
         anchors.fill: parent
-        radius: 12
+        // The row is a tone step on the panel: no hairline, hover is the step up.
+        radius: ConnTheme.cardRadius
         color: clickMa.pressed ? ConnTheme.raised : (hoverMa.containsMouse ? ConnTheme.raised : ConnTheme.cardBase)
-        border.width: 1
-        border.color: hoverMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge
-        Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
-        Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
+        border.width: 0
+        Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
 
         // Below the action buttons so they keep click priority.
         MouseArea {
@@ -103,10 +104,10 @@ Item {
 
                 Rectangle {
                     anchors.fill: parent
-                    radius: 6
-                    color: ConnTheme.cardBase
-                    border.width: 1
-                    border.color: ConnTheme.cardEdge
+                    // Icon tile: one tone step below the row, no ring.
+                    radius: ConnTheme.buttonRadius
+                    color: ConnTheme.base
+                    border.width: 0
                 }
                 Image {
                     anchors.centerIn: parent
@@ -169,7 +170,7 @@ Item {
                 Layout.alignment: Qt.AlignVCenter
                 implicitHeight: 20
                 implicitWidth: badgeLabel.implicitWidth + 14
-                radius: 10
+                radius: ConnTheme.cardRadius
                 color: row.platformBadgeTint
                 border.width: 0
                 Text {
@@ -209,7 +210,8 @@ Item {
                 ToolTip.visible: copyBtn.hovered
                 ToolTip.text: row.copyButtonText
                 contentItem: Image {
-                    source: row.copyIconSource
+                    // Amber fill takes the ink glyph.
+                    source: row.copyInkIconSource
                     width: 14
                     height: 14
                     anchors.centerIn: parent
@@ -218,8 +220,8 @@ Item {
                     radius: ConnTheme.buttonRadius
                     color: copyBtn.pressed ? ConnTheme.accentBtnPress
                         : (copyBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-                    border.width: 1
-                    border.color: ConnTheme.accentDeep
+                    // Ring off on the amber fill.
+                    border.width: 0
                     Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 }
                 onClicked: row.copyClicked()

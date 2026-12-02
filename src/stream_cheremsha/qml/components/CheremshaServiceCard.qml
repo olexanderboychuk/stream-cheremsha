@@ -62,12 +62,11 @@ Item {
     Rectangle {
         id: cardBg
         anchors.fill: parent
-        radius: 12
+        // A card on the panel is already a tone step: no hairline, hover is the step up.
+        radius: ConnTheme.cardRadius
         color: clickMa.pressed ? ConnTheme.raised : (hoverMa.containsMouse ? ConnTheme.raised : ConnTheme.cardBase)
-        border.width: 1
-        border.color: hoverMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge
-        Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
-        Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
+        border.width: 0
+        Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
 
         // Below the action button so it keeps click priority.
         MouseArea {
@@ -102,10 +101,10 @@ Item {
 
                     Rectangle {
                         anchors.fill: parent
-                        radius: 6
-                        color: ConnTheme.cardBase
-                        border.width: 1
-                        border.color: ConnTheme.cardEdge
+                        // The icon tile is one tone step below the card, so it needs no ring.
+                        radius: ConnTheme.buttonRadius
+                        color: ConnTheme.base
+                        border.width: 0
                     }
                     Image {
                         anchors.centerIn: parent

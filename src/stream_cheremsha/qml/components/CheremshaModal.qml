@@ -78,7 +78,7 @@ Item {
         opacity: 0.0
         scale: 0.97
         transformOrigin: Item.Center
-        radius: 13
+        radius: ConnTheme.panelRadius
         color: ConnTheme.base
         border.width: 1
         border.color: ConnTheme.cardEdge
@@ -147,7 +147,7 @@ Item {
                     Layout.preferredWidth: 36
                     Layout.preferredHeight: 36
                     Layout.alignment: Qt.AlignTop
-                    radius: 8
+                    radius: ConnTheme.cardRadius
                     color: closeMa.containsMouse ? ConnTheme.cardEdge : ConnTheme.raised
                     border.width: 1
                     border.color: closeMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge

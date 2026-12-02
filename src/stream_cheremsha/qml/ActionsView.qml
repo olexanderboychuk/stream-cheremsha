@@ -553,7 +553,7 @@ Item {
         dim: true
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
         background: Rectangle {
-            radius: 12
+            radius: ConnTheme.panelRadius
             color: root.cardBase
             border.width: 1
             border.color: root.cardEdge
@@ -1852,7 +1852,7 @@ Item {
         // make it completely transparent while its one preview is active.
         visible: root._ruleMatchesSearch(ruleObj) && root._ruleMatchesLibraryFilter(ruleObj)
         height: visible ? implicitHeight : 0
-        radius: 8
+        radius: ConnTheme.cardRadius
         anchors.left: parent ? parent.left : undefined
         anchors.right: parent ? parent.right : undefined
 
@@ -2022,7 +2022,7 @@ Item {
                     Layout.alignment: Qt.AlignTop
                     Layout.preferredWidth: 30
                     Layout.preferredHeight: 26
-                    radius: 8
+                    radius: ConnTheme.cardRadius
                     color: ruleMoreMouse.containsMouse ? ConnTheme.raised : ConnTheme.cardBase
                     border.width: 1
                     border.color: ruleMoreMouse.containsMouse ? ConnTheme.cardEdge : cardEdge
@@ -2218,7 +2218,7 @@ Item {
                     Layout.preferredWidth: 22
                     Layout.preferredHeight: 22
                     Layout.alignment: Qt.AlignVCenter
-                    radius: 5
+                    radius: ConnTheme.keycapRadius
                     color: folderChevMouse.containsMouse ? ConnTheme.cardEdge : "transparent"
 
                     Image {
@@ -2315,7 +2315,7 @@ Item {
                     Layout.alignment: Qt.AlignVCenter
                     Layout.preferredWidth: 28
                     Layout.preferredHeight: 28
-                    radius: 6
+                    radius: ConnTheme.buttonRadius
                     color: folderMoreMouse.containsMouse ? ConnTheme.cardEdge : "transparent"
                     border.width: folderMoreMouse.containsMouse ? 1 : 0
                     border.color: ConnTheme.cardEdge
@@ -2562,7 +2562,7 @@ Item {
                 top: stepRoot.toVal
             }
             background: Rectangle {
-                radius: 8
+                radius: ConnTheme.cardRadius
                 color: root.fieldBg
                 border.width: 1
                 border.color: root.cardEdge
@@ -2613,7 +2613,7 @@ Item {
             elide: Text.ElideRight
         }
         background: Rectangle {
-            radius: 8
+            radius: ConnTheme.cardRadius
             color: root.fieldBg
             border.width: 1
             border.color: comboBox.hovered ? ConnTheme.cardEdge : root.cardEdge
@@ -2638,7 +2638,7 @@ Item {
                 ScrollIndicator.vertical: ScrollIndicator { }
             }
             background: Rectangle {
-                radius: 8
+                radius: ConnTheme.cardRadius
                 color: ConnTheme.base
                 border.width: 1
                 border.color: root.cardEdge
@@ -2704,7 +2704,7 @@ Item {
             y: sl.topPadding + sl.availableHeight / 2 - height / 2
             implicitWidth: 14
             implicitHeight: 14
-            radius: 7
+            radius: ConnTheme.buttonRadius
             color: sl.pressed ? root.ink : ConnTheme.ink
             border.width: 1
             border.color: sl.hovered ? sl.trackColor : ConnTheme.cardTop
@@ -4304,7 +4304,7 @@ Item {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 32
-                    radius: 8
+                    radius: ConnTheme.cardRadius
                     color: fieldBg
                     border.width: 1
                     border.color: cardEdge
@@ -4475,7 +4475,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.minimumHeight: emptyStateCol.implicitHeight + 36
-                    radius: 12
+                    radius: ConnTheme.panelRadius
                     color: ConnTheme.base
                     border.width: 1
                     border.color: cardEdge
@@ -4573,7 +4573,7 @@ Item {
                     Rectangle {
                         Layout.fillWidth: true
                         implicitHeight: identityInner.implicitHeight + 20
-                        radius: 12
+                        radius: ConnTheme.panelRadius
                         color: ConnTheme.base
                         border.width: 1
                         border.color: cardEdge
@@ -4988,7 +4988,7 @@ Item {
                             placeholderTextColor: muted
                             placeholderText: api ? api.loc("actions.keyword_ph") : "word..."
                             text: root.editingTrigger ? (root.editingTrigger.params.text || "") : ""
-                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                             onEditingFinished: {
                                 if (root.selectedRule === null) return;
                                 var cur = root._activeEventForCombos();
@@ -5139,7 +5139,7 @@ Item {
                             placeholderTextColor: muted
                             placeholderText: api ? api.loc("actions.user_filter_ph") : "nickname…"
                             text: root.editingTrigger ? ((root.editingTrigger.params && root.editingTrigger.params.user) || "") : ""
-                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                             onEditingFinished: {
                                 if (root.selectedRule === null) return;
                                 var ep = (root.editingTrigger && root.editingTrigger.params) || {};
@@ -5217,7 +5217,7 @@ Item {
                                         }
                                     }
                                     background: Rectangle {
-                                        radius: 6
+                                        radius: ConnTheme.buttonRadius
                                         color: highlighted ? ConnTheme.raised : ConnTheme.base
                                     }
                                 }
@@ -5227,7 +5227,7 @@ Item {
                                 text: "+"
                                 Layout.preferredWidth: 44
                                 background: Rectangle {
-                                    radius: 8
+                                    radius: ConnTheme.cardRadius
                                     color: fieldBg
                                     border.width: 1
                                     border.color: cardEdge
@@ -5281,7 +5281,7 @@ Item {
                                     ? root.editingTrigger.params.exclude_gifts
                                     : []
                                 delegate: Rectangle {
-                                    radius: 10
+                                    radius: ConnTheme.cardRadius
                                     color: ConnTheme.raised
                                     border.width: 1
                                     border.color: cardEdge
@@ -5364,7 +5364,7 @@ Item {
                             placeholderTextColor: muted
                             placeholderText: api ? api.loc("actions.user_filter_ph") : "nickname…"
                             text: root.editingTrigger ? ((root.editingTrigger.params && root.editingTrigger.params.user) || "") : ""
-                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                             onEditingFinished: {
                                 if (root.selectedRule === null) return;
                                 var ep = (root.editingTrigger && root.editingTrigger.params) || {};
@@ -5405,7 +5405,7 @@ Item {
                             placeholderTextColor: muted
                             placeholderText: api ? api.loc("actions.user_filter_ph") : "nickname…"
                             text: root.editingTrigger ? ((root.editingTrigger.params && root.editingTrigger.params.user) || "") : ""
-                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                             onEditingFinished: {
                                 if (root.selectedRule === null) return;
                                 var typ = root.editingTrigger.type || "tiktok_joined";
@@ -5456,7 +5456,7 @@ Item {
                             placeholderTextColor: muted
                             placeholderText: api ? api.loc("actions.user_filter_ph") : "cheerer…"
                             text: root.editingTrigger ? ((root.editingTrigger.params && root.editingTrigger.params.user) || "") : ""
-                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                             onEditingFinished: {
                                 if (root.selectedRule === null) return;
                                 var ep = (root.editingTrigger && root.editingTrigger.params) || {};
@@ -5508,7 +5508,7 @@ Item {
                             placeholderTextColor: muted
                             placeholderText: api ? api.loc("actions.user_filter_ph") : "channel…"
                             text: root.editingTrigger ? ((root.editingTrigger.params && root.editingTrigger.params.user) || "") : ""
-                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                             onEditingFinished: {
                                 if (root.selectedRule === null) return;
                                 var ep = (root.editingTrigger && root.editingTrigger.params) || {};
@@ -5564,7 +5564,7 @@ Item {
                             placeholderTextColor: muted
                             placeholderText: api ? api.loc("actions.user_filter_ph") : "nickname…"
                             text: root.editingTrigger ? ((root.editingTrigger.params && root.editingTrigger.params.user) || "") : ""
-                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                             onEditingFinished: {
                                 if (root.selectedRule === null) return;
                                 var ep = (root.editingTrigger && root.editingTrigger.params) || {};
@@ -5649,7 +5649,7 @@ Item {
                             placeholderTextColor: muted
                             placeholderText: api ? api.loc("actions.user_filter_ph") : "nickname…"
                             text: root.editingTrigger ? ((root.editingTrigger.params && root.editingTrigger.params.user) || "") : ""
-                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                             onEditingFinished: {
                                 if (root.selectedRule === null) return;
                                 var ep = (root.editingTrigger && root.editingTrigger.params) || {};
@@ -5673,7 +5673,7 @@ Item {
                             placeholderTextColor: muted
                             placeholderText: "UAH"
                             text: root.editingTrigger ? ((root.editingTrigger.params && root.editingTrigger.params.currency) || "") : ""
-                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                             onEditingFinished: {
                                 if (root.selectedRule === null) return;
                                 var ep = (root.editingTrigger && root.editingTrigger.params) || {};
@@ -5697,7 +5697,7 @@ Item {
                             placeholderTextColor: muted
                             placeholderText: api ? api.loc("actions.donate_message_ph") : "text…"
                             text: root.editingTrigger ? ((root.editingTrigger.params && root.editingTrigger.params.message_contains) || "") : ""
-                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                             onEditingFinished: {
                                 if (root.selectedRule === null) return;
                                 var ep = (root.editingTrigger && root.editingTrigger.params) || {};
@@ -5794,7 +5794,7 @@ Item {
                             placeholderTextColor: muted
                             placeholderText: api ? api.loc("actions.likes_user_ph") : "nickname…"
                             text: root.editingTrigger ? (root.editingTrigger.params.user || "") : ""
-                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                             onEditingFinished: {
                                 if (root.selectedRule === null) return;
                                 var ep = (root.editingTrigger && root.editingTrigger.params) || {};
@@ -5890,7 +5890,7 @@ Item {
                         visible: !root.actionsModel || root.actionsModel.length === 0
                         Layout.fillWidth: true
                         implicitHeight: emptyActionsCol.implicitHeight + 28
-                        radius: 10
+                        radius: ConnTheme.cardRadius
                         color: ConnTheme.base
                         border.width: 1
                         border.color: cardEdge
@@ -5960,7 +5960,7 @@ Item {
                             Layout.fillWidth: true
                             width: actionsList.width
                             Layout.minimumWidth: 0
-                            radius: 10
+                            radius: ConnTheme.cardRadius
                             color: ConnTheme.base
                             border.width: 1
                             border.color: (index === page.selectedActionIdx) ? ConnTheme.cardEdge : cardEdge
@@ -5994,7 +5994,7 @@ Item {
                                         Layout.preferredWidth: 34
                                         Layout.preferredHeight: 34
                                         Layout.alignment: Qt.AlignTop
-                                        radius: 9
+                                        radius: ConnTheme.buttonRadius
                                         color: ConnTheme.cardEdge
                                         border.width: 1
                                         border.color: aType === "play_sound" || aType === "play_random_myinstants_ua"
@@ -6104,7 +6104,7 @@ Item {
                                             placeholderText: api ? api.loc("actions.pick_mp3") : "Pick .mp3..."
                                             text: (modelData && modelData.params && modelData.params.file_path) ? modelData.params.file_path : ""
                                             implicitHeight: 36
-                                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                                             readOnly: true
                                         }
                                         CheremshaSecondaryButton {
@@ -6179,7 +6179,7 @@ Item {
                                             Layout.preferredWidth: 46
                                             Layout.preferredHeight: 24
                                             Layout.alignment: Qt.AlignVCenter
-                                            radius: 6
+                                            radius: ConnTheme.buttonRadius
                                             color: ConnTheme.raised
                                             border.width: 1
                                             border.color: cardEdge
@@ -6288,7 +6288,7 @@ Item {
                                             Layout.preferredWidth: 46
                                             Layout.preferredHeight: 24
                                             Layout.alignment: Qt.AlignVCenter
-                                            radius: 6
+                                            radius: ConnTheme.buttonRadius
                                             color: ConnTheme.raised
                                             border.width: 1
                                             border.color: cardEdge
@@ -6378,7 +6378,7 @@ Item {
                                             placeholderTextColor: muted
                                             placeholderText: api ? api.loc("actions.myinstants_skip_words_ph") : "e.g. meme, loud, siren"
                                             text: (modelData && modelData.params && modelData.params.skip_words !== undefined) ? ("" + modelData.params.skip_words) : ""
-                                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                                             onActiveFocusChanged: {
                                                 page.isActionTextEditing = activeFocus;
                                                 if (!activeFocus) page._commitSelectedRuleActions(false);
@@ -6410,7 +6410,7 @@ Item {
                                             placeholderText: "0"
                                             inputMethodHints: Qt.ImhFormattedNumbersOnly
                                             text: (modelData && modelData.params && modelData.params.max_duration_seconds !== undefined) ? ("" + modelData.params.max_duration_seconds) : "0"
-                                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                                             onTextEdited: {
                                                 var aa = page.actionsModel;
                                                 if (!aa || aIdx < 0 || aIdx >= aa.length) return;
@@ -6440,7 +6440,7 @@ Item {
                                             placeholderText: "1"
                                             inputMethodHints: Qt.ImhDigitsOnly
                                             text: (modelData && modelData.params && modelData.params.max_page !== undefined) ? ("" + modelData.params.max_page) : "1"
-                                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                                             onTextEdited: {
                                                 var aa = page.actionsModel;
                                                 if (!aa || aIdx < 0 || aIdx >= aa.length) return;
@@ -6498,7 +6498,7 @@ Item {
                                             placeholderTextColor: muted
                                             placeholderText: api ? api.loc("actions.pick_file") : "Pick file..."
                                             text: (modelData && modelData.params && modelData.params.file_path) ? modelData.params.file_path : ""
-                                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                                             readOnly: false
                                             onTextChanged: {
                                                 // Keep binding updated without rebuilding the full rulesModel
@@ -6559,7 +6559,7 @@ Item {
                                         text: (modelData && modelData.params && modelData.params.text) ? modelData.params.text : ""
                                         color: ink
                                         placeholderTextColor: muted
-                                        background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                                        background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                                         onTextChanged: {
                                             // Do NOT rebuild the full rulesModel on every keystroke,
                                             // otherwise the delegate is recreated and the field loses focus.
@@ -6602,7 +6602,7 @@ Item {
                                                 if (!modelData || !modelData.params) return "";
                                                 return modelData.params.program_path || modelData.params.exe_path || "";
                                             }
-                                            background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                                            background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                                             readOnly: true
                                         }
                                         ConnPillButton {
@@ -6638,7 +6638,7 @@ Item {
                                         placeholderTextColor: muted
                                         placeholderText: api ? api.loc("actions.program_args_ph") : "e.g. --foo bar"
                                         text: (modelData && modelData.params && modelData.params.arguments) ? modelData.params.arguments : ""
-                                        background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                                        background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                                         onEditingFinished: {
                                             var apiRef = actionsList.rootApi;
                                             if (apiRef.selectedRule === null) return;
@@ -6684,7 +6684,7 @@ Item {
                                         text: (modelData && modelData.params && modelData.params.sequence !== undefined) ? ("" + modelData.params.sequence) : ""
                                         color: ink
                                         placeholderTextColor: muted
-                                        background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                                        background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                                         onTextChanged: {
                                             var aa = page.actionsModel;
                                             if (!aa || aIdx < 0 || aIdx >= aa.length)
@@ -6947,7 +6947,7 @@ Item {
                                         text: (modelData && modelData.params && modelData.params.text) ? modelData.params.text : ""
                                         color: ink
                                         placeholderTextColor: muted
-                                        background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                                        background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                                         onTextChanged: {
                                             var aa = page.actionsModel;
                                             if (!aa || aIdx < 0 || aIdx >= aa.length) return;
@@ -6990,7 +6990,7 @@ Item {
                                         text: (modelData && modelData.params && modelData.params.text) ? modelData.params.text : ""
                                         color: ink
                                         placeholderTextColor: muted
-                                        background: Rectangle { radius: 8; color: fieldBg; border.width: 1; border.color: cardEdge }
+                                        background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                                         onTextChanged: {
                                             var aa = page.actionsModel;
                                             if (!aa || aIdx < 0 || aIdx >= aa.length) return;
@@ -7333,7 +7333,7 @@ Item {
                         visible: root.actionsModel && root.actionsModel.length > 0
                         Layout.fillWidth: true
                         implicitHeight: advancedRuleRow.implicitHeight + 16
-                        radius: 9
+                        radius: ConnTheme.buttonRadius
                         color: ConnTheme.raised
                         border.width: 1
                         border.color: cardEdge
@@ -7392,7 +7392,7 @@ Item {
                     visible: root.selectedIdx >= 0
                     Layout.fillWidth: true
                     Layout.preferredHeight: 48
-                    radius: 10
+                    radius: ConnTheme.cardRadius
                     color: ConnTheme.base
                     border.width: 1
                     border.color: cardEdge
@@ -7471,7 +7471,7 @@ Item {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 32
-                    radius: 8
+                    radius: ConnTheme.cardRadius
                     color: fieldBg
                     border.width: 1
                     border.color: cardEdge
@@ -7518,7 +7518,7 @@ Item {
                         delegate: Rectangle {
                             width: pickerList.width
                             height: 44
-                            radius: 8
+                            radius: ConnTheme.cardRadius
                             color: pickerMouse.containsMouse ? ConnTheme.raised : "transparent"
                             border.width: 1
                             border.color: pickerMouse.containsMouse ? ConnTheme.cardTop : "transparent"
@@ -7626,7 +7626,7 @@ Item {
                 anchors.leftMargin: 3
                 color: "#000000"
                 opacity: 0.34
-                radius: 9
+                radius: ConnTheme.buttonRadius
             }
             Rectangle {
                 anchors.fill: parent
@@ -7672,7 +7672,7 @@ Item {
                         visible: root.dndKind === "rule"
                         Layout.preferredWidth: 30
                         Layout.preferredHeight: 26
-                        radius: 8
+                        radius: ConnTheme.cardRadius
                         color: ConnTheme.cardBase
                         border.width: 1
                         border.color: root.cardEdge
@@ -7698,7 +7698,7 @@ Item {
         anchors.margins: 18
         width: Math.min(parent.width - 36, savedToastText.implicitWidth + 24)
         height: savedToastText.implicitHeight + 16
-        radius: 10
+        radius: ConnTheme.cardRadius
         color: ConnTheme.base
         border.width: 1
         border.color: ConnTheme.cardEdge
@@ -7726,7 +7726,7 @@ Item {
         anchors.margins: 18
         width: Math.min(parent.width - 36, previewToastText.implicitWidth + 24)
         height: previewToastText.implicitHeight + 16
-        radius: 10
+        radius: ConnTheme.cardRadius
         color: ConnTheme.base
         border.width: 1
         border.color: ConnTheme.cardEdge

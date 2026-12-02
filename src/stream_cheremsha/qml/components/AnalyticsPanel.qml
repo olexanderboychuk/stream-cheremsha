@@ -189,7 +189,7 @@ Item {
         property string valText: "0"
         property string iconSrc: ""
         implicitHeight: 56
-        radius: 6
+        radius: ConnTheme.fieldRadius
         color: ConnTheme.fieldBg
         border.width: 1
         border.color: ConnTheme.cardEdge
@@ -236,7 +236,7 @@ Item {
         property bool online: false
         implicitWidth: pillTxt.implicitWidth + 16
         implicitHeight: 22
-        radius: 6
+        radius: ConnTheme.chipRadius
         color: online ? ConnTheme.cardBase : ConnTheme.cardBase
         border.width: 1
         border.color: online ? ConnTheme.cardEdge : ConnTheme.cardEdge
@@ -316,7 +316,7 @@ Item {
             Layout.alignment: Qt.AlignVCenter
             implicitWidth: filterTxt.implicitWidth + 26
             implicitHeight: 26
-            radius: 7
+            radius: ConnTheme.chipRadius
             color: filterTap.containsMouse ? ConnTheme.raised : ConnTheme.cardBase
             border.width: 1
             border.color: filterTap.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge
@@ -734,7 +734,7 @@ Item {
                             Layout.minimumHeight: 180
                             Layout.preferredHeight: analyticsSlot._eventsH
                             visible: { if (!api) return false; api.refreshCounter; return api.tiktokEnabled() }
-                            radius: 10
+                            radius: ConnTheme.cardRadius
                             color: "transparent"
                             border.width: 1
                             border.color: ConnTheme.raised
@@ -928,7 +928,7 @@ Item {
                             Layout.minimumHeight: 180
                             Layout.preferredHeight: analyticsSlot._eventsH
                             visible: { if (!api) return false; api.refreshCounter; return api.twitchRunning() }
-                            radius: 10
+                            radius: ConnTheme.cardRadius
                             color: "transparent"
                             border.width: 1
                             border.color: ConnTheme.raised
@@ -1127,7 +1127,7 @@ Item {
                             Layout.minimumHeight: 180
                             Layout.preferredHeight: analyticsSlot._eventsH
                             visible: { if (!api) return false; api.refreshCounter; return api.youtubeRunning() }
-                            radius: 10
+                            radius: ConnTheme.cardRadius
                             color: "transparent"
                             border.width: 1
                             border.color: ConnTheme.raised
@@ -1328,7 +1328,7 @@ Item {
                             Layout.minimumHeight: 180
                             Layout.preferredHeight: analyticsSlot._eventsH
                             visible: { if (!api) return false; api.refreshCounter; return api.kickEnabled() }
-                            radius: 10
+                            radius: ConnTheme.cardRadius
                             color: "transparent"
                             border.width: 1
                             border.color: ConnTheme.raised

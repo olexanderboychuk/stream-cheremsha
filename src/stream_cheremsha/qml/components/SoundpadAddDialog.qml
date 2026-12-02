@@ -74,7 +74,7 @@ ColumnLayout {
             verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight
         }
         background: Rectangle {
-            radius: 9; color: ConnTheme.base
+            radius: ConnTheme.buttonRadius; color: ConnTheme.base
             border.width: 1
             border.color: catBox.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge
             Behavior on border.color { ColorAnimation { duration: 130 } }
@@ -86,7 +86,7 @@ ColumnLayout {
         }
         popup: Popup {
             y: catBox.height + 4; width: catBox.width
-            background: Rectangle { radius: 9; color: ConnTheme.base; border.width: 1; border.color: ConnTheme.cardEdge }
+            background: Rectangle { radius: ConnTheme.buttonRadius; color: ConnTheme.base; border.width: 1; border.color: ConnTheme.cardEdge }
             contentItem: ListView {
                 clip: true; implicitHeight: Math.min(220, contentHeight)
                 model: catBox.popup.visible ? catBox.delegateModel : null
@@ -102,7 +102,7 @@ ColumnLayout {
                 verticalAlignment: Text.AlignVCenter
             }
             background: Rectangle {
-                radius: 6
+                radius: ConnTheme.buttonRadius
                 color: parent.highlighted ? ConnTheme.btnHover : (parent.hovered ? ConnTheme.btnPress : "transparent")
             }
             highlighted: catBox.highlightedIndex === index
@@ -124,7 +124,7 @@ ColumnLayout {
             verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight
         }
         background: Rectangle {
-            radius: 9; color: ConnTheme.base
+            radius: ConnTheme.buttonRadius; color: ConnTheme.base
             border.width: 1
             border.color: modeBox.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge
             Behavior on border.color { ColorAnimation { duration: 130 } }
@@ -136,7 +136,7 @@ ColumnLayout {
         }
         popup: Popup {
             y: modeBox.height + 4; width: modeBox.width
-            background: Rectangle { radius: 9; color: ConnTheme.base; border.width: 1; border.color: ConnTheme.cardEdge }
+            background: Rectangle { radius: ConnTheme.buttonRadius; color: ConnTheme.base; border.width: 1; border.color: ConnTheme.cardEdge }
             contentItem: ListView {
                 clip: true; implicitHeight: Math.min(220, contentHeight)
                 model: modeBox.popup.visible ? modeBox.delegateModel : null
@@ -152,7 +152,7 @@ ColumnLayout {
                 verticalAlignment: Text.AlignVCenter
             }
             background: Rectangle {
-                radius: 6
+                radius: ConnTheme.buttonRadius
                 color: parent.highlighted ? ConnTheme.btnHover : (parent.hovered ? ConnTheme.btnPress : "transparent")
             }
             highlighted: modeBox.highlightedIndex === index
@@ -162,7 +162,7 @@ ColumnLayout {
     // volume grouped surface
     Rectangle {
         Layout.fillWidth: true; Layout.preferredHeight: 52
-        radius: 9; color: ConnTheme.cardBase
+        radius: ConnTheme.buttonRadius; color: ConnTheme.cardBase
         border.width: 1; border.color: ConnTheme.cardBase
         RowLayout {
             anchors.fill: parent; anchors.margins: 12; spacing: 10
@@ -258,7 +258,7 @@ ColumnLayout {
                     visible: !root.listening && root.hotkeyDraft !== ""
                     Layout.preferredWidth: 30
                     Layout.preferredHeight: 30
-                    radius: 8
+                    radius: ConnTheme.cardRadius
                     color: clearMa.containsMouse ? ConnTheme.cardEdge : "transparent"
                     border.width: 1
                     border.color: clearMa.containsMouse ? ConnTheme.negative : ConnTheme.cardEdge

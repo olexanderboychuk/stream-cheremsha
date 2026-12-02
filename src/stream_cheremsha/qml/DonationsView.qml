@@ -94,7 +94,7 @@ Item {
             }
             Text {
                 text: primaryBtn.text
-                color: "#1a1208"
+                color: ConnTheme.accentFg
                 font: primaryBtn.font
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
@@ -106,8 +106,7 @@ Item {
             radius: ConnTheme.buttonRadius
             color: primaryBtn.pressed ? ConnTheme.accentBtnPress
                 : (primaryBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-            border.width: 1
-            border.color: ConnTheme.accentDeep
+            border.width: 0
             Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
@@ -140,7 +139,7 @@ Item {
         }
         background: Rectangle {
             implicitHeight: 34
-            radius: 8
+            radius: ConnTheme.cardRadius
             color: secondaryBtn.hovered ? ConnTheme.raised : ConnTheme.base
             border.width: 1
             border.color: secondaryBtn.hovered ? ConnTheme.cardTop : ConnTheme.raised
@@ -164,7 +163,7 @@ Item {
         }
         background: Rectangle {
             implicitHeight: 32
-            radius: 8
+            radius: ConnTheme.cardRadius
             color: dangerBtn.pressed ? "#2c1a20" : (dangerBtn.hovered ? ConnTheme.raised : ConnTheme.cardBase)
             border.width: 1
             border.color: dangerBtn.hovered ? ConnTheme.cardTop : "#2c1a20"
@@ -183,10 +182,11 @@ Item {
         property string alertText: ""
         Layout.fillWidth: true
         implicitHeight: alertRow.implicitHeight + 20
-        radius: 10
-        color: ConnTheme.cardBase
+        radius: ConnTheme.cardRadius
+        // Danger is marked by hue: the tint is the surface, the ring is the signal.
+        color: ConnTheme.pillNegativeBg
         border.width: 1
-        border.color: "#2c1a20"
+        border.color: ConnTheme.negative
         RowLayout {
             id: alertRow
             anchors.left: parent.left
@@ -203,7 +203,7 @@ Item {
             }
             Text {
                 text: alertRoot.alertText
-                color: ConnTheme.negative
+                color: ConnTheme.negativeOnTint
                 font.pixelSize: 12
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
@@ -225,10 +225,10 @@ Item {
         property string statusSub: ""
         property color statusSubColor: ConnTheme.ink2
 
+        // A donation row is a tone step on the panel: no hairline.
         radius: ConnTheme.cardRadius
         color: ConnTheme.cardBase
-        border.width: 1
-        border.color: ConnTheme.cardEdge
+        border.width: 0
         height: rowBox.implicitHeight + 22
 
         RowLayout {
@@ -245,7 +245,7 @@ Item {
                 Layout.topMargin: 2
                 implicitWidth: amt.implicitWidth + 18
                 implicitHeight: 32
-                radius: 8
+                radius: ConnTheme.cardRadius
                 color: ConnTheme.cardEdge
                 border.width: 1
                 border.color: ConnTheme.positive
@@ -331,10 +331,9 @@ Item {
 
         Layout.fillWidth: true
         implicitHeight: tokenBody.implicitHeight + 32
-        radius: 14
+        radius: ConnTheme.panelRadius
         color: cardBase
-        border.width: 1
-        border.color: cardEdge
+        border.width: 0
 
         ColumnLayout {
             id: tokenBody
@@ -384,7 +383,7 @@ Item {
                 bottomPadding: 10
                 font.pixelSize: 13
                 background: Rectangle {
-                    radius: 8
+                    radius: ConnTheme.cardRadius
                     color: fieldBg
                     border.width: 1
                     border.color: tokenField.activeFocus ? ConnTheme.focusRing : ConnTheme.cardEdge
@@ -411,10 +410,8 @@ Item {
 
         Layout.fillWidth: true
         implicitHeight: infoBody.implicitHeight + 28
-        radius: 14
+        radius: ConnTheme.panelRadius
         color: cardBase
-        border.width: 1
-        border.color: cardEdge
 
         RowLayout {
             id: infoBody
@@ -431,16 +428,14 @@ Item {
 
                 Rectangle {
                     anchors.fill: parent
-                    radius: 9
+                    radius: ConnTheme.buttonRadius
                     color: ConnTheme.ink2
                     opacity: 0.12
                 }
                 Rectangle {
                     anchors.fill: parent
-                    radius: 9
+                    radius: ConnTheme.buttonRadius
                     color: "transparent"
-                    border.width: 1
-                    border.color: ConnTheme.ink2
                     opacity: 0.45
                 }
                 Image {
@@ -564,7 +559,7 @@ Item {
                         policy: ScrollBar.AsNeeded
                         background: Rectangle {
                             implicitWidth: 10
-                            radius: 5
+                            radius: ConnTheme.keycapRadius
                             color: ConnTheme.base
                             border.width: 1
                             border.color: ConnTheme.cardEdge

@@ -17,8 +17,7 @@ Rectangle {
     border.color: calendarPopup.visible ? ConnTheme.focusRing
             : (fieldArea.containsMouse ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
     border.width: 1
-    radius: 8
-
+    radius: ConnTheme.cardRadius
     property date value: new Date()
     property string text: isoFromDate(new Date())
     signal datePicked(string isoDate)

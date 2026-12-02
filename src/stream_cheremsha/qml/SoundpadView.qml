@@ -411,7 +411,7 @@ Item {
             Rectangle {
                 Layout.preferredWidth: 40
                 Layout.preferredHeight: 40
-                radius: 10
+                radius: ConnTheme.cardRadius
                 color: ConnTheme.raised
                 border.width: 1
                 border.color: ConnTheme.cardTop
@@ -494,15 +494,14 @@ Item {
                 implicitWidth: 150
                 implicitHeight: ConnTheme.controlH
                 contentItem: Text {
-                    text: addBtn.text; color: "#1a1208"; font: addBtn.font
+                    text: addBtn.text; color: ConnTheme.accentFg; font: addBtn.font
                     horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                 }
                 background: Rectangle {
                     radius: ConnTheme.buttonRadius
                     color: addBtn.pressed ? ConnTheme.accentBtnPress
                         : (addBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-                    border.width: 1
-                    border.color: ConnTheme.accentDeep
+                    border.width: 0
                     Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 }
                 scale: addBtn.pressed ? 0.97 : 1.0
@@ -560,7 +559,7 @@ Item {
                     Rectangle {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        radius: 6
+                        radius: ConnTheme.buttonRadius
                         color: root.viewMode === "grid" ? ConnTheme.cardEdge : "transparent"
                         border.width: 1
                         border.color: root.viewMode === "grid" ? root.primaryColor : "transparent"
@@ -586,7 +585,7 @@ Item {
                     Rectangle {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        radius: 6
+                        radius: ConnTheme.buttonRadius
                         color: root.viewMode === "list" ? ConnTheme.cardEdge : "transparent"
                         border.width: 1
                         border.color: root.viewMode === "list" ? root.primaryColor : "transparent"
@@ -865,13 +864,13 @@ Item {
                     implicitWidth: 150
                     implicitHeight: ConnTheme.controlH
                     contentItem: Text {
-                        text: parent.text; color: "#1a1208"; font: parent.font
+                        text: parent.text; color: ConnTheme.accentFg; font: parent.font
                         horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
                         radius: ConnTheme.buttonRadius
                         color: parent.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent
-                        border.width: 1; border.color: ConnTheme.accentDeep
+                        border.width: 0
                     }
                     onClicked: root._saveAddSound()
                 }
@@ -963,7 +962,7 @@ Item {
                             verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
-                            radius: 6
+                            radius: ConnTheme.buttonRadius
                             color: parent.highlighted ? ConnTheme.btnHover : (parent.hovered ? ConnTheme.btnPress : "transparent")
                         }
                         highlighted: editCatBox.highlightedIndex === index
@@ -1038,7 +1037,7 @@ Item {
                             y: 4
                             width: 30
                             height: cdSpin.height - 8
-                            radius: 6
+                            radius: ConnTheme.buttonRadius
                             color: upHover.containsMouse ? ConnTheme.cardEdge : "transparent"
                             border.width: 1
                             border.color: upHover.containsMouse ? ConnTheme.cardTop : "transparent"
@@ -1057,7 +1056,7 @@ Item {
                             y: 4
                             width: 30
                             height: cdSpin.height - 8
-                            radius: 6
+                            radius: ConnTheme.buttonRadius
                             color: downHover.containsMouse ? ConnTheme.cardEdge : "transparent"
                             border.width: 1
                             border.color: downHover.containsMouse ? ConnTheme.cardTop : "transparent"
@@ -1128,7 +1127,7 @@ Item {
                             verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
-                            radius: 6
+                            radius: ConnTheme.buttonRadius
                             color: parent.highlighted ? ConnTheme.btnHover : (parent.hovered ? ConnTheme.btnPress : "transparent")
                         }
                         highlighted: editModeBox.highlightedIndex === index
@@ -1174,13 +1173,13 @@ Item {
                     font.weight: Font.Medium
                     implicitWidth: 130; implicitHeight: ConnTheme.controlH
                     contentItem: Text {
-                        text: parent.text; color: "#1a1208"; font.pixelSize: 13; font.weight: Font.Medium
+                        text: parent.text; color: ConnTheme.accentFg; font.pixelSize: 13; font.weight: Font.Medium
                         horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
                         radius: ConnTheme.buttonRadius
                         color: parent.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent
-                        border.width: 1; border.color: ConnTheme.accentDeep
+                        border.width: 0
                     }
                     onClicked: root._saveEditSound()
                 }
@@ -1249,10 +1248,10 @@ Item {
                         hoverEnabled: true
                         implicitWidth: 120; implicitHeight: 36
                         contentItem: Text {
-                            text: parent.text; color: "#1a1208"; font.pixelSize: 13; font.weight: Font.Medium
+                            text: parent.text; color: ConnTheme.accentFg; font.pixelSize: 13; font.weight: Font.Medium
                             horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                         }
-                        background: Rectangle { radius: 8; color: parent.hovered ? ConnTheme.ink2 : root.primaryColor }
+                        background: Rectangle { radius: ConnTheme.cardRadius; color: parent.hovered ? ConnTheme.ink2 : root.primaryColor }
                         onClicked: {
                             spApi.clearHotkey(root.conflictOwnerId);
                             var res = spApi.assignHotkey(root.hotkeyTargetId, root.capturedCombo);
@@ -1268,7 +1267,7 @@ Item {
                             horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
-                            radius: 8; color: ConnTheme.cardBase; border.width: 1; border.color: root.cardEdge
+                            radius: ConnTheme.cardRadius; color: ConnTheme.cardBase; border.width: 1; border.color: root.cardEdge
                         }
                         onClicked: hotkeyModal.closeRequested()
                     }
@@ -1285,7 +1284,7 @@ Item {
                             horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
                         }
                         background: Rectangle {
-                            radius: 8; color: ConnTheme.cardBase; border.width: 1; border.color: root.cardEdge
+                            radius: ConnTheme.cardRadius; color: ConnTheme.cardBase; border.width: 1; border.color: root.cardEdge
                         }
                         onClicked: spApi.clearHotkey(root.hotkeyTargetId)
                     }

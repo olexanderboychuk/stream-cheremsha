@@ -136,10 +136,9 @@ ColumnLayout {
         visible: message.length > 0
         Layout.fillWidth: true
         implicitHeight: hintCol.implicitHeight + 12
-        radius: 8
+        radius: ConnTheme.cardRadius
         color: ConnTheme.cardBase
-        border.width: 1
-        border.color: ConnTheme.cardEdge
+        border.width: 0
 
         ColumnLayout {
             id: hintCol
@@ -221,11 +220,11 @@ ColumnLayout {
             id: bg
             anchors.fill: parent
             z: 0
-            color: ConnTheme.cardBase
+            // Tone step on the panel: the accent stripe and the hover lift are the
+            // separators, so there is no hairline here.
+            color: cardHover.containsMouse ? ConnTheme.raised : ConnTheme.cardBase
             radius: ConnTheme.cardRadius
-            border.width: 1
-            border.color: cardHover.containsMouse ? Qt.lighter(shell.hoverEdge, 1.35) : ConnTheme.cardEdge
-            Behavior on border.color { ColorAnimation { duration: 140 } }
+            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
 
             Rectangle {
                 // Left accent stripe. Top/bottom inset past the corner radius

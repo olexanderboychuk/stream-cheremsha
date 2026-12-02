@@ -17,9 +17,6 @@ Rectangle {
     Layout.fillWidth: true
     implicitHeight: sectionColumn.implicitHeight + 36
     color: ConnTheme.cardBase
-    border.width: 1
-    border.color: root.headerHovered ? ConnTheme.cardTop : ConnTheme.cardEdge
-    Behavior on border.color { ColorAnimation { duration: 160 } }
     radius: ConnTheme.cardRadius
 
     ColumnLayout {

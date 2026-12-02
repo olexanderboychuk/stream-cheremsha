@@ -23,7 +23,7 @@ Button {
         elide: Text.ElideRight
     }
     background: Rectangle {
-        radius: 6
+        radius: ConnTheme.buttonRadius
         // Active category reads as a surface step, not an accent fill.
         color: !root.enabled ? ConnTheme.base
             : root.active ? ConnTheme.cardEdge
