@@ -2978,6 +2978,7 @@ Item {
                                         url: galleryCardUrl()
                                         previewBadgeText: (root.galleryPlatforms(wtype).join(" · ") || "all")
                                         previewBadgeColor: platBadgeColor()
+                                        previewBadgeTint: platBadgeTint()
                                         openButtonText: root.loc("widgets.gallery.open")
                                         copyButtonText: _copied ? root.loc("widgets.gallery.copied") : root.loc("widgets.gallery.copy_url")
                                         showMenuButton: true
@@ -3017,9 +3018,16 @@ Item {
                                         function platBadgeColor() {
                                             var plats = root.galleryPlatforms(wtype);
                                             var first = (plats && plats.length) ? plats[0] : "all";
-                                            var m = {tiktok: ConnTheme.ytBar, twitch: ConnTheme.twBar,
-                                                      youtube: ConnTheme.ytHi, kick: ConnTheme.kkBar};
+                                            var m = {tiktok: ConnTheme.tkBar, twitch: ConnTheme.twBar,
+                                                      youtube: ConnTheme.ytBar, kick: ConnTheme.kkBar};
                                             return m[first] || ConnTheme.muted;
+                                        }
+                                        function platBadgeTint() {
+                                            var plats = root.galleryPlatforms(wtype);
+                                            var first = (plats && plats.length) ? plats[0] : "all";
+                                            var m = {tiktok: ConnTheme.tkTint, twitch: ConnTheme.twTint,
+                                                      youtube: ConnTheme.ytTint, kick: ConnTheme.kkTint};
+                                            return m[first] || ConnTheme.raised;
                                         }
                                         function selectPreviewSpec() {
                                             var t = (wtype && wtype.type_id) || "";
@@ -3343,6 +3351,7 @@ Item {
                                     statusDotColor: cardOn ? ConnTheme.positive : muted
                                     platformBadgeText: (root.galleryPlatforms(wtype).join(" · ") || "all")
                                     platformBadgeColor: platBadgeColor()
+                                    platformBadgeTint: platBadgeTint()
                                     copyButtonText: _copied ? root.loc("widgets.gallery.copied") : root.loc("widgets.gallery.copy_url")
                                     openButtonText: root.loc("widgets.gallery.open")
                                     showToggle: true
@@ -3375,8 +3384,16 @@ Item {
                                     function platBadgeColor() {
                                         var plats = root.galleryPlatforms(wtype);
                                         var first = (plats && plats.length) ? plats[0] : "all";
-                                        var m = {tiktok: ConnTheme.tkBar, twitch: ConnTheme.twBar, youtube: ConnTheme.ytBar, kick: ConnTheme.kkBar};
+                                        var m = {tiktok: ConnTheme.tkBar, twitch: ConnTheme.twBar,
+                                                  youtube: ConnTheme.ytBar, kick: ConnTheme.kkBar};
                                         return m[first] || ConnTheme.muted;
+                                    }
+                                    function platBadgeTint() {
+                                        var plats = root.galleryPlatforms(wtype);
+                                        var first = (plats && plats.length) ? plats[0] : "all";
+                                        var m = {tiktok: ConnTheme.tkTint, twitch: ConnTheme.twTint,
+                                                  youtube: ConnTheme.ytTint, kick: ConnTheme.kkTint};
+                                        return m[first] || ConnTheme.raised;
                                     }
                                     function instId() {
                                         if (instance && instance.id) return instance.id;

@@ -26,6 +26,8 @@ Item {
     property color statusDotColor: ConnTheme.cardTop
     property string platformBadgeText: ""
     property color platformBadgeColor: ConnTheme.ink2
+    // The badge is the platform: its hue on its own tint, ring off (the pair rule the pills use).
+    property color platformBadgeTint: ConnTheme.raised
 
     // ---- chrome options ----
     property bool showToggle: false
@@ -168,9 +170,8 @@ Item {
                 implicitHeight: 20
                 implicitWidth: badgeLabel.implicitWidth + 14
                 radius: 10
-                color: ConnTheme.raised
-                border.width: 1
-                border.color: "#b8681f"
+                color: row.platformBadgeTint
+                border.width: 0
                 Text {
                     id: badgeLabel
                     anchors.centerIn: parent

@@ -47,6 +47,10 @@ Owns the desktop GUI lifecycle, main application window (`MainWindow`), sidebar 
 - No blocking operations or heavy keyring reads during `_build_ui()`.
 - Chrome is drawn from one token set; the house rules (no gradients, no pills on
   controls, weights 400–500, `letterSpacing: 0`, no infinite animations) are invariants.
+- **One palette**: `qml/components/ConnTheme.qml` is the source; native QSS reads it through
+  `ui/palette.py` (`palette()`, `chrome_qss()`, `title_bar_qss()`), so a native colour is a
+  token, never a literal. `tests/test_palette.py` + `tests/test_palette_drift.py` gate it,
+  with a per-file allowlist for viewer-facing widget presets (data, not chrome).
 
 ## Architectural Decisions
 - See [.agent/decisions/ui_lazy_loading.md](file:///home/oleksandrboichuk/Dev/Self/stream-cheremsha/.agent/decisions/ui_lazy_loading.md)

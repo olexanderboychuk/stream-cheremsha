@@ -31,6 +31,8 @@ Item {
     // (e.g. widget platforms). Empty hides it.
     property string previewBadgeText: ""
     property color previewBadgeColor: ConnTheme.muted
+    // The badge is the platform: its hue on its own tint, ring off (the pair rule the pills use).
+    property color previewBadgeTint: ConnTheme.raised
 
     // ---- chrome options ----
     property bool showOpenButton: true
@@ -224,9 +226,8 @@ Item {
                     implicitHeight: 20
                     implicitWidth: badgeLabel.implicitWidth + 14
                     radius: 10
-                    color: ConnTheme.raised
-                    border.width: 1
-                    border.color: "#b8681f"
+                    color: card.previewBadgeTint
+                    border.width: 0
                     Text {
                         id: badgeLabel
                         anchors.centerIn: parent
