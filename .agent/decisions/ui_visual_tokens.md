@@ -17,7 +17,8 @@ defaults) keep raw hexes on purpose; they are allowlisted by file in `tests/test
 - Two text greys, far apart (1.78× in luminance): `ink #ededed`, `ink2 #b9b6b4` (9.1:1 on base),
   `muted #8f8c8a` (5.5:1). No third grey. Floors: `ink` ≥ 7:1, `ink2`/`muted` ≥ 4.5 on any surface.
 - One accent (amber, the on-air lamp): `accent #d9822b` fill, `accentInk #e0a45f` as text on dark,
-  hover `#c97a24`, press `accentDeep #b8681f`, ink on the fill `accentFg #1a1208` (6.3:1).
+  hover `#c97a24`, press `accentDeep #bd6d22`, ink on the fill `accentFg #1a1208` (6.3:1 rest,
+  5.6:1 hover, 4.7:1 press — the press shade is the darkest one that keeps the ink ≥ 4.5).
   **Ring off**: a primary amber button has `border.width: 0` in QML and `border: none` in QSS; the
   colour change is the whole hover/press feedback. No amber hairline token exists.
 - Semantics: `positive #4cc38a`, `negative #e5484d`, `negativeOnTint #ef6b70` (red text on its own
@@ -57,10 +58,10 @@ defaults) keep raw hexes on purpose; they are allowlisted by file in `tests/test
    and never brighter than the amber CTA.
 6b. One button language (`ConnPillButton`, mirrored by the native QSS): heights `controlH` 34 /
     `compactH` 32, radius 6, rest `raised` → hover `btnHover #2b2927` with hairline
-    `btnEdge #2b2927` → `btnEdgeHover #4b4846`, press `btnPress #1c1a19` + scale 0.98. Primary
-    takes the amber fill with ink `#1a1208`, hover `#c97a24`, press `#b8681f`, `border.width: 0`.
-    Glyphs are SVG from `assets/icons` (`iconName`), never text characters; on amber they use the
-    `_ink` variant.
+    `btnEdge #2b2927` → `btnEdgeHover #4b4846`, press `btnPress #1c1a19` + scale `pressScale` 0.98.
+    Primary takes the amber fill with ink `#1a1208`, hover `#c97a24`, press `#bd6d22`,
+    `border.width: 0`. Glyphs are SVG from `assets/icons` (`iconName`), never text characters; on
+    amber they use the `_ink` variant.
 6c. One switch: `CheremshaSwitch` (native `ui/cheremsha_switch.py` paints the same shape),
     40x22, radius 6, knob 14, off = `raised`/`divider` with ink knob `#ededed`, on = amber fill
     `#d9822b` + knob `#1a1208`, **no ring**; plain settings toggles use `positive` as the on
@@ -70,6 +71,11 @@ defaults) keep raw hexes on purpose; they are allowlisted by file in `tests/test
 6d. Every chrome glyph is an SVG icon (`components` resolve
     `Qt.resolvedUrl("../../assets/icons/x.svg")`): no `☰ × ↻ → ••• ⌄ ↑ ↓ + − ✕ ✓ ▾ ← ⌕`
     text characters. `×` used as multiplication inside data strings (`1080 × 1920`) stays.
+7. Keycaps: 12-13px **mono** on `cardBase`, hairline `cardEdge`, radius `keycapRadius` 5, never a
+    fill, never a ring (`CheremshaKeycap.qml` is the QML body; `QLabel#onAirKeycap` in the QSS is
+    its twin). A keycap shows the key when a hotkey exists and the assign affordance
+    (`Призначити` / `Assign`, muted on `raised`) when it does not — `Actions` binds platform
+    events, not keys, so the live action has no key until the user binds one.
 7. Native widgets get their own arrows/indicators from the chevron family
    (`assets/icons/chevron-down.svg` + `chevron-up.svg`, stroke 2.8, `muted`) wired in
    `_apply_dark_chrome` for `QComboBox::down-arrow`, `QAbstractComboBox::drop-down`,

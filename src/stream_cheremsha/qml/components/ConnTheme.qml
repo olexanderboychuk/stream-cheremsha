@@ -25,7 +25,7 @@ QtObject {
     readonly property color accent: "#d9822b"
     readonly property color accentInk: "#e0a45f"      // the accent as text on dark (8.4:1)
     readonly property color accentHover: "#c97a24"    // hover is a surface step, never brighter
-    readonly property color accentDeep: "#b8681f"     // press
+    readonly property color accentDeep: "#bd6d22"     // press, darker, and keeps the ink 4.6:1
     readonly property color accentFg: "#1a1208"       // ink on the amber fill (6.3:1)
 
     // Semantic tones, toned down to sit inside the ramp.

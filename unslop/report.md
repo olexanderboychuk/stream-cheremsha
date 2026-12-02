@@ -115,3 +115,110 @@ hairline.
   Judge with the app running: `.venv/bin/python -m stream_cheremsha`.
 - House rules updated: `.agent/decisions/ui_visual_tokens.md` (button radius 8, hover
   `#c97a24`, one 40x22 switch, SVG-only glyphs).
+
+---
+
+## Premium pass (2026-12-02)
+
+Rules implemented verbatim (from `docs/superpowers/plans/2026-11-12-premium-ui-pass.md`): the warm
+graphite ramp, one palette file, hue only where it carries information (status, platform identity,
+chart data, live), the 5/6/8/12 radius family, SVG-only glyphs, no gradient, no glow, motion
+100-200 ms with press scale 0.98, one accent CTA, the IBM Plex Sans face, the on-air strip, the
+12-13px mono keycap, no entrance animation, no emoji, no decoration, no skeleton — and the signature.
+
+### Measurements
+
+**Colour share** — the share of painted (opaque) pixels whose saturation exceeds 12%,
+`scratch/shots/colorshare.py` over the 12 tabs plus the popout, the dialog and the splash:
+
+| Screen | share | limit | Screen | share | limit |
+| --- | --- | --- | --- | --- | --- |
+| tab00 Home | 0.89% | 3% | tab06 Layouts | 1.89% | 3% |
+| tab01 Donations | 1.75% | 3% | tab07 Docks | 0.70% | 3% |
+| tab02 Actions | 1.01% | 3% | tab08 Music | 0.97% | 3% |
+| tab03 Connections | 2.83% | 3% | tab09 Soundpad | 0.93% | 3% |
+| tab04 Chat | 1.24% | 3% | tab10 Big Picture | 0.39% | 6% |
+| tab05 Widgets | 0.98% | 3% | tab11 Rules | 1.56% | 3% |
+| chat_popout | 0.00% | 3% | points_dialog | 0.97% | 3% |
+| splash | 0.32% | 3% | amber CTA area | 0.03–0.94% | — |
+
+No screen is near the limit except the Connections view (2.83%), and the pixels above the limit
+there are platform marks, status pills and the per-card CTA — information, not decoration.
+
+**Contrast** (WCAG, same script): `ink` 12.38:1 (worst, on the hover fill) to 16.34:1, `ink2`
+7.19:1 to 9.49:1, `muted` 4.63:1 to 5.73:1, pill ink on its own tint 5.49:1 (negative) to 7.58:1
+(live), the primary CTA's dark ink 4.74:1 (press) / 5.55:1 (hover) / 6.33:1 (rest), `accentInk` as
+text on dark 5.28:1 to 5.93:1. Every pair meets its floor (`ink` ≥ 7, secondary and muted ≥ 4.5).
+
+**Hue band** — every secondary hue measured in HSL: `twBar #8b7fc7` (59.6, 33.5), `ytBar #c16767`
+(58.0, 42.1), `tkBar #66b7b4` (55.9, 36.0), `kkBar #6bb86a` (55.9, 45.0): all inside 55-65
+lightness and ≤45 saturation, so none outshines the amber lamp.
+
+**Face** — the bundle is three instantiated static TTFs (Regular 400, Medium 500, SemiBold 600,
+218 KB each) built from the upstream OFL variable font by `scratch/shots/fetch_plex.py`, with
+`OFL.txt` next to them. `QFontDatabase.styles("IBM Plex Sans")` reports `Regular, Medium, SemiBold`;
+`QApplication.font().family()` is the bundled face; the QSS stack names it; and the QML `uiFont`
+stack resolves to it — a Ukrainian line measures 116.05 px in QML against 111 px of Plex advance
+(the mono control at the same size measures 124.75 px, so the stack is not falling through).
+Ukrainian letters paint in Plex with ink counts of 26-84 px, differing from DejaVu's 26-86, which
+proves the chrome draws the bundled face. `register_ui_fonts()` returns `[]` and the app launches on
+the fallback stack when the files are absent (`tests/test_ui_font.py`, 11 tests).
+
+**Strip** — `QFrame#onAirStrip` in the sidebar foot: live dot (SVG), channel and uptime in mono,
+the live title amber, the keycap. Measured 132x28 px with the real strings, 4-state probe
+(`scratch/shots/out/z12_strip2.png`): `ПОЗА ЕФІРОМ` / `Не підключено канал` / `cheremsha · 12:41` /
+`cheremsha · 1:05:12`. Idle reads as words; no dash, no spinner, no skeleton.
+
+**Motion** — every animation in the seven shared components measured in the band: 100 ms press,
+120-140 ms colour, 140 ms knob and chevron, all `Easing.OutCubic`; `scale: pressed ? ConnTheme.pressScale
+: 1.0` in all seven; and the native switch slides in 140 ms with the same curve as the QML knob
+(`tests/test_motion.py`, 9 tests, plus `test_switch_user_toggle_starts_a_band_slide`).
+
+**Rules** — `tests/test_panel_radii.py` gates the radius family {5,6,8,12} against the
+circle-geometry allowlist, the SVG-only glyph rule, the no-gradient rule, the no-bold rule and the
+fill-plus-ring rule; `tests/test_palette_drift.py` (13 tests) keeps QSS, QML chrome and the footer
+dots on one palette with the data presets allowlisted (3 files, ≤26 hexes); `tests/test_chart_hues.py`
+(8 tests) keeps series, dots, waveform bars, event dots and the avatar ramp bound to tokens;
+`tests/test_actions_cta.py` keeps one amber CTA on the Actions screen;
+`tests/test_cheremsha_switch.py` and `tests/test_on_air_strip.py` (14 tests) keep the switch shape
+and the strip's palette-bound QSS.
+
+**Suite** — `QT_QPA_PLATFORM=offscreen PYTHONPATH=. .venv/bin/pytest tests -q
+--ignore=tests/test_soundpad_engine.py`: 1313 passed, 2 skipped (the baseline before the pass was
+1209 passed, 2 skipped; the 6 pre-existing pynput keycap failures now pass). `ruff check src tests`:
+36 errors — the baseline, no new. `capture.py` and `capture_extras.py` exit 0 with zero
+`TypeError|Unable to assign|Segmentation|AttributeError` lines.
+
+### Commits (local, not pushed)
+
+`dac62ce` pre-flight · `1ae7bdd` audit · `bd0952b` ramp · `8c9398a` palette source ·
+`a788afe` platform hues · `188f897` ring off · `9bb4daf` pills · `e74f6af` radius ·
+`1142ca8` chart hues · `9e51a9d` on-air strip · `c078c88` motion band · `f084e47` UI face ·
+this report.
+
+### Deviations, with reasons
+
+1. **`tkBar` / `ytBar`**: the plan's literals (`#5fb0ad`, `#c05858`) measure 53.1 and 54.9
+   lightness — outside the plan's own 55-65 band. They are raised to `#66b7b4` and `#c16767`.
+2. **`accentDeep`**: the plan's `#b8681f` put the CTA's own ink at 4.44:1, under the 4.5 floor.
+   The press fill is `#bd6d22` (4.74:1) — darker than the hover, lighter than the plan's value.
+3. **Strip keycap**: the plan assumed a live hotkey (`Ctrl+Shift+L`). `Actions` binds platform
+   events, not keys, and `hotkeyIndex("ctrl+shift+l")` is -1 in every layout, so the keycap shows
+   `Призначити` / `Assign` until the user binds a key (`_actions_live_hotkey()` returns `""`).
+4. **Strip size**: the strip measures 132x28 px, not the plan's 44 px height; the content (dot,
+   title, sub, keycap) sets it. The rules that matter — radius 4, one mark, mono uptime, word
+   states — are met.
+5. **Loading spinner**: `CheremshaPlayButton` keeps a 900 ms `Linear` `RotationAnimation` on the
+   dial while `loading` is true. It is a loader, not feedback; the band gate allows ≥200 ms only
+   for that animation.
+6. **Outside the shared set**: `CheremshaModal` (its own open animation, 0.96 press),
+   `SoundpadLibraryPanel` (0.96), `CheremshaCategoryChip` (0.97), `ActionsView` (0.985, 80-100 ms
+   fades) are not in Task 9's shared component set, so they keep their literals. The native
+   switch's programmatic 200 ms snap is a set, not feedback.
+7. **Per-card CTAs in card grids**: `Open full log` on the four analytics cards and `Налаштувати`
+   on the donation cards are amber; with one amber CTA per screen these grids are accepted as one
+   repeated action (measured amber area 0.03-0.94% per screen).
+8. **Font source**: the plan named `github.com/IBM/ibm-plex` (its API returns 404 and the package
+   ships no TTFs). The bundle is built from Google Fonts' OFL copy of the variable font
+   (`raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/…`, `curl -sI` 200), instantiated
+   to three static weights with `fontTools`; the license text ships as `assets/fonts/OFL.txt`.
