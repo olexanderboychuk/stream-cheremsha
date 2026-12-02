@@ -159,7 +159,7 @@ ColumnLayout {
                 highlighted: comboBox.currentIndex === index
                 hoverEnabled: true
                 contentItem: Text { text: comboBox.textAt(comboDelegate.index); color: ConnTheme.ink; font.pixelSize: 12; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                background: Rectangle { radius: 6; color: comboDelegate.highlighted ? "#2a2a2c60" : (comboDelegate.hovered ? ConnTheme.cardEdge : "transparent"); border.width: comboDelegate.highlighted ? 1 : 0; border.color: ConnTheme.checkEdge; Behavior on color { ColorAnimation { duration: 150 } } }
+                background: Rectangle { radius: 6; color: comboDelegate.highlighted ? "#2a2a2c60" : (comboDelegate.hovered ? ConnTheme.cardEdge : "transparent"); border.width: comboDelegate.highlighted ? 1 : 0; border.color: ConnTheme.cardTop; Behavior on color { ColorAnimation { duration: 150 } } }
             }
             popup: Popup {
                 y: comboBox.height + 4
@@ -310,7 +310,7 @@ ColumnLayout {
                                 highlighted: platCombo.currentIndex === index
                                 hoverEnabled: true
                                 contentItem: Text { text: platCombo.textAt(index); color: ConnTheme.ink; font.pixelSize: 12; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
-                                background: Rectangle { radius: 6; color: highlighted ? "#2a2a2c60" : (hovered ? ConnTheme.cardEdge : "transparent"); border.width: highlighted ? 1 : 0; border.color: ConnTheme.checkEdge }
+                                background: Rectangle { radius: 6; color: highlighted ? "#2a2a2c60" : (hovered ? ConnTheme.cardEdge : "transparent"); border.width: highlighted ? 1 : 0; border.color: ConnTheme.cardTop }
                             }
                             popup: Popup {
                                 y: platCombo.height + 4

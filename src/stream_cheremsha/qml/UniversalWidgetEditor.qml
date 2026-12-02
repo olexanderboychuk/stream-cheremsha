@@ -53,7 +53,7 @@ Rectangle {
                 : (buttonRoot.hovered ? (buttonRoot.primary ? root.accentHover : ConnTheme.btnHover)
                     : (buttonRoot.primary ? ConnTheme.accent : ConnTheme.btnRest))
             border.width: 1
-            border.color: buttonRoot.primary && buttonRoot.enabled ? ConnTheme.accentHair
+            border.color: buttonRoot.primary && buttonRoot.enabled ? ConnTheme.accentDeep
                 : (buttonRoot.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
             Behavior on color { ColorAnimation { duration: 160 } }
             Behavior on border.color { ColorAnimation { duration: 160 } }

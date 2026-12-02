@@ -150,7 +150,7 @@ Item {
                     radius: 8
                     color: closeMa.containsMouse ? ConnTheme.cardEdge : ConnTheme.raised
                     border.width: 1
-                    border.color: closeMa.containsMouse ? ConnTheme.checkEdge : ConnTheme.cardEdge
+                    border.color: closeMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge
                     Behavior on color { ColorAnimation { duration: 120 } }
                     Behavior on border.color { ColorAnimation { duration: 120 } }
                     scale: closeMa.pressed ? 0.96 : 1.0

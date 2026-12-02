@@ -20,10 +20,10 @@ Item {
     property string title: ""
     property string description: ""
     property string iconSource: ""
-    property color accentColor: ConnTheme.checkEdge
+    property color accentColor: ConnTheme.cardTop
     property string statusText: ""
     property color statusColor: ConnTheme.muted
-    property color statusDotColor: ConnTheme.checkEdge
+    property color statusDotColor: ConnTheme.cardTop
     property string platformBadgeText: ""
     property color platformBadgeColor: ConnTheme.ink2
 
@@ -218,7 +218,7 @@ Item {
                     color: copyBtn.pressed ? ConnTheme.accentBtnPress
                         : (copyBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
                     border.width: 1
-                    border.color: ConnTheme.accentHair
+                    border.color: ConnTheme.accentDeep
                     Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 }
                 onClicked: row.copyClicked()

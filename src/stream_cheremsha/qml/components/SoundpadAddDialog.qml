@@ -185,7 +185,7 @@ ColumnLayout {
         radius: ConnTheme.fieldRadius
         color: root.listening ? ConnTheme.btnHover : ConnTheme.cardBase
         border.width: 1
-        border.color: root.listening ? ConnTheme.accentHair : ConnTheme.btnEdge
+        border.color: root.listening ? ConnTheme.accentDeep : ConnTheme.btnEdge
         Behavior on color { ColorAnimation { duration: 150 } }
         Behavior on border.color { ColorAnimation { duration: 150 } }
         // Whole-surface click starts listening when idle (big friendly target).

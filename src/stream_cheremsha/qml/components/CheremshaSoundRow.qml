@@ -38,7 +38,7 @@ Rectangle {
     color: ConnTheme.raised
     border.width: 1
     border.color: root.activeFocus ? ConnTheme.focusRing
-        : root.playing ? ConnTheme.accentHair
+        : root.playing ? ConnTheme.accentDeep
         : root.broken ? "#4a2527"
         : hoverMa.containsMouse ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
     Behavior on color { ColorAnimation { duration: 150 } }
@@ -275,7 +275,7 @@ Rectangle {
         PropertyAnimation { target: root; property: "border.color"; to: ConnTheme.accent; duration: 90 }
         PauseAnimation { duration: 220 }
         PropertyAnimation { target: root; property: "border.color";
-            to: root.playing ? ConnTheme.accentHair : ConnTheme.btnEdge; duration: 260 }
+            to: root.playing ? ConnTheme.accentDeep : ConnTheme.btnEdge; duration: 260 }
     }
 
     // Row dropdown — rendered in-scene, full Cheremsha theme, no native look.

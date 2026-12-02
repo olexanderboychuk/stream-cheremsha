@@ -1658,7 +1658,7 @@ Item {
             color: primaryButton.pressed ? ConnTheme.accentBtnPress
                 : (primaryButton.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
             border.width: 1
-            border.color: ConnTheme.accentHair
+            border.color: ConnTheme.accentDeep
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
@@ -1696,7 +1696,7 @@ Item {
             color: secondaryButton.pressed ? ConnTheme.cardBase : (secondaryButton.hovered ? ConnTheme.cardEdge : ConnTheme.raised)
             border.width: 1
             border.color: secondaryButton.danger
-                ? (secondaryButton.hovered ? ConnTheme.negative : ConnTheme.checkEdge)
+                ? (secondaryButton.hovered ? ConnTheme.negative : ConnTheme.cardTop)
                 : (secondaryButton.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge)
         }
     }
@@ -1751,7 +1751,7 @@ Item {
             // Active filter reads as a surface step, not an accent fill.
             color: filterChip.active ? ConnTheme.cardEdge : (filterChip.hovered ? ConnTheme.cardEdge : "transparent")
             border.width: 1
-            border.color: filterChip.active ? ConnTheme.checkEdge : (filterChip.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge)
+            border.color: filterChip.active ? ConnTheme.cardTop : (filterChip.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge)
         }
     }
 
@@ -1778,7 +1778,7 @@ Item {
             color: iconButton.pressed ? ConnTheme.cardBase : (iconButton.hovered ? ConnTheme.cardEdge : ConnTheme.raised)
             border.width: 1
             border.color: iconButton.danger
-                ? (iconButton.hovered ? ConnTheme.negative : ConnTheme.checkEdge)
+                ? (iconButton.hovered ? ConnTheme.negative : ConnTheme.cardTop)
                 : (iconButton.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge)
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
             Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
@@ -2649,7 +2649,7 @@ Item {
             radius: 4
             color: chk.down ? ConnTheme.raised : (chk.checked ? ConnTheme.raised : root.fieldBg)
             border.width: 1
-            border.color: chk.checked ? ConnTheme.checkEdge : (chk.hovered ? ConnTheme.cardTop : root.cardEdge)
+            border.color: chk.checked ? ConnTheme.cardTop : (chk.hovered ? ConnTheme.cardTop : root.cardEdge)
             Image {
                 anchors.centerIn: parent
                 width: 12
@@ -5989,7 +5989,7 @@ Item {
                                         color: ConnTheme.cardEdge
                                         border.width: 1
                                         border.color: aType === "play_sound" || aType === "play_random_myinstants_ua"
-                                            ? ConnTheme.checkEdge : ConnTheme.cardTop
+                                            ? ConnTheme.cardTop : ConnTheme.cardTop
                                         Image {
                                             anchors.centerIn: parent
                                             width: 18

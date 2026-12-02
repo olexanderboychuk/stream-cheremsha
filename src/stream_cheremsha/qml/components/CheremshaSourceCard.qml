@@ -18,10 +18,10 @@ Item {
     property string title: ""
     property string description: ""
     property string iconSource: ""
-    property color accentColor: ConnTheme.checkEdge
+    property color accentColor: ConnTheme.cardTop
     property string statusText: ""
     property color statusColor: ConnTheme.muted
-    property color statusDotColor: ConnTheme.checkEdge
+    property color statusDotColor: ConnTheme.cardTop
     property string url: ""
     property int previewHeight: 96
     // Optional single-root content instantiated inside the preview container.
@@ -297,7 +297,7 @@ Item {
                         radius: 6
                         color: copyBtn.pressed ? ConnTheme.cardBase : (copyBtn.hovered ? ConnTheme.cardEdge : ConnTheme.raised)
                         border.width: 1
-                        border.color: copyBtn.hovered ? ConnTheme.checkEdge : ConnTheme.cardTop
+                        border.color: copyBtn.hovered ? ConnTheme.cardTop : ConnTheme.cardTop
                         Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     }
                     text: card.copyButtonText
@@ -368,7 +368,7 @@ Item {
                     radius: 8
                     color: kebabMa.pressed ? ConnTheme.cardTop : (kebabMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge)
                     border.width: 1
-                    border.color: kebabMa.containsMouse ? ConnTheme.checkEdge : ConnTheme.cardTop
+                    border.color: kebabMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardTop
                     Behavior on color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                     Behavior on border.color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                     Column {

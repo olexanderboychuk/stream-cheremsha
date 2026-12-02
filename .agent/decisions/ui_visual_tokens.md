@@ -3,72 +3,104 @@
 ## Decision
 
 All app chrome (native QSS + QML views) draws from one token set:
-`src/stream_cheremsha/qml/components/ConnTheme.qml`. Views keep local copies of the
-same named roles (they bind per-view properties to the same values), and native QSS in
-`ui/main_window.py::_apply_dark_chrome` and `ui/app_styles.py` uses the identical hexes.
+`src/stream_cheremsha/qml/components/ConnTheme.qml`. Python reads the same file through
+`ui/palette.py` (`palette() -> dict[name -> #rrggbb]`), so the native QSS and the footer status
+dots cannot drift to a second palette. Views do not keep local copies of raw hexes: every chrome
+colour is a `ConnTheme.*` binding, and every QSS string is built from `palette()`. Data presets
+(ColorPicker presets, `catColor()` pairs, viewer-facing overlay/html strings, `c(...)` widget
+defaults) keep raw hexes on purpose; they are allowlisted by file in `tests/test_palette_drift.py`.
 
-- Surfaces: `#141415` page, `#0f0f10` sidebar, `#19191b` card, `#232325` raised,
-  `#2a2a2c` hairline, `#3a3a3d` active hairline, `#4a4a4d` strong.
-- Ink: `#ededed`, `#a1a1a6`, `#85858b`.
-- One accent (amber): `#d9822b` fill, `#e0a45f` ink, `#b8681f` deep, `#8f5216` hairline,
-  `#1a1208` ink on the fill.
-- Semantics: `#4cc38a` positive, `#e5484d` negative.
-- `uiFont` (Geist/Inter/IBM Plex Sans/Segoe UI/DejaVu Sans) for text, `monoFont`
-  (JetBrains Mono/Cascadia Mono/Consolas) for every counted figure, the stream clock,
-  keycaps, step badges, footer counts.
+- Warm graphite ramp: `base #151413` page, `sidebar #100f10`, `cardBase #1c1a19`, `raised #262423`,
+  `fieldBg #1a1918`, structural hairline `cardEdge #2b2927`, interactive outline `cardTop #4b4846`,
+  focus ring `focusRing #8f8c8a` (the muted ink). Surfaces separate by tone step, never by a
+  border **and** a fill step.
+- Two text greys, far apart (1.78× in luminance): `ink #ededed`, `ink2 #b9b6b4` (9.1:1 on base),
+  `muted #8f8c8a` (5.5:1). No third grey. Floors: `ink` ≥ 7:1, `ink2`/`muted` ≥ 4.5 on any surface.
+- One accent (amber, the on-air lamp): `accent #d9822b` fill, `accentInk #e0a45f` as text on dark,
+  hover `#c97a24`, press `accentDeep #b8681f`, ink on the fill `accentFg #1a1208` (6.3:1).
+  **Ring off**: a primary amber button has `border.width: 0` in QML and `border: none` in QSS; the
+  colour change is the whole hover/press feedback. No amber hairline token exists.
+- Semantics: `positive #4cc38a`, `negative #e5484d`, `negativeOnTint #ef6b70` (red text on its own
+  tint, 5.5:1).
+- Status pills are the hue-on-dark-tint pair: live amber ink on `pillLiveBg #2a1c10`, positive on
+  `pillPositiveBg #172a1d`, `negativeOnTint` on `pillNegativeBg #2c1a20`. Height 20-24, radius 6,
+  never above a heading, never a saturated fill with light text.
+- Platform identity hues (lightness 55-65, saturation ≤ 45, none outshines amber): TikTok `tkBar
+  #66b7b4`, Twitch `twBar #8b7fc7`, YouTube `ytBar #c16767`, Kick `kkBar #6bb86a`; the `*Hi` pair
+  equals `*Bar`. Tiles where the tile **is** the platform use the hue at 12% over `raised` as the
+  literal `tkTint #2e3634`, `twTint #322f37`, `ytTint #392c2c`, `kkTint #2e362c`.
+- Icon ink: one rule — `iconInk #ededed` on dark surfaces, `iconOnAccent #1a1208` on the amber
+  fill. A glyph that sits on amber ships as `<name>_ink.svg` with stroke `#1a1208`.
+- `uiFont` is the bundled **IBM Plex Sans** (registered at startup by `ui/ui_font.py`) with the
+  DejaVu Sans fallback; `monoFont` (JetBrains Mono/Cascadia Mono/Consolas) stays for every counted
+  figure, the stream clock, keycaps, step badges, footer counts.
 
 ## Invariants (chrome)
 
 1. No `gradient:` in QML chrome, no `qlineargradient`/`radialgradient` in chrome QSS.
-2. Radii: `ConnTheme.buttonRadius` 8 for buttons, `ConnTheme.fieldRadius`/`chipRadius` 6 for
-   fields, chips, switches; 12 cards, 16-24 panels/modals. Nested radii are parent minus
-   margin. Never a pill (`radius: 999`) on a control.
+2. Radius family: panels `panelRadius` 12, cards `cardRadius` 8, controls/fields/chips
+   `fieldRadius`/`buttonRadius`/`chipRadius` 6, keycaps `keycapRadius` 5. No literal radius above
+   12, no literal radius outside {5, 6, 8, 12} outside the circle-geometry allowlist; nested radii
+   are parent minus margin. Never a pill (`radius: 999`) on a control.
+   `tests/test_panel_radii.py` gates this.
 3. Weights 400–500 only; no `font.bold`, no `font-weight: 600+` in QSS.
 4. `letterSpacing: 0` everywhere; no uppercase tracked labels.
-5. Animations 120–220ms `OutCubic`, opacity/position/color only. Press-scale ≤ 0.98,
-   no hover scale, no `Animation.Infinite` (pulse/breathing) in chrome.
+5. Motion is feedback: every `Behavior`/`NumberAnimation` duration in the shared components is
+   100-200 ms, one `Easing.OutCubic`, press scale 0.98; no entrance animation
+   (`Component.onCompleted` / top-level `SequentialAnimation`), no `Animation.Infinite`.
+   `tests/test_motion.py` gates this.
 6. **Amber marks exactly four things: primary CTA, selection, live state, brand.** Nothing
    else: card icon tiles, data tags (`catColor` in `CheremshaSoundRow`/`CheremshaSoundCard`),
-   filter chips, slider fills, keycap borders, focus rings on secondary fields and
-   decorative stripes use surface steps (`#19191b`/`#232325`/`#2a2a2c`/`#3a3a3d`/`#4a4a4d`)
-   and ink steps. A playing/live stripe is the only chrome element that may turn amber by
-   state (`root.playing ? "#d9822b" : "#3a3a3d"`). Slider fill is `#85858b`, handle ink
-   `#ededed`, focus ring `#85858b`; hover/focus borders on fields, splitter handles, tiles
-   and view-mode toggles use `#3a3a3d`/`#4a4a4d`.
-6b. One button language (`ConnPillButton`, mirrored by the native QSS): heights
-   `controlH` 34 / `compactH` 32, radius 8, rest `#19191b` → hover `#232325` (surface step,
-   never a brighter color) with hairline `#2a2a2c` → `#3a3a3d`, press `#19191b` + scale 0.98.
-   Primary keeps the amber fill `#d9822b` with ink `#1a1208`, hover `#c97a24` (the only
-   added hex), press `#b8681f`, hairline `#8f5216` — never a same-hue border. Glyphs are
-   SVG from `assets/icons` (`iconName`), never text characters.
+   filter chips, slider fills, keycap borders, focus rings on secondary fields and decorative
+   stripes use surface steps and ink steps. A playing/live stripe is the only chrome element that
+   may turn amber by state. A platform hue is a **data/identity** colour, never chrome decoration,
+   and never brighter than the amber CTA.
+6b. One button language (`ConnPillButton`, mirrored by the native QSS): heights `controlH` 34 /
+    `compactH` 32, radius 6, rest `raised` → hover `btnHover #2b2927` with hairline
+    `btnEdge #2b2927` → `btnEdgeHover #4b4846`, press `btnPress #1c1a19` + scale 0.98. Primary
+    takes the amber fill with ink `#1a1208`, hover `#c97a24`, press `#b8681f`, `border.width: 0`.
+    Glyphs are SVG from `assets/icons` (`iconName`), never text characters; on amber they use the
+    `_ink` variant.
 6c. One switch: `CheremshaSwitch` (native `ui/cheremsha_switch.py` paints the same shape),
-   40x22, radius 6, knob 14, off = `#232325`/`#2a2a2c` with ink knob `#ededed`, on = amber
-   fill + `#8f5216` hairline + knob `#1a1208`. No state text, no amber borders, no pills.
-   Keep the 6-arg `drawRoundedRect` overload out of the paint body — it segfaults in this
-   class's paint event (`QPainter.drawEllipse` for the knob is the safe form).
+    40x22, radius 6, knob 14, off = `raised`/`divider` with ink knob `#ededed`, on = amber fill
+    `#d9822b` + knob `#1a1208`, **no ring**; plain settings toggles use `positive` as the on
+    colour (`onColor`), live/on-air toggles keep amber. Keep the 6-arg `drawRoundedRect` overload
+    out of the paint body — it segfaults in this class's paint event (`drawRect`/`drawEllipse`
+    are the safe forms).
 6d. Every chrome glyph is an SVG icon (`components` resolve
-   `Qt.resolvedUrl("../../assets/icons/x.svg")`): no `☰ × ↻ → ••• ⌄ ↑ ↓ + − ✕ ✓ ▾ ← ⌕`
-   text characters. `×` used as multiplication inside data strings (`1080 × 1920`) stays.
+    `Qt.resolvedUrl("../../assets/icons/x.svg")`): no `☰ × ↻ → ••• ⌄ ↑ ↓ + − ✕ ✓ ▾ ← ⌕`
+    text characters. `×` used as multiplication inside data strings (`1080 × 1920`) stays.
 7. Native widgets get their own arrows/indicators from the chevron family
-   (`assets/icons/chevron-down.svg` + `chevron-up.svg`, stroke 2.8, `#85858b`) wired in
+   (`assets/icons/chevron-down.svg` + `chevron-up.svg`, stroke 2.8, `muted`) wired in
    `_apply_dark_chrome` for `QComboBox::down-arrow`, `QAbstractComboBox::drop-down`,
-   `QSpinBox::up-/down-button` and `::up-/down-arrow`; a checkbox indicator is always
-   visible (hairline `#4a4a4d` on `#19191b`).
+   `QSpinBox::up-/down-button` and `::up-/down-arrow`; a checkbox indicator is always visible
+   (`cardTop` outline on `fieldBg`).
 8. A caption/label is drawn only when it is legible: counts appear when non-zero, preview
    captions require a delegate overlap test and `width > 60 && height > 22`.
-9. Platform brand hues (`twBar`/`ytBar`/`tkBar`/`kkBar`) are data hues, muted; they
+9. Platform brand hues (`twBar`/`ytBar`/`tkBar`/`kkBar`) are data/identity hues, muted; they
    never carry chrome decoration.
+10. Charts: one hue per chart — the screen's main series takes `accent`, platform series take the
+    platform hue, comparison/reference series take `muted`; 3-5 horizontal gridlines at `cardEdge`;
+    no legend for a single-series chart; axis text 12px `muted`. The 3-class analytics event-dot
+    palette (graphite gift/join/cheer, green follow/member, one amber sub/raid/superchat) stays.
+11. The signature element is the 44px **on-air strip** (`ui/on_air_strip.py`, `QFrame#onAirStrip`)
+    at the foot of the sidebar: live dot, connected channel, uptime, the live keycap. Idle states
+    read as words (`ПОЗА ЕФІРОМ` / `Не підключено канал`), never as a dash, a spinner or a skeleton.
 
 ## Out of scope
 
 `src/stream_cheremsha/overlays/*` and `src/stream_cheremsha/docks/*` generate the OBS
-browser-source output (widget overlays, viewer-facing docks). Their neon/glow/pill
-styling is product content and is deliberately NOT bound to these tokens. Widget
-overlay flashiness (glow, particles, CRT, glitch, shake) defaults off.
+browser-source output (widget overlays, viewer-facing docks). Their neon/glow/pill styling is
+product content and is deliberately NOT bound to these tokens. Widget
+overlay flashiness (glow, particles, CRT, glitch, shake) defaults off. The saturated brand SVGs
+(`assets/twitch.svg`, `assets/youtube.svg`, `assets/tiktok.svg`, `assets/kick.svg`) are viewer-facing
+and stay untouched; chrome uses `assets/icons/platform_*.svg`.
 
 ## Reuse
 
-The palette propagation scripts live in `scratch/shots/recolor.py` (QML) and
-`scratch/shots/recolor_py.py` (native QSS). Re-run them when a new view is added from a
-template that carries the old violet/teal ramp. `recolor_py.py` imports `recolor.py`,
-which re-runs the QML map pass; it is idempotent (old hexes are keys, new ones are not).
+The palette propagation scripts live in `scratch/shots/recolor.py` (old violet/teal ramp → graphite)
+and `scratch/shots/recolor2.py` (cold graphite → warm graphite ramp, radius collapse). Re-run them
+when a new view is added from a template that carries an old ramp. `recolor_py.py` imports
+`recolor.py`, which re-runs the QML map pass; it is idempotent (old hexes are keys, new ones are
+not). `scratch/shots/chrome_census.py` reports the census (distinct hexes, radii outside the
+family, durations outside the band) that the tests gate.

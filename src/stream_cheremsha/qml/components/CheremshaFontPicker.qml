@@ -355,7 +355,7 @@ Rectangle {
                         color: (root.fontFamily === String(modelData)) ? ConnTheme.raised
                              : (rowHover.containsMouse ? "#ffffff0d" : "transparent")
                         border.width: (root.fontFamily === String(modelData)) ? 1 : 0
-                        border.color: ConnTheme.checkEdge
+                        border.color: ConnTheme.cardTop
                         Behavior on color { ColorAnimation { duration: 120 } }
 
                         RowLayout {
@@ -380,7 +380,7 @@ Rectangle {
                                 width: 18
                                 height: 18
                                 radius: 9
-                                color: ConnTheme.checkEdge
+                                color: ConnTheme.cardTop
                                 Layout.alignment: Qt.AlignVCenter
 
                                 Image {

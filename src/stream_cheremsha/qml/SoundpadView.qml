@@ -502,7 +502,7 @@ Item {
                     color: addBtn.pressed ? ConnTheme.accentBtnPress
                         : (addBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
                     border.width: 1
-                    border.color: ConnTheme.accentHair
+                    border.color: ConnTheme.accentDeep
                     Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 }
                 scale: addBtn.pressed ? 0.97 : 1.0
@@ -871,7 +871,7 @@ Item {
                     background: Rectangle {
                         radius: ConnTheme.buttonRadius
                         color: parent.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent
-                        border.width: 1; border.color: ConnTheme.accentHair
+                        border.width: 1; border.color: ConnTheme.accentDeep
                     }
                     onClicked: root._saveAddSound()
                 }
@@ -1180,7 +1180,7 @@ Item {
                     background: Rectangle {
                         radius: ConnTheme.buttonRadius
                         color: parent.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent
-                        border.width: 1; border.color: ConnTheme.accentHair
+                        border.width: 1; border.color: ConnTheme.accentDeep
                     }
                     onClicked: root._saveEditSound()
                 }

@@ -119,7 +119,7 @@ Item {
             color: _primaryBtn.pressed ? ConnTheme.accentBtnPress
                 : (_primaryBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
             border.width: 1
-            border.color: ConnTheme.accentHair
+            border.color: ConnTheme.accentDeep
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
@@ -361,7 +361,7 @@ Item {
                             Layout.preferredWidth: 8
                             Layout.preferredHeight: 8
                             radius: 4
-                            color: root.livePoll ? ConnTheme.positive : ConnTheme.checkEdge
+                            color: root.livePoll ? ConnTheme.positive : ConnTheme.cardTop
                             Layout.alignment: Qt.AlignVCenter
                         }
                         Text {

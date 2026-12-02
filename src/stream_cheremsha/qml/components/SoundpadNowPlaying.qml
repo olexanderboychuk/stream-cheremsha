@@ -29,7 +29,7 @@ Rectangle {
     radius: 12
     color: ConnTheme.base
     border.width: 1
-    border.color: root.active ? ConnTheme.checkEdge : ConnTheme.cardEdge
+    border.color: root.active ? ConnTheme.cardTop : ConnTheme.cardEdge
     Behavior on border.color { ColorAnimation { duration: 160 } }
     implicitHeight: 68
 
@@ -93,7 +93,7 @@ Rectangle {
                         width: parent.width * (root.duration > 0 ? Math.min(1, root.position / root.duration) : 0)
                         height: parent.height
                         radius: 2.5
-                        color: root.active ? ConnTheme.accent : ConnTheme.checkEdge
+                        color: root.active ? ConnTheme.accent : ConnTheme.cardTop
                     }
                     Rectangle {
                         visible: root.active
@@ -102,7 +102,7 @@ Rectangle {
                         width: 10; height: 10; radius: 5
                         color: ConnTheme.ink
                         border.width: 2
-                        border.color: root.active ? ConnTheme.accent : ConnTheme.checkEdge
+                        border.color: root.active ? ConnTheme.accent : ConnTheme.cardTop
                     }
                 }
             }

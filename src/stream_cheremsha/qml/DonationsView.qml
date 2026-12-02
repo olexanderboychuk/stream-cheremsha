@@ -107,7 +107,7 @@ Item {
             color: primaryBtn.pressed ? ConnTheme.accentBtnPress
                 : (primaryBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
             border.width: 1
-            border.color: ConnTheme.accentHair
+            border.color: ConnTheme.accentDeep
             Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
     }
@@ -167,7 +167,7 @@ Item {
             radius: 8
             color: dangerBtn.pressed ? "#23161a" : (dangerBtn.hovered ? ConnTheme.raised : ConnTheme.cardBase)
             border.width: 1
-            border.color: dangerBtn.hovered ? ConnTheme.checkEdge : "#4a2527"
+            border.color: dangerBtn.hovered ? ConnTheme.cardTop : "#4a2527"
             Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
             Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         }
@@ -598,7 +598,7 @@ Item {
                                 title: "Donatik"
                                 description: { donApi.uiTick; return donApi.loc("donations.card_donatik_hint") }
                                 iconSource: Qt.resolvedUrl("../assets/icons/web_donatik.svg")
-                                accentColor: ConnTheme.checkEdge
+                                accentColor: ConnTheme.cardTop
                                 connected: donApi.donatikConfigured
                                 statusConnectedText: { donApi.uiTick; return donApi.loc("donations.status_connected") }
                                 statusDisconnectedText: { donApi.uiTick; return donApi.loc("donations.status_disconnected") }
@@ -626,7 +626,7 @@ Item {
                                 title: "Donatello"
                                 description: { donApi.uiTick; return donApi.loc("donations.card_donatello_hint") }
                                 iconSource: Qt.resolvedUrl("../assets/icons/web_donatello.svg")
-                                accentColor: ConnTheme.checkEdge
+                                accentColor: ConnTheme.cardTop
                                 connected: donApi.donatelloConfigured
                                 statusConnectedText: { donApi.uiTick; return donApi.loc("donations.status_connected") }
                                 statusDisconnectedText: { donApi.uiTick; return donApi.loc("donations.status_disconnected") }

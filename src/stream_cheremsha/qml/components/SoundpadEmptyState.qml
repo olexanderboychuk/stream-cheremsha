@@ -29,7 +29,7 @@ Rectangle {
             Rectangle {
                 anchors.fill: parent
                 radius: 14
-                color: ConnTheme.checkEdge
+                color: ConnTheme.cardTop
                 opacity: 0.14
             }
             Image {
@@ -77,7 +77,7 @@ Rectangle {
                 color: parent.pressed ? ConnTheme.accentBtnPress
                     : (parent.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
                 border.width: 1
-                border.color: ConnTheme.accentHair
+                border.color: ConnTheme.accentDeep
                 Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
             }
             onClicked: root.addRequested()

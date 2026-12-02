@@ -68,7 +68,7 @@ Button {
         border.width: 1
         border.color: !pillCtl.enabled ? ConnTheme.divider
             : (pillCtl.visualFocus ? ConnTheme.focusRing
-                : (pillCtl.primary ? ConnTheme.accentHair
+                : (pillCtl.primary ? ConnTheme.accentDeep
                     : (pillCtl.hovered || pillCtl.pressed ? pillCtl.borHover : pillCtl.borRest)))
         Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
         Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }

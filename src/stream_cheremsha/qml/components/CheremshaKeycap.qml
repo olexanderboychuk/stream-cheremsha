@@ -20,7 +20,7 @@ Rectangle {
     border.width: 1
     border.color: !root.enabled ? ConnTheme.cardEdge
         : flashActive ? ConnTheme.accent
-        : keyMa.containsMouse ? ConnTheme.checkEdge : ConnTheme.cardEdge
+        : keyMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge
     Behavior on color { ColorAnimation { duration: 130 } }
     Behavior on border.color { ColorAnimation { duration: 130 } }
 

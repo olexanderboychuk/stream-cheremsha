@@ -30,7 +30,7 @@ Button {
             : root.pressed ? ConnTheme.cardEdge : (root.hovered ? ConnTheme.cardBase : "#14141524")
         border.width: 1
         border.color: !root.enabled ? ConnTheme.cardEdge
-            : root.active ? ConnTheme.checkEdge
+            : root.active ? ConnTheme.cardTop
             : root.visualFocus ? ConnTheme.muted
             : root.hovered ? ConnTheme.cardTop : ConnTheme.raised
         Behavior on color { ColorAnimation { duration: 130 } }

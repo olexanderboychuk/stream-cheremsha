@@ -111,7 +111,7 @@ Item {
                         color: retryBtn.pressed ? ConnTheme.accentBtnPress
                             : (retryBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
                         border.width: 1
-                        border.color: ConnTheme.accentHair
+                        border.color: ConnTheme.accentDeep
                         Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     }
                     onClicked: spApi.loadLibraryPage(panel.page)

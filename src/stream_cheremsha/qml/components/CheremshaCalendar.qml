@@ -183,7 +183,7 @@ Rectangle {
                     Text {
                         anchors.centerIn: parent
                         text: modelData.day
-                        color: modelData.isSelected ? "white" : (modelData.inMonth ? ConnTheme.ink : ConnTheme.checkEdge)
+                        color: modelData.isSelected ? "white" : (modelData.inMonth ? ConnTheme.ink : ConnTheme.cardTop)
                         font.pixelSize: 13
                         font.weight: modelData.isSelected ? Font.DemiBold : Font.Normal
                     }

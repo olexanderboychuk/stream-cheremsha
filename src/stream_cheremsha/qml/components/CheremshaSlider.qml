@@ -42,7 +42,7 @@ Slider {
         radius: 7
         color: !root.enabled ? ConnTheme.cardEdge : ConnTheme.ink
         border.width: 1
-        border.color: root.visualFocus ? ConnTheme.muted : ConnTheme.checkEdge
+        border.color: root.visualFocus ? ConnTheme.muted : ConnTheme.cardTop
         Behavior on color { ColorAnimation { duration: 120 } }
         Behavior on border.color { ColorAnimation { duration: 120 } }
     }

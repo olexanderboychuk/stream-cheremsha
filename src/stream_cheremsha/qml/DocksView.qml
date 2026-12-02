@@ -535,7 +535,7 @@ Item {
                                             width: parent.width * 0.4
                                             height: 3
                                             radius: 1.5
-                                            color: ConnTheme.checkEdge
+                                            color: ConnTheme.cardTop
                                         }
                                     }
                                 }

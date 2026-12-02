@@ -19,7 +19,7 @@ Item {
     property string title: ""
     property string description: ""
     property string iconSource: ""
-    property color accentColor: ConnTheme.checkEdge
+    property color accentColor: ConnTheme.cardTop
     property bool connected: false
     property string statusConnectedText: ""
     property string statusDisconnectedText: ""
@@ -223,7 +223,7 @@ Item {
                         : (actionBtn.pressed ? ConnTheme.btnPress
                             : (actionBtn.hovered ? ConnTheme.btnHover : ConnTheme.btnRest))
                     border.width: 1
-                    border.color: card.actionPrimary ? ConnTheme.accentHair
+                    border.color: card.actionPrimary ? ConnTheme.accentDeep
                         : (actionBtn.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
                     Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }

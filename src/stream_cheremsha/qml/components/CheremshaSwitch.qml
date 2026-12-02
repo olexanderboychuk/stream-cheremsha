@@ -23,7 +23,7 @@ Switch {
             : (sw.hovered ? ConnTheme.btnHover : ConnTheme.btnRest)
         border.width: 1
         border.color: !sw.enabled ? ConnTheme.divider
-            : sw.checked ? ConnTheme.accentHair
+            : sw.checked ? ConnTheme.accentDeep
             : (sw.hovered ? ConnTheme.btnEdgeHover : ConnTheme.divider)
         opacity: sw.enabled ? 1.0 : 0.55
         Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
