@@ -67,7 +67,13 @@ cheremsha-build = "stream_cheremsha.build_nuitka:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-stream_cheremsha = ["qml/*", "qml/components/*", "assets/*"]
+stream_cheremsha = [
+    "qml/*",
+    "qml/components/*",
+    "assets/*",
+    # The bundled UI face: `register_ui_fonts()` reads the TTFs from here.
+    "assets/fonts/*",
+]
 
 [tool.ruff]
 line-length = 100

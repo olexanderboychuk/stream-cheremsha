@@ -32,6 +32,7 @@ from qasync import QEventLoop
 
 from stream_cheremsha.diagnostics.runtime import install_runtime_diagnostics
 from stream_cheremsha.paths import stream_cheremsha_root
+from stream_cheremsha.ui.ui_font import register_ui_fonts
 
 logger = logging.getLogger(__name__)
 
@@ -152,6 +153,11 @@ def main() -> None:
     icon_path = pkg_root / "assets" / "icon.png"
     if icon_path.is_file():
         app.setWindowIcon(QIcon(str(icon_path)))
+
+    # The bundled face has to be registered before any text is laid out: the splash,
+    # every QML page and the QSS inherit the app font. Absent files -> [] and the
+    # fallback stack, so the launch path is unchanged.
+    register_ui_fonts()
 
     # Show splash immediately (before MainWindow heavy init).
     splash = build_splash()

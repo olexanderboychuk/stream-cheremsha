@@ -26,6 +26,10 @@ W, H = 1680, 1050
 
 def main() -> None:
     app = QApplication(sys.argv)
+    # Same startup order as app/main.py: the bundled face is registered before any layout.
+    from stream_cheremsha.ui.ui_font import register_ui_fonts
+
+    register_ui_fonts()
     loop = QEventLoop(app)
     import asyncio
 
