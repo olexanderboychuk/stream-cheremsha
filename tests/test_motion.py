@@ -33,6 +33,52 @@ BAND_FILES = (
     "components/ConnStatusBadge.qml",
 )
 
+# The band governs the rest of the chrome too: the views and panels the operator touches carry
+# their own `Behavior`s, and a 60 ms hover reads as a snap while a 260 ms border fade reads as
+# lag. Same rule, same curve, same press token as the shared controls.
+CHROME_BAND_FILES = (
+    "WidgetsView.qml",
+    "SoundpadView.qml",
+    "ActionsView.qml",
+    "ConnectionsView.qml",
+    "SplashScreen.qml",
+    "components/CheremshaModal.qml",
+    "components/CheremshaCategoryChip.qml",
+    "components/CheremshaSoundCard.qml",
+    "components/CheremshaSoundRow.qml",
+    "components/SoundpadLibraryPanel.qml",
+    "components/PlatformCardsPanel.qml",
+)
+
+# Not chrome feedback, so the band does not govern them. Each is named with the reason, and the
+# test fails for any out-of-band duration that is not on this list.
+NON_FEEDBACK = {
+    (
+        "components/CheremshaPlayButton.qml",
+        900,
+    ): "loader: spins while audio resolves, banding it strobes",
+    (
+        "components/SoundpadLibraryPanel.qml",
+        900,
+    ): "loader: the retry spinner while a track resolves",
+    ("WidgetsView.qml", 250): "camera: the layout canvas pan/zoom easing, not a control transition",
+}
+# Beats inside a flash sequence (a state-change pulse) are timing, not a transition duration.
+FLASH_BEATS = {
+    ("components/CheremshaSoundCard.qml", 220),
+    ("components/CheremshaSoundRow.qml", 220),
+}
+
+# Layout properties do not animate: width/height animation reflows every frame and stutters. Three
+# structural exceptions exist, each named here and commented at the site, and each at the top of
+# the band: the platform pane collapse (the split has to move), a collapsed service card in a
+# column (its siblings have to move), and the drag insertion line (an overlay that reflows nothing).
+LAYOUT_ANIMATION_EXCEPTIONS = {
+    ("ConnectionsView.qml", "_animW"),
+    ("components/PlatformCardsPanel.qml", "Layout.preferredHeight"),
+    ("ActionsView.qml", "width"),
+}
+
 BEHAVIOR = re.compile(r"Behavior on (\w+) \{ (\w+) \{([^}]*)\} \}")
 
 
@@ -98,6 +144,63 @@ def test_the_two_switches_slide_on_the_same_beat():
 
 def test_the_band_is_a_token_the_theme_publishes():
     assert reals()["pressScale"] == 0.98, "the press token is the only press scale"
+
+
+def test_the_views_keep_the_same_band_as_the_controls():
+    """Hover, focus, press and selection all arrive in 100-200 ms; anything slower is a named
+    loader or the canvas camera, and a flash beat is timing inside a sequence."""
+    for rel in CHROME_BAND_FILES:
+        text = _read(rel)
+        assert "Behavior on" in text, (rel, "no feedback motion at all")
+        for ms in (int(m) for m in re.findall(r"duration:\s*(\d+)", text)):
+            if (rel, ms) in FLASH_BEATS or (rel, ms) in NON_FEEDBACK:
+                continue
+            assert BAND[0] <= ms <= BAND[1], (rel, ms, "outside the feedback band")
+
+
+def test_the_named_exceptions_are_still_there():
+    """An exception list rots silently if the animation it names is gone: assert each one exists."""
+    for (rel, ms), why in NON_FEEDBACK.items():
+        assert why, rel
+        assert f"duration: {ms}" in _read(rel) or f"duration:{ms}" in _read(rel), (rel, ms)
+
+
+def test_the_views_use_one_curve_outside_the_loaders():
+    """`OutCubic` everywhere; the loaders are the only `Linear` animations in the chrome."""
+    for rel in CHROME_BAND_FILES:
+        text = _read(rel)
+        for anim in re.findall(r"(?:Behavior on \w+ \{ )?\w*Animation \{([^}]*)\}", text):
+            if "duration: 900" in anim:
+                continue
+            assert "Easing.Linear" not in anim, (rel, anim)
+
+
+def test_the_views_press_with_the_one_token():
+    for rel in CHROME_BAND_FILES:
+        for scale in re.findall(r"scale:\s*([^\n]+)", _read(rel)):
+            if "pressed" in scale or "pressMa" in scale:
+                assert "ConnTheme.pressScale" in scale, (rel, scale)
+                assert not re.search(r"0\.\d", scale), (rel, scale)
+
+
+def test_layout_properties_do_not_animate():
+    """A `Behavior on width/height/Layout.preferredHeight` reflows every frame; only the named
+    structural exceptions (a pane collapse, a collapsed card in a column) may animate layout."""
+    for rel in CHROME_BAND_FILES:
+        text = _read(rel)
+        layout = r"Behavior on (width|height|preferredHeight|Layout\.preferredHeight) \{"
+        for prop in re.findall(layout, text):
+            assert (rel, prop) in LAYOUT_ANIMATION_EXCEPTIONS, (rel, prop)
+        # The pane collapse animates `_animW`, a property that feeds `Layout.preferredWidth`.
+        for prop in re.findall(r"Behavior on (\w*[aA]nim\w*) \{", text):
+            assert (rel, prop) in LAYOUT_ANIMATION_EXCEPTIONS, (rel, prop)
+
+
+def test_the_drag_animation_is_in_the_band():
+    """`ActionsView` drives its drag motion from one property; it has to sit in the band."""
+    text = _read("ActionsView.qml")
+    ms = int(re.search(r"dndAnimationDuration:\s*reducedMotion \? 0 : (\d+)", text).group(1))
+    assert BAND[0] <= ms <= BAND[1], ms
 
 
 HANDLE_SRC = (

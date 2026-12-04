@@ -36,6 +36,6 @@ Button {
         Behavior on color { ColorAnimation { duration: 130 } }
         Behavior on border.color { ColorAnimation { duration: 130 } }
     }
-    scale: root.pressed ? 0.98 : 1.0
+    scale: root.pressed ? ConnTheme.pressScale : 1.0
     Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 }

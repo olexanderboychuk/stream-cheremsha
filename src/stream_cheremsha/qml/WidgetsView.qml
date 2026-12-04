@@ -41,7 +41,9 @@ Item {
     readonly property color accent: ConnTheme.accent
     readonly property color accentHover: ConnTheme.accentBtnHover
     readonly property color accentPress: ConnTheme.accentBtnPress
-    readonly property color accentSoft: "#2b292733"
+    // Selection wash: the structural hairline at 20%, derived from the token.
+    readonly property color accentSoft: Qt.hsla(ConnTheme.cardEdge.hslHue, ConnTheme.cardEdge.hslSaturation,
+        ConnTheme.cardEdge.hslLightness, 0.2)
     readonly property color selection: ConnTheme.btnHover
     readonly property color overlayBg: ConnTheme.base
     readonly property color canvasGrid: ConnTheme.raised
@@ -1036,7 +1038,7 @@ Item {
 
     function layoutPreviewAccent(index) {
         // Neutral ramp: scene tiles read as depth, colour stays reserved for live state.
-        var colors = ["#8f8c8a", "#4b4846", "#4b4846", "#4b4846", "#4b4846"];
+        var colors = [ConnTheme.muted, ConnTheme.cardTop, ConnTheme.cardTop, ConnTheme.cardTop, ConnTheme.cardTop];
         return colors[index % colors.length];
     }
 
@@ -1548,7 +1550,7 @@ Item {
             color: root.fieldBg
             border.width: 1
             border.color: cb.hovered ? root.cardEdgeStrong : root.cardEdge
-            Behavior on border.color { ColorAnimation { duration: 80 } }
+            Behavior on border.color { ColorAnimation { duration: 130 } }
         }
         onActivated: function (index) {
             cb._emitUserActivated(index);
@@ -1573,7 +1575,7 @@ Item {
             background: Rectangle {
                 radius: 4
                 color: highlighted ? root.accentSoft : "transparent"
-                Behavior on color { ColorAnimation { duration: 60 } }
+                Behavior on color { ColorAnimation { duration: 130 } }
             }
         }
         popup: Popup {
@@ -1609,7 +1611,7 @@ Item {
             border.width: 1
             border.color: activeFocus ? ConnTheme.focusRing
                 : (hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
-            Behavior on border.color { ColorAnimation { duration: 80 } }
+            Behavior on border.color { ColorAnimation { duration: 130 } }
         }
         placeholderTextColor: root.inkMuted
         selectionColor: root.accentSoft
@@ -1689,7 +1691,7 @@ Item {
             border.width: 1
             border.color: sb.activeFocus ? ConnTheme.focusRing
                 : (sb.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
-            Behavior on border.color { ColorAnimation { duration: 80 } }
+            Behavior on border.color { ColorAnimation { duration: 130 } }
         }
 
         down.indicator: Item {
@@ -1705,8 +1707,8 @@ Item {
                     : (downMa.containsMouse ? ConnTheme.btnHover : ConnTheme.btnRest)
                 border.width: 1
                 border.color: downMa.containsMouse ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
-                Behavior on color { ColorAnimation { duration: 80 } }
-                Behavior on border.color { ColorAnimation { duration: 80 } }
+                Behavior on color { ColorAnimation { duration: 130 } }
+                Behavior on border.color { ColorAnimation { duration: 130 } }
                 Image {
                     anchors.centerIn: parent
                     source: Qt.resolvedUrl("../assets/icons/chevron-down.svg")
@@ -1736,8 +1738,8 @@ Item {
                     : (upMa.containsMouse ? ConnTheme.btnHover : ConnTheme.btnRest)
                 border.width: 1
                 border.color: upMa.containsMouse ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
-                Behavior on color { ColorAnimation { duration: 80 } }
-                Behavior on border.color { ColorAnimation { duration: 80 } }
+                Behavior on color { ColorAnimation { duration: 130 } }
+                Behavior on border.color { ColorAnimation { duration: 130 } }
                 Image {
                     anchors.centerIn: parent
                     source: Qt.resolvedUrl("../assets/icons/chevron-up.svg")
@@ -2561,7 +2563,7 @@ Item {
                         implicitHeight: ConnTheme.compactH
                         radius: ConnTheme.buttonRadius
                         border.width: 1
-                        color: ma.pressed ? (danger ? "#2c1a20" : bgPress)
+                        color: ma.pressed ? (danger ? ConnTheme.pillNegativeBg : bgPress)
                             : (ma.containsMouse ? (danger ? ConnTheme.cardTop : bgHover) : bgRest)
                         border.color: ma.containsMouse ? borHover : bor
                         Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
@@ -3732,7 +3734,7 @@ Item {
                                                 visible: layoutModel.id === root.activeLayoutId
                                                 spacing: 5
                                                 Rectangle { width: 7; height: 7; radius: 4; color: ConnTheme.positive }
-                                                Text { text: root.loc("widgets.layouts.active_status"); color: "#4cc38a"; font.pixelSize: 10 }
+                                                Text { text: root.loc("widgets.layouts.active_status"); color: ConnTheme.positive; font.pixelSize: 10 }
                                             }
                                         }
 
@@ -4802,7 +4804,7 @@ Item {
                                         }
                                         ctx.stroke();
                                         // Document border emphasis inside grid layer.
-                                        ctx.strokeStyle = "#2b2927";
+                                        ctx.strokeStyle = ConnTheme.cardEdge;
                                         ctx.strokeRect(0.5, 0.5, width - 1, height - 1);
                                     }
                                     Connections {
@@ -4872,7 +4874,7 @@ Item {
                                         if (!guides.length) return;
 
                                         ctx.save();
-                                        ctx.strokeStyle = "#8f8c8a";
+                                        ctx.strokeStyle = ConnTheme.muted;
                                         ctx.lineWidth = 1.5;
                                         ctx.setLineDash([4, 4]);
                                         var s = layoutCanvas.editorScale;

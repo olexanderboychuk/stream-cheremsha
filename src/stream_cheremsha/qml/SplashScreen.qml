@@ -84,7 +84,7 @@ Rectangle {
                 height: 8
                 radius: 4
                 anchors.verticalCenter: parent.verticalCenter
-                color: "#d9822b"
+                color: ConnTheme.accent
             }
 
             Text {
@@ -110,10 +110,14 @@ Rectangle {
                 id: fill
                 height: parent.height
                 radius: parent.radius
-                width: parent.width * Math.min(1, Math.max(0, root.progress))
-                color: "#d9822b"
+                // The bar scales, it does not resize: a width animation reflows the splash on
+                // every frame of the warm-up. `transformOrigin: Item.Left` keeps the fill anchored.
+                width: parent.width
+                color: ConnTheme.accent
+                transformOrigin: Item.Left
+                scale: Math.min(1, Math.max(0, root.progress))
 
-                Behavior on width { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
+                Behavior on scale { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
             }
         }
 

@@ -479,7 +479,7 @@ Item {
                     border.color: libraryBtn.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
                     Behavior on border.color { ColorAnimation { duration: 130 } }
                 }
-                scale: libraryBtn.pressed ? 0.97 : 1.0
+                scale: libraryBtn.pressed ? ConnTheme.pressScale : 1.0
                 Behavior on scale { NumberAnimation { duration: 100 } }
                 onClicked: { spApi.openLibrary(); root.showLibraryModal = true; }
             }
@@ -504,7 +504,7 @@ Item {
                     border.width: 0
                     Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 }
-                scale: addBtn.pressed ? 0.97 : 1.0
+                scale: addBtn.pressed ? ConnTheme.pressScale : 1.0
                 Behavior on scale { NumberAnimation { duration: 100 } }
                 onClicked: root.pickAndAdd()
             }

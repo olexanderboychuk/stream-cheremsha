@@ -16,7 +16,7 @@ Item {
     readonly property color rowHoverBg: ConnTheme.raised
     readonly property color rowBorder: ConnTheme.cardEdge
     readonly property color accentSoft: ConnTheme.muted   // hover border (rows, pagination)
-    readonly property color accentStrong: "#d9822b" // playing / active state
+    readonly property color accentStrong: ConnTheme.accent   // playing / active state
 
     readonly property var rows: _rows()
     function _rows() {
@@ -100,8 +100,8 @@ Item {
                     font.pixelSize: 13
                     implicitWidth: 170
                     implicitHeight: 36
-                    scale: retryBtn.pressed ? 0.97 : 1.0
-                    Behavior on scale { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
+                    scale: retryBtn.pressed ? ConnTheme.pressScale : 1.0
+                    Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     contentItem: Text {
                         text: retryBtn.text; color: ConnTheme.accentFg; font: retryBtn.font
                         horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
@@ -211,8 +211,8 @@ Item {
                         hoverEnabled: true
                         focusPolicy: Qt.NoFocus
                         font.pixelSize: 13
-                        scale: addBtn.pressed && !addBtn.justAdded ? 0.97 : 1.0
-                        Behavior on scale { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
+                        scale: addBtn.pressed && !addBtn.justAdded ? ConnTheme.pressScale : 1.0
+                        Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
                         contentItem: RowLayout {
                             spacing: 7
                             Image {
@@ -273,8 +273,8 @@ Item {
                 implicitWidth: 96
                 implicitHeight: 36
                 opacity: prevBtn.enabled ? 1.0 : 0.45
-                scale: prevBtn.pressed && prevBtn.enabled ? 0.97 : 1.0
-                Behavior on scale { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
+                scale: prevBtn.pressed && prevBtn.enabled ? ConnTheme.pressScale : 1.0
+                Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 contentItem: Text {
                     text: prevBtn.text; color: ConnTheme.ink; font: prevBtn.font
                     horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
@@ -305,8 +305,8 @@ Item {
                 font.pixelSize: 12
                 implicitWidth: 96
                 implicitHeight: 36
-                scale: nextBtn.pressed && nextBtn.enabled ? 0.97 : 1.0
-                Behavior on scale { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
+                scale: nextBtn.pressed && nextBtn.enabled ? ConnTheme.pressScale : 1.0
+                Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 contentItem: Text {
                     text: nextBtn.text; color: ConnTheme.ink; font: nextBtn.font
                     horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter

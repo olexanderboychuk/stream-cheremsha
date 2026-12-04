@@ -51,4 +51,5 @@ def test_secondary_component_is_the_surface_step():
     comp = _component("CheremshaSecondaryButton")
     assert "radius: ConnTheme.buttonRadius" in comp
     assert "ConnTheme.accent" not in comp
-    assert "scale: pressed ? 0.98 : 1.0" in comp
+    assert "scale: pressed ? ConnTheme.pressScale : 1.0" in comp
+    assert "0.98" not in comp, "the press compresses by the token, not by a literal"

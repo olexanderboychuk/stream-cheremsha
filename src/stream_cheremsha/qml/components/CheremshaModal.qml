@@ -58,7 +58,7 @@ Item {
     Rectangle {
         id: backdrop
         anchors.fill: parent
-        color: "#000000"
+        color: ConnTheme.scrim
         opacity: 0.0
         Behavior on opacity { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
         MouseArea {
@@ -153,8 +153,8 @@ Item {
                     border.color: closeMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge
                     Behavior on color { ColorAnimation { duration: 120 } }
                     Behavior on border.color { ColorAnimation { duration: 120 } }
-                    scale: closeMa.pressed ? 0.96 : 1.0
-                    Behavior on scale { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
+                    scale: closeMa.pressed ? ConnTheme.pressScale : 1.0
+                    Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
                     Image {
                         anchors.centerIn: parent
                         width: 15

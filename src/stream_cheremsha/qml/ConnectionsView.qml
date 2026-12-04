@@ -228,7 +228,10 @@ Item {
                     Layout.fillHeight: true
                     opacity: root.platformCardsHidden ? 0.0 : 1.0
                     clip: true
-                    Behavior on _animW { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
+                    // The one layout-property animation in the chrome: collapsing the platform pane
+                    // has to move the split, and a transform would squash the cards inside it. It
+                    // sits at the top of the band and is named in `tests/test_motion.py`.
+                    Behavior on _animW { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
                     Behavior on opacity { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
                     ScrollView {
