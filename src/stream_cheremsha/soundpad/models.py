@@ -58,7 +58,7 @@ def normalize_hotkey(raw: str) -> str:
     fixed: list[str] = []
     for p in parts:
         u = p.upper()
-        if u in ("CTRL", "CONTROL"):
+        if u in ("CTRL", "CONTROL", "CTL"):
             fixed.append("Ctrl")
         elif u == "ALT":
             fixed.append("Alt")
