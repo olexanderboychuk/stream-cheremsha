@@ -215,6 +215,8 @@ this report.
    `SoundpadLibraryPanel` (0.96), `CheremshaCategoryChip` (0.97), `ActionsView` (0.985, 80-100 ms
    fades) are not in Task 9's shared component set, so they keep their literals. The native
    switch's programmatic 200 ms snap is a set, not feedback.
+   **Superseded 2026-12-04** by Fix 2 below: the band now governs these files and the literals are
+   gone.
 7. **Per-card CTAs in card grids**: `Open full log` on the four analytics cards and `Налаштувати`
    on the donation cards are amber; with one amber CTA per screen these grids are accepted as one
    repeated action (measured amber area 0.03-0.94% per screen).
@@ -222,3 +224,49 @@ this report.
    ships no TTFs). The bundle is built from Google Fonts' OFL copy of the variable font
    (`raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/…`, `curl -sI` 200), instantiated
    to three static weights with `fontTools`; the license text ships as `assets/fonts/OFL.txt`.
+
+### Follow-up: three flaws read off the crops (2026-12-04)
+
+The pass was measured in pixels, and pixels found what the counters missed. Reading the zoom
+crops turned up three flaws; each is gated by a test written red first.
+
+1. **The keycap printed `Ctl+1`** (`scratch/shots/out/z_cap.png` on the pads). Root cause:
+   `normalize_hotkey` in `src/stream_cheremsha/soundpad/models.py` accepted `CTRL` but not `CTL`,
+   so a hotkey stored as `ctl+1` by the recorder reached QML un-normalized and the keycap printed
+   the stored text. Chrome text has to read the way the key is labelled.
+   `tests/test_soundpad_models.py::test_the_keycap_prints_ctrl_not_ctl`. `fix(ui): keycap prints
+   Ctrl not Ctl`. Verified in the recapture: the pad keycap reads `Ctrl+4`.
+2. **The motion band stopped at the shared components** (deviation 6 above). The views and panels
+   kept 60 ms hovers, 80 ms border fades, 90 ms presses, a 220 ms splash bar and 260 ms border
+   releases — a snap on hover, a lag on release, and two flash beats (90/220/260) that read as a
+   strobe. The band now governs `CheremshaModal`, `SoundpadLibraryPanel`, `CheremshaCategoryChip`,
+   `SoundpadView`, `ConnectionsView`, `SplashScreen`, `WidgetsView` and
+   `PlatformCardsPanel`; the press is `ConnTheme.pressScale` in every one of them, and the hotkey
+   flash beats 120/200/160. Layout properties are not animated: the splash bar scales from a left
+   origin, and the three structural layout animations (pane collapse, collapsed card in a column,
+   drag insertion line) are named in `tests/test_motion.py` and commented at the site.
+   `fix(ui): every chrome transition moves in the 100-200 ms band`.
+3. **Colours equal to a token were literals, not bindings** — the drift test passes them, so they
+   freeze the ramp. `live/connected` in the platform cards, the broken-card and danger states, the
+   modal veil, the picker veil and drop wash, the canvas grid, the preview ramp, the playing
+   hairline, and the analytics event previews (rich text, 30 strings) all now bind
+   `ConnTheme.positive` / `pillNegativeBg` / `scrim` / `cardEdge` / `muted` / `cardTop` /
+   `accent`, the alpha tints deriving through `Qt.hsla`. Category tags and viewer-facing presets
+   stay literal and are marked `data:start` / `data:end`, so the exemption is visible where it is
+   granted. `tests/test_palette_bindings.py` (3 tests) gates it. `refactor(ui): the chrome binds
+   its colours to the tokens`.
+
+**Measurements after the fixes** — suite: 1323 passed, 2 skipped (10 new tests: 6 motion, 3
+binding, 1 keycap). `ruff check src tests`: 36, the baseline. Chrome census
+(`scratch/shots/chrome_census.py`, `census-after.txt`): raw hexes 121 → 97, off-token hexes 24
+(unchanged: all in data presets and the QSS builder), out-of-band durations 27 → 6 — two 900 ms
+loaders, three 250 ms canvas-camera Behaviors, one reduced-motion zero — and 0 gradients, 0 pills,
+0 infinite animations, 0 emoji. Capture renders clean: `capture.py` exits 0 with no
+`TypeError|Unable to assign|Segmentation|AttributeError|ReferenceError` lines; keycaps read
+`Ctrl+4`, the on-air strip reads `OFF AIR / No channel connected / Assign`.
+
+**Two gaps found, left alone on purpose**: `SplashScreen.qml` asks for
+`assets/splash_scene.png`, which is not in the repository (the file that ships is
+`splash_screen.png`), so the splash never shows its scene band; and the Chat / Widgets / Analytics
+empty states stay a wide dead band. The first is a one-line asset decision for the owner, the
+second would mean inventing content the operator has not created.
