@@ -39,7 +39,7 @@ Rectangle {
     border.width: 1
     border.color: root.activeFocus ? ConnTheme.focusRing
         : root.playing ? ConnTheme.accentDeep
-        : root.broken ? "#2c1a20"
+        : root.broken ? ConnTheme.pillNegativeBg
         : hoverMa.containsMouse ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
     Behavior on color { ColorAnimation { duration: 150 } }
     Behavior on border.color { ColorAnimation { duration: 150 } }
@@ -55,7 +55,7 @@ Rectangle {
         anchors.bottomMargin: 11
         width: 2
         radius: 1
-        color: root.playing ? "#d9822b" : ConnTheme.cardTop
+        color: root.playing ? ConnTheme.accent : ConnTheme.cardTop
     }
 
     Accessible.role: Accessible.Button
@@ -80,8 +80,8 @@ Rectangle {
         return "0:0" + r;
     }
     function catColor(c) {
-        // Category tags are data labels on a card, not chrome accent: the family is a
-        // surface step with one hairline and ink.
+        // data:start: category tag colours - data labels on a card, not chrome accent. The pair is
+        // a surface step with one hairline and ink, and it is read back as strings.
         switch (c) {
         case "Меми": return ["#262423", "#b9b6b4"];
         case "Реакції": return ["#262423", "#8f8c8a"];
@@ -93,6 +93,7 @@ Rectangle {
         default: return ["#262423", "#8f8c8a"];
         }
     }
+    // data:end
 
     // Click-through layer FIRST (below content): controls on top receive
     // their clicks; empty row areas fall through here and toggle playback.
@@ -270,12 +271,14 @@ Rectangle {
         hotFlash.restart();
         rowKey.flash();
     }
+    // The hotkey flash is a state-change pulse: three beats, all inside the band, so the pulse
+    // reads as one gesture (120 on, 200 hold, 160 off) and never as a strobe.
     SequentialAnimation {
         id: hotFlash
-        PropertyAnimation { target: root; property: "border.color"; to: ConnTheme.accent; duration: 90 }
-        PauseAnimation { duration: 220 }
+        PropertyAnimation { target: root; property: "border.color"; to: ConnTheme.accent; duration: 120 }
+        PauseAnimation { duration: 200 }
         PropertyAnimation { target: root; property: "border.color";
-            to: root.playing ? ConnTheme.accentDeep : ConnTheme.btnEdge; duration: 260 }
+            to: root.playing ? ConnTheme.accentDeep : ConnTheme.btnEdge; duration: 160 }
     }
 
     // Row dropdown — rendered in-scene, full Cheremsha theme, no native look.

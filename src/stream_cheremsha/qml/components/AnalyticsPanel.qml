@@ -162,6 +162,13 @@ Item {
         return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     }
 
+    // Feed rows are rich text, so a colour in them has to be a string. `color.toString()` is
+    // `#aarrggbb`, and the markup wants the six plain digits: the previews follow the ramp
+    // instead of freezing it as a literal.
+    function _hex(c) {
+        return "#" + c.toString().slice(-6)
+    }
+
     function _avatarColor(name) {
         // Avatars read as graphite: two surface steps, no hue. A hue avatar would be
         // a data element on a list that has no data to show.
@@ -793,12 +800,12 @@ Item {
                                         if (kind === "gift") {
                                             var nm = analyticsSlot._esc(model.detailText || "")
                                             var c = model.giftCount || 1
-                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#8f8c8a\"> × " + c + " </font>"
-                                                + "<font color=\"#8f8c8a\">" + nm + "</font>"
+                                            return "<b><font color=\"" + analyticsSlot._hex(ConnTheme.ink) + "\">" + u + "</font></b>"
+                                                + "<font color=\"" + analyticsSlot._hex(ConnTheme.muted) + "\"> × " + c + " </font>"
+                                                + "<font color=\"" + analyticsSlot._hex(ConnTheme.muted) + "\">" + nm + "</font>"
                                         }
-                                        return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                            + "<font color=\"#8f8c8a\"> " + analyticsSlot._esc(verb) + "</font>"
+                                        return "<b><font color=\"" + analyticsSlot._hex(ConnTheme.ink) + "\">" + u + "</font></b>"
+                                            + "<font color=\"" + analyticsSlot._hex(ConnTheme.muted) + "\"> " + analyticsSlot._esc(verb) + "</font>"
                                     }
                                 }
                             }
@@ -986,18 +993,18 @@ Item {
                                         var c = model.countValue || 0
                                         var d = analyticsSlot._esc(model.detailText || "")
                                         if (kind === "cheer")
-                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#8f8c8a\"> " + verb + " </font>"
-                                                + "<font color=\"#8f8c8a\">" + c + " Bits</font>"
+                                            return "<b><font color=\"" + analyticsSlot._hex(ConnTheme.ink) + "\">" + u + "</font></b>"
+                                                + "<font color=\"" + analyticsSlot._hex(ConnTheme.muted) + "\"> " + verb + " </font>"
+                                                + "<font color=\"" + analyticsSlot._hex(ConnTheme.muted) + "\">" + c + " Bits</font>"
                                         if (kind === "raid")
-                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#8f8c8a\"> " + verb + " </font>"
-                                                + "<font color=\"#8f8c8a\">(viewers: " + c + ")</font>"
+                                            return "<b><font color=\"" + analyticsSlot._hex(ConnTheme.ink) + "\">" + u + "</font></b>"
+                                                + "<font color=\"" + analyticsSlot._hex(ConnTheme.muted) + "\"> " + verb + " </font>"
+                                                + "<font color=\"" + analyticsSlot._hex(ConnTheme.muted) + "\">(viewers: " + c + ")</font>"
                                         if (kind === "sub")
-                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#8f8c8a\"> " + verb + (d.length ? " (" + d + ")" : "") + "</font>"
-                                        return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                            + "<font color=\"#8f8c8a\"> " + verb + "</font>"
+                                            return "<b><font color=\"" + analyticsSlot._hex(ConnTheme.ink) + "\">" + u + "</font></b>"
+                                                + "<font color=\"" + analyticsSlot._hex(ConnTheme.muted) + "\"> " + verb + (d.length ? " (" + d + ")" : "") + "</font>"
+                                        return "<b><font color=\"" + analyticsSlot._hex(ConnTheme.ink) + "\">" + u + "</font></b>"
+                                            + "<font color=\"" + analyticsSlot._hex(ConnTheme.muted) + "\"> " + verb + "</font>"
                                     }
                                 }
                             }
@@ -1184,14 +1191,14 @@ Item {
                                         var verb = analyticsSlot._esc(analyticsSlot._ytEvVerb(kind))
                                         var d = analyticsSlot._esc(model.detailText || "")
                                         if (kind === "chat")
-                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#8f8c8a\">: " + d + "</font>"
+                                            return "<b><font color=\"" + analyticsSlot._hex(ConnTheme.ink) + "\">" + u + "</font></b>"
+                                                + "<font color=\"" + analyticsSlot._hex(ConnTheme.muted) + "\">: " + d + "</font>"
                                         if (d.length)
-                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#8f8c8a\"> " + verb + " </font>"
-                                                + "<font color=\"#ef6b70\">" + d + "</font>"
-                                        return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                            + "<font color=\"#8f8c8a\"> " + verb + "</font>"
+                                            return "<b><font color=\"" + analyticsSlot._hex(ConnTheme.ink) + "\">" + u + "</font></b>"
+                                                + "<font color=\"" + analyticsSlot._hex(ConnTheme.muted) + "\"> " + verb + " </font>"
+                                                + "<font color=\"" + analyticsSlot._hex(ConnTheme.negativeOnTint) + "\">" + d + "</font>"
+                                        return "<b><font color=\"" + analyticsSlot._hex(ConnTheme.ink) + "\">" + u + "</font></b>"
+                                            + "<font color=\"" + analyticsSlot._hex(ConnTheme.muted) + "\"> " + verb + "</font>"
                                     }
                                 }
                             }
@@ -1386,15 +1393,15 @@ Item {
                                         var c = model.countValue || 0
                                         var d = analyticsSlot._esc(model.detailText || "")
                                         if (kind === "kick_gift")
-                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#8f8c8a\"> " + verb + " </font>"
-                                                + "<font color=\"#4cc38a\">× " + c + "</font>"
+                                            return "<b><font color=\"" + analyticsSlot._hex(ConnTheme.ink) + "\">" + u + "</font></b>"
+                                                + "<font color=\"" + analyticsSlot._hex(ConnTheme.muted) + "\"> " + verb + " </font>"
+                                                + "<font color=\"" + analyticsSlot._hex(ConnTheme.positive) + "\">× " + c + "</font>"
                                         if (d.length)
-                                            return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                                + "<font color=\"#8f8c8a\"> " + verb + " </font>"
-                                                + "<font color=\"#4cc38a\">" + d + "</font>"
-                                        return "<b><font color=\"#ededed\">" + u + "</font></b>"
-                                            + "<font color=\"#8f8c8a\"> " + verb + "</font>"
+                                            return "<b><font color=\"" + analyticsSlot._hex(ConnTheme.ink) + "\">" + u + "</font></b>"
+                                                + "<font color=\"" + analyticsSlot._hex(ConnTheme.muted) + "\"> " + verb + " </font>"
+                                                + "<font color=\"" + analyticsSlot._hex(ConnTheme.positive) + "\">" + d + "</font>"
+                                        return "<b><font color=\"" + analyticsSlot._hex(ConnTheme.ink) + "\">" + u + "</font></b>"
+                                            + "<font color=\"" + analyticsSlot._hex(ConnTheme.muted) + "\"> " + verb + "</font>"
                                     }
                                 }
                             }

@@ -6,8 +6,8 @@ import components
 // ConnPillButton — the shared button language. Secondary (default): raised surface,
 // hairline, primary ink, radius 6 (never a pill). primary: the amber on-air fill with dark
 // ink and no ring — colour is the whole feedback, so hover/press change the fill only.
-// States are surface steps: rest #262423, hover #2b2927 + #4b4846 outline, press #1c1a19;
-// the accent never gets brighter on hover. A glyph on the amber fill is the `_ink.svg`
+// States are surface steps: `btnRest` at rest, `btnHover` with the `btnEdgeHover` outline,
+// `btnPress` under the finger; the accent never gets brighter on hover. A glyph on the amber fill is the `_ink.svg`
 // variant, so it reads as dark ink. `ringWidth` / `fillColor` / `iconInk` are the test seam.
 Button {
     id: pillCtl

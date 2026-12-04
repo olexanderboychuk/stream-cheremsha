@@ -38,7 +38,7 @@ Rectangle {
     border.width: 1
     border.color: root.activeFocus ? ConnTheme.focusRing
         : root.playing ? ConnTheme.accentDeep
-        : root.broken ? "#2c1a20"
+        : root.broken ? ConnTheme.pillNegativeBg
         : hoverMa.containsMouse ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
     Behavior on color { ColorAnimation { duration: 150 } }
     Behavior on border.color { ColorAnimation { duration: 150 } }
@@ -54,13 +54,13 @@ Rectangle {
         anchors.rightMargin: 11
         height: 2
         radius: 1
-        color: root.playing ? "#d9822b" : ConnTheme.cardTop
+        color: root.playing ? ConnTheme.accent : ConnTheme.cardTop
     }
 
     // hover lift + press compress (GPU-cheap, no effects)
     transform: Translate { id: lift; y: hoverMa.containsMouse && !pressMa.pressed ? -2 : 0
         Behavior on y { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } } }
-    scale: pressMa.pressed ? 0.985 : 1.0
+    scale: pressMa.pressed ? ConnTheme.pressScale : 1.0
     Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
     Accessible.role: Accessible.Button
@@ -86,7 +86,8 @@ Rectangle {
         return "0:0" + r;
     }
     function catColor(c) {
-        // Same family as `CheremshaSoundRow`: data tags are surface steps, not accent.
+        // data:start: category tag colours - data labels on a card, not chrome tokens. The pair is
+        // read back as strings (`"#55" + hex.slice(1)`), so it has to stay literal.
         switch (c) {
         case "Меми": return ["#262423", "#b9b6b4"];
         case "Реакції": return ["#262423", "#8f8c8a"];
@@ -98,6 +99,7 @@ Rectangle {
         default: return ["#262423", "#8f8c8a"];
         }
     }
+    // data:end
 
     // Click-through layer FIRST (below content): controls on top (play
     // button, keycap, menu) receive their clicks; empty card areas fall
@@ -288,12 +290,14 @@ Rectangle {
         hotFlash.restart();
         cardKey.flash();
     }
+    // The hotkey flash is a state-change pulse: three beats, all inside the band, so the pulse
+    // reads as one gesture (120 on, 200 hold, 160 off) and never as a strobe.
     SequentialAnimation {
         id: hotFlash
-        PropertyAnimation { target: root; property: "border.color"; to: ConnTheme.accent; duration: 90 }
-        PauseAnimation { duration: 220 }
+        PropertyAnimation { target: root; property: "border.color"; to: ConnTheme.accent; duration: 120 }
+        PauseAnimation { duration: 200 }
         PropertyAnimation { target: root; property: "border.color";
-            to: root.playing ? ConnTheme.accentDeep : ConnTheme.btnEdge; duration: 260 }
+            to: root.playing ? ConnTheme.accentDeep : ConnTheme.btnEdge; duration: 160 }
     }
 
     // Card dropdown — rendered in-scene (Menu.popup() does not reliably open

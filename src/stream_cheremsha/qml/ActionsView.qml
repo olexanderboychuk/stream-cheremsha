@@ -41,6 +41,12 @@ Item {
     readonly property color accentInk: ConnTheme.accentInk
     readonly property color okGreen: ConnTheme.positive
     readonly property color dangerRed: ConnTheme.negative
+    // The two alpha tints the automation centre needs, derived from tokens so they move with
+    // the ramp: the drop-target wash (muted at 20%) and the picker veil (page at 67%).
+    readonly property color dropTint: Qt.hsla(ConnTheme.muted.hslHue, ConnTheme.muted.hslSaturation,
+        ConnTheme.muted.hslLightness, 0.2)
+    readonly property color pickerVeil: Qt.hsla(ConnTheme.base.hslHue, ConnTheme.base.hslSaturation,
+        ConnTheme.base.hslLightness, 0.667)
 
     // Rule library filter state (search only filters the visible list, never the model).
     property string ruleSearchText: ""
@@ -1676,7 +1682,7 @@ Item {
         rightPadding: 11
         hoverEnabled: true
         focusPolicy: Qt.NoFocus
-        scale: pressed ? 0.98 : 1.0
+        scale: pressed ? ConnTheme.pressScale : 1.0
         Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
         contentItem: Row {
             anchors.centerIn: parent
@@ -2131,7 +2137,7 @@ Item {
                 anchors.fill: parent
                 radius: folderHeader.radius
                 color: root.dndActive && root.dndTargetMode === "folder"
-                    && root.dndTargetFolderId === folderRoot.fid ? "#8f8c8a33" : "transparent"
+                    && root.dndTargetFolderId === folderRoot.fid ? root.dropTint : "transparent"
                 border.width: root.dndActive && root.dndTargetMode === "folder"
                     && root.dndTargetFolderId === folderRoot.fid ? 1 : 0
                 border.color: root.accentInk
@@ -7433,7 +7439,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         visible: root.showActionPicker
-        color: "#151413aa"
+        color: root.pickerVeil
         z: 50
 
         MouseArea {
@@ -7599,6 +7605,9 @@ Item {
                     easing.type: Easing.OutCubic
                 }
             }
+            // Overlay motion, not layout: the indicator floats above the list at z 900, so its
+            // width follows the drop target without reflowing a single row. Named in
+            // `tests/test_motion.py`.
             Behavior on width {
                 NumberAnimation {
                     duration: root.dndAnimationDuration
@@ -7624,7 +7633,7 @@ Item {
                 anchors.fill: parent
                 anchors.topMargin: 5
                 anchors.leftMargin: 3
-                color: "#000000"
+                color: ConnTheme.scrim
                 opacity: 0.34
                 radius: ConnTheme.buttonRadius
             }

@@ -174,7 +174,7 @@ ColumnLayout {
             radius: 4
             anchors.verticalCenter: parent.verticalCenter
             color: {
-                if (kind === "live" || kind === "connected") return "#4cc38a"
+                if (kind === "live" || kind === "connected") return ConnTheme.positive
                 if (kind === "attention") return ConnTheme.muted
                 if (kind === "error") return ConnTheme.negative
                 return ConnTheme.muted
@@ -186,7 +186,7 @@ ColumnLayout {
             font.pixelSize: ConnTheme.statusPx
             font.weight: Font.Medium
             color: {
-                if (kind === "live" || kind === "connected") return "#4cc38a"
+                if (kind === "live" || kind === "connected") return ConnTheme.positive
                 if (kind === "attention") return ConnTheme.ink2
                 if (kind === "error") return ConnTheme.negative
                 return ConnTheme.muted
@@ -213,6 +213,9 @@ ColumnLayout {
         Layout.preferredHeight: (shell.collapsed && shell.forceCollapseHeight)
             ? (shell.headerHeight + 26 + shell.collapsedExtra)
             : (bodyCol.implicitHeight + ConnTheme.cardPad * 2)
+        // The collapse is one of the two structural layout animations in the chrome (named in
+        // `tests/test_motion.py`): the card is in a column, so its siblings have to move, and a
+        // transform would overlap them. It sits at the top of the band.
         Behavior on Layout.preferredHeight { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
         clip: true
 
