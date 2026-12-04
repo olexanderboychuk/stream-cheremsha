@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
 
 import components
@@ -24,11 +23,9 @@ Item {
     property string statusConnectedText: ""
     property string statusDisconnectedText: ""
     property string actionText: ""
-    // Single primary action per card (e.g. "Налаштувати"). Always the
-    // Amber primary button, compact and left-aligned.
+    // Single primary action per card (e.g. "Налаштувати"). The shared amber
+    // primary pill (`ConnPillButton`), left-aligned, hugging its label.
     property bool actionPrimary: true
-    property string actionIconSource: ""
-    property real actionWidth: 132
     // Subtle living accent shimmer (same treatment as widget cards).
     // Optional Live/TTS quick toggles (mirror of the detail-page toggles).
     property bool showToggles: false
@@ -44,16 +41,6 @@ Item {
     signal cardClicked()
     signal liveToggled(bool on)
     signal ttsToggled(bool on)
-
-    // Mix two colors in sRGB. Used to inherit a whisper of the accent
-    // into the neutral border.
-    function mix(a, b, t) {
-        return Qt.rgba(
-            a.r + (b.r - a.r) * t,
-            a.g + (b.g - a.g) * t,
-            a.b + (b.b - a.b) * t,
-            a.a + (b.a - a.a) * t)
-    }
 
     // Content-driven height: anchored children do not propagate implicit
     // size, so derive it from the internal column.
@@ -185,48 +172,13 @@ Item {
 
             Item { Layout.fillHeight: true }
 
-            Button {
-                id: actionBtn
+            ConnPillButton {
+                id: actionPill
                 Layout.alignment: Qt.AlignLeft
                 Layout.topMargin: 14
-                Layout.preferredWidth: card.actionWidth
-                hoverEnabled: true
-                focusPolicy: Qt.NoFocus
-                font.pixelSize: 13
-                font.weight: Font.Medium
-                Layout.preferredHeight: ConnTheme.compactH
-                contentItem: Row {
-                    anchors.centerIn: parent
-                    spacing: 6
-                    Image {
-                        source: card.actionIconSource
-                        visible: card.actionIconSource !== ""
-                        width: 14
-                        height: 14
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
-                    Text {
-                        text: actionBtn.text
-                        color: card.actionPrimary ? ConnTheme.accentFg : ConnTheme.ink2
-                        font: actionBtn.font
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
-                }
-                background: Rectangle {
-                    radius: ConnTheme.buttonRadius
-                    color: card.actionPrimary
-                        ? (actionBtn.pressed ? ConnTheme.accentBtnPress
-                            : (actionBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent))
-                        : (actionBtn.pressed ? ConnTheme.btnPress
-                            : (actionBtn.hovered ? ConnTheme.btnHover : ConnTheme.btnRest))
-                    border.width: 1
-                    border.color: card.actionPrimary ? ConnTheme.accentDeep
-                        : (actionBtn.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
-                    Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-                    Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-                }
+                // The action hugs its label: a fixed 132px amber block reads as a slab.
+                Layout.preferredWidth: Math.max(120, implicitWidth)
+                primary: card.actionPrimary
                 text: card.actionText
                 onClicked: card.actionClicked()
             }

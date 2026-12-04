@@ -38,57 +38,6 @@ Item {
         color: ConnTheme.base
     }
 
-    component IconButton: Button {
-        id: iconBtn
-        property string iconSource: ""
-        property int size: 32
-        property int iconSize: 16
-        hoverEnabled: true
-        focusPolicy: Qt.NoFocus
-        implicitWidth: size
-        implicitHeight: size
-        contentItem: Image {
-            source: iconBtn.iconSource || ""
-            width: iconBtn.iconSize
-            height: iconBtn.iconSize
-            anchors.centerIn: parent
-        }
-        background: Rectangle {
-            radius: ConnTheme.buttonRadius
-            color: iconBtn.hovered ? ConnTheme.cardBase : "transparent"
-            border.width: 1
-            border.color: root.cardEdge
-        }
-    }
-
-    component PillButton: Button {
-        id: pillCtl
-        property int pillFontSize: 13
-        property color colRest: ConnTheme.cardBase
-        property color colHover: ConnTheme.raised
-        property color colPress: ConnTheme.cardTop
-        property color borRest: root.cardEdge
-        property color borHover: ConnTheme.cardEdge
-        hoverEnabled: true
-        focusPolicy: Qt.NoFocus
-        font.pixelSize: pillFontSize
-        contentItem: Text {
-            text: pillCtl.text
-            color: root.ink
-            font.pixelSize: pillCtl.pillFontSize
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-        }
-        background: Rectangle {
-            radius: ConnTheme.cardRadius
-            color: pillCtl.pressed ? pillCtl.colPress : (pillCtl.hovered ? pillCtl.colHover : pillCtl.colRest)
-            border.width: 1
-            border.color: pillCtl.hovered ? pillCtl.borHover : pillCtl.borRest
-            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-            Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-        }
-    }
 
     // Buttons are the shared ConnPillButton — no per-view button
     // implementations. Primary is the amber fill, secondary the surface step.

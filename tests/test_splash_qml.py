@@ -11,9 +11,13 @@ This test pins that guarantee so the splash can never load with a
 
 from __future__ import annotations
 
+from pathlib import Path
+
+from PySide6.QtGui import QImage
 from PySide6.QtQuick import QQuickView
 
 from stream_cheremsha.app.main import build_splash
+from stream_cheremsha.paths import stream_cheremsha_root
 
 
 def test_splash_engine_loads_splash_qml(qapp) -> None:
@@ -22,3 +26,15 @@ def test_splash_engine_loads_splash_qml(qapp) -> None:
     assert view.status() == QQuickView.Status.Ready
     assert list(view.errors()) == []
     assert view.rootObject() is not None
+
+
+def test_splash_scene_blends_into_the_graphite_surface(qapp) -> None:
+    view = build_splash()
+    source = Path(view.source().toLocalFile()).read_text()
+    assert "NumberAnimation on opacity" not in source
+
+    image = QImage(str(stream_cheremsha_root() / "assets" / "splash_scene.png"))
+    assert (image.width(), image.height()) == (1024, 1536)
+    assert image.hasAlphaChannel()
+    assert image.pixelColor(0, 768).alpha() == 0
+    assert image.pixelColor(256, 768).alpha() == 255

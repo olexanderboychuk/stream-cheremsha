@@ -4,6 +4,7 @@ CollapseHandle 1.0 CollapseHandle.qml
 SideCollapseHandle 1.0 SideCollapseHandle.qml
 ConnPillButton 1.0 ConnPillButton.qml
 ConnLinkButton 1.0 ConnLinkButton.qml
+CheremshaIconButton 1.0 CheremshaIconButton.qml
 ConnMainSwitch 1.0 ConnMainSwitch.qml
 ConnPrefSwitch 1.0 ConnPrefSwitch.qml
 ConnStatusBadge 1.0 ConnStatusBadge.qml
@@ -21,6 +22,7 @@ CheremshaDatePicker 1.0 CheremshaDatePicker.qml
 ServiceHistoryPage 1.0 ServiceHistoryPage.qml
 CheremshaModal 1.0 CheremshaModal.qml
 CheremshaColorPicker 1.0 CheremshaColorPicker.qml
+CheremshaFontPicker 1.0 CheremshaFontPicker.qml
 CheremshaKeycap 1.0 CheremshaKeycap.qml
 CheremshaSoundCard 1.0 CheremshaSoundCard.qml
 CheremshaSoundRow 1.0 CheremshaSoundRow.qml

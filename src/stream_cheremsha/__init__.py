@@ -1,3 +1,3 @@
 """Stream Cheremsha вЂ” live chat to Ukrainian TTS MVP."""
 
-__version__ = "0.24.5"
+__version__ = "0.25.0"

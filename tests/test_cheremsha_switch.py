@@ -89,7 +89,7 @@ def test_colours_are_palette_values():
 
 def test_the_qml_switch_is_the_same_control():
     text = (stream_cheremsha_root() / "qml" / "components" / "CheremshaSwitch.qml").read_text()
-    assert "border.width: sw.checked ? 0 : 1" in text  # ring off on the fill
+    assert "border.width: (sw.checked && !sw.visualFocus) ? 0 : 1" in text  # ring off on the fill
     assert "ConnTheme.accentBtnRest" in text
     assert "accentDeep" not in text  # no amber ring anywhere
     assert "ConnTheme.switchW" in text and "ConnTheme.switchH" in text

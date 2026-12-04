@@ -39,8 +39,6 @@ Item {
     readonly property color muted: ConnTheme.muted
     readonly property color fieldBg: ConnTheme.fieldBg
     readonly property color accent: ConnTheme.accent
-    readonly property color accentHover: ConnTheme.accentBtnHover
-    readonly property color accentPress: ConnTheme.accentBtnPress
     // Selection wash: the structural hairline at 20%, derived from the token.
     readonly property color accentSoft: Qt.hsla(ConnTheme.cardEdge.hslHue, ConnTheme.cardEdge.hslSaturation,
         ConnTheme.cardEdge.hslLightness, 0.2)
@@ -1428,79 +1426,8 @@ Item {
         else if (index === 0) root.applyLayoutPreset(1920, 1080, root.loc("widgets.layouts.default_name"));
     }
 
-    component EditorIconButton: Button {
-        id: editorIconButton
-        property string iconName: ""
-        property string toolTipText: ""
-        property bool active: false
-        implicitWidth: 40
-        implicitHeight: 40
-        padding: 6
-        hoverEnabled: true
-        focusPolicy: Qt.NoFocus
-        contentItem: Image {
-            source: editorIconButton.iconName ? Qt.resolvedUrl("../assets/icons/" + editorIconButton.iconName) : ""
-            fillMode: Image.PreserveAspectFit
-            sourceSize.width: Math.max(1, Math.round(editorIconButton.availableWidth))
-            sourceSize.height: Math.max(1, Math.round(editorIconButton.availableHeight))
-            smooth: true
-            mipmap: true
-            opacity: editorIconButton.enabled ? 1.0 : 0.4
-        }
-        background: Rectangle {
-            radius: ConnTheme.buttonRadius
-            color: editorIconButton.active
-                ? ConnTheme.btnHover
-                : (editorIconButton.pressed ? ConnTheme.btnPress : (editorIconButton.hovered ? ConnTheme.btnHover : "transparent"))
-            border.width: editorIconButton.active || editorIconButton.hovered ? 1 : 0
-            border.color: editorIconButton.active ? ConnTheme.cardTop
-                : ConnTheme.btnEdgeHover
-        }
-        ToolTip.visible: editorIconButton.hovered && editorIconButton.toolTipText !== ""
-        ToolTip.text: editorIconButton.toolTipText
-        ToolTip.delay: 450
-    }
 
-    component LayoutPrimaryButton: Button {
-        id: layoutPrimaryButton
-        property string iconName: ""
-        property int buttonFontSize: 12
-        implicitHeight: 38
-        leftPadding: 14
-        rightPadding: 14
-        hoverEnabled: true
-        focusPolicy: Qt.NoFocus
-        contentItem: Row {
-            anchors.centerIn: parent
-            spacing: 7
-            Image {
-                source: layoutPrimaryButton.iconName ? Qt.resolvedUrl("../assets/icons/" + layoutPrimaryButton.iconName) : ""
-                visible: layoutPrimaryButton.iconName !== ""
-                width: 20
-                height: 20
-                sourceSize.width: 40
-                sourceSize.height: 40
-                smooth: true
-                mipmap: true
-                fillMode: Image.PreserveAspectFit
-                anchors.verticalCenter: parent.verticalCenter
-            }
-            Text {
-                text: layoutPrimaryButton.text
-                color: ConnTheme.accentFg
-                font.pixelSize: layoutPrimaryButton.buttonFontSize
-                font.weight: Font.Medium
-                anchors.verticalCenter: parent.verticalCenter
-            }
-        }
-        background: Rectangle {
-            radius: ConnTheme.buttonRadius
-            color: layoutPrimaryButton.pressed ? ConnTheme.accentBtnPress
-                : (layoutPrimaryButton.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-            border.width: 0
-            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-        }
-    }
+
 
     // One button language: the shared ConnPillButton. Primary is the amber fill with
     // dark ink and no ring; secondary is the surface step with a hairline.
@@ -2705,20 +2632,13 @@ Item {
                                 root.galleryCategory = ["all","tiktok","twitch","youtube","kick"][idx] || "all";
                             }
                         }
-                        Rectangle {
+                        ConnPillButton {
                             id: createWidgetButton
-                            implicitWidth: 160; implicitHeight: ConnTheme.controlH; radius: ConnTheme.buttonRadius
-                            property bool hovered: createWidgetMa.containsMouse
-                            color: createWidgetMa.pressed ? ConnTheme.accentBtnPress : ConnTheme.accent
-                            border.width: 0
-                            Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
-                            Behavior on border.color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
-                            RowLayout {
-                                anchors.centerIn: parent; spacing: ConnTheme.iconGap
-                                Image { source: Qt.resolvedUrl("../assets/icons/plus_dark.svg"); width: ConnTheme.iconPx; height: ConnTheme.iconPx; fillMode: Image.PreserveAspectFit }
-                                Text { text: root.loc("widgets.gallery.create"); color: ConnTheme.accentFg; font.pixelSize: 13; font.weight: Font.Medium }
-                            }
-                            MouseArea { id: createWidgetMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.openCreateModal() }
+                            implicitWidth: 160
+                            primary: true
+                            iconName: "plus.svg"
+                            text: root.loc("widgets.gallery.create")
+                            onClicked: root.openCreateModal()
                         }
                     }
 
@@ -3296,7 +3216,7 @@ Item {
                                         var iid = grow.ensureInstId();
                                         if (iid && typeof api !== "undefined" && api) api.copyWidgetInstanceUrl(iid);
                                         grow._copied = true;
-                                        copiedTimer.restart();
+                                        copiedTimer2.restart();
                                     }
                                     onOpenClicked: {
                                         var pid = grow.ensureInstId();
@@ -3360,7 +3280,7 @@ Item {
                                         }
                                     }
                                     Timer {
-                                        id: copiedTimer
+                                        id: copiedTimer2
                                         interval: 1500; repeat: false
                                         onTriggered: grow._copied = false
                                     }
@@ -3391,7 +3311,7 @@ Item {
                                             spacing: 2
                                             Rectangle {
                                                 Layout.fillWidth: true; implicitHeight: 34; radius: ConnTheme.cardRadius
-                                                color: dupMa.pressed ? cardEdgeStrong : (dupMa.containsMouse ? cardEdge : "transparent")
+                                                color: dupMa2.pressed ? cardEdgeStrong : (dupMa2.containsMouse ? cardEdge : "transparent")
                                                 Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
                                                 RowLayout {
                                                     anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 10
@@ -3400,7 +3320,7 @@ Item {
                                                     Text { text: grow.dupText; color: ink; font.pixelSize: 12; Layout.fillWidth: true }
                                                 }
                                                 MouseArea {
-                                                    id: dupMa
+                                                    id: dupMa2
                                                     anchors.fill: parent
                                                     hoverEnabled: true
                                                     cursorShape: Qt.PointingHandCursor
@@ -3416,7 +3336,7 @@ Item {
                                                 // Fallback widgets have nothing stored to delete yet.
                                                 visible: grow.instance && grow.instance.id
                                                 Layout.fillWidth: true; implicitHeight: 34; radius: ConnTheme.cardRadius
-                                                color: delMa.pressed ? cardEdge : (delMa.containsMouse ? ConnTheme.raised : "transparent")
+                                                color: delMa2.pressed ? cardEdge : (delMa2.containsMouse ? ConnTheme.raised : "transparent")
                                                 Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
                                                 RowLayout {
                                                     anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 10
@@ -3425,7 +3345,7 @@ Item {
                                                     Text { text: grow.delText; color: ConnTheme.negative; font.pixelSize: 12; Layout.fillWidth: true }
                                                 }
                                                 MouseArea {
-                                                    id: delMa
+                                                    id: delMa2
                                                     anchors.fill: parent
                                                     hoverEnabled: true
                                                     cursorShape: Qt.PointingHandCursor
@@ -3550,10 +3470,11 @@ Item {
                             }
                         }
 
-                        LayoutPrimaryButton {
+                        ConnPillButton {
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
                             text: root.loc("widgets.layouts.create")
                             iconName: "web_plus.svg"
+                            primary: true
                             onClicked: root.createLayoutAndOpen()
                         }
                     }
@@ -4028,10 +3949,11 @@ Item {
                                 wrapMode: Text.Wrap
                                 horizontalAlignment: Text.AlignHCenter
                             }
-                            LayoutPrimaryButton {
+                            ConnPillButton {
                                 Layout.alignment: Qt.AlignHCenter
                                 text: root.loc("widgets.layouts.create")
                                 iconName: "web_plus.svg"
+                                primary: true
                                 onClicked: root.createLayoutAndOpen()
                             }
                         }
@@ -4069,7 +3991,9 @@ Item {
                             anchors.rightMargin: 10
                             spacing: 6
 
-                            EditorIconButton {
+                            CheremshaIconButton {
+                                buttonSize: 40
+                                iconPx: 28
                                 iconName: "web_back.svg"
                                 toolTipText: root.loc("widgets.common.back")
                                 onClicked: {
@@ -4161,7 +4085,9 @@ Item {
                                 onActivated: function(idx) { root.switchLayoutByIndex(idx); }
                             }
 
-                            EditorIconButton {
+                            CheremshaIconButton {
+                                buttonSize: 40
+                                iconPx: 28
                                 iconName: "web_plus.svg"
                                 toolTipText: root.loc("widgets.layouts.new")
                                 onClicked: {
@@ -4172,7 +4098,9 @@ Item {
                                     }
                                 }
                             }
-                            EditorIconButton {
+                            CheremshaIconButton {
+                                buttonSize: 40
+                                iconPx: 28
                                 iconName: "copy.svg"
                                 toolTipText: root.loc("widgets.common.duplicate")
                                 onClicked: {
@@ -4185,7 +4113,9 @@ Item {
                                     }
                                 }
                             }
-                            EditorIconButton {
+                            CheremshaIconButton {
+                                buttonSize: 40
+                                iconPx: 28
                                 iconName: "web_trash.svg"
                                 toolTipText: root.loc("widgets.common.delete")
                                 enabled: (root.layoutDocList || []).length > 1
@@ -4199,13 +4129,17 @@ Item {
 
                             Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 24; color: cardEdge }
 
-                            EditorIconButton {
+                            CheremshaIconButton {
+                                buttonSize: 40
+                                iconPx: 28
                                 iconName: "editor_undo.svg"
                                 toolTipText: root.loc("widgets.layouts.editor.undo")
                                 enabled: (root._undoStack || []).length > 0
                                 onClicked: root.undo()
                             }
-                            EditorIconButton {
+                            CheremshaIconButton {
+                                buttonSize: 40
+                                iconPx: 28
                                 iconName: "editor_redo.svg"
                                 toolTipText: root.loc("widgets.layouts.editor.redo")
                                 enabled: (root._redoStack || []).length > 0
@@ -4221,10 +4155,10 @@ Item {
                                     if (api) api.previewLayout(root.activeLayoutId);
                                 }
                             }
-                            LayoutPrimaryButton {
+                            ConnPillButton {
                                 text: root.loc("widgets.common.save")
                                 iconName: "check.svg"
-                                implicitHeight: 34
+                                primary: true
                                 onClicked: {
                                     if (root.saveLayoutEditor() && root.layoutsOnly)
                                         root.showLayoutList();
@@ -4344,11 +4278,11 @@ Item {
                                                         Layout.fillWidth: true
                                                         elide: Text.ElideRight
                                                     }
-                                                     EditorIconButton {
+                                                     CheremshaIconButton {
                                                          iconName: "web_plus.svg"
                                                          toolTipText: root.loc("widgets.layouts.editor.add_widget")
-                                                        implicitWidth: 28
-                                                        implicitHeight: 28
+                                                        buttonSize: 28
+                                                        iconPx: 16
                                                         onClicked: root.addLayoutWidget(modelData.type, modelData.label)
                                                     }
                                                 }
@@ -4420,11 +4354,11 @@ Item {
                                     id: canvasControlsRow
                                     anchors.centerIn: parent
                                     spacing: 2
-                                    EditorIconButton {
+                                    CheremshaIconButton {
                                         iconName: "editor_zoom_out.svg"
                                         toolTipText: root.loc("widgets.layouts.editor.zoom_out")
-                                        implicitWidth: 28
-                                        implicitHeight: 28
+                                        buttonSize: 28
+                                        iconPx: 16
                                         enabled: root.layoutCanvasZoom > 0.25
                                         onClicked: root.setLayoutCanvasZoom(root.layoutCanvasZoom - 0.1)
                                     }
@@ -4435,11 +4369,11 @@ Item {
                                         font.pixelSize: 11
                                         horizontalAlignment: Text.AlignHCenter
                                     }
-                                    EditorIconButton {
+                                    CheremshaIconButton {
                                         iconName: "editor_zoom_in.svg"
                                         toolTipText: root.loc("widgets.layouts.editor.zoom_in")
-                                        implicitWidth: 28
-                                        implicitHeight: 28
+                                        buttonSize: 28
+                                        iconPx: 16
                                         enabled: root.layoutCanvasZoom < 3.0
                                         onClicked: root.setLayoutCanvasZoom(root.layoutCanvasZoom + 0.1)
                                     }
@@ -5254,39 +5188,35 @@ Item {
                                                 elide: Text.ElideRight
                                             }
 
-                                            EditorIconButton {
+                                            CheremshaIconButton {
                                                 iconName: "chevron-up.svg"
                                                 toolTipText: root.loc("widgets.layouts.editor.layer_up")
-                                                implicitWidth: 30
-                                                implicitHeight: 30
-                                                padding: 4
+                                                buttonSize: 30
+                                                iconPx: 22
                                                 enabled: realIndex < layerCount - 1
                                                 onClicked: root.moveWidgetLayer(realIndex, realIndex + 1)
                                             }
-                                            EditorIconButton {
+                                            CheremshaIconButton {
                                                 iconName: "chevron-down.svg"
                                                 toolTipText: root.loc("widgets.layouts.editor.layer_down")
-                                                implicitWidth: 30
-                                                implicitHeight: 30
-                                                padding: 4
+                                                buttonSize: 30
+                                                iconPx: 22
                                                 enabled: realIndex > 0
                                                 onClicked: root.moveWidgetLayer(realIndex, realIndex - 1)
                                             }
-                                            EditorIconButton {
+                                            CheremshaIconButton {
                                                 iconName: modelData.locked ? "editor_lock.svg" : "editor_unlock.svg"
                                                 toolTipText: modelData.locked ? root.loc("widgets.layouts.editor.unlock") : root.loc("widgets.layouts.editor.lock")
-                                                implicitWidth: 30
-                                                implicitHeight: 30
-                                                padding: 4
+                                                buttonSize: 30
+                                                iconPx: 22
                                                 active: modelData.locked
                                                 onClicked: root.toggleWidgetLock(realIndex)
                                             }
-                                            EditorIconButton {
+                                            CheremshaIconButton {
                                                 iconName: modelData.visible === false ? "editor_eye_off.svg" : "editor_eye.svg"
                                                 toolTipText: modelData.visible === false ? root.loc("widgets.layouts.editor.show") : root.loc("widgets.layouts.editor.hide")
-                                                implicitWidth: 30
-                                                implicitHeight: 30
-                                                padding: 4
+                                                buttonSize: 30
+                                                iconPx: 22
                                                 onClicked: root.toggleWidgetVisibility(realIndex)
                                             }
                                         }
@@ -5364,7 +5294,9 @@ Item {
                                     }
                                 }
                                 Item { Layout.fillWidth: true }
-                                EditorIconButton {
+                                CheremshaIconButton {
+                                    buttonSize: 40
+                                    iconPx: 28
                                     iconName: "web_trash.svg"
                                     toolTipText: root.loc("widgets.layouts.editor.delete_widget")
                                     enabled: root.selectedLayoutItem() !== null
@@ -5540,11 +5472,11 @@ Item {
                                 text: (api && api.overlayBaseUrl) ? api.layoutOverlayUrl(root.activeLayoutId || "default") : ""
                                 background: Rectangle { radius: ConnTheme.buttonRadius; color: fieldBg }
                             }
-                            EditorIconButton {
+                            CheremshaIconButton {
                                 iconName: "copy.svg"
                                 toolTipText: "Скопіювати URL"
-                                implicitWidth: 28
-                                implicitHeight: 28
+                                buttonSize: 28
+                                iconPx: 16
                                 onClicked: if (api) api.copyLayoutOverlayUrl(root.activeLayoutId || "default")
                             }
                         }

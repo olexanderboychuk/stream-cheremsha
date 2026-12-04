@@ -7,10 +7,20 @@ import components
 // States are surface steps (rest / hover / press) with a hairline; the press is
 // darker, never brighter.
 Item {
+    Accessible.role: Accessible.Button
+    Accessible.name: h.title
+    Accessible.onPressAction: h.toggled()
     id: h
     property bool collapsed: false
+    // The platform rail colour this handle belongs to; callers set it per platform.
     property color accent: ConnTheme.twBar
+    property string title: ""
     signal toggled()
+    focus: true
+    activeFocusOnTab: true
+    Keys.onReturnPressed: h.toggled()
+    Keys.onEnterPressed: h.toggled()
+    Keys.onSpacePressed: h.toggled()
 
     implicitWidth: ConnTheme.compactH
     implicitHeight: ConnTheme.compactH
@@ -39,7 +49,7 @@ Item {
             angle: h.collapsed ? 0 : 180
             Behavior on angle { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
         }
-        opacity: tap.containsMouse ? 1.0 : 0.65
+        opacity: (tap.containsMouse || tap.visualFocus) ? 1.0 : 0.65
         Behavior on opacity { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
     }
 
@@ -48,6 +58,17 @@ Item {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
+        focus: true
+        Keys.onReturnPressed: h.toggled()
+        Keys.onEnterPressed: h.toggled()
+        Keys.onSpacePressed: h.toggled()
         onClicked: h.toggled()
+    }
+    Rectangle {
+        anchors.fill: parent
+        radius: ConnTheme.cardRadius
+        color: "transparent"
+        border.width: tap.visualFocus ? 1 : 0
+        border.color: ConnTheme.focusRing
     }
 }

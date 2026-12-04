@@ -13,8 +13,8 @@ os.environ.setdefault("QT_QPA_PLATFORMTHEME", "")
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 
-from PySide6.QtCore import Qt, QTimer
 from PySide6.QtCore import QEventLoop as QtEventLoop
+from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QApplication
 from qasync import QEventLoop
 
@@ -30,6 +30,10 @@ def main() -> None:
     from stream_cheremsha.ui.ui_font import register_ui_fonts
 
     register_ui_fonts()
+    from stream_cheremsha.ui.app_styles import app_palette, popup_qss
+
+    app.setPalette(app_palette())
+    app.setStyleSheet(popup_qss())
     loop = QEventLoop(app)
     import asyncio
 

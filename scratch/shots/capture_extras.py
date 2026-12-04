@@ -22,6 +22,10 @@ os.makedirs(OUT, exist_ok=True)
 
 def main() -> None:
     app = QApplication(sys.argv)
+    from stream_cheremsha.ui.app_styles import app_palette, popup_qss
+
+    app.setPalette(app_palette())
+    app.setStyleSheet(popup_qss())
 
     from stream_cheremsha import l10n
     from stream_cheremsha.ui.chat_popout import ChatPopoutWindow

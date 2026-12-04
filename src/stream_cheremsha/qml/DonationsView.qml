@@ -73,81 +73,6 @@ Item {
         color: ConnTheme.base
     }
 
-    // ---- Cheremsha button system (same language as DocksView) ----
-    component PrimaryButton: Button {
-        id: primaryBtn
-        property int fontSize: 13
-        property string btnIcon: ""
-        hoverEnabled: true
-        focusPolicy: Qt.NoFocus
-        font.pixelSize: fontSize
-        font.weight: Font.Medium
-        contentItem: Row {
-            anchors.centerIn: parent
-            spacing: 6
-            Image {
-                source: primaryBtn.btnIcon
-                visible: primaryBtn.btnIcon !== ""
-                width: 14
-                height: 14
-                anchors.verticalCenter: parent.verticalCenter
-            }
-            Text {
-                text: primaryBtn.text
-                color: ConnTheme.accentFg
-                font: primaryBtn.font
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-                anchors.verticalCenter: parent.verticalCenter
-            }
-        }
-        background: Rectangle {
-            implicitHeight: ConnTheme.controlH
-            radius: ConnTheme.buttonRadius
-            color: primaryBtn.pressed ? ConnTheme.accentBtnPress
-                : (primaryBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-            border.width: 0
-            Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-        }
-    }
-
-    component SecondaryButton: Button {
-        id: secondaryBtn
-        property int fontSize: 13
-        property string btnIcon: ""
-        hoverEnabled: true
-        focusPolicy: Qt.NoFocus
-        font.pixelSize: fontSize
-        contentItem: Row {
-            anchors.centerIn: parent
-            spacing: 6
-            Image {
-                source: secondaryBtn.btnIcon
-                visible: secondaryBtn.btnIcon !== ""
-                width: 14
-                height: 14
-                anchors.verticalCenter: parent.verticalCenter
-            }
-            Text {
-                text: secondaryBtn.text
-                color: ConnTheme.ink2
-                font: secondaryBtn.font
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-                anchors.verticalCenter: parent.verticalCenter
-            }
-        }
-        background: Rectangle {
-            implicitHeight: 34
-            radius: ConnTheme.cardRadius
-            color: secondaryBtn.hovered ? ConnTheme.raised : ConnTheme.base
-            border.width: 1
-            border.color: secondaryBtn.hovered ? ConnTheme.cardTop : ConnTheme.raised
-            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-            Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-        }
-    }
-
     component DangerButton: Button {
         id: dangerBtn
         property int fontSize: 12
@@ -391,9 +316,8 @@ Item {
                 }
             }
             RowLayout {
-                Layout.fillWidth: true
-                spacing: 8
-                PrimaryButton {
+                ConnPillButton {
+                    primary: true
                     text: tokenRoot.saveText
                     onClicked: tokenRoot.saveClicked()
                 }
@@ -499,11 +423,11 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 12
-                SecondaryButton {
+                ConnPillButton {
+                    iconName: "web_back.svg"
                     visible: root.screen !== "pick"
                     Layout.alignment: Qt.AlignTop
                     Layout.topMargin: 2
-                    btnIcon: Qt.resolvedUrl("../assets/icons/web_back.svg")
                     text: { donApi.uiTick; return donApi.loc("donations.back_services") }
                     onClicked: root.screen = "pick"
                 }

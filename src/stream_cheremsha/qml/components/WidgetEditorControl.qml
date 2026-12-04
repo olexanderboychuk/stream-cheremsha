@@ -150,7 +150,7 @@ ColumnLayout {
             implicitHeight: 36
             contentItem: Text { text: comboBox.displayText; color: ConnTheme.ink; font.pixelSize: 13; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
             background: Rectangle { radius: ConnTheme.cardRadius; color: ConnTheme.base; border.width: 1; border.color: comboBox.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge; Behavior on border.color { ColorAnimation { duration: 160 } } }
-            indicator: Image { x: comboBox.width - width - 12; y: (comboBox.height - height) / 2; source: Qt.resolvedUrl("../../assets/icons/chevron-down.svg"); width: ConnTheme.iconPx; height: ConnTheme.iconPx; fillMode: Image.PreserveAspectFit; color: comboBox.popup.visible ? ConnTheme.ink2 : ConnTheme.muted; font.pixelSize: 14 }
+            indicator: Image { x: comboBox.width - width - 12; y: (comboBox.height - height) / 2; source: Qt.resolvedUrl("../../assets/icons/chevron-down.svg"); width: ConnTheme.iconPx; height: ConnTheme.iconPx; fillMode: Image.PreserveAspectFit }
             delegate: ItemDelegate {
                 id: comboDelegate
                 required property int index
@@ -302,7 +302,7 @@ ColumnLayout {
                             currentIndex: Math.max(0, platEditor.platformOptions.indexOf(String(modelData.platform || "").toLowerCase()))
                             contentItem: Text { text: platCombo.displayText; color: ConnTheme.ink; font.pixelSize: 13; font.capitalization: Font.Capitalize; verticalAlignment: Text.AlignVCenter; leftPadding: 10; elide: Text.ElideRight }
                             background: Rectangle { radius: ConnTheme.cardRadius; color: ConnTheme.base; border.width: 1; border.color: platCombo.hovered ? ConnTheme.cardEdge : ConnTheme.cardEdge; Behavior on border.color { ColorAnimation { duration: 160 } } }
-                            indicator: Image { x: platCombo.width - width - 12; y: (platCombo.height - height) / 2; source: Qt.resolvedUrl("../../assets/icons/chevron-down.svg"); width: ConnTheme.iconPx; height: ConnTheme.iconPx; fillMode: Image.PreserveAspectFit; color: platCombo.popup.visible ? ConnTheme.ink2 : ConnTheme.muted; font.pixelSize: 14 }
+                            indicator: Image { x: platCombo.width - width - 12; y: (platCombo.height - height) / 2; source: Qt.resolvedUrl("../../assets/icons/chevron-down.svg"); width: ConnTheme.iconPx; height: ConnTheme.iconPx; fillMode: Image.PreserveAspectFit }
                             delegate: ItemDelegate {
                                 required property int index
                                 width: platCombo.width - 8

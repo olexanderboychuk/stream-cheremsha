@@ -56,29 +56,11 @@ Rectangle {
             horizontalAlignment: Text.AlignHCenter
             Behavior on color { ColorAnimation { duration: 150 } }
         }
-        Button {
+        ConnPillButton {
+            primary: true
             Layout.alignment: Qt.AlignHCenter
             text: spApi.strings.add_button || "+ Додати звук"
-            hoverEnabled: true
-            focusPolicy: Qt.TabFocus
-            font.pixelSize: 13
-            font.weight: Font.Medium
             implicitWidth: 170
-            implicitHeight: 38
-            contentItem: Text {
-                text: parent.text
-                color: ConnTheme.accentFg
-                font: parent.font
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-            }
-            background: Rectangle {
-                radius: ConnTheme.buttonRadius
-                color: parent.pressed ? ConnTheme.accentBtnPress
-                    : (parent.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-                border.width: 0
-                Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-            }
             onClicked: root.addRequested()
         }
     }

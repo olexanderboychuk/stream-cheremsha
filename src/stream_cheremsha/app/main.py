@@ -32,6 +32,7 @@ from qasync import QEventLoop
 
 from stream_cheremsha.diagnostics.runtime import install_runtime_diagnostics
 from stream_cheremsha.paths import stream_cheremsha_root
+from stream_cheremsha.ui.app_styles import app_palette, popup_qss
 from stream_cheremsha.ui.ui_font import register_ui_fonts
 
 logger = logging.getLogger(__name__)
@@ -146,6 +147,10 @@ def main() -> None:
     QQuickStyle.setStyle("Basic")
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(True)
+    # The tooltip label and native menus are parentless top-level windows: only the app palette
+    # and the app stylesheet reach them, so both carry the chrome tokens.
+    app.setPalette(app_palette())
+    app.setStyleSheet(popup_qss())
     app.setOrganizationName("stream-cheremsha")
     app.setApplicationName("Stream Cheremsha")
     app.setApplicationDisplayName("Stream Cheremsha")

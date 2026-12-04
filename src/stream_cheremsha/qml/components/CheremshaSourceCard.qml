@@ -266,45 +266,16 @@ Item {
                 Layout.fillWidth: true
                 spacing: 8
 
-                Button {
+                ConnPillButton {
                     id: copyBtn
                     Layout.fillWidth: true
                     Layout.maximumWidth: 140
-                    hoverEnabled: true
-                    focusPolicy: Qt.NoFocus
-                    font.pixelSize: 13
-                    font.weight: Font.Medium
-                    contentItem: Row {
-                        anchors.centerIn: parent
-                        spacing: 6
-                        Image {
-                            source: card.copyIconSource
-                            visible: card.copyIconSource !== ""
-                            width: 14
-                            height: 14
-                            anchors.verticalCenter: parent.verticalCenter
-                        }
-                        Text {
-                            text: copyBtn.text
-                            color: ConnTheme.ink
-                            font: copyBtn.font
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                            anchors.verticalCenter: parent.verticalCenter
-                        }
-                    }
-                    background: Rectangle {
-                        radius: ConnTheme.buttonRadius
-                        color: copyBtn.pressed ? ConnTheme.cardBase : (copyBtn.hovered ? ConnTheme.cardEdge : ConnTheme.raised)
-                        border.width: 1
-                        border.color: copyBtn.hovered ? ConnTheme.cardTop : ConnTheme.cardTop
-                        Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-                    }
+                    iconSource: card.copyIconSource
                     text: card.copyButtonText
                     onClicked: card.copyClicked()
                 }
 
-                Button {
+                ConnPillButton {
                     id: openBtn
                     visible: card.showOpenButton
                     Layout.fillWidth: !card.openIconOnly
@@ -312,80 +283,21 @@ Item {
                     Layout.preferredWidth: card.openIconOnly ? 34 : -1
                     Layout.preferredHeight: card.openIconOnly ? 32 : -1
                     Layout.alignment: Qt.AlignVCenter
-                    hoverEnabled: true
-                    focusPolicy: Qt.NoFocus
-                    font.pixelSize: 13
-                    ToolTip.visible: card.openIconOnly && openBtn.hovered
-                    ToolTip.text: card.openButtonText
-                    contentItem: card.openIconOnly ? openIconGlyph : openTextRow
-                    Row {
-                        id: openTextRow
-                        visible: !card.openIconOnly
-                        anchors.centerIn: parent
-                        spacing: 6
-                        Image {
-                            source: card.openIconSource
-                            visible: card.openIconSource !== ""
-                            width: 14
-                            height: 14
-                            anchors.verticalCenter: parent.verticalCenter
-                        }
-                        Text {
-                            text: openBtn.text
-                            color: ConnTheme.ink2
-                            font: openBtn.font
-                            horizontalAlignment: Text.AlignHCenter
-                            verticalAlignment: Text.AlignVCenter
-                            anchors.verticalCenter: parent.verticalCenter
-                        }
-                    }
-                    Image {
-                        id: openIconGlyph
-                        visible: card.openIconOnly
-                        source: card.openIconSource
-                        width: 15
-                        height: 15
-                        anchors.centerIn: parent
-                    }
-                    background: Rectangle {
-                        radius: ConnTheme.cardRadius
-                        color: openBtn.hovered ? ConnTheme.raised : ConnTheme.base
-                        border.width: 1
-                        border.color: openBtn.hovered ? ConnTheme.cardTop : ConnTheme.raised
-                        Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-                        Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-                    }
-                    text: card.openButtonText
+                    text: card.openIconOnly ? "" : card.openButtonText
+                    iconSource: card.openIconSource
+                    toolTipText: card.openIconOnly ? card.openButtonText : ""
                     onClicked: card.openClicked()
                 }
 
-                Rectangle {
+                CheremshaIconButton {
                     id: kebabBtn
                     visible: card.showMenuButton
                     Layout.preferredWidth: 34
                     Layout.preferredHeight: 32
                     Layout.alignment: Qt.AlignVCenter
-                    radius: ConnTheme.cardRadius
-                    color: kebabMa.pressed ? ConnTheme.cardTop : (kebabMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge)
-                    border.width: 1
-                    border.color: kebabMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardTop
-                    Behavior on color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
-                    Behavior on border.color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
-                    Column {
-                        anchors.centerIn: parent
-                        spacing: 2
-                        Repeater {
-                            model: 3
-                            Rectangle { width: 4; height: 4; radius: 2; color: ConnTheme.ink }
-                        }
-                    }
-                    MouseArea {
-                        id: kebabMa
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: card.menuClicked()
-                    }
+                    buttonSize: 34
+                    iconName: "more.svg"
+                    onClicked: card.menuClicked()
                 }
             }
         }

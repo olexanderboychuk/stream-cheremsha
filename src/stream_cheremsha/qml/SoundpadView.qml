@@ -477,35 +477,18 @@ Item {
                     color: libraryBtn.hovered ? ConnTheme.btnHover : "transparent"
                     border.width: 1
                     border.color: libraryBtn.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
-                    Behavior on border.color { ColorAnimation { duration: 130 } }
+                    Behavior on border.color { ColorAnimation { duration: 130; easing.type: Easing.OutCubic } }
                 }
                 scale: libraryBtn.pressed ? ConnTheme.pressScale : 1.0
-                Behavior on scale { NumberAnimation { duration: 100 } }
+                Behavior on scale { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
                 onClicked: { spApi.openLibrary(); root.showLibraryModal = true; }
             }
             // primary add
-            Button {
+            ConnPillButton {
                 id: addBtn
+                primary: true
                 text: spApi.strings.add_button || "+ Додати звук"
-                hoverEnabled: true
-                focusPolicy: Qt.TabFocus
-                font.pixelSize: 13
-                font.weight: Font.Medium
                 implicitWidth: 150
-                implicitHeight: ConnTheme.controlH
-                contentItem: Text {
-                    text: addBtn.text; color: ConnTheme.accentFg; font: addBtn.font
-                    horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                }
-                background: Rectangle {
-                    radius: ConnTheme.buttonRadius
-                    color: addBtn.pressed ? ConnTheme.accentBtnPress
-                        : (addBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-                    border.width: 0
-                    Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-                }
-                scale: addBtn.pressed ? ConnTheme.pressScale : 1.0
-                Behavior on scale { NumberAnimation { duration: 100 } }
                 onClicked: root.pickAndAdd()
             }
         }
@@ -837,41 +820,15 @@ Item {
             RowLayout {
                 spacing: 10
                 Item { Layout.fillWidth: true }
-                Button {
+                ConnPillButton {
                     text: spApi.strings.cancel || "Скасувати"
-                    hoverEnabled: true
-                    focusPolicy: Qt.TabFocus
-                    font.pixelSize: 13
                     implicitWidth: 120
-                    implicitHeight: ConnTheme.controlH
-                    contentItem: Text {
-                        text: parent.text; color: ConnTheme.ink2; font: parent.font
-                        horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                    }
-                    background: Rectangle {
-                        radius: ConnTheme.buttonRadius
-                        color: parent.hovered ? ConnTheme.btnHover : ConnTheme.btnRest
-                        border.width: 1; border.color: parent.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
-                    }
                     onClicked: addModal.closeRequested()
                 }
-                Button {
+                ConnPillButton {
+                    primary: true
                     text: spApi.strings.add_title || "Додати звук"
-                    hoverEnabled: true
-                    focusPolicy: Qt.TabFocus
-                    font.pixelSize: 13
-                    font.weight: Font.Medium
                     implicitWidth: 150
-                    implicitHeight: ConnTheme.controlH
-                    contentItem: Text {
-                        text: parent.text; color: ConnTheme.accentFg; font: parent.font
-                        horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                    }
-                    background: Rectangle {
-                        radius: ConnTheme.buttonRadius
-                        color: parent.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent
-                        border.width: 0
-                    }
                     onClicked: root._saveAddSound()
                 }
             }
@@ -1152,35 +1109,15 @@ Item {
             RowLayout {
                 spacing: 10
                 Item { Layout.fillWidth: true }
-                Button {
+                ConnPillButton {
                     text: spApi.strings.cancel || "Скасувати"
-                    hoverEnabled: true
-                    implicitWidth: 120; implicitHeight: ConnTheme.controlH
-                    contentItem: Text {
-                        text: parent.text; color: ConnTheme.ink2; font.pixelSize: 13
-                        horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                    }
-                    background: Rectangle {
-                        radius: ConnTheme.buttonRadius
-                        color: parent.hovered ? ConnTheme.btnHover : ConnTheme.btnRest
-                        border.width: 1; border.color: ConnTheme.btnEdge
-                    }
+                    implicitWidth: 120
                     onClicked: editModal.closeRequested()
                 }
-                Button {
+                ConnPillButton {
+                    primary: true
                     text: spApi.strings.save || "Зберегти"
-                    hoverEnabled: true
-                    font.weight: Font.Medium
-                    implicitWidth: 130; implicitHeight: ConnTheme.controlH
-                    contentItem: Text {
-                        text: parent.text; color: ConnTheme.accentFg; font.pixelSize: 13; font.weight: Font.Medium
-                        horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                    }
-                    background: Rectangle {
-                        radius: ConnTheme.buttonRadius
-                        color: parent.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent
-                        border.width: 0
-                    }
+                    implicitWidth: 130
                     onClicked: root._saveEditSound()
                 }
             }

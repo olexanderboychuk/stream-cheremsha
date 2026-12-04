@@ -27,11 +27,13 @@ Button {
         // Active category reads as a surface step, not an accent fill.
         color: !root.enabled ? ConnTheme.base
             : root.active ? ConnTheme.cardEdge
-            : root.pressed ? ConnTheme.cardEdge : (root.hovered ? ConnTheme.cardBase : "#15141324")
+            : root.pressed ? ConnTheme.cardEdge
+            : (root.hovered ? ConnTheme.cardBase
+                : Qt.rgba(ConnTheme.base.r, ConnTheme.base.g, ConnTheme.base.b, 0.14))
         border.width: 1
         border.color: !root.enabled ? ConnTheme.cardEdge
             : root.active ? ConnTheme.cardTop
-            : root.visualFocus ? ConnTheme.muted
+            : root.visualFocus ? ConnTheme.focusRing
             : root.hovered ? ConnTheme.cardTop : ConnTheme.raised
         Behavior on color { ColorAnimation { duration: 130 } }
         Behavior on border.color { ColorAnimation { duration: 130 } }

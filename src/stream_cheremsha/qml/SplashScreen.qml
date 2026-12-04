@@ -15,8 +15,8 @@ Rectangle {
     // 0.0–1.0 warm-up progress; -1 hides the bar (indeterminate state).
     property real progress: -1
 
-    // Scene band, right side: assets/splash_scene.png when present.
-    // Quiet studio at night, warm tungsten lamp; invisible until the file loads.
+    // Portrait studio scene in the right-hand panel. Its feathered left edge blends into
+    // the graphite surface; the 2:3 source matches the frame without cropping the scene.
     Image {
         x: 400
         y: 0
@@ -61,11 +61,11 @@ Rectangle {
         wrapMode: Text.WordWrap
     }
 
-    // Hairline that reads the lower band off the wordmark.
+    // Short hairline anchors the copy column without crossing the scene.
     Rectangle {
         x: 44
         y: 168
-        width: parent.width - 88
+        width: 340
         height: 1
         color: ConnTheme.cardEdge
     }

@@ -18,47 +18,21 @@ Rectangle {
     readonly property color cardEdge: ConnTheme.cardEdge
     readonly property color cardEdgeStrong: ConnTheme.cardTop
     readonly property color ink: ConnTheme.ink
-    readonly property color accent: ConnTheme.accent
-    readonly property color accentHover: ConnTheme.accentBtnHover
-    readonly property color accentPress: ConnTheme.accentBtnPress
     signal backRequested()
     signal saveRequested()
     signal resetRequested()
     signal copyRequested()
     signal settingChanged(string field, var value)
 
+    function loc(key) {
+        if (typeof navApi !== "undefined" && navApi)
+            return navApi.loc(key)
+        return key
+    }
+
     // Adaptive breakpoints driven by the editor root width.
     readonly property bool narrowMode: root.width < 1100
     readonly property bool twoColumnSections: root.width >= 1500
-
-    component EditorButton: Button {
-        id: buttonRoot
-        property bool primary: false
-        hoverEnabled: true
-        implicitHeight: 36
-        leftPadding: 14
-        rightPadding: 14
-        contentItem: Text {
-            text: buttonRoot.text
-            color: buttonRoot.primary ? ConnTheme.accentFg : ConnTheme.ink
-            font.pixelSize: 12
-            font.weight: buttonRoot.primary ? Font.DemiBold : Font.Normal
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-        }
-        background: Rectangle {
-            radius: ConnTheme.buttonRadius
-            color: !buttonRoot.enabled ? ConnTheme.raised
-                : buttonRoot.pressed ? (buttonRoot.primary ? root.accentPress : ConnTheme.btnPress)
-                : (buttonRoot.hovered ? (buttonRoot.primary ? root.accentHover : ConnTheme.btnHover)
-                    : (buttonRoot.primary ? ConnTheme.accent : ConnTheme.btnRest))
-            border.width: buttonRoot.primary ? 0 : 1
-            border.color: buttonRoot.primary ? "transparent"
-                : (buttonRoot.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
-            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-            Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-        }
-    }
 
     color: ConnTheme.base
     border.color: ConnTheme.cardEdge
@@ -84,15 +58,12 @@ Rectangle {
             contentItem: RowLayout {
                 spacing: 16
 
-                EditorButton {
-                    text: api ? api.loc("widgets.common.back") : "Back"
+                ConnPillButton {
+                    text: loc("widgets.common.back")
                     Layout.alignment: Qt.AlignVCenter
                     Layout.preferredWidth: 96
                     Layout.minimumWidth: 96
                     Layout.maximumWidth: 96
-                    implicitHeight: 34
-                    leftPadding: 12
-                    rightPadding: 12
                     onClicked: root.backRequested()
                 }
 
@@ -280,22 +251,22 @@ Rectangle {
 
                              Text {
                                  Layout.fillWidth: true
-                                 text: "Відкрити віджет у браузері"
+                                text: loc("widgets.editor.open_hint")
                                  color: ConnTheme.muted
                                  font.pixelSize: 11
                                  horizontalAlignment: Text.AlignHCenter
                                  wrapMode: Text.WordWrap
                              }
 
-                             EditorButton {
-                                 Layout.alignment: Qt.AlignHCenter
-                                 primary: true
-                                 text: "Показати прев'ю"
-                                 implicitHeight: 40
-                                 leftPadding: 20
-                                 rightPadding: 20
-                                 onClicked: if (api) api.openWidgetInstanceUrl(root.instanceId)
-                             }
+                            ConnPillButton {
+                                Layout.alignment: Qt.AlignHCenter
+                                primary: true
+                                text: loc("widgets.editor.show_preview")
+                                Layout.preferredHeight: 40
+                                leftPadding: 20
+                                rightPadding: 20
+                                onClicked: if (api) api.openWidgetInstanceUrl(root.instanceId)
+                            }
                          }
                      }
                 }
@@ -310,9 +281,16 @@ Rectangle {
             RowLayout {
                 anchors.fill: parent; anchors.leftMargin: 32; anchors.rightMargin: 32; spacing: 10
                 Item { Layout.fillWidth: true }
-                EditorButton { text: "Скинути"; onClicked: root.resetRequested() }
-                EditorButton { text: "Скопіювати URL"; onClicked: root.copyRequested() }
-                EditorButton { primary: true; text: "Зберегти й застосувати"; enabled: root.saveState !== "invalid"; leftPadding: 16; rightPadding: 16; onClicked: { root.saveRequested(); root.saveState = "saved" } }
+                ConnPillButton { text: loc("widgets.editor.reset"); onClicked: root.resetRequested() }
+                ConnPillButton { text: loc("widgets.editor.copy_url"); onClicked: root.copyRequested() }
+                ConnPillButton {
+                    primary: true
+                    text: loc("widgets.editor.save_apply")
+                    enabled: root.saveState !== "invalid"
+                    leftPadding: 16
+                    rightPadding: 16
+                    onClicked: { root.saveRequested(); root.saveState = "saved" }
+                }
             }
         }
     }

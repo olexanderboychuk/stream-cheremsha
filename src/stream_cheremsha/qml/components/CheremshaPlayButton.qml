@@ -16,7 +16,7 @@ Button {
     implicitWidth: diameter
     implicitHeight: diameter
     hoverEnabled: true
-    focusPolicy: Qt.NoFocus
+    focusPolicy: Qt.TabFocus
 
     contentItem: Item {
         Image {
@@ -53,8 +53,9 @@ Button {
             : root.playing ? ConnTheme.accent
             : root.pressed ? ConnTheme.accentBtnPress
             : (root.loading || root.hovered || root.accented) ? ConnTheme.btnHover : ConnTheme.btnRest
-        border.width: root.playing ? 0 : 1
-        border.color: root.playing ? "transparent"
+        border.width: root.playing ? (root.visualFocus ? 2 : 0) : 1
+        border.color: root.visualFocus
+            ? (root.playing ? ConnTheme.accentFg : ConnTheme.focusRing)
             : !root.enabled ? ConnTheme.cardEdge
             : (root.loading || root.hovered || root.accented) ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
         Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }

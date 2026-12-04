@@ -66,31 +66,53 @@ strings, `c(...)` widget defaults) keep raw hexes on purpose; they are allowlist
    stripes use surface steps and ink steps. A playing/live stripe is the only chrome element that
    may turn amber by state. A platform hue is a **data/identity** colour, never chrome decoration,
    and never brighter than the amber CTA.
-6b. One button language (`ConnPillButton`, mirrored by the native QSS): heights `controlH` 34 /
-    `compactH` 32, radius 6, rest `raised` → hover `btnHover #2b2927` with hairline
-    `btnEdge #2b2927` → `btnEdgeHover #4b4846`, press `btnPress #1c1a19` + scale `pressScale` 0.98.
-    Primary takes the amber fill with ink `#1a1208`, hover `#c97a24`, press `#bd6d22`,
-    `border.width: 0`. Glyphs are SVG from `assets/icons` (`iconName`), never text characters; on
-    amber they use the `_ink` variant.
+6b. One button language, three shared controls, no local skins: `ConnPillButton` (text and
+   icon+text), `CheremshaIconButton` (icon-only, quiet at rest, `active` for the selected state,
+   `danger` for destructive, 30/32/40 via `buttonSize`) and `ConnLinkButton`. Heights `controlH` 34 /
+   `compactH` 32, radius 6, rest `raised` → hover `btnHover #2b2927` with hairline
+   `btnEdge #2b2927` → `btnEdgeHover #4b4846`, press `btnPress #1c1a19` + scale `pressScale` 0.98.
+   Primary takes the amber fill with ink `#1a1208`, hover `#c97a24`, press `#bd6d22`,
+   `border.width: 0`; `danger` is a secondary button with `negative` label and `negative` hairline
+   on hover — a destructive action never gets a red fill. Glyphs are SVG from `assets/icons`
+   (`iconName`, or a full `iconSource` URL when the consumer owns it), never text characters; on
+   amber they use the `_ink` variant. A `contentItem` is never anchored to `parent` (the Control):
+   the Control positions the contentItem, and anchors on it slide the label; center inside a filler.
+   Views compose these controls; `tests/test_primary_button.py` fails a chrome QML file that paints
+   `accentBtnPress` itself or declares its own `component …: Button { … }` (the red `DangerButton`
+   in `DonationsView` is the named exception).
 6c. One switch: `CheremshaSwitch` (native `ui/cheremsha_switch.py` paints the same shape),
     40x22, radius 6, knob 14, off = `raised`/`divider` with ink knob `#ededed`, on = amber fill
-    `#d9822b` + knob `#1a1208`, **no ring**; plain settings toggles use `positive` as the on
+    `#d9822b` + knob `#1a1208`, **no ring at rest** — the `focusRing` hairline is the only border
+    the fill carries, and only on keyboard focus; plain settings toggles use `positive` as the on
     colour (`onColor`), live/on-air toggles keep amber. Keep the 6-arg `drawRoundedRect` overload
     out of the paint body — it segfaults in this class's paint event (`drawRect`/`drawEllipse`
     are the safe forms).
 6d. Every chrome glyph is an SVG icon (`components` resolve
     `Qt.resolvedUrl("../../assets/icons/x.svg")`): no `☰ × ↻ → ••• ⌄ ↑ ↓ + − ✕ ✓ ▾ ← ⌕`
     text characters. `×` used as multiplication inside data strings (`1080 × 1920`) stays.
-7. Keycaps: 12-13px **mono** on `cardBase`, hairline `cardEdge`, radius `keycapRadius` 5, never a
+7a. Keycaps: 12-13px **mono** on `cardBase`, hairline `cardEdge`, radius `keycapRadius` 5, never a
     fill, never a ring (`CheremshaKeycap.qml` is the QML body; `QLabel#onAirKeycap` in the QSS is
     its twin). A keycap shows the key when a hotkey exists and the assign affordance
     (`Призначити` / `Assign`, muted on `raised`) when it does not — `Actions` binds platform
     events, not keys, so the live action has no key until the user binds one.
-7. Native widgets get their own arrows/indicators from the chevron family
+7b. Native widgets get their own arrows/indicators from the chevron family
    (`assets/icons/chevron-down.svg` + `chevron-up.svg`, stroke 2.8, `muted`) wired in
    `_apply_dark_chrome` for `QComboBox::down-arrow`, `QAbstractComboBox::drop-down`,
    `QSpinBox::up-/down-button` and `::up-/down-arrow`; a checkbox indicator is always visible
    (`cardTop` outline on `fieldBg`).
+7c. Keyboard focus is always visible, and the ring must clear 3:1 against the surface it lands on
+    (WCAG 1.4.11): on dark surfaces the ring is the 1-2px `focusRing #8f8c8a` hairline (4.6:1 on
+    `raised`, 5.5:1 on `base`); on an amber fill (primary CTA, the ON switch, the playing pad) the
+    ring is the dark ink `accentFg #1a1208` (6.3:1 on `accent`) — a light ring on amber measures
+    1.14:1 and is invisible. QML reads `visualFocus`, QSS uses `:focus { border-color: … }`;
+    `outline:` is not a focus ring in QSS (the widget styles ignore it) and amber is never focus.
+7d. Checkbox and radio indicators are 18px on `fieldBg` with a `cardTop` hairline; the checked
+    state keeps the hairline and adds the SVG glyph — `assets/icons/check.svg` and
+    `assets/icons/radio_dot.svg` — never a font glyph, a Unicode `✓` or a filled amber box.
+7e. `CheremshaModal` sizes to its body: `Math.max(260, min(parent.height - 48, body + 44))` — a
+    short confirm dialog hugs its content, a long form caps at the viewport. It enters at
+    `scale: 0.98` and exits at `0.99`: a 460px panel scaling from below 0.98 moves too much of the
+    screen for a 170 ms transition.
 8. A caption/label is drawn only when it is legible: counts appear when non-zero, preview
    captions require a delegate overlap test and `width > 60 && height > 22`.
 9. Platform brand hues (`twBar`/`ytBar`/`tkBar`/`kkBar`) are data/identity hues, muted; they
@@ -120,3 +142,7 @@ when a new view is added from a template that carries an old ramp. `recolor_py.p
 `recolor.py`, which re-runs the QML map pass; it is idempotent (old hexes are keys, new ones are
 not). `scratch/shots/chrome_census.py` reports the census (distinct hexes, radii outside the
 family, durations outside the band) that the tests gate.
+`scratch/shots/premium_sheet.py` renders every native control state (rest / checked / disabled /
+focus / primary) and `scratch/shots/premium_qml.py` the QML control language (buttons, switches,
+sliders, keycaps, chips, play, links, modal) as PNGs in `scratch/shots/out/` — the visual audit
+surface for a chrome change.

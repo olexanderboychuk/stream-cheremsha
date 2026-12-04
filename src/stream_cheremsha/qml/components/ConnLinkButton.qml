@@ -10,13 +10,14 @@ Button {
     property string trailingIcon: "arrow-right.svg"
     flat: true
     hoverEnabled: true
-    focusPolicy: Qt.NoFocus
+    focusPolicy: Qt.TabFocus
     padding: 0
     contentItem: Row {
         spacing: ConnTheme.iconGap
         Text {
             text: linkCtl.text
-            color: linkCtl.hovered ? ConnTheme.ink : ConnTheme.muted
+            color: !linkCtl.enabled ? ConnTheme.cardTop
+                : (linkCtl.hovered || linkCtl.visualFocus) ? ConnTheme.ink : ConnTheme.muted
             font.pixelSize: 12
             verticalAlignment: Text.AlignVCenter
             Behavior on color { ColorAnimation { duration: 100; easing.type: Easing.OutCubic } }
@@ -27,7 +28,7 @@ Button {
             height: ConnTheme.iconPx
             fillMode: Image.PreserveAspectFit
             anchors.verticalCenter: parent.verticalCenter
-            opacity: linkCtl.hovered ? 1.0 : 0.7
+            opacity: !linkCtl.enabled ? 0.35 : (linkCtl.hovered || linkCtl.visualFocus) ? 1.0 : 0.7
             Behavior on opacity { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
         }
     }

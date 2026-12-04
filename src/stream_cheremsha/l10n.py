@@ -3237,6 +3237,14 @@ _TABLE: dict[str, dict[AppLocale, str]] = {
     "widgets.layouts.editor.delete_widget": {"uk": "Видалити віджет", "en": "Delete widget"},
     "widgets.layouts.editor.saved": {"uk": "Збережено", "en": "Saved"},
     "widgets.layouts.editor.unsaved": {"uk": "Не збережено", "en": "Not saved"},
+    "widgets.editor.reset": {"uk": "Скинути", "en": "Reset"},
+    "widgets.editor.copy_url": {"uk": "Скопіювати URL", "en": "Copy URL"},
+    "widgets.editor.save_apply": {"uk": "Зберегти й застосувати", "en": "Save and apply"},
+    "widgets.editor.show_preview": {"uk": "Показати прев'ю", "en": "Show preview"},
+    "widgets.editor.open_hint": {
+        "uk": "Відкрити віджет у браузері",
+        "en": "Open the widget in the browser",
+    },
     "widgets.layouts.editor.select_hint": {
         "uk": "Виберіть віджет для редагування",
         "en": "Select a widget to edit",

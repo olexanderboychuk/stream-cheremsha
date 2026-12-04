@@ -251,6 +251,7 @@ ColumnLayout {
                 CheremshaKeycap {
                     visible: !root.listening && root.hotkeyDraft !== ""
                     keyText: root.hotkeyDraft
+                    emptyLabel: spApi.strings.hotkey_assign || "Призначити"
                     onClicked: root.startListening()
                 }
                 // clear button

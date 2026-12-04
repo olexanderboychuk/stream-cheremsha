@@ -265,6 +265,7 @@ Rectangle {
             CheremshaKeycap {
                 id: cardKey
                 keyText: root.hotkey
+                emptyLabel: spApi.strings.hotkey_assign || "Призначити"
                 Layout.alignment: Qt.AlignVCenter
                 onClicked: root.hotkeyClicked()
             }

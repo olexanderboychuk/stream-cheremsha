@@ -91,28 +91,12 @@ Item {
                     }
                 }
 
-                Button {
+                ConnPillButton {
                     id: retryBtn
+                    primary: true
                     visible: panel.failed && !panel.loading
                     text: spApi.libraryStrings.retry || "Спробувати ще раз"
-                    hoverEnabled: true
-                    focusPolicy: Qt.TabFocus
-                    font.pixelSize: 13
                     implicitWidth: 170
-                    implicitHeight: 36
-                    scale: retryBtn.pressed ? ConnTheme.pressScale : 1.0
-                    Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
-                    contentItem: Text {
-                        text: retryBtn.text; color: ConnTheme.accentFg; font: retryBtn.font
-                        horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                    }
-                    background: Rectangle {
-                        radius: ConnTheme.buttonRadius
-                        color: retryBtn.pressed ? ConnTheme.accentBtnPress
-                            : (retryBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-                        border.width: 0
-                        Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-                    }
                     onClicked: spApi.loadLibraryPage(panel.page)
                 }
             }

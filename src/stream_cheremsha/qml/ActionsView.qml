@@ -632,7 +632,7 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 Item { Layout.fillWidth: true }
-                CheremshaSecondaryButton {
+                ConnPillButton {
                     text: api ? api.loc("actions.placeholders_reference_close") : "Close"
                     onClicked: placeholdersRefPopup.close()
                 }
@@ -1630,91 +1630,6 @@ Item {
         return 0;
     }
 
-    // Shared Cheremsha button language: filled primary, quiet secondary, compact icon.
-    component CheremshaPrimaryButton: Button {
-        id: primaryButton
-        property string iconName: ""
-        property int buttonFontSize: 12
-        implicitHeight: 34
-        leftPadding: 12
-        rightPadding: 12
-        hoverEnabled: true
-        focusPolicy: Qt.NoFocus
-        contentItem: Row {
-            anchors.centerIn: parent
-            spacing: 6
-            Image {
-                // A glyph on the amber fill is the ink variant, so it reads as dark ink.
-                source: iconName
-                    ? root._assetUrl(iconName.replace(".svg", "_ink.svg"))
-                    : ""
-                visible: iconName !== ""
-                width: 14
-                height: 14
-                fillMode: Image.PreserveAspectFit
-                anchors.verticalCenter: parent.verticalCenter
-            }
-            Text {
-                text: primaryButton.text
-                color: ConnTheme.accentFg
-                font.pixelSize: primaryButton.buttonFontSize
-                font.weight: Font.Medium
-                anchors.verticalCenter: parent.verticalCenter
-            }
-        }
-        background: Rectangle {
-            radius: ConnTheme.buttonRadius
-            // Ring off: colour is the whole feedback, so hover and press change the fill only.
-            color: primaryButton.pressed ? ConnTheme.accentBtnPress
-                : (primaryButton.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-            border.width: 0
-            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-        }
-    }
-
-    component CheremshaSecondaryButton: Button {
-        id: secondaryButton
-        property string iconName: ""
-        property bool danger: false
-        property int buttonFontSize: 12
-        implicitHeight: 34
-        leftPadding: 11
-        rightPadding: 11
-        hoverEnabled: true
-        focusPolicy: Qt.NoFocus
-        scale: pressed ? ConnTheme.pressScale : 1.0
-        Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
-        contentItem: Row {
-            anchors.centerIn: parent
-            spacing: 6
-            Image {
-                source: iconName ? root._assetUrl(iconName) : ""
-                visible: iconName !== ""
-                width: 14
-                height: 14
-                fillMode: Image.PreserveAspectFit
-                anchors.verticalCenter: parent.verticalCenter
-            }
-            Text {
-                text: secondaryButton.text
-                color: secondaryButton.danger ? ConnTheme.negative : ConnTheme.ink
-                font.pixelSize: secondaryButton.buttonFontSize
-                anchors.verticalCenter: parent.verticalCenter
-            }
-        }
-        background: Rectangle {
-            // Secondary is a surface step with a hairline, never the accent.
-            radius: ConnTheme.buttonRadius
-            color: secondaryButton.pressed ? ConnTheme.btnPress
-                : (secondaryButton.hovered ? ConnTheme.btnHover : ConnTheme.btnRest)
-            border.width: 1
-            border.color: secondaryButton.danger
-                ? (secondaryButton.hovered ? ConnTheme.negative : ConnTheme.cardTop)
-                : (secondaryButton.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge)
-            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-            Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-        }
-    }
 
     component CheremshaLibrarySectionHeader: RowLayout {
         property string iconName: "web_rule.svg"
@@ -1770,35 +1685,6 @@ Item {
         }
     }
 
-    component CheremshaIconButton: Button {
-        id: iconButton
-        property string iconName: ""
-        property color iconColor: root.ink
-        property bool danger: false
-        implicitWidth: 30
-        implicitHeight: 30
-        padding: 0
-        hoverEnabled: true
-        focusPolicy: Qt.NoFocus
-        contentItem: Image {
-            source: iconButton.iconName ? root._assetUrl(iconButton.iconName) : ""
-            width: 14
-            height: 14
-            anchors.centerIn: parent
-            fillMode: Image.PreserveAspectFit
-            opacity: iconButton.enabled ? 1.0 : 0.45
-        }
-        background: Rectangle {
-            radius: ConnTheme.buttonRadius
-            color: iconButton.pressed ? ConnTheme.cardBase : (iconButton.hovered ? ConnTheme.cardEdge : ConnTheme.raised)
-            border.width: 1
-            border.color: iconButton.danger
-                ? (iconButton.hovered ? ConnTheme.negative : ConnTheme.cardTop)
-                : (iconButton.hovered ? ConnTheme.cardTop : ConnTheme.cardEdge)
-            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-            Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-        }
-    }
 
     // The preference toggle is the shared CheremshaSwitch (40x22, radius 6).
     component ConnPrefSwitch: CheremshaSwitch {
@@ -2608,7 +2494,15 @@ Item {
         signal picked(int index)
         property var beforePopupOpen: null
         hoverEnabled: true
-        focusPolicy: Qt.NoFocus
+        focusPolicy: Qt.TabFocus
+        // Popup rows: surface step under the pointer, accent-neutral selection.
+        palette.highlight: ConnTheme.cardEdge
+        palette.highlightedText: ConnTheme.ink
+        palette.window: ConnTheme.cardBase
+        palette.base: ConnTheme.cardBase
+        palette.text: ConnTheme.ink2
+        palette.mid: ConnTheme.raised
+        palette.dark: ConnTheme.cardEdge
         font.pixelSize: 13
         padding: 10
         contentItem: Text {
@@ -2622,7 +2516,8 @@ Item {
             radius: ConnTheme.cardRadius
             color: root.fieldBg
             border.width: 1
-            border.color: comboBox.hovered ? ConnTheme.cardEdge : root.cardEdge
+            border.color: comboBox.visualFocus ? ConnTheme.focusRing
+                : (comboBox.hovered ? ConnTheme.cardTop : root.cardEdge)
         }
         onActivated: function (index) {
             comboBox.picked(index);
@@ -2631,7 +2526,7 @@ Item {
             y: comboBox.height
             width: comboBox.width
             implicitHeight: contentItem.implicitHeight
-            padding: 4
+            padding: 6
             onAboutToShow: {
                 if (comboBox.beforePopupOpen)
                     comboBox.beforePopupOpen();
@@ -2645,9 +2540,9 @@ Item {
             }
             background: Rectangle {
                 radius: ConnTheme.cardRadius
-                color: ConnTheme.base
+                color: ConnTheme.cardBase
                 border.width: 1
-                border.color: root.cardEdge
+                border.color: ConnTheme.cardTop
             }
         }
     }
@@ -2661,10 +2556,11 @@ Item {
             implicitHeight: 18
             x: chk.leftPadding
             y: parent.height / 2 - height / 2
-            radius: 4
+            radius: ConnTheme.keycapRadius
             color: chk.down ? ConnTheme.raised : (chk.checked ? ConnTheme.raised : root.fieldBg)
             border.width: 1
-            border.color: chk.checked ? ConnTheme.cardTop : (chk.hovered ? ConnTheme.cardTop : root.cardEdge)
+            border.color: chk.visualFocus ? ConnTheme.focusRing
+                : (chk.checked ? ConnTheme.cardTop : (chk.hovered ? ConnTheme.cardTop : root.cardEdge))
             Image {
                 anchors.centerIn: parent
                 width: 12
@@ -2698,6 +2594,8 @@ Item {
             height: implicitHeight
             radius: 2
             color: ConnTheme.cardEdge
+            border.width: 1
+            border.color: sl.visualFocus ? ConnTheme.focusRing : ConnTheme.cardEdge
             Rectangle {
                 width: sl.visualPosition * parent.width
                 height: parent.height
@@ -2711,9 +2609,9 @@ Item {
             implicitWidth: 14
             implicitHeight: 14
             radius: ConnTheme.buttonRadius
-            color: sl.pressed ? root.ink : ConnTheme.ink
+            color: !sl.enabled ? ConnTheme.cardTop : (sl.pressed ? ConnTheme.ink2 : ConnTheme.ink)
             border.width: 1
-            border.color: sl.hovered ? sl.trackColor : ConnTheme.cardTop
+            border.color: (sl.hovered || sl.visualFocus) ? ConnTheme.focusRing : ConnTheme.cardTop
         }
     }
 
@@ -4271,7 +4169,7 @@ Item {
                     spacing: 8
 
                     // Library toolbar: a surface-step button, not the screen's CTA.
-                    CheremshaSecondaryButton {
+                    ConnPillButton {
                         text: api ? api.loc("actions.add_rule") : "Add rule"
                         iconName: "web_plus.svg"
                         Layout.preferredWidth: 150
@@ -4298,7 +4196,7 @@ Item {
                         }
                     }
 
-                    CheremshaSecondaryButton {
+                    ConnPillButton {
                         text: api ? api.loc("actions.add_folder") : "Folder"
                         iconName: "web_folder.svg"
                         Layout.preferredWidth: 105
@@ -4707,12 +4605,12 @@ Item {
                                 }
                                 RowLayout {
                                     spacing: 6
-                                    CheremshaSecondaryButton {
+                                    ConnPillButton {
                                         text: api ? api.loc("actions.duplicate_btn") : "Duplicate"
                                         iconName: "copy.svg"
                                         onClicked: root._duplicateRuleAt(root.selectedIdx)
                                     }
-                                    CheremshaSecondaryButton {
+                                    ConnPillButton {
                                         text: api ? api.loc("actions.delete") : "Delete"
                                         iconName: "web_trash.svg"
                                         danger: true
@@ -5308,9 +5206,8 @@ Item {
                                             elide: Text.ElideRight
                                         }
                                         CheremshaIconButton {
+                                            buttonSize: 26
                                             iconName: "x.svg"
-                                            implicitWidth: 26
-                                            implicitHeight: 26
                                             onClicked: {
                                                 if (root.selectedRule === null) return;
                                                 var ep = (root.editingTrigger && root.editingTrigger.params) || {};
@@ -5864,7 +5761,8 @@ Item {
                                         font.pixelSize: 11
                                     }
                                 }
-                                CheremshaPrimaryButton {
+                                ConnPillButton {
+                                    primary: true
                                     visible: root.actionsModel && root.actionsModel.length > 0
                                     text: api ? api.loc("actions.add_action_short") : "Add action"
                                     iconName: "web_plus.svg"
@@ -5877,6 +5775,7 @@ Item {
                                     }
                                 }
                                 CheremshaIconButton {
+                                    buttonSize: 30
                                     visible: root.actionsModel && root.actionsModel.length > 0
                                     iconName: "web_more.svg"
                                     Layout.alignment: Qt.AlignVCenter
@@ -5907,7 +5806,8 @@ Item {
                             anchors.margins: 16
                             spacing: 5
 
-                            CheremshaPrimaryButton {
+                            ConnPillButton {
+                                primary: true
                                 Layout.alignment: Qt.AlignHCenter
                                 iconName: "web_plus.svg"
                                 text: api ? api.loc("actions.then_empty_cta") : "Add first action"
@@ -6039,6 +5939,7 @@ Item {
                                     Item { Layout.fillWidth: true }
 
                                     CheremshaIconButton {
+                                        buttonSize: 30
                                         iconName: "chevron-up.svg"
                                         enabled: aIdx > 0
                                         ToolTip.visible: hovered
@@ -6046,6 +5947,7 @@ Item {
                                         onClicked: page._moveAction(aIdx, aIdx - 1)
                                     }
                                     CheremshaIconButton {
+                                        buttonSize: 30
                                         iconName: "chevron-down.svg"
                                         enabled: aIdx + 1 < page.actionsModel.length
                                         ToolTip.visible: hovered
@@ -6053,12 +5955,14 @@ Item {
                                         onClicked: page._moveAction(aIdx, aIdx + 1)
                                     }
                                     CheremshaIconButton {
+                                        buttonSize: 30
                                         iconName: "web_more.svg"
                                         onClicked: actionMoreMenu.popup()
                                         ToolTip.visible: hovered
                                         ToolTip.text: api ? api.loc("actions.rule_more_tt") : "More actions"
                                     }
                                     CheremshaIconButton {
+                                        buttonSize: 30
                                         iconName: "web_trash.svg"
                                         danger: true
                                         onClicked: {
@@ -6113,7 +6017,7 @@ Item {
                                             background: Rectangle { radius: ConnTheme.cardRadius; color: fieldBg; border.width: 1; border.color: cardEdge }
                                             readOnly: true
                                         }
-                                        CheremshaSecondaryButton {
+                                        ConnPillButton {
                                             Layout.preferredWidth: 94
                                             Layout.minimumWidth: 86
                                             text: api ? api.loc("actions.browse") : "Browse…"
@@ -6973,10 +6877,9 @@ Item {
                                         font.pixelSize: 11
                                         color: page.muted
                                     }
-                                    CheremshaSecondaryButton {
+                                    ConnPillButton {
                                         Layout.alignment: Qt.AlignLeft
-                                        buttonFontSize: 11
-                                        implicitHeight: 30
+                                        pillFontSize: 11
                                         text: api ? api.loc("actions.placeholders_reference_btn") : "{…} All variables"
                                         onClicked: root._openPlaceholdersReference()
                                     }
@@ -7041,10 +6944,9 @@ Item {
                                         font.pixelSize: 11
                                         color: page.muted
                                     }
-                                    CheremshaSecondaryButton {
+                                    ConnPillButton {
                                         Layout.alignment: Qt.AlignLeft
-                                        buttonFontSize: 11
-                                        implicitHeight: 30
+                                        pillFontSize: 11
                                         text: api ? api.loc("actions.placeholders_reference_btn") : "{…} All variables"
                                         onClicked: root._openPlaceholdersReference()
                                     }
@@ -7415,7 +7317,7 @@ Item {
                             text: api ? api.loc("actions.unsaved_dot") : "Незбережені зміни"
                         }
                         Item { Layout.fillWidth: true }
-                        CheremshaSecondaryButton {
+                        ConnPillButton {
                             text: api ? api.loc("actions.cancel_btn") : "Скасувати"
                             iconName: "x.svg"
                             onClicked: {
@@ -7424,7 +7326,7 @@ Item {
                                 root._load();
                             }
                         }
-                        CheremshaSecondaryButton {
+                        ConnPillButton {
                             text: api ? api.loc("actions.save_changes") : "Зберегти зміни"
                             iconName: "check.svg"
                             onClicked: root._commitSelectedRuleActions(true)

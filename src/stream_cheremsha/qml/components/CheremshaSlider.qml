@@ -24,7 +24,7 @@ Slider {
         radius: 3
         color: ConnTheme.cardBase
         border.width: 1
-        border.color: root.visualFocus ? ConnTheme.muted : ConnTheme.raised
+        border.color: root.visualFocus ? ConnTheme.focusRing : ConnTheme.raised
         Behavior on border.color { ColorAnimation { duration: 120 } }
         Rectangle {
             width: root.visualPosition * parent.width
@@ -40,9 +40,9 @@ Slider {
         width: 14
         height: 14
         radius: ConnTheme.buttonRadius
-        color: !root.enabled ? ConnTheme.cardEdge : ConnTheme.ink
+        color: !root.enabled ? ConnTheme.cardEdge : (root.pressed ? ConnTheme.ink2 : ConnTheme.ink)
         border.width: 1
-        border.color: root.visualFocus ? ConnTheme.muted : ConnTheme.cardTop
+        border.color: (root.visualFocus || root.pressed) ? ConnTheme.focusRing : ConnTheme.cardTop
         Behavior on color { ColorAnimation { duration: 120 } }
         Behavior on border.color { ColorAnimation { duration: 120 } }
     }

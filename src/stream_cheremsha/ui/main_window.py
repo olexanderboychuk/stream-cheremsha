@@ -478,8 +478,8 @@ class _TitleBar(QFrame):
             b.setFixedSize(34, 28)
             return b
 
-        self.btn_min = _mk_btn(glyph="—")
-        self.btn_max = _mk_btn(glyph="□")
+        self.btn_min = _mk_btn(glyph="—", icon="icons/minimize.svg")
+        self.btn_max = _mk_btn(glyph="□", icon="icons/maximize.svg")
         self.btn_close = _mk_btn(glyph="×", icon="icons/x.svg", danger=True)
         row.addWidget(self.btn_min, 0, Qt.AlignmentFlag.AlignVCenter)
         row.addWidget(self.btn_max, 0, Qt.AlignmentFlag.AlignVCenter)

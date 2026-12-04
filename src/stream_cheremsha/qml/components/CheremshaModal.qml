@@ -23,12 +23,13 @@ Item {
     property real dimOpacity: 0.5
     property Component body: null
     property Component footer: null
+    property bool closeOnBackdropClick: true
 
     signal closeRequested()
 
     function open() {
         visible = true;
-        forceActiveFocus();
+        bodyScope.forceActiveFocus();
         backdrop.opacity = modal.dimOpacity;
         dialog.opacity = 1.0;
         dialog.scale = 1.0;
@@ -37,7 +38,7 @@ Item {
     function close() {
         backdrop.opacity = 0.0;
         dialog.opacity = 0.0;
-        dialog.scale = 0.97;
+        dialog.scale = 0.99;
         hideTimer.restart();
     }
 
@@ -64,19 +65,21 @@ Item {
         MouseArea {
             anchors.fill: parent
             hoverEnabled: true
-            onClicked: modal.closeRequested()
+            onClicked: if (modal.closeOnBackdropClick) modal.closeRequested()
             onWheel: function (wheel) { wheel.accepted = true; }
         }
     }
 
     Rectangle {
         id: dialog
+        Accessible.role: Accessible.Dialog
+        Accessible.name: modal.title
         anchors.centerIn: parent
         width: Math.min(modal.preferredWidth, parent.width - 64)
         // Content-driven height: never a tiny strip, never overflowing.
-        height: Math.max(380, Math.min(parent.height - 48, bodyCol.implicitHeight + 44))
+        height: Math.max(260, Math.min(parent.height - 48, bodyCol.implicitHeight + 44))
         opacity: 0.0
-        scale: 0.97
+        scale: 0.98
         transformOrigin: Item.Center
         radius: ConnTheme.panelRadius
         color: ConnTheme.base
@@ -103,19 +106,22 @@ Item {
             onClicked: function (mouse) { mouse.accepted = true; }
         }
 
-        ColumnLayout {
-            id: bodyCol
-            // Anchored left/right/top ONLY: implicitHeight is computed from
-            // children (header + body + footer) and drives dialog.height.
-            // Anchoring bottom as well would force the layout into the
-            // dialog's height and collapse the Loaders.
+        FocusScope {
+            id: bodyScope
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
             anchors.leftMargin: 24
             anchors.rightMargin: 24
             anchors.topMargin: 20
-            spacing: 0
+            // Tab stays inside the dialog: the scope is the traversal root.
+            activeFocusOnTab: true
+            focus: true
+
+            ColumnLayout {
+                id: bodyCol
+                anchors.fill: parent
+                spacing: 0
 
             RowLayout {
                 id: headerRow
@@ -144,13 +150,20 @@ Item {
                     }
                 }
                 Rectangle {
+                    id: closeBtn
                     Layout.preferredWidth: 36
                     Layout.preferredHeight: 36
                     Layout.alignment: Qt.AlignTop
+                    Accessible.role: Accessible.Button
+                    Accessible.name: "Close"
+                    Accessible.onPressAction: modal.closeRequested()
+                    focus: true
+                    activeFocusOnTab: true
                     radius: ConnTheme.cardRadius
                     color: closeMa.containsMouse ? ConnTheme.cardEdge : ConnTheme.raised
                     border.width: 1
-                    border.color: closeMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge
+                    border.color: (closeBtn.visualFocus ? ConnTheme.focusRing
+                        : closeMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge)
                     Behavior on color { ColorAnimation { duration: 120 } }
                     Behavior on border.color { ColorAnimation { duration: 120 } }
                     scale: closeMa.pressed ? ConnTheme.pressScale : 1.0
@@ -166,6 +179,9 @@ Item {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
+                        focus: true
+                        Keys.onReturnPressed: modal.closeRequested()
+                        Keys.onSpacePressed: modal.closeRequested()
                         onClicked: modal.closeRequested()
                     }
                 }
@@ -197,6 +213,7 @@ Item {
                 Layout.preferredHeight: item ? item.implicitHeight : 0
                 sourceComponent: modal.footer
                 active: modal.footer !== null
+            }
             }
         }
 

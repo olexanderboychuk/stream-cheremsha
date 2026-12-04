@@ -86,64 +86,6 @@ Item {
             toPicker.setIsoDate(toDate)
     }
 
-    component HistoryPrimaryButton: Button {
-        id: _primaryBtn
-        property string btnIcon: ""
-        hoverEnabled: true
-        focusPolicy: Qt.NoFocus
-        font.pixelSize: 13
-        font.weight: Font.Medium
-        contentItem: Row {
-            anchors.centerIn: parent
-            spacing: 6
-            Image {
-                source: _primaryBtn.btnIcon
-                visible: _primaryBtn.btnIcon !== ""
-                width: 14
-                height: 14
-                anchors.verticalCenter: parent.verticalCenter
-            }
-            Text {
-                text: _primaryBtn.text
-                color: ConnTheme.accentFg
-                font: _primaryBtn.font
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-                anchors.verticalCenter: parent.verticalCenter
-            }
-        }
-        background: Rectangle {
-            implicitHeight: ConnTheme.controlH
-            implicitWidth: 120
-            radius: ConnTheme.buttonRadius
-            color: _primaryBtn.pressed ? ConnTheme.accentBtnPress
-                : (_primaryBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-            border.width: 0
-            Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-        }
-    }
-
-    component HistorySecondaryButton: Button {
-        id: _secondaryBtn
-        hoverEnabled: true
-        focusPolicy: Qt.NoFocus
-        font.pixelSize: 13
-        contentItem: Text {
-            text: _secondaryBtn.text
-            color: ConnTheme.ink2
-            font: _secondaryBtn.font
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-        }
-        background: Rectangle {
-            implicitHeight: 34
-            implicitWidth: 110
-            radius: ConnTheme.cardRadius
-            color: _secondaryBtn.hovered ? ConnTheme.raised : ConnTheme.base
-            border.width: 1
-            border.color: _secondaryBtn.hovered ? ConnTheme.cardTop : ConnTheme.raised
-        }
-    }
 
     component HistoryErrorCard: Rectangle {
         id: _alertRoot
@@ -333,8 +275,10 @@ Item {
                             Layout.preferredHeight: root.showDateFilter ? 18 : 0
                             visible: root.showDateFilter
                         }
-                        HistoryPrimaryButton {
-                            btnIcon: refreshIcon
+                        ConnPillButton {
+                            primary: true
+                            implicitWidth: 120
+                            iconName: "web_refresh.svg"
                             text: root.isLoading ? "…" : root.refreshLabel
                             enabled: !root.isLoading
                             onClicked: root.refreshRequested()
@@ -514,13 +458,15 @@ Item {
                     Layout.fillWidth: true
                     visible: root.pageCount > 1
                     spacing: 8
-                    HistorySecondaryButton {
+                    ConnPillButton {
+                        implicitWidth: 110
                         text: root.prevLabel
                         enabled: !root.isLoading && root.prevEnabled
                         onClicked: root.pageRequested(root.page - 1)
                     }
                     Item { Layout.fillWidth: true }
-                    HistorySecondaryButton {
+                    ConnPillButton {
+                        implicitWidth: 110
                         text: root.nextLabel
                         enabled: !root.isLoading && root.nextEnabled
                         onClicked: root.pageRequested(root.page + 1)

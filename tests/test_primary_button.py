@@ -85,6 +85,33 @@ def test_ink_variants_are_the_accent_ink():
         assert "#1a1208" in text, name
 
 
+
+def test_every_glyph_a_primary_button_carries_has_its_ink_twin():
+    """A glyph on the amber fill is drawn from `name_ink.svg`; a missing file renders nothing.
+
+    The set is derived from the sources: any `iconName` inside a `primary: true` block.
+    """
+    import re
+
+    from stream_cheremsha.paths import stream_cheremsha_root
+
+    qml = stream_cheremsha_root() / "qml"
+    icons = stream_cheremsha_root() / "assets" / "icons"
+    missing = []
+    for path in sorted(qml.rglob("*.qml")):
+        lines = path.read_text().split("\n")
+        for i, line in enumerate(lines):
+            if "primary: true" not in line:
+                continue
+            window = lines[max(0, i - 9) : i + 10]
+            for row in window:
+                hit = re.search(r'iconName:\s*"([^"]+\.svg)"', row)
+                if hit:
+                    twin = icons / hit.group(1).replace(".svg", "_ink.svg")
+                    if not twin.exists():
+                        missing.append(f"{path.relative_to(qml)}:{i + 1} {hit.group(1)}")
+    assert not missing, "\\n".join(missing)
+
 def test_native_primary_button_has_no_ring():
     from stream_cheremsha.ui.app_styles import chrome_qss
 
@@ -92,3 +119,39 @@ def test_native_primary_button_has_no_ring():
     rule = qss[qss.index("QPushButton#cheremshaPrimaryButton {") :]
     head = rule[: rule.index("}") + 1]
     assert "border: none" in head, head
+
+
+CHROME_AMBER_PAINT_ALLOWLIST = {
+    # The control language itself owns the amber paint; everything else composes it.
+    "components/ConnTheme.qml",
+    "components/ConnPillButton.qml",
+    "components/CheremshaSwitch.qml",
+    "components/CheremshaPlayButton.qml",
+}
+
+
+def test_views_compose_the_button_and_never_redraw_it():
+    """No view repaints the amber fill or declares its own `Button` skin.
+
+    The local copies (`component PrimaryButton: Button {...}` with a `contentItem: Row`
+    anchored in the background) are what made labels sit off-centre, added a dark edge to
+    the amber slab and dropped keyboard focus. Views use `ConnPillButton`; the red
+    destructive button (`DangerButton`) is the one named exception.
+    """
+    import re
+
+    from stream_cheremsha.paths import stream_cheremsha_root
+
+    qml = stream_cheremsha_root() / "qml"
+    offenders = []
+    for path in sorted(qml.rglob("*.qml")):
+        rel = path.relative_to(qml).as_posix()
+        if rel in CHROME_AMBER_PAINT_ALLOWLIST:
+            continue
+        text = path.read_text()
+        if "accentBtnPress" in text:
+            offenders.append(f"{rel}: paints the amber press itself")
+        for name in re.findall(r"component\s+(\w*Button)\s*:\s*Button\s*\{", text):
+            if name != "DangerButton":
+                offenders.append(f"{rel}: declares {name}")
+    assert not offenders, "\n".join(offenders)

@@ -4,6 +4,25 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.25.0] - 2026-12-04
+
+### Added
+
+- Icon-only buttons are a control of their own: quiet at rest, a surface box on hover and when the tool is selected, a red hairline on destructive actions, a visible ring on keyboard focus, tooltips, and sizes 30/32/40 for toolbars, cards and the layout editor.
+- Destructive buttons (`Видалити` / `Delete`) read as a red label with a red hairline on a neutral surface, never as a red slab.
+- The widget editor's footer and preview labels follow the app language: Reset, Copy URL, Save and apply, Show preview.
+
+### Changed
+
+- One button language everywhere: the Donations service cards and their history page, Soundpad (add, modal footer, empty state, library retry), Actions (rules, actions, editor footer, copy/delete), Widgets (gallery create, layout save, instance copy/open), Docks, the universal widget editor, the source cards and the service card all use the shared controls. Labels are centered, the radius is 6, the height is 34, hover steps the surface (the amber CTA never brightens), the press compresses to 0.98, and every button is Tab-reachable with the focus ring visible.
+- The kebab (⋮) menu button on source cards is a real control with keyboard focus and a matching SVG glyph.
+
+### Fixed
+
+- The amber CTA label sat off-centre and drew a dark edge along the fill; the label is now centered in the fill with the dark ink glyph.
+- Card buttons collapsed to their padding, so the platform connection rows overlapped and clipped their labels (`Sign in with browser`, `Sign in with Google (viewer)`, `Forge saved Google client JSON…`).
+- The refresh action on the service history page rendered with no glyph: the dark-ink variant of the icon was missing.
+
 ## [0.24.5] - 2026-10-15
 
 ### Fixed

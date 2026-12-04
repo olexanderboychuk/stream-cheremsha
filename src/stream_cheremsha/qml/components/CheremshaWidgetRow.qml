@@ -200,58 +200,29 @@ Item {
             }
 
             // Copy URL — icon-only in list density, the primary amber control.
-            Button {
+            ConnPillButton {
                 id: copyBtn
+                primary: true
+                iconName: "web_copy.svg"
+                iconSource: row.copyInkIconSource
                 Layout.preferredWidth: ConnTheme.compactH
                 Layout.preferredHeight: ConnTheme.compactH
                 Layout.alignment: Qt.AlignVCenter
-                hoverEnabled: true
-                focusPolicy: Qt.NoFocus
                 ToolTip.visible: copyBtn.hovered
                 ToolTip.text: row.copyButtonText
-                contentItem: Image {
-                    // Amber fill takes the ink glyph.
-                    source: row.copyInkIconSource
-                    width: 14
-                    height: 14
-                    anchors.centerIn: parent
-                }
-                background: Rectangle {
-                    radius: ConnTheme.buttonRadius
-                    color: copyBtn.pressed ? ConnTheme.accentBtnPress
-                        : (copyBtn.hovered ? ConnTheme.accentBtnHover : ConnTheme.accent)
-                    // Ring off on the amber fill.
-                    border.width: 0
-                    Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-                }
                 onClicked: row.copyClicked()
             }
 
             // Open — icon-only in list density, same outline treatment.
-            Button {
+            ConnPillButton {
                 id: openBtn
+                iconName: "web_open.svg"
+                iconSource: row.openIconSource
                 Layout.preferredWidth: 32
                 Layout.preferredHeight: 32
                 Layout.alignment: Qt.AlignVCenter
-                hoverEnabled: true
-                focusPolicy: Qt.NoFocus
                 ToolTip.visible: openBtn.hovered
                 ToolTip.text: row.openButtonText
-                contentItem: Image {
-                    source: row.openIconSource
-                    width: 15
-                    height: 15
-                    anchors.centerIn: parent
-                }
-                background: Rectangle {
-                    radius: ConnTheme.buttonRadius
-                    color: openBtn.pressed ? ConnTheme.btnPress
-                        : (openBtn.hovered ? ConnTheme.btnHover : ConnTheme.btnRest)
-                    border.width: 1
-                    border.color: openBtn.hovered ? ConnTheme.btnEdgeHover : ConnTheme.btnEdge
-                    Behavior on color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-                    Behavior on border.color { ColorAnimation { duration: 120; easing.type: Easing.OutCubic } }
-                }
                 onClicked: row.openClicked()
             }
 

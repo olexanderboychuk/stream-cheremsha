@@ -9,7 +9,13 @@ Rectangle {
     property string keyText: "F2"
     property bool empty: keyText === ""
     property bool flashActive: false
+    property string emptyLabel: "Призначити"
     signal clicked()
+    focus: true
+    activeFocusOnTab: true
+    Keys.onReturnPressed: root.clicked()
+    Keys.onEnterPressed: root.clicked()
+    Keys.onSpacePressed: root.clicked()
 
     implicitWidth: Math.max(40, label.implicitWidth + 18)
     implicitHeight: 28
@@ -20,6 +26,7 @@ Rectangle {
     border.width: 1
     border.color: !root.enabled ? ConnTheme.cardEdge
         : flashActive ? ConnTheme.accent
+        : keyMa.visualFocus ? ConnTheme.focusRing
         : keyMa.containsMouse ? ConnTheme.cardTop : ConnTheme.cardEdge
     Behavior on color { ColorAnimation { duration: 130; easing.type: Easing.OutCubic } }
     Behavior on border.color { ColorAnimation { duration: 130; easing.type: Easing.OutCubic } }
@@ -32,13 +39,13 @@ Rectangle {
         anchors.margins: 1
         height: 1
         radius: 4
-        color: "#8f8c8a55"
+        color: Qt.rgba(ConnTheme.focusRing.r, ConnTheme.focusRing.g, ConnTheme.focusRing.b, 0.33)
     }
 
     Text {
         id: label
         anchors.centerIn: parent
-        text: root.empty ? "Set hotkey" : root.keyText
+        text: root.empty ? root.emptyLabel : root.keyText
         color: !root.enabled ? ConnTheme.cardTop : (root.empty ? ConnTheme.muted : ConnTheme.ink)
         font.pixelSize: root.empty ? 10 : 12
         font.weight: Font.Medium
@@ -60,12 +67,20 @@ Rectangle {
         onTriggered: root.flashActive = false
     }
 
+    Accessible.role: Accessible.Button
+    Accessible.name: root.empty ? root.emptyLabel : root.keyText
+    Accessible.onPressAction: root.clicked()
+
     MouseArea {
         id: keyMa
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         enabled: root.enabled
+        focus: true
+        Keys.onReturnPressed: root.clicked()
+        Keys.onEnterPressed: root.clicked()
+        Keys.onSpacePressed: root.clicked()
         onClicked: root.clicked()
     }
 }

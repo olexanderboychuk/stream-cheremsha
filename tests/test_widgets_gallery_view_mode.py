@@ -23,6 +23,11 @@ def test_qmldir_registers_widget_row() -> None:
     assert "CheremshaWidgetRow 1.0 CheremshaWidgetRow.qml" in src
 
 
+def test_qmldir_registers_font_picker() -> None:
+    src = (_QML / "components" / "qmldir").read_text(encoding="utf-8")
+    assert "CheremshaFontPicker 1.0 CheremshaFontPicker.qml" in src
+
+
 def test_gallery_defaults_to_list_with_restore_guard() -> None:
     src = _view()
     assert 'property string galleryViewMode: "list"' in src
