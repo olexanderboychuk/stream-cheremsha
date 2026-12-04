@@ -1,0 +1,50 @@
+TOKEN SET: 30 hexes in ConnTheme.qml
+TOTALS: {'hexes': 97, 'off_token': 24, 'bad_radius': 77, 'bad_duration': 6, 'infinite': 0, 'gradient': 0, 'pill': 0, 'emoji': 0, 'glyphs': 11}
+qml/ActionsView.qml: {'file': 'qml/ActionsView.qml', 'bad_radius': [0, 0, 0, 0, 1, 2, 2, 4]}
+qml/BigPictureAnalyticsPanel.qml: {'file': 'qml/BigPictureAnalyticsPanel.qml'}
+qml/BigPicturePlatformsPanel.qml: {'file': 'qml/BigPicturePlatformsPanel.qml'}
+qml/ConnectionsView.qml: {'file': 'qml/ConnectionsView.qml', 'bad_radius': [2, 3, 4]}
+qml/DocksView.qml: {'file': 'qml/DocksView.qml', 'hexes': 4, 'bad_radius': [1, 1, 1, 1, 1, 1, 3], 'glyphs': 1}
+qml/DonationsView.qml: {'file': 'qml/DonationsView.qml', 'bad_radius': [4]}
+qml/SoundpadView.qml: {'file': 'qml/SoundpadView.qml', 'bad_radius': [1]}
+qml/SplashScreen.qml: {'file': 'qml/SplashScreen.qml', 'bad_radius': [2, 4]}
+qml/UniversalWidgetEditor.qml: {'file': 'qml/UniversalWidgetEditor.qml'}
+qml/WidgetsView.qml: {'file': 'qml/WidgetsView.qml', 'hexes': 28, 'off_token': ['#00ffff', '#0b0e14', '#10141a', '#111827', '#14b8a6', '#242424', '#32c3a6', '#93c5fd', '#a78bfa', '#c4b5fd', '#d9d9d9', '#e5e7eb', '#e8eaed', '#ef4444', '#f4f4f5', '#f59e0b', '#fbbf24', '#fef3c7', '#ff69b4', '#ffd700', '#ffffff'], 'bad_radius': [0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4], 'bad_duration': [250, 250, 250], 'glyphs': 4}
+qml/components/AnalyticsPanel.qml: {'file': 'qml/components/AnalyticsPanel.qml', 'glyphs': 2}
+qml/components/BpSection.qml: {'file': 'qml/components/BpSection.qml'}
+qml/components/CheremshaCalendar.qml: {'file': 'qml/components/CheremshaCalendar.qml'}
+qml/components/CheremshaCategoryChip.qml: {'file': 'qml/components/CheremshaCategoryChip.qml', 'hexes': 1}
+qml/components/CheremshaColorPicker.qml: {'file': 'qml/components/CheremshaColorPicker.qml', 'hexes': 13, 'off_token': ['#4c8fd6', '#a970ff']}
+qml/components/CheremshaDatePicker.qml: {'file': 'qml/components/CheremshaDatePicker.qml'}
+qml/components/CheremshaFontPicker.qml: {'file': 'qml/components/CheremshaFontPicker.qml', 'hexes': 1, 'off_token': ['#ffffff'], 'bad_radius': [9, 9, 15, 16]}
+qml/components/CheremshaKeycap.qml: {'file': 'qml/components/CheremshaKeycap.qml', 'hexes': 1}
+qml/components/CheremshaModal.qml: {'file': 'qml/components/CheremshaModal.qml', 'bad_radius': [0]}
+qml/components/CheremshaPlayButton.qml: {'file': 'qml/components/CheremshaPlayButton.qml', 'bad_duration': [900]}
+qml/components/CheremshaResponsiveCardGrid.qml: {'file': 'qml/components/CheremshaResponsiveCardGrid.qml'}
+qml/components/CheremshaServiceCard.qml: {'file': 'qml/components/CheremshaServiceCard.qml'}
+qml/components/CheremshaSlider.qml: {'file': 'qml/components/CheremshaSlider.qml', 'bad_radius': [3, 3]}
+qml/components/CheremshaSoundCard.qml: {'file': 'qml/components/CheremshaSoundCard.qml', 'hexes': 3, 'bad_radius': [1, 1, 1, 3, 4]}
+qml/components/CheremshaSoundRow.qml: {'file': 'qml/components/CheremshaSoundRow.qml', 'hexes': 3, 'bad_radius': [1, 1, 1, 3, 4]}
+qml/components/CheremshaSourceCard.qml: {'file': 'qml/components/CheremshaSourceCard.qml', 'bad_radius': [2, 3]}
+qml/components/CheremshaSwitch.qml: {'file': 'qml/components/CheremshaSwitch.qml'}
+qml/components/CheremshaToggle.qml: {'file': 'qml/components/CheremshaToggle.qml'}
+qml/components/CheremshaWidgetRow.qml: {'file': 'qml/components/CheremshaWidgetRow.qml', 'bad_radius': [2, 3]}
+qml/components/CollapseHandle.qml: {'file': 'qml/components/CollapseHandle.qml'}
+qml/components/ConnLinkButton.qml: {'file': 'qml/components/ConnLinkButton.qml'}
+qml/components/ConnMainSwitch.qml: {'file': 'qml/components/ConnMainSwitch.qml'}
+qml/components/ConnPillButton.qml: {'file': 'qml/components/ConnPillButton.qml'}
+qml/components/ConnPrefSwitch.qml: {'file': 'qml/components/ConnPrefSwitch.qml'}
+qml/components/ConnStatusBadge.qml: {'file': 'qml/components/ConnStatusBadge.qml'}
+qml/components/ConnTheme.qml: {'file': 'qml/components/ConnTheme.qml', 'hexes': 30}
+qml/components/PlatformCardsPanel.qml: {'file': 'qml/components/PlatformCardsPanel.qml', 'bad_radius': [1, 4]}
+qml/components/ServiceHistoryPage.qml: {'file': 'qml/components/ServiceHistoryPage.qml', 'bad_radius': [4]}
+qml/components/SideCollapseHandle.qml: {'file': 'qml/components/SideCollapseHandle.qml'}
+qml/components/SoundpadAddDialog.qml: {'file': 'qml/components/SoundpadAddDialog.qml', 'bad_radius': [3], 'glyphs': 2}
+qml/components/SoundpadEmptyState.qml: {'file': 'qml/components/SoundpadEmptyState.qml'}
+qml/components/SoundpadLibraryPanel.qml: {'file': 'qml/components/SoundpadLibraryPanel.qml', 'bad_radius': [2, 3], 'bad_duration': [900]}
+qml/components/SoundpadNowPlaying.qml: {'file': 'qml/components/SoundpadNowPlaying.qml', 'bad_radius': [2, 2, 3], 'bad_duration': [0]}
+qml/components/WidgetEditorControl.qml: {'file': 'qml/components/WidgetEditorControl.qml', 'hexes': 2}
+qml/components/WidgetEditorSection.qml: {'file': 'qml/components/WidgetEditorSection.qml'}
+ui/main_window.py: {'file': 'ui/main_window.py', 'hexes': 11, 'bad_radius': [1, 1], 'glyphs': 2}
+ui/app_styles.py: {'file': 'ui/app_styles.py', 'bad_radius': [0, 2, 2]}
+ui/palette.py: {'file': 'ui/palette.py'}
