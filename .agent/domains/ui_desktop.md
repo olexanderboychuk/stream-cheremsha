@@ -50,7 +50,11 @@ Owns the desktop GUI lifecycle, main application window (`MainWindow`), sidebar 
 - **One palette**: `qml/components/ConnTheme.qml` is the source; native QSS reads it through
   `ui/palette.py` (`palette()`, `chrome_qss()`, `title_bar_qss()`), so a native colour is a
   token, never a literal. `tests/test_palette.py` + `tests/test_palette_drift.py` gate it,
-  with a per-file allowlist for viewer-facing widget presets (data, not chrome).
+  with a per-file allowlist for viewer-facing widget presets (data, not chrome), and
+  `tests/test_palette_bindings.py` gates the stronger rule: inside the chrome files a hex equal to
+  a token is allowed only inside a named `// data:start: <what>` .. `// data:end` region.
+  Motion is gated by `tests/test_motion.py` (100-200 ms band, one curve, one press token,
+  no layout-property animation outside the named exceptions).
 
 ## Architectural Decisions
 - See [.agent/decisions/ui_lazy_loading.md](file:///home/oleksandrboichuk/Dev/Self/stream-cheremsha/.agent/decisions/ui_lazy_loading.md)

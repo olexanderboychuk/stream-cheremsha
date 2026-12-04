@@ -6,9 +6,12 @@ All app chrome (native QSS + QML views) draws from one token set:
 `src/stream_cheremsha/qml/components/ConnTheme.qml`. Python reads the same file through
 `ui/palette.py` (`palette() -> dict[name -> #rrggbb]`), so the native QSS and the footer status
 dots cannot drift to a second palette. Views do not keep local copies of raw hexes: every chrome
-colour is a `ConnTheme.*` binding, and every QSS string is built from `palette()`. Data presets
-(ColorPicker presets, `catColor()` pairs, viewer-facing overlay/html strings, `c(...)` widget
-defaults) keep raw hexes on purpose; they are allowlisted by file in `tests/test_palette_drift.py`.
+colour is a `ConnTheme.*` binding, and every QSS string is built from `palette()`. A hex that
+happens to *equal* a token is not a binding: it freezes the ramp, so the gate is value-equality,
+not name-matching. Data presets (ColorPicker presets, `catColor()` pairs, viewer-facing overlay/html
+strings, `c(...)` widget defaults) keep raw hexes on purpose; they are allowlisted by file in
+`tests/test_palette_drift.py`, and inside the chrome files they are exempted only inside a named
+`// data:start: <what>` .. `// data:end` region — `tests/test_palette_bindings.py` gates both.
 
 - Warm graphite ramp: `base #151413` page, `sidebar #100f10`, `cardBase #1c1a19`, `raised #262423`,
   `fieldBg #1a1918`, structural hairline `cardEdge #2b2927`, interactive outline `cardTop #4b4846`,
@@ -46,9 +49,16 @@ defaults) keep raw hexes on purpose; they are allowlisted by file in `tests/test
    `tests/test_panel_radii.py` gates this.
 3. Weights 400–500 only; no `font.bold`, no `font-weight: 600+` in QSS.
 4. `letterSpacing: 0` everywhere; no uppercase tracked labels.
-5. Motion is feedback: every `Behavior`/`NumberAnimation` duration in the shared components is
-   100-200 ms, one `Easing.OutCubic`, press scale 0.98; no entrance animation
-   (`Component.onCompleted` / top-level `SequentialAnimation`), no `Animation.Infinite`.
+5. Motion is feedback: every `Behavior`/`NumberAnimation` duration in the shared components **and
+   in the views and panels the operator touches** (`WidgetsView`, `SoundpadView`, `ActionsView`,
+   `ConnectionsView`, `SplashScreen`, `CheremshaModal`, `CheremshaCategoryChip`,
+   `CheremshaSoundCard`/`Row`, `SoundpadLibraryPanel`, `PlatformCardsPanel`) is 100-200 ms, one
+   `Easing.OutCubic`, press scale `ConnTheme.pressScale`; no entrance animation
+   (`Component.onCompleted` / top-level `SequentialAnimation`), no `Animation.Infinite`. Layout
+   properties are not animated — a width/height `Behavior` reflows every frame — so bars and cards
+   scale from a `transformOrigin`, and the three structural collapse animations are named in
+   `LAYOUT_ANIMATION_EXCEPTIONS` and commented at the site. Loaders (`duration: 900` spinners), the
+   layout-canvas camera (250 ms) and flash beats are named exceptions.
    `tests/test_motion.py` gates this.
 6. **Amber marks exactly four things: primary CTA, selection, live state, brand.** Nothing
    else: card icon tiles, data tags (`catColor` in `CheremshaSoundRow`/`CheremshaSoundCard`),
